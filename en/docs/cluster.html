@@ -27,6 +27,16 @@
 <div class="note soon"><p>Splitting one model across several Macs is a preview. It's built; the connection over Thunderbolt 5 is still being tested.</p></div>
 <h2>Load balancing</h2>
 <p>Several nodes work together. Each request goes to the Mac that has the model loaded and is least busy at the moment. You connect another Mac with a 4-digit code. If one Mac fails, the others take over.</p>
+<h2>What each Mac contributes</h2>
+<p>Under <b>Resources › Cluster</b>, each Mac has a <b>Resources…</b> button. There you set for that Mac:</p>
+<ul>
+  <li><b>Memory</b> for models in GB. Only models that fit together are offered.</li>
+  <li><b>Concurrent requests</b>. More go to other Macs.</li>
+  <li><b>Hours</b>, such as Mon–Fri 8 am–6 pm or nights from 6 pm to 7 am.</li>
+  <li><b>Only when idle</b>: only after a few minutes without mouse or keyboard, good for desk Macs.</li>
+  <li><b>Allowed models</b>, whether the Mac may compute <b>parts of large models</b> and whether it also takes part <b>over Wi-Fi</b>.</li>
+</ul>
+<p>CPU cores aren't assigned, because models run on the GPU. All limits can be set via MDM, see <a href="verteilung.html#cluster-keys">cluster keys</a>.</p>
 <h2>Live view</h2>
 <p>The node's <b>Resources › Cluster</b> section shows which Macs are connected and, live, the tokens per second per Mac.</p>
 <h2>One model across several Macs (preview)</h2>
@@ -35,6 +45,7 @@
 <li>Install odAI Node on two Macs on the same network.</li>
 <li>On the second Mac, open <b>Resources › Cluster</b> in the “odAI Node” window and click <b>Join a Cluster…</b>. The Mac shows a 4-digit code.</li>
 <li>On the first Mac (main node), click <b>Add Mac…</b> under <b>Resources › Cluster</b> and enter the code.</li>
+<li>Click <b>Resources…</b> next to the second Mac and set the maximum concurrent requests to 1.</li>
 <li>Ask questions from several devices at the same time.</li></ol><p class="expect"><b>What should happen:</b> Both Macs are listed under “Macs in the Cluster”. The chart shows tokens per second per Mac live, so you can see how requests are shared.</p></div>
 <div class="pager"><a href="datenschutz-funktionen.html">← Approvals, youth protection and pseudonymization</a><span></span></div>
 </article>

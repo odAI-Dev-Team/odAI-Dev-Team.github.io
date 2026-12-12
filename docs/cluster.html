@@ -27,6 +27,16 @@
 <div class="note soon"><p>Die Aufteilung eines Modells auf mehrere Macs ist eine Vorschau. Sie ist gebaut, die Verbindung über Thunderbolt 5 wird noch getestet.</p></div>
 <h2>Lastverteilung</h2>
 <p>Mehrere Nodes arbeiten zusammen. Jede Anfrage geht an den Mac, der das Modell geladen hat und gerade am wenigsten zu tun hat. Einen weiteren Mac verbindest du mit einem Code aus 4 Ziffern. Fällt ein Mac aus, übernehmen die anderen.</p>
+<h2>Was jeder Mac beisteuert</h2>
+<p>Unter <b>Ressourcen › Cluster</b> hat jeder Mac den Knopf <b>Ressourcen …</b>. Dort legst du für diesen Mac fest:</p>
+<ul>
+  <li><b>Arbeitsspeicher</b> für Modelle in GB. Angeboten werden nur Modelle, die zusammen hineinpassen.</li>
+  <li><b>Gleichzeitige Anfragen</b>. Weitere gehen an andere Macs.</li>
+  <li><b>Zeiten</b>, etwa Mo–Fr 8–18 Uhr oder nachts von 18 bis 7 Uhr.</li>
+  <li><b>Nur bei Leerlauf</b>: erst nach einigen Minuten ohne Maus und Tastatur, gut für Arbeitsplatz-Macs.</li>
+  <li><b>Erlaubte Modelle</b>, ob der Mac <b>Teile großer Modelle</b> rechnen darf und ob er <b>auch über WLAN</b> mitmacht.</li>
+</ul>
+<p>Prozessorkerne teilst du nicht zu, weil die Modelle auf der Grafikeinheit rechnen. Per MDM lassen sich alle Grenzen vorgeben, siehe <a href="verteilung.html#cluster-schluessel">Cluster-Schlüssel</a>.</p>
 <h2>Live-Ansicht</h2>
 <p>Der Bereich <b>Ressourcen › Cluster</b> im Node zeigt, welche Macs verbunden sind, und live die Tokens pro Sekunde je Mac.</p>
 <h2>Ein Modell auf mehreren Macs (Vorschau)</h2>
@@ -35,6 +45,7 @@
 <li>Installiere odAI Node auf zwei Macs im selben Netz.</li>
 <li>Öffne auf dem zweiten Mac im Fenster „odAI Node“ <b>Ressourcen › Cluster</b> und klick auf <b>Einem Cluster beitreten …</b>. Der Mac zeigt einen Code mit 4 Ziffern.</li>
 <li>Klick auf dem ersten Mac (Haupt-Node) unter <b>Ressourcen › Cluster</b> auf <b>Mac hinzufügen …</b> und gib den Code ein.</li>
+<li>Klick beim zweiten Mac auf <b>Ressourcen …</b> und setz „Höchstens gleichzeitig“ auf 1.</li>
 <li>Stell von mehreren Geräten gleichzeitig Fragen.</li></ol><p class="expect"><b>Das sollte passieren:</b> Unter „Macs im Cluster“ stehen beide Macs. Der Verlauf zeigt live die Tokens pro Sekunde je Mac, so siehst du, wie sich die Anfragen verteilen.</p></div>
 <div class="pager"><a href="datenschutz-funktionen.html">← Freigaben, Jugendschutz und Pseudonymisierung</a><span></span></div>
 </article>
