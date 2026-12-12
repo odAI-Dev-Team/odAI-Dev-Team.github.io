@@ -265,3 +265,95 @@ body.home .btn { background: #0071e3; color: #fff; }
 }
 .lineup figcaption { white-space: nowrap; }
 @media (max-width: 700px) { .lineup figcaption { font-size: 12px; } .lineup.two { row-gap: 28px; } }
+/* echte Screenshots */
+.d-ipad img { display: block; width: 100%; border-radius: 4cqw; }
+.d-tv img { display: block; width: 100%; border-radius: 1cqw; }
+.lineup .d-mac { flex-basis: 50%; }
+.lineup .d-ipad { flex-basis: 22%; }
+.lineup .d-iphone { flex-basis: 11%; }
+@media (max-width: 700px) {
+  .lineup .d-mac { flex-basis: 100%; }
+  .lineup .d-ipad { flex-basis: 44%; }
+  .lineup .d-iphone { flex-basis: 23%; }
+}
+/* AirPods */
+.lineup .d-tv { flex-basis: 38%; }
+.lineup .d-vp { flex-basis: 31%; }
+.lineup .d-ap { flex: 0 0 15%; position: relative; }
+.lineup.two { gap: 3.5%; }
+.d-ap .frame { padding: 4cqw; border-radius: 17cqw; }
+.d-ap .scr { background: #fff; border-radius: 13cqw; aspect-ratio: .46; padding: 9cqw 6cqw 6cqw; display: flex; flex-direction: column; align-items: center; text-align: center; color: #1d1d1f; font-size: 5.2cqw; line-height: 1.3; }
+.d-ap .nb { width: 100%; display: flex; justify-content: center; position: relative; margin-top: 6cqw; font-size: 5.4cqw; }
+.d-ap .nb span { position: absolute; right: 0; color: #007AFF; }
+.d-ap .big { width: 34cqw; margin-top: 18cqw; }
+.d-ap .st { font-size: 7.6cqw; margin-top: 6cqw; }
+.d-ap .dt { color: #6e6e73; margin: 2cqw 0 0; font-size: 5cqw; }
+.d-ap .apr { margin-top: auto; width: 100%; background: #f2f2f7; border-radius: 6cqw; padding: 4cqw; display: flex; flex-direction: column; gap: 2cqw; }
+.d-ap .apr b { font-size: 5.2cqw; }
+.d-ap .apr i { font-style: normal; color: #6e6e73; font-size: 4.2cqw; }
+.d-ap .apr span { display: flex; gap: 3cqw; justify-content: center; }
+.d-ap .apr em { font-style: normal; font-size: 4.6cqw; padding: 1.6cqw 4cqw; border-radius: 99px; }
+.d-ap .apr em.no { background: rgba(255,59,48,.12); color: #FF3B30; }
+.d-ap .apr em.ok { background: #007AFF; color: #fff; }
+.d-ap .ic { width: 4.6cqw; height: 3.4cqw; vertical-align: -0.3cqw; }
+.d-ap .route { color: #6e6e73; font-size: 4.2cqw; margin: 4cqw 0 0; }
+.d-ap .btns { display: flex; gap: 14cqw; margin: 4cqw 0 2cqw; }
+.d-ap .btns span { width: 20cqw; height: 20cqw; border-radius: 50%; display: grid; place-items: center; font-size: 8cqw; font-weight: 700; }
+.d-ap .btns .x { background: rgba(255,59,48,.14); color: #FF3B30; }
+.d-ap .btns .h { background: #007AFF; color: #fff; }
+.d-ap .pods { position: absolute; width: 70%; right: -38%; bottom: 14%; filter: drop-shadow(0 10px 16px rgba(30,40,90,.22)); }
+@media (max-width: 700px) {
+  .lineup .d-tv { flex-basis: 100%; }
+  .lineup .d-vp { flex-basis: 60%; }
+  .lineup .d-ap { flex-basis: 26%; }
+  .d-ap .pods { right: -30%; width: 60%; }
+}
+.d-ap .apr em { width: auto; height: auto; border-radius: 99px; display: inline-block; }
+.d-ap .pods { right: auto; left: -30%; width: 58%; bottom: 10%; }
+@media (max-width: 700px) { .d-ap .pods { left: -26%; right: auto; width: 52%; } }
+/* AirPods ohne Überlappung: unter dem iPhone */
+.d-ap .pods { position: static; display: block; width: 62%; margin: 6cqw auto 0; filter: drop-shadow(0 8px 12px rgba(30,40,90,.18)); }
+@media (max-width: 700px) {
+  .lineup .d-vp { flex-basis: 100%; }
+  .lineup .d-ap { flex-basis: 44%; }
+  .d-ap .pods { position: static; width: 50%; }
+}
+.d-ap .frame img { display: block; width: 100%; border-radius: 13cqw; }
+/* Abstände + AirPods-Verhältnis (Alex 12.12. 19:05) */
+.lineup { gap: 4%; }
+.lineup.two { margin-top: 64px; gap: 4%; }
+.lineup .d-mac { flex-basis: 48%; }
+.lineup .d-ipad { flex-basis: 21%; }
+.lineup .d-iphone { flex-basis: 10.5%; }
+.lineup .d-watch { flex-basis: 6.5%; }
+.lineup .d-tv { flex-basis: 36%; }
+.lineup .d-vp { flex-basis: 30%; }
+.lineup .d-ap { flex-basis: 18%; display: grid; grid-template-columns: 58% 42%; align-items: end; column-gap: 0; }
+.d-ap .frame { padding: 2.3cqw; border-radius: 10cqw; }
+.d-ap .frame img { border-radius: 7.7cqw; }
+.d-ap .pods { width: 92%; margin: 0 0 4% 8%; }
+.d-ap figcaption { grid-column: 1 / -1; }
+@media (max-width: 700px) {
+  .lineup { gap: 6%; row-gap: 48px; }
+  .lineup.two { margin-top: 48px; gap: 6%; row-gap: 48px; }
+  .lineup .d-mac { flex-basis: 100%; }
+  .lineup .d-ipad { flex-basis: 42%; }
+  .lineup .d-iphone { flex-basis: 22%; }
+  .lineup .d-watch { flex-basis: 16%; }
+  .lineup .d-tv, .lineup .d-vp { flex-basis: 100%; }
+  .lineup .d-ap { flex-basis: 62%; }
+  .d-ap .pods { width: 92%; }
+}
+.lineup .d-ap { grid-template-columns: 46% 54%; align-items: center; }
+.d-ap .frame { padding: 1.8cqw; border-radius: 8cqw; }
+.d-ap .frame img { border-radius: 6.2cqw; }
+.d-ap .pods { width: 100%; margin: 0 0 0 6%; }
+@media (max-width: 700px) { .lineup .d-ap { flex-basis: 80%; } .d-ap .pods { width: 100%; } }
+.d-watch .frame img { display: block; width: 100%; border-radius: 22cqw; }
+.d-vp > img { display: block; width: 100%; border-radius: 4cqw; box-shadow: 0 24px 60px rgba(30,40,90,.18); }
+.lineup .d-vp { flex-basis: 36%; }
+.lineup .d-tv { flex-basis: 32%; }
+@media (max-width: 700px) { .lineup .d-tv, .lineup .d-vp { flex-basis: 100%; } }
+
+.d-vp .shot { border-radius: 4cqw; overflow: hidden; background: #000; box-shadow: 0 24px 60px rgba(30,40,90,.18); }
+.d-vp .shot img { display: block; width: 100%; height: auto; }

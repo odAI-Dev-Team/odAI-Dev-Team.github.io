@@ -137,3 +137,45 @@ article .try h2{margin:0 0 10px;font-size:20px;border:0;padding:0}
 article .try h2::before{content:"▶︎ ";color:#007AFF;font-size:.8em}
 article .try ol{margin:0 0 8px}
 article .try .expect{margin:10px 0 6px;padding-top:10px;border-top:1px solid rgba(0,0,0,.08)}
+
+/* Mobile Doku */
+.docs { padding: 40px 22px 72px; }
+.nav .links .sh { display: none; }
+.toc { display: none; }
+@media (max-width: 820px) {
+  .docs { padding-top: 16px; }
+  .sidebar { display: none; }
+  .toc { display: block; background: var(--fill); border-radius: 14px; font-size: 15px; }
+  .toc summary { list-style: none; cursor: pointer; padding: 12px 16px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  .toc summary::-webkit-details-marker { display: none; }
+  .toc summary span { font-weight: 500; color: var(--secondary); font-size: 13px; }
+  .toc summary::after { content: "⌄"; margin-left: auto; color: var(--secondary); }
+  .toc[open] summary::after { content: "⌃"; }
+  .toc .sidebar-m { padding: 0 8px 10px; }
+  .toc h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--secondary); margin: 12px 8px 4px; }
+  .toc a { display: block; color: var(--label); padding: 7px 8px; border-radius: 8px; }
+  .toc a[aria-current] { color: var(--blue); font-weight: 600; background: #fff; }
+  article h1 { font-size: 32px; }
+  article .intro { font-size: 18px; }
+  article h2 { font-size: 22px; margin-top: 32px; }
+  article code { word-break: break-word; }
+  article pre code { word-break: normal; }
+  article pre { font-size: 13px; margin-left: -6px; margin-right: -6px; }
+  article .try { padding: 16px 16px 10px; }
+}
+@media (max-width: 640px) {
+  .nav .wrap { gap: 12px; }
+  .nav .links { gap: 14px; font-size: 14px; }
+  .nav .links .lg { display: none; }
+  .nav .links .sh { display: inline; }
+}
+@media (max-width: 640px) {
+  article .scroll table { min-width: 0; }
+  article table, article tbody, article tr, article td { display: block; width: 100%; }
+  article thead, article tr:has(th) { display: none; }
+  article tr { padding: 10px 0; border-bottom: 1px solid var(--separator); }
+  article td { border: 0; padding: 2px 0; }
+  article td:first-child { font-weight: 600; color: var(--label); }
+  article td code { white-space: normal; }
+}
+html, body { overflow-x: clip; }
