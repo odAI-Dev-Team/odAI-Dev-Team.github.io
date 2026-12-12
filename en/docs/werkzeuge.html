@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tools and MCP – odAI Documentation</title>
 <link rel="alternate" hreflang="de" href="../../docs/werkzeuge.html">
-<meta name="description" content="Tools give models and agents access to apps and services. odAI supports the Model Context Protocol (MCP).">
+<meta name="description" content="Tools give models hands: read events, open web pages, search Confluence or write a file. This page shows you step by step how to set them up and try them.">
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/png" href="../../assets/img/icon.png">
 <link rel="apple-touch-icon" href="../../assets/img/icon.png">
@@ -22,29 +22,125 @@
 <nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="erste-schritte.html">Getting started</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html" aria-current="page">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav>
 <article>
 <h1>Tools and MCP</h1>
-<p class="intro">Tools give models and agents access to apps and services. odAI supports the Model Context Protocol (MCP).</p>
+<p class="intro">Tools give models hands: read events, open web pages, search Confluence or write a file. This page shows you step by step how to set them up and try them.</p>
 
-<h2>Built-in tools</h2>
+<div class="note"><p><b>First things first:</b> In a normal chat, odAI only uses <b>Calendar</b>, <b>Reminders</b> and <b>Contacts</b> on its own, plus the tools a project template brings along. All other tools, including every MCP server, you use through an <a href="agenten.html">agent</a>: under <b>Tools</b> you turn on what it may use.</p></div>
+
+<h2>Where to find tools</h2>
+<p>Open <b>odAI › Settings › Tools</b> (<kbd>⌘,</kbd>). There are four sections:</p>
+<div class="scroll"><table>
+<tr><th>Section</th><th>What's in it</th><th>Setup</th></tr>
+<tr><td><b>Built-in</b></td><td>Date and time, read a web page (HTTPS only), write a file (to the results folder)</td><td>none</td></tr>
+<tr><td><b>Apple Apps</b></td><td>Calendar, Reminders, Contacts, Notes, mail drafts, Shortcuts. One switch per group.</td><td>none, macOS asks on first access</td></tr>
+<tr><td><b>Templates</b></td><td>Ready-made MCP servers: Folder, Confluence and Jira, Microsoft 365, Keynote, Pages, Numbers</td><td><b>Set Up…</b> and a few details</td></tr>
+<tr><td><b>MCP Servers</b></td><td>Your configured servers with status and number of tools, and <b>Add Server…</b> for your own servers</td><td>command or address</td></tr>
+</table></div>
+<p><b>Notes</b>, <b>Mail</b> (drafts only, nothing is ever sent) and <b>Shortcuts</b> only work in agents and in projects with these tool groups, not in a normal chat. macOS asks once for permission to let odAI control them (Automation). The Apple tools are currently Mac only.</p>
+<p>Tools marked <b>writes</b> change something. odAI asks you before every call. Tools that only read run without asking.</p>
+
+<h2>Example 1: Calendar in chat</h2>
+<p>Needs no setup and shows how tools work in chat.</p>
+<ol>
+  <li>Open a new chat (<kbd>⌘N</kbd>) and pick a model, for example Apple On-Device.</li>
+  <li>Ask: <code>What's on my calendar tomorrow?</code></li>
+  <li>The first time, macOS asks whether odAI may access your calendar. Allow it.</li>
+  <li>The chat briefly shows the call “Calendar: read events”, then odAI answers with your events.</li>
+  <li>Now something that writes: <code>Create an event “Dentist” tomorrow at 10 am.</code> odAI asks first. Click <b>Allow</b> and the event is in your calendar.</li>
+</ol>
+<p><code>Which reminders are still open?</code> and <code>What's Jana's phone number?</code> work the same way.</p>
+
+<h2>Example 2: Your first agent with tools</h2>
+<ol>
+  <li>Open the <b>Agents</b> window (<kbd>⌥⌘A</kbd>) and click <b>New Agent</b>.</li>
+  <li>Name: <code>Web summarizer</code>. Pick a model, ideally a local MLX model or a cloud model. Small models call tools less reliably.</li>
+  <li>Goal: <code>Read web pages and summarize them briefly and factually.</code></li>
+  <li>Under <b>Tools</b>, turn on “Read web page” and “Write file”.</li>
+  <li>Enter this task at the bottom: <code>Read https://www.apple.com/newsroom/ and write the three most important stories to the file news.md.</code> and click <b>Start</b>.</li>
+  <li>The run shows every step. Before “Write file”, odAI asks. Approve the step.</li>
+</ol>
+<p>The file is in the results folder. In Finder: <b>Go › Go to Folder…</b> and enter <code>~/Library/Application Support/odAI/Ergebnisse</code>.</p>
+
+<h2>Set up ready-made templates</h2>
+<p>You find all templates under <b>Settings › Tools › Templates</b>. Once set up, they appear under <b>MCP Servers</b> with “<i>n</i> tools”. Then they're ready for your agents.</p>
+
+<h3>Folder</h3>
+<p>An agent may read, search and write files in exactly one folder. Only that folder is reachable.</p>
+<ol>
+  <li>Requirement: <a href="https://nodejs.org">Node.js</a> is installed. Check in Terminal with <code>node -v</code>.</li>
+  <li>For testing, create a folder such as <code>Documents/odAI-Test</code> and put two or three text files in it.</li>
+  <li>Click <b>Set Up…</b> next to <b>Folder</b>, then <b>Choose…</b>, pick the folder and click <b>Add</b>.</li>
+  <li>Under MCP Servers you now see “Folder: odAI-Test”. After a few seconds it shows the number of its tools.</li>
+  <li>Open an agent, turn on the tools of “Folder: odAI-Test” under Tools and give it the task: <code>List all files in the folder and summarize each in one sentence.</code></li>
+</ol>
+
+<h3>Confluence and Jira</h3>
+<p>Atlassian's official MCP server for Confluence and Jira Cloud.</p>
+<ol>
+  <li>Click <b>Set Up…</b> next to <b>Confluence and Jira</b>.</li>
+  <li>Leave sign-in on “Sign in in the browser” and click <b>Add</b>.</li>
+  <li>The browser opens. Sign in to Atlassian and allow access for odAI.</li>
+  <li>Test task for an agent: <code>Which Jira issues are assigned to me? Sort by priority.</code> or <code>Search Confluence for pages about vacation and summarize them.</code></li>
+</ol>
+<p>Instead of signing in in the browser, you can use an <b>API token</b> with your email. An admin has to allow this first under <b>Atlassian Administration › Rovo › Rovo MCP server</b>.</p>
+
+<h3>Microsoft 365</h3>
+<p>Mail, calendar, Teams and files in OneDrive and SharePoint via Microsoft Work IQ. This needs your IT once:</p>
 <ul>
-  <li>Date and time</li>
-  <li>Read a web page (HTTPS only)</li>
-  <li>Write a file, to odAI's results folder</li>
-  <li>Calendar, Reminders, Contacts, Notes, mail drafts and Shortcuts. Reading works without asking, creating only after your approval.</li>
+  <li>Turn on Work IQ in the Microsoft 365 tenant.</li>
+  <li>Create an app registration in Entra ID: public client, redirect URI <code>http://127.0.0.1</code>, permissions for Work IQ with admin consent.</li>
+  <li>Microsoft bills usage via Copilot Credits.</li>
 </ul>
+<ol>
+  <li>Click <b>Set Up…</b> next to <b>Microsoft 365</b> and enter the <b>Client ID</b> (application ID) of the app registration.</li>
+  <li>Click <b>Add</b> and sign in with your work account in the browser.</li>
+  <li>Test task: <code>Which meetings do I have in Outlook this week?</code></li>
+</ol>
 
-<h2>Add MCP servers</h2>
-<p>Add MCP servers under <b>Settings › Tools</b>. odAI Pro supports local MCP servers (stdio) that run as a program on your Mac, and remote servers over HTTPS. Sign-in to remote servers happens in the browser (OAuth). The App Store variant runs in the app sandbox and supports remote servers only.</p>
-<div class="note"><p>MCP servers can access data and take actions. Only add servers from trusted sources.</p></div>
+<h3>Keynote, Pages and Numbers</h3>
+<p>Requires macOS 27 and an Apple Creator Studio subscription. The template is only active if the app is installed.</p>
+<ol>
+  <li>Open a document in Pages, then <b>Pages › Settings › General</b>.</li>
+  <li>Turn on “Allow external assistants to connect to Pages” and click <b>Copy URL</b>.</li>
+  <li>In odAI, click <b>Set Up…</b> next to <b>Pages</b>, paste the address and click <b>Add</b>. Pages asks for your permission the first time it connects.</li>
+  <li>Test task: <code>Summarize the open Pages document in five bullet points.</code></li>
+</ol>
+<p>Keynote and Numbers work the same way.</p>
 
-<h2>Examples</h2>
-<table>
-<tr><th>Area</th><th>What you can do</th></tr>
-<tr><td>Apple apps</td><td>Read and edit Calendar, Reminders, Contacts, Notes and Mail, after your approval.</td></tr>
-<tr><td>iWork</td><td>Pages, Numbers and Keynote via the tools of Apple Creator Studio.</td></tr>
-<tr><td>Microsoft 365</td><td>Mail, calendar, OneDrive and SharePoint via an MCP server for Microsoft 365.</td></tr>
-<tr><td>Confluence</td><td>Search and read pages via an MCP server for Atlassian.</td></tr>
-</table>
-<p>For companies, odAI Node can provide MCP servers centrally, so agents on the node can use them.</p>
+<h2>Add your own MCP server</h2>
+<p>Under <b>Settings › Tools › MCP Servers</b>, click <b>Add Server…</b>. There are two kinds:</p>
+
+<h3>Local program (stdio)</h3>
+<p>The server runs as a program on your Mac. odAI Pro only. The MCP project's test server is good for trying it out:</p>
+<ol>
+  <li>Requirement: Node.js is installed (<code>node -v</code> in Terminal).</li>
+  <li>Kind: <b>Local program (stdio)</b>. Name: <code>Everything</code>.</li>
+  <li>Command: <code>npx -y @modelcontextprotocol/server-everything</code></li>
+  <li>Click <b>Add</b>. First it says “Connecting…”; the first time, npx downloads the package. Then you see the number of tools.</li>
+  <li>In an agent, turn on the <code>echo</code> tool of “Everything” and give it the task: <code>Call the echo tool with the text “Hello odAI” and tell me what came back.</code></li>
+</ol>
+<p>The run shows the call and the answer “Hello odAI”. Now you know the server runs and the agent can use it.</p>
+
+<h3>Remote (HTTPS)</h3>
+<p>The server runs on the network and is reached via an HTTPS address. DeepWiki's public server, which answers questions about public GitHub projects without sign-in, is good for trying it out:</p>
+<ol>
+  <li>Kind: <b>Remote (HTTPS)</b>. Name: <code>DeepWiki</code>.</li>
+  <li>Address: <code>https://mcp.deepwiki.com/mcp</code>. Leave the token field empty.</li>
+  <li>Click <b>Add</b> and wait until the tools appear.</li>
+  <li>Test task for an agent with the DeepWiki tools: <code>Ask DeepWiki what the GitHub project modelcontextprotocol/servers is for.</code></li>
+</ol>
+<p>If your server needs a key, enter it under <b>Token (optional)</b>. odAI sends it as <code>Authorization: Bearer …</code> and stores it in the keychain. If the server requires sign-in (OAuth), a <b>Sign In…</b> button appears next to it and sign-in happens in the browser.</p>
+
+<div class="note"><p>MCP servers can access data and take actions. Only add servers from trusted sources. The App Store variant runs in the app sandbox and supports remote servers only.</p></div>
+
+<h2>Troubleshooting</h2>
+<div class="scroll"><table>
+<tr><th>What you see</th><th>What to do</th></tr>
+<tr><td>The server shows a red error, such as “npx” not found</td><td>Install Node.js and click <b>Reconnect</b> (arrow).</td></tr>
+<tr><td>The server stays on “Connecting…”</td><td>On first start, npx downloads the package, which can take a while. Otherwise check address or command and reconnect.</td></tr>
+<tr><td>The agent doesn't use the tool</td><td>Check that it's turned on under <b>Tools</b> in the agent. Name the tool in the task or use a larger model.</td></tr>
+<tr><td>Nothing happens with MCP in chat</td><td>That's by design: you use MCP tools through agents and project tasks.</td></tr>
+<tr><td>Sections are missing or servers can't be added</td><td>Your organization has restricted this via MDM, see <a href="verteilung.html">Deploy with MDM</a>.</td></tr>
+</table></div>
 
 <div class="pager"><a href="agenten.html">← Agents and schedules</a><a href="vorlagen.html">Template gallery →</a></div>
 </article>

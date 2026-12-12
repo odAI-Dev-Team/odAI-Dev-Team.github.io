@@ -46,7 +46,12 @@
 
 <h2>Review runs</h2>
 <p>Every run is shown with its result and all tool calls, so you can always see what the agent did.</p>
-
+<div class="try"><h2>Try it</h2><ol>
+<li>Open <b>Agents</b> (<kbd>⌥⌘A</kbd>) and click <b>New Agent</b>, name <code>Daily briefing</code>.</li>
+<li>Goal: <code>Summarize my day: events and open reminders, short and friendly.</code></li>
+<li>Under <b>Tools</b>, turn on “Calendar: read events” and “Reminders: read open”.</li>
+<li>Enter the task <code>Briefing for today</code> and click <b>Start</b>.</li>
+<li>If you like the result, turn on “Run automatically” under <b>Schedule</b>: weekdays, 8:00 am.</li></ol><p class="expect"><b>What should happen:</b> The run shows both tool calls and a short summary. From tomorrow on, the briefing arrives every weekday at 8 am as a notification.</p></div>
 <div class="pager"><a href="projekte.html">← Projects</a><a href="werkzeuge.html">Tools and MCP →</a></div>
 </article>
 </div>

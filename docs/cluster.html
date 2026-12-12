@@ -26,12 +26,16 @@
 
 <div class="note soon"><p>Die Aufteilung eines Modells auf mehrere Macs ist eine Vorschau. Sie ist gebaut, die Verbindung über Thunderbolt 5 wird noch getestet.</p></div>
 <h2>Lastverteilung</h2>
-<p>Mehrere Nodes arbeiten zusammen und teilen sich die Anfragen nach Auslastung. Einen weiteren Mac verbindest du mit einem Beitrittscode. Fällt ein Mac aus, übernehmen die anderen.</p>
+<p>Mehrere Nodes arbeiten zusammen. Jede Anfrage geht an den Mac, der das Modell geladen hat und gerade am wenigsten zu tun hat. Einen weiteren Mac verbindest du mit einem Code aus 4 Ziffern. Fällt ein Mac aus, übernehmen die anderen.</p>
 <h2>Live-Ansicht</h2>
-<p>Das Fenster <b>Cluster</b> im Node zeigt live, welche Macs verbunden sind, wie stark sie ausgelastet sind und wohin die Anfragen gehen.</p>
+<p>Das Fenster <b>Cluster</b> im Node zeigt, welche Macs verbunden sind, und live die Tokens pro Sekunde je Mac.</p>
 <h2>Ein Modell auf mehreren Macs (Vorschau)</h2>
 <p>odAI Node teilt ein großes Modell schichtweise auf mehrere Macs auf und startet die Teile selbst. Jeder Mac rechnet seinen Teil, zusammen betreiben sie Modelle, die für einen einzelnen Mac zu groß sind. Am meisten bringt das mit mehreren Mac Studio, die über Thunderbolt 5 verbunden sind.</p>
-
+<div class="try"><h2>Probier es aus</h2><ol>
+<li>Installiere odAI Node auf zwei Macs im selben Netz.</li>
+<li>Öffne auf dem zweiten Mac das Fenster <b>Cluster</b> und klick auf <b>Einem Cluster beitreten …</b>. Der Mac zeigt einen Code mit 4 Ziffern.</li>
+<li>Klick auf dem ersten Mac (Haupt-Node) im Fenster <b>Cluster</b> auf <b>Mac hinzufügen …</b> und gib den Code ein.</li>
+<li>Stell von mehreren Geräten gleichzeitig Fragen.</li></ol><p class="expect"><b>Das sollte passieren:</b> Unter „Macs im Cluster“ stehen beide Macs. Der Verlauf zeigt live die Tokens pro Sekunde je Mac, so siehst du, wie sich die Anfragen verteilen.</p></div>
 <div class="pager"><a href="datenschutz-funktionen.html">← Freigaben, Jugendschutz und Pseudonymisierung</a><span></span></div>
 </article>
 </div>
