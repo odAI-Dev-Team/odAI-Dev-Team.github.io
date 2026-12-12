@@ -139,10 +139,10 @@
 <h3>Siri with a locked device</h3>
 <div class="scroll"><table><tr><th>Key</th><th>Type</th><th>Default</th><th>What it does</th></tr><tr><td><code>KeychainReadableWhenLocked</code></td><td>Bool</td><td>on</td><td>iPhone, iPad and Vision Pro only. <code>true</code>: access codes for node and cloud are readable from the first unlock after a restart, like mail and Wi-Fi passwords. This lets Siri ask the node or the cloud even with the device locked. <code>false</code>: only readable while unlocked; when locked, Siri then answers with Apple Intelligence only. When set, the switch under “AirPods and Siri” is locked.</td></tr></table></div>
 <h3>Memory in space (Vision Pro)</h3>
-<p>Example: everyone sees the timeline view and cannot switch.</p>
-<pre><code>&lt;key&gt;MemorySpaceStyle&lt;/key&gt;&lt;string&gt;timeline&lt;/string&gt;
+<p>Example: everyone sees the constellations and cannot switch.</p>
+<pre><code>&lt;key&gt;MemorySpaceStyle&lt;/key&gt;&lt;string&gt;constellations&lt;/string&gt;
 &lt;key&gt;MemorySpaceStyleLocked&lt;/key&gt;&lt;true/&gt;</code></pre>
-<div class="scroll"><table><tr><th>Key</th><th>Type</th><th>Default</th><th>What it does</th></tr><tr><td><code>MemorySpaceStyle</code></td><td>String</td><td>constellations</td><td>Vision Pro only. View for memory in space: <code>constellations</code>, <code>timeline</code> or <code>places</code>. Without <code>MemorySpaceStyleLocked</code> this is only the starting value, and people can switch.</td></tr><tr><td><code>MemorySpaceStyleLocked</code></td><td>Bool</td><td>off</td><td>Vision Pro only. <code>true</code>: <code>MemorySpaceStyle</code> applies (constellations if it is missing). The switcher in the space, in the window and in Settings is then hidden.</td></tr></table></div>
+<div class="scroll"><table><tr><th>Key</th><th>Type</th><th>Default</th><th>What it does</th></tr><tr><td><code>MemorySpaceStyle</code></td><td>String</td><td>timeline</td><td>Vision Pro only. View for memory in space: <code>timeline</code>, <code>constellations</code> or <code>places</code>. Without <code>MemorySpaceStyleLocked</code> this is only the starting value, and people can switch.</td></tr><tr><td><code>MemorySpaceStyleLocked</code></td><td>Bool</td><td>off</td><td>Vision Pro only. <code>true</code>: <code>MemorySpaceStyle</code> applies (timeline if it is missing). The switcher in the space, in the window and in Settings is then hidden.</td></tr></table></div>
 
 <h2 id="node-keys">Keys for the node</h2>
 <p>Domain <code>de.odAI.Node</code>, as a profile on the node Mac. People and usage already stored on the node are kept when you use a central configuration. You control model downloads with the same keys as for the app.</p>
