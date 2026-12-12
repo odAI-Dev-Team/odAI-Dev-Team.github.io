@@ -28,14 +28,14 @@
 <p>Tools that change something ask before every call. For scheduled agents, the question arrives as a notification; without an answer, the step is skipped after 30 minutes. See <a href="agenten.html#freigaben">Agents</a>.</p>
 
 <h2>Youth protection</h2>
-<p>For certain groups, such as students, choose an age rating in the node under <b>Teams</b>, just like in the App Store. Groups with youth protection only use local models; questions and answers are checked first and unsuitable content is blocked. By default, the log only shows count and topic, not the text.</p>
+<p>For certain groups, such as students, choose an age rating in the node under <b>People › Teams</b>, just like in the App Store (settings under <b>People › Parental Controls</b>). Groups with youth protection only use local models; questions and answers are checked first and unsuitable content is blocked. By default, the log only shows count and topic, not the text.</p>
 
 <h2 id="pseudonymisierung">Pseudonymization</h2>
 <p>In categories with the level <b>cloud cleaned only</b>, the node replaces personal data such as names, addresses or phone numbers with placeholders before the request goes to the cloud. It puts the real data back into the answer. The mapping stays on the node.</p>
 <div class="note"><p>Detection of personal data is automatic and can't reliably catch every detail. For strictly confidential content we recommend the level “local only”.</p></div>
 <div class="try"><h2>Try it</h2><ol>
 <li><b>Pseudonymization:</b> In the node, set a category to <b>cloud cleaned only</b> with a cloud model. Then ask with <b>Automatic</b>: <code>Write Jana Becker, customer number 48213, a reply to her complaint from May 3.</code></li>
-<li><b>Youth protection:</b> In the node under <b>Teams</b>, choose an age rating for the team <code>Test</code>, such as 9+, then ask a question that isn't suitable for children.</li>
+<li><b>Youth protection:</b> In the node under <b>People › Teams</b>, choose an age rating for the team <code>Test</code>, such as 9+, then ask a question that isn't suitable for children.</li>
 <li><b>Approvals:</b> Ask in chat: <code>Remind me about taxes on Friday at 9 am.</code></li></ol><p class="expect"><b>What should happen:</b> The answer contains the real names, but the label shows how many details were replaced. The unsuitable question is declined and logged in the node. Before creating the reminder, odAI asks with Allow or Decline.</p></div>
 <div class="pager"><a href="routing.html">← Router and auto-routing</a><a href="cluster.html">Cluster →</a></div>
 </article>

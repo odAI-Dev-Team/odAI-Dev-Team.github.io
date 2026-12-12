@@ -28,14 +28,14 @@
 <p>Schreibende Werkzeuge fragen vor jedem Aufruf nach. Bei geplanten Agenten kommt die Frage als Mitteilung, ohne Antwort wird der Schritt nach 30 Minuten übersprungen. Siehe <a href="agenten.html#freigaben">Agenten</a>.</p>
 
 <h2>Jugendschutz</h2>
-<p>Für einzelne Gruppen, etwa Schülerinnen und Schüler, wählst du im Node unter <b>Teams</b> eine Altersstufe wie im App Store. Gruppen mit Jugendschutz nutzen nur lokale Modelle, Fragen und Antworten werden vorher geprüft und ungeeignete Inhalte blockiert. Im Protokoll siehst du standardmäßig nur Anzahl und Thema, nicht den Text.</p>
+<p>Für einzelne Gruppen, etwa Schülerinnen und Schüler, wählst du im Node unter <b>Personen › Teams</b> eine Altersstufe (Einstellungen unter <b>Personen › Jugendschutz</b>) wie im App Store. Gruppen mit Jugendschutz nutzen nur lokale Modelle, Fragen und Antworten werden vorher geprüft und ungeeignete Inhalte blockiert. Im Protokoll siehst du standardmäßig nur Anzahl und Thema, nicht den Text.</p>
 
 <h2 id="pseudonymisierung">Pseudonymisierung</h2>
 <p>In Kategorien mit der Stufe <b>Cloud nur bereinigt</b> ersetzt der Node personenbezogene Daten wie Namen, Adressen oder Telefonnummern durch Platzhalter, bevor die Anfrage in die Cloud geht. In der Antwort setzt er die echten Daten wieder ein. Die Zuordnung bleibt auf dem Node.</p>
 <div class="note"><p>Die Erkennung personenbezogener Daten arbeitet automatisch und kann nicht jede Angabe sicher erkennen. Für streng vertrauliche Inhalte empfehlen wir die Stufe „nur lokal“.</p></div>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li><b>Pseudonymisierung:</b> Stell im Node eine Kategorie auf <b>Cloud nur bereinigt</b> und ein Cloud-Modell ein. Frag dann mit <b>Automatisch</b>: <code>Schreib Jana Becker, Kundennummer 48213, eine Antwort auf ihre Reklamation vom 3. Mai.</code></li>
-<li><b>Jugendschutz:</b> Wähle im Node unter <b>Teams</b> für das Team <code>Test</code> eine Altersstufe, etwa 9+, und stell dann eine Frage, die für Kinder ungeeignet ist.</li>
+<li><b>Jugendschutz:</b> Wähle im Node unter <b>Personen › Teams</b> für das Team <code>Test</code> eine Altersstufe, etwa 9+, und stell dann eine Frage, die für Kinder ungeeignet ist.</li>
 <li><b>Freigaben:</b> Bitte im Chat: <code>Leg mir eine Erinnerung „Steuer“ für Freitag 9 Uhr an.</code></li></ol><p class="expect"><b>Das sollte passieren:</b> Die Antwort enthält die echten Namen, das Etikett zeigt aber, wie viele Angaben ersetzt wurden. Die ungeeignete Frage wird abgelehnt und im Node protokolliert. Vor der Erinnerung fragt odAI mit Erlauben oder Ablehnen.</p></div>
 <div class="pager"><a href="routing.html">← Router und Auto-Routing</a><a href="cluster.html">Cluster →</a></div>
 </article>

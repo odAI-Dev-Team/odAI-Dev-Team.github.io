@@ -28,13 +28,13 @@
 <h2>Load balancing</h2>
 <p>Several nodes work together. Each request goes to the Mac that has the model loaded and is least busy at the moment. You connect another Mac with a 4-digit code. If one Mac fails, the others take over.</p>
 <h2>Live view</h2>
-<p>The node's <b>Cluster</b> window shows which Macs are connected and, live, the tokens per second per Mac.</p>
+<p>The node's <b>Resources › Cluster</b> section shows which Macs are connected and, live, the tokens per second per Mac.</p>
 <h2>One model across several Macs (preview)</h2>
 <p>odAI Node splits a large model layer by layer across several Macs and starts the parts itself. Each Mac computes its part; together they run models that are too large for a single Mac. This pays off most with several Mac Studio connected over Thunderbolt 5.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on two Macs on the same network.</li>
-<li>On the second Mac, open the <b>Cluster</b> window and click <b>Join a Cluster…</b>. The Mac shows a 4-digit code.</li>
-<li>On the first Mac (main node), click <b>Add Mac…</b> in the <b>Cluster</b> window and enter the code.</li>
+<li>On the second Mac, open <b>Resources › Cluster</b> in the “odAI Node” window and click <b>Join a Cluster…</b>. The Mac shows a 4-digit code.</li>
+<li>On the first Mac (main node), click <b>Add Mac…</b> under <b>Resources › Cluster</b> and enter the code.</li>
 <li>Ask questions from several devices at the same time.</li></ol><p class="expect"><b>What should happen:</b> Both Macs are listed under “Macs in the Cluster”. The chart shows tokens per second per Mac live, so you can see how requests are shared.</p></div>
 <div class="pager"><a href="datenschutz-funktionen.html">← Approvals, youth protection and pseudonymization</a><span></span></div>
 </article>

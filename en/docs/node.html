@@ -24,31 +24,42 @@
 <h1>Set up odAI Node</h1>
 <p class="intro">odAI Node turns a Mac into your team's central AI: with teams, budgets and a log without content.</p>
 
-<h2>Overview</h2>
-<p>odAI Node runs in the menu bar. Administration has these sections: <b>General</b>, <b>Categories</b>, <b>Users</b>, <b>Teams</b>, <b>Cloud</b> and <b>Log</b>.</p>
+<h2>The “odAI Node” window</h2>
+<p>odAI Node runs in the menu bar. The menu shows the <b>Offer on the network</b> switch, the access code, the loaded models and the month's numbers. Everything else you control in the <b>odAI Node</b> window: choose <b>Manage Node…</b> in the menu or press <kbd>⌘,</kbd>. The sidebar has five sections:</p>
+<div class="scroll"><table>
+<tr><th>Section</th><th>What you set there</th></tr>
+<tr><td><b>Overview</b></td><td>Status, connected devices and usage at a glance.</td></tr>
+<tr><td><b>Routing</b></td><td>Router, categories, model profiles, Automatic and log.</td></tr>
+<tr><td><b>People</b></td><td>Users, teams with company tokens and budgets, Parental Controls.</td></tr>
+<tr><td><b>Resources</b></td><td>Models, cloud keys, knowledge (team collections), cluster and company templates.</td></tr>
+<tr><td><b>Node</b></td><td>Access and Security (certificate and fingerprint), General including updates.</td></tr>
+</table></div>
 
 <h2>Teams and company tokens</h2>
 <ol>
-  <li>Under “Teams”, create a team, for example “Sales”.</li>
+  <li>Open <b>People › Teams</b> and create a team, for example “Sales”.</li>
   <li>Set how many cloud tokens the team may use per month and how many each new person gets.</li>
   <li>Each team has a <b>company token</b>. Deploy it via MDM (see <a href="verteilung.html">Deploy with MDM</a>) or hand it out.</li>
 </ol>
-<p>The smaller remaining budget of person and team applies. A new token only blocks new enrollments; devices already enrolled stay connected.</p>
+<p>The smaller remaining budget of person and team applies. A new token only blocks new enrollments; devices already enrolled stay connected. Enrolled people are listed under <b>People › Users</b>.</p>
 
 <h2>Models per team and user</h2>
-<p>You can decide which models a team or a single person may use, for example local models only for certain groups.</p>
+<p>You can decide which models and model profiles a team or a single person may use, for example local models only for certain groups.</p>
 
 <h2>Cloud</h2>
-<p>Under “Cloud”, add your organization's keys for Claude and OpenAI. The keys stay on the node; devices never see them.</p>
+<p>Under <b>Resources › Cloud</b>, add your organization's keys for Claude and OpenAI. The keys stay on the node; devices never see them.</p>
 
 <h2>Log</h2>
-<p>The log shows who used which model when and with how many tokens, without the content of requests or answers.</p>
+<p>Under <b>Routing › Log</b> you see who used which model when and with how many tokens, without the content of requests or answers.</p>
+
+<h2>Always on</h2>
+<p>With the MDM key <code>AlwaysOn</code>, the node runs permanently: it starts at login, “Quit” is missing from the menu, and the “Offer on the network” switch is locked. See <a href="verteilung.html#node-keys">Keys for the node</a>.</p>
 <div class="try"><h2>Try it</h2><ol>
-<li>Install odAI Node on a second Mac (or, for testing, the same one) and open administration from the menu bar icon.</li>
-<li>Under <b>Teams</b>, create the team <code>Test</code> and copy its company token.</li>
+<li>Install odAI Node on a second Mac (or, for testing, the same one) and choose <b>Manage Node…</b> from the menu bar icon.</li>
+<li>Under <b>People › Teams</b>, create the team <code>Test</code> and copy its company token.</li>
 <li>In odAI Pro, enter the token in the access code field under <b>Settings › Nodes</b>.</li>
 <li>Pick the model <b>Automatic</b> in a chat and ask something.</li>
-<li>Look at <b>Users</b> and <b>Log</b> in the node.</li></ol><p class="expect"><b>What should happen:</b> Your device appears under Users, and the log shows the request with model and tokens, but without content.</p></div>
+<li>Look at <b>People › Users</b> and <b>Routing › Log</b> in the node.</li></ol><p class="expect"><b>What should happen:</b> Your device appears under Users, and the log shows the request with model and tokens, but without content.</p></div>
 <div class="pager"><a href="verteilung.html">← Deploy with MDM</a><a href="routing.html">Router and auto-routing →</a></div>
 </article>
 </div>

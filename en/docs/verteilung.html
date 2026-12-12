@@ -47,8 +47,8 @@
 <h3>Step 1: Prepare the node</h3>
 <ol>
   <li>Install <code>odAI-Node-&lt;version&gt;.pkg</code> on the server Mac, via MDM or by double-clicking.</li>
-  <li>In the node, open <b>Router and users › Teams</b> and create one team per group, e.g. “Sales”. Each team gets a company token (<code>TEAM-…</code>), a cloud budget for the whole team and a budget for each new person.</li>
-  <li>Copy the certificate <b>fingerprint</b> from the node settings.</li>
+  <li>In the “odAI Node” window, open <b>People › Teams</b> and create one team per group, e.g. “Sales”. Each team gets a company token (<code>TEAM-…</code>), a cloud budget for the whole team and a budget for each new person.</li>
+  <li>Copy the certificate <b>fingerprint</b> under <b>Node › Access and Security</b>.</li>
 </ol>
 <p>You can also predefine teams and tokens in a profile, see <a href="#node-keys">Keys for the node</a>.</p>
 
@@ -77,7 +77,7 @@
 <ol>
   <li>On a test Mac, check under <b>System Settings › General › Device Management</b> that the profile is installed.</li>
   <li>Launch odAI. It enrolls with the node without any input.</li>
-  <li>The person appears in the node under <b>Users</b>, with email and personal code.</li>
+  <li>The person appears in the node under <b>People › Users</b>, with email and personal code.</li>
   <li>The values you set are greyed out in odAI's settings.</li>
 </ol>
 
@@ -124,7 +124,7 @@
 <h2>Keys for the app</h2>
 <p>Applies to odAI Pro and the iPhone and iPad app (domain <code>de.odAI.AppPro</code>), unless an app is named.</p>
 <h3>Connection to the node</h3>
-<div class="scroll"><table><tr><th>Key</th><th>Type</th><th>Default</th><th>What it does</th></tr><tr><td><code>NodeAddress</code></td><td>String</td><td>empty</td><td>Address of your odAI Node, e.g. <code>ai.company.local</code>. Port 52525 is the default; add another port after a colon: <code>ai.company.local:6000</code>. Empty: odAI only looks for nodes on the local network (Bonjour).</td></tr><tr><td><code>NodeCertificateFingerprint</code></td><td>String</td><td>empty</td><td>Fingerprint of the node certificate. You find it in the node settings. With it, odAI trusts the node without asking and connects to no other node.</td></tr><tr><td><code>NodeEnrollmentToken</code></td><td>String</td><td>empty</td><td>The team's company token (<code>TEAM-…</code>). odAI uses it to enroll itself with the node on first launch.</td></tr><tr><td><code>UserEmail</code></td><td>String</td><td>empty</td><td>The person's email. Use your MDM's variable here, e.g. <code>$EMAIL</code> in Jamf. The node creates the person with this email.</td></tr><tr><td><code>UserTeam</code></td><td>String</td><td>empty</td><td>Expected team, e.g. <code>Sales</code>. If the token belongs to a different team, odAI does not enroll and shows a notice. Protects against mixed-up profiles.</td></tr><tr><td><code>NodeOnly</code></td><td>Bool</td><td>off</td><td><code>true</code>: odAI only uses the node's models. No downloads, no personal API keys, no local models on the device.</td></tr></table></div>
+<div class="scroll"><table><tr><th>Key</th><th>Type</th><th>Default</th><th>What it does</th></tr><tr><td><code>NodeAddress</code></td><td>String</td><td>empty</td><td>Address of your odAI Node, e.g. <code>ai.company.local</code>. Port 52525 is the default; add another port after a colon: <code>ai.company.local:6000</code>. Empty: odAI only looks for nodes on the local network (Bonjour).</td></tr><tr><td><code>NodeCertificateFingerprint</code></td><td>String</td><td>empty</td><td>Fingerprint of the node certificate. You find it in the node under <b>Node › Access and Security</b>. With it, odAI trusts the node without asking and connects to no other node.</td></tr><tr><td><code>NodeEnrollmentToken</code></td><td>String</td><td>empty</td><td>The team's company token (<code>TEAM-…</code>). odAI uses it to enroll itself with the node on first launch.</td></tr><tr><td><code>UserEmail</code></td><td>String</td><td>empty</td><td>The person's email. Use your MDM's variable here, e.g. <code>$EMAIL</code> in Jamf. The node creates the person with this email.</td></tr><tr><td><code>UserTeam</code></td><td>String</td><td>empty</td><td>Expected team, e.g. <code>Sales</code>. If the token belongs to a different team, odAI does not enroll and shows a notice. Protects against mixed-up profiles.</td></tr><tr><td><code>NodeOnly</code></td><td>Bool</td><td>off</td><td><code>true</code>: odAI only uses the node's models. No downloads, no personal API keys, no local models on the device.</td></tr></table></div>
 <h3>Models</h3>
 <div class="scroll"><table><tr><th>Key</th><th>Type</th><th>Default</th><th>What it does</th></tr><tr><td><code>DefaultModel</code></td><td>String</td><td>Apple On-Device</td><td>Model for new chats. <code>auto</code> means “Automatic”, i.e. the node's routing.</td></tr><tr><td><code>AllowModelDownloads</code></td><td>Bool</td><td>on</td><td><code>false</code>: Nobody can download models to the device.</td></tr><tr><td><code>AllowedModelSources</code></td><td>Array</td><td>all</td><td>Where models may come from: <code>huggingface</code>, <code>node</code> (your own node), <code>folder</code> (local folder).</td></tr><tr><td><code>ModelAllowList</code></td><td>Array</td><td>empty</td><td>Only these models or vendors are allowed, e.g. <code>mlx-community/*</code>. Empty: no restriction.</td></tr><tr><td><code>ModelBlockList</code></td><td>Array</td><td>empty</td><td>These models or vendors are blocked. Blocked entries don't even show up in search.</td></tr><tr><td><code>MaxModelSizeGB</code></td><td>Number</td><td>none</td><td>Largest allowed model size in GB, e.g. <code>20</code>. Larger models won't be downloaded.</td></tr></table></div>
 <h3>Cloud</h3>
@@ -133,11 +133,13 @@
 <div class="scroll"><table><tr><th>Key</th><th>Type</th><th>Default</th><th>What it does</th></tr><tr><td><code>AllowICloudSync</code></td><td>Bool</td><td>on</td><td><code>false</code>: Chats are not synced via iCloud. The switch in the app is locked.</td></tr><tr><td><code>AllowKnowledgeFolders</code></td><td>Bool</td><td>on</td><td><code>false</code>: Only single files are allowed as knowledge, no whole folders (applies to picking, dragging and templates).</td></tr></table></div>
 <h3>Agents and tools</h3>
 <div class="scroll"><table><tr><th>Key</th><th>Type</th><th>Default</th><th>What it does</th></tr><tr><td><code>AllowAgents</code></td><td>Bool</td><td>on</td><td><code>false</code>: The agents window and shortcuts are hidden.</td></tr><tr><td><code>AllowedMCPServers</code></td><td>Array</td><td>all</td><td>Allowed MCP servers: a host (<code>mcp.atlassian.com</code>), an address (<code>https://intranet.company.com/mcp</code>) or a command (<code>uvx</code>). A trailing <code>*</code> allows anything starting with it. odAI won't connect to other servers.</td></tr><tr><td><code>AllowStdioMCP</code></td><td>Bool</td><td>on</td><td><code>false</code>: Local MCP programs are hidden and never started. odAI Pro only.</td></tr><tr><td><code>RequireApprovalForWrites</code></td><td>Bool</td><td>on</td><td>Steps that change something need approval. Scheduled agents where nobody can approve then skip those steps.</td></tr></table></div>
+<h3>Updates</h3>
+<div class="scroll"><table><tr><th>Key</th><th>Type</th><th>Default</th><th>What it does</th></tr><tr><td><code>AutomaticUpdates</code></td><td>Bool</td><td>on</td><td>odAI Pro checks GitHub for new versions daily and installs them. <code>false</code>: updates only come as a new package via your MDM.</td></tr></table></div>
 
 <h2 id="node-keys">Keys for the node</h2>
 <p>Domain <code>de.odAI.Node</code>, as a profile on the node Mac. People and usage already stored on the node are kept when you use a central configuration. You control model downloads with the same keys as for the app.</p>
-<div class="scroll"><table><tr><th>Key</th><th>Type</th><th>Default</th><th>What it does</th></tr><tr><td><code>NodeName</code></td><td>String</td><td>computer name</td><td>Name of the node on the network.</td></tr><tr><td><code>Port</code></td><td>Number</td><td>52525</td><td>Port the node listens on.</td></tr><tr><td><code>ServeOnLaunch</code></td><td>Bool</td><td>on</td><td>The node is reachable on the network right after launch.</td></tr><tr><td><code>RouterConfig</code></td><td>Dictionary or JSON text</td><td>–</td><td>Categories, models, budgets and teams, in the same format as the export in the router window.</td></tr><tr><td><code>RouterConfigURL</code></td><td>String</td><td>–</td><td>Address of a central router configuration (JSON). The node loads it every hour. Handy for several nodes.</td></tr><tr><td><code>EnrollmentTokens</code></td><td>Array</td><td>–</td><td>Company tokens as a list with <code>Token</code>, <code>Team</code>, <code>TeamBudget</code> and <code>MemberBudget</code>. The node creates missing teams itself.</td></tr><tr><td><code>AllowManualUsers</code></td><td>Bool</td><td>on</td><td><code>false</code>: People can only join via company tokens, not by hand.</td></tr><tr><td><code>ShareModelsWithClients</code></td><td>Bool</td><td>off</td><td>The node provides its models to devices. Devices then download from the node first and only then from the internet.</td></tr><tr><td><code>LogRetentionDays</code></td><td>Number</td><td>90</td><td>Log entries older than this are deleted.</td></tr><tr><td><code>LogExportPath</code></td><td>String</td><td>–</td><td>Folder for a daily CSV export of the log, one file per day. Good for audits.</td></tr><tr><td><code>CloudKeysFromKeychain</code></td><td>Bool</td><td>off</td><td>Cloud keys are not managed in the window but read from the keychain: service <code>de.odAI.Node</code>, account <code>anthropic</code> or <code>openai</code>. This lets you deploy them via MDM.</td></tr></table></div>
-<p>You can also set teams, budgets, allowed models per team, categories, pseudonymization and youth protection directly in the node. See <a href="node.html">Set up odAI Node</a> and <a href="routing.html">Router and auto-routing</a>.</p>
+<div class="scroll"><table><tr><th>Key</th><th>Type</th><th>Default</th><th>What it does</th></tr><tr><td><code>NodeName</code></td><td>String</td><td>computer name</td><td>Name of the node on the network.</td></tr><tr><td><code>AlwaysOn</code></td><td>Bool</td><td>off</td><td>The node always runs: it starts at login, “Quit” is missing from the menu, and the “Offer on the network” switch is locked.</td></tr><tr><td><code>Port</code></td><td>Number</td><td>52525</td><td>Port the node listens on.</td></tr><tr><td><code>ServeOnLaunch</code></td><td>Bool</td><td>on</td><td>The node is reachable on the network right after launch.</td></tr><tr><td><code>RouterConfig</code></td><td>Dictionary or JSON text</td><td>–</td><td>Categories, models, budgets and teams, in the same format as the export in the router window.</td></tr><tr><td><code>RouterConfigURL</code></td><td>String</td><td>–</td><td>Address of a central router configuration (JSON). The node loads it every hour. Handy for several nodes.</td></tr><tr><td><code>EnrollmentTokens</code></td><td>Array</td><td>–</td><td>Company tokens as a list with <code>Token</code>, <code>Team</code>, <code>TeamBudget</code> and <code>MemberBudget</code>. The node creates missing teams itself.</td></tr><tr><td><code>AllowManualUsers</code></td><td>Bool</td><td>on</td><td><code>false</code>: People can only join via company tokens, not by hand.</td></tr><tr><td><code>ShareModelsWithClients</code></td><td>Bool</td><td>off</td><td>The node provides its models to devices. Devices then download from the node first and only then from the internet.</td></tr><tr><td><code>LogRetentionDays</code></td><td>Number</td><td>90</td><td>Log entries older than this are deleted.</td></tr><tr><td><code>LogExportPath</code></td><td>String</td><td>–</td><td>Folder for a daily CSV export of the log, one file per day. Good for audits.</td></tr><tr><td><code>MemoryRetentionDays</code></td><td>Number</td><td>–</td><td>Deletion period in days for project memories on all devices that use this node. Also applies to pinned memories and while a device is offline.</td></tr><tr><td><code>AutomaticUpdates</code></td><td>Bool</td><td>on</td><td><code>false</code>: The node's built-in updater is off. Updates then only come via MDM.</td></tr><tr><td><code>CloudKeysFromKeychain</code></td><td>Bool</td><td>off</td><td>Cloud keys are not managed in the window but read from the keychain: service <code>de.odAI.Node</code>, account <code>anthropic</code> or <code>openai</code>. This lets you deploy them via MDM.</td></tr></table></div>
+<p>You set teams, budgets, allowed models per team, categories, pseudonymization, Parental Controls and company templates directly in the “odAI Node” window. See <a href="node.html">Set up odAI Node</a> and <a href="routing.html">Router and auto-routing</a>.</p>
 
 <h2 id="examples">Example profiles</h2>
 <h3>odAI Pro</h3>
@@ -151,8 +153,9 @@
 &lt;key&gt;AllowICloudSync&lt;/key&gt;&lt;false/&gt;
 &lt;key&gt;RequireApprovalForWrites&lt;/key&gt;&lt;true/&gt;</code></pre>
 <h3>odAI Node</h3>
-<p>Fixed name and port, people only via tokens, models shared with devices, log kept for 90 days with a daily CSV export:</p>
+<p>Always on, fixed name and port, people only via tokens, models shared with devices, log kept for 90 days with a daily CSV export:</p>
 <pre><code>&lt;key&gt;NodeName&lt;/key&gt;&lt;string&gt;AI-Server&lt;/string&gt;
+&lt;key&gt;AlwaysOn&lt;/key&gt;&lt;true/&gt;
 &lt;key&gt;Port&lt;/key&gt;&lt;integer&gt;52525&lt;/integer&gt;
 &lt;key&gt;ServeOnLaunch&lt;/key&gt;&lt;true/&gt;
 &lt;key&gt;AllowManualUsers&lt;/key&gt;&lt;false/&gt;
@@ -175,8 +178,8 @@
   <li>On first launch, odAI enrolls with the node using token and email. The node creates the person, assigns them to the team and returns a personal code. It's stored only in the device's keychain.</li>
   <li>The same email on a second device gets the same code.</li>
   <li>The token alone isn't enough to chat, only to enroll.</li>
-  <li><b>Block a person:</b> In the node under <b>Users</b>, uncheck “Active”. The code stops working immediately, and the token won't create the person again.</li>
-  <li><b>Stop new enrollments:</b> Under <b>Teams</b>, turn off “Enrollment” or create a new token. Existing codes stay valid.</li>
+  <li><b>Block a person:</b> In the node under <b>People › Users</b>, uncheck “Active”. The code stops working immediately, and the token won't create the person again.</li>
+  <li><b>Stop new enrollments:</b> Under <b>People › Teams</b>, turn off “Enrollment” or create a new token. Existing codes stay valid.</li>
   <li><b>Budgets:</b> The smaller remaining budget of person and team applies. Empty means unlimited, 0 means local models only.</li>
 </ul>
 
@@ -185,14 +188,13 @@
 <tr><th>What you see</th><th>Why</th></tr>
 <tr><td>Settings aren't locked</td><td>The profile is missing or has the wrong domain. It must be exactly <code>de.odAI.AppPro</code> (or <code>de.odAI.Node</code>).</td></tr>
 <tr><td>odAI doesn't enroll with the node</td><td>Wrong token, enrollment turned off for the team, or <code>UserTeam</code> doesn't match the token. odAI shows a notice.</td></tr>
-<tr><td>odAI asks whether to trust the node, or doesn't connect</td><td><code>NodeCertificateFingerprint</code> is missing or doesn't match the fingerprint in the node settings.</td></tr>
+<tr><td>odAI asks whether to trust the node, or doesn't connect</td><td><code>NodeCertificateFingerprint</code> is missing or doesn't match the fingerprint under <b>Node › Access and Security</b>.</td></tr>
 <tr><td>A model doesn't show up in search</td><td>It's on the block list, not on the allow list, larger than <code>MaxModelSizeGB</code>, or its source isn't allowed.</td></tr>
 <tr><td>An MCP server doesn't connect</td><td>It's not in <code>AllowedMCPServers</code>, or <code>AllowStdioMCP</code> is off.</td></tr>
 </table>
 
 <h2>Not effective yet</h2>
 <ul>
-  <li><code>AutomaticUpdates</code>: odAI Pro doesn't have a built-in updater yet. Deploy new versions as a new package via MDM.</li>
   <li><code>ModelMirrorURL</code>: Your own file server instead of Hugging Face is planned.</li>
   <li>Sign-in with the company account (Platform SSO or OpenID Connect, e.g. Entra ID or Okta) is planned.</li>
 </ul>

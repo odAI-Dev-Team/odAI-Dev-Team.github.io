@@ -24,31 +24,42 @@
 <h1>odAI Node einrichten</h1>
 <p class="intro">odAI Node macht einen Mac zur zentralen KI für dein Team: mit Teams, Budgets und einem Protokoll ohne Inhalte.</p>
 
-<h2>Überblick</h2>
-<p>odAI Node läuft in der Menüleiste. Die Verwaltung hat diese Bereiche: <b>Allgemein</b>, <b>Kategorien</b>, <b>Nutzer</b>, <b>Teams</b>, <b>Cloud</b> und <b>Protokoll</b>.</p>
+<h2>Das Fenster „odAI Node“</h2>
+<p>odAI Node läuft in der Menüleiste. Das Menü zeigt den Schalter <b>Im Netzwerk anbieten</b>, den Zugangscode, die geladenen Modelle und die Zahlen des Monats. Alles andere steuerst du im Fenster <b>odAI Node</b>: im Menü <b>Node verwalten …</b> oder mit <kbd>⌘,</kbd>. Die Seitenleiste hat fünf Bereiche:</p>
+<div class="scroll"><table>
+<tr><th>Bereich</th><th>Was du dort einstellst</th></tr>
+<tr><td><b>Übersicht</b></td><td>Status, verbundene Geräte und Verbrauch auf einen Blick.</td></tr>
+<tr><td><b>Routing</b></td><td>Router, Kategorien, Modellprofile, Automatik und Protokoll.</td></tr>
+<tr><td><b>Personen</b></td><td>Nutzer, Teams mit Firmen-Token und Budgets, Jugendschutz.</td></tr>
+<tr><td><b>Ressourcen</b></td><td>Modelle, Cloud-Schlüssel, Wissen (Team-Sammlungen), Cluster und Firmen-Vorlagen.</td></tr>
+<tr><td><b>Node</b></td><td>Zugang und Sicherheit (Zertifikat und Fingerabdruck), Allgemein mit Updates.</td></tr>
+</table></div>
 
 <h2>Teams und Firmen-Token</h2>
 <ol>
-  <li>Leg unter „Teams“ ein Team an, zum Beispiel „Vertrieb“.</li>
+  <li>Öffne <b>Personen › Teams</b> und leg ein Team an, zum Beispiel „Vertrieb“.</li>
   <li>Leg fest, wie viele Cloud-Tokens das Team im Monat verbrauchen darf und wie viele jede neue Person erhält.</li>
   <li>Jedes Team hat ein <b>Firmen-Token</b>. Verteile es per MDM (siehe <a href="verteilung.html">Verteilung</a>) oder gib es weiter.</li>
 </ol>
-<p>Es gilt jeweils das kleinere Restbudget von Person und Team. Ein neues Token sperrt nur neue Anmeldungen, bereits angemeldete Geräte bleiben verbunden.</p>
+<p>Es gilt jeweils das kleinere Restbudget von Person und Team. Ein neues Token sperrt nur neue Anmeldungen, bereits angemeldete Geräte bleiben verbunden. Angemeldete Personen siehst du unter <b>Personen › Nutzer</b>.</p>
 
 <h2>Modelle pro Team und Nutzer</h2>
-<p>Du kannst festlegen, welche Modelle ein Team oder eine einzelne Person verwenden darf, etwa nur lokale Modelle für bestimmte Gruppen.</p>
+<p>Du kannst festlegen, welche Modelle und Modellprofile ein Team oder eine einzelne Person verwenden darf, etwa nur lokale Modelle für bestimmte Gruppen.</p>
 
 <h2>Cloud</h2>
-<p>Unter „Cloud“ hinterlegst du die Schlüssel deiner Organisation für Claude und OpenAI. Die Schlüssel bleiben auf dem Node, die Geräte sehen sie nie.</p>
+<p>Unter <b>Ressourcen › Cloud</b> hinterlegst du die Schlüssel deiner Organisation für Claude und OpenAI. Die Schlüssel bleiben auf dem Node, die Geräte sehen sie nie.</p>
 
 <h2>Protokoll</h2>
-<p>Das Protokoll zeigt, wer wann welches Modell mit wie vielen Tokens genutzt hat, ohne Inhalte von Anfragen oder Antworten.</p>
+<p>Unter <b>Routing › Protokoll</b> siehst du, wer wann welches Modell mit wie vielen Tokens genutzt hat, ohne Inhalte von Anfragen oder Antworten.</p>
+
+<h2>Immer an</h2>
+<p>Per MDM-Schlüssel <code>AlwaysOn</code> läuft der Node dauerhaft: Er startet beim Anmelden, „Beenden“ fehlt im Menü, und der Schalter „Im Netzwerk anbieten“ ist gesperrt. Siehe <a href="verteilung.html#node-schluessel">Schlüssel für den Node</a>.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
-<li>Installiere odAI Node auf einem zweiten Mac (oder zum Testen auf demselben) und öffne im Menüleisten-Symbol die Verwaltung.</li>
-<li>Leg unter <b>Teams</b> das Team <code>Test</code> an und kopiere sein Firmen-Token.</li>
+<li>Installiere odAI Node auf einem zweiten Mac (oder zum Testen auf demselben) und öffne über das Menüleisten-Symbol <b>Node verwalten …</b>.</li>
+<li>Leg unter <b>Personen › Teams</b> das Team <code>Test</code> an und kopiere sein Firmen-Token.</li>
 <li>Trag in odAI Pro unter <b>Einstellungen › Nodes</b> das Token ins Feld für den Zugangscode ein.</li>
 <li>Wähle im Chat das Modell <b>Automatisch</b> und frag etwas.</li>
-<li>Sieh im Node unter <b>Nutzer</b> und <b>Protokoll</b> nach.</li></ol><p class="expect"><b>Das sollte passieren:</b> Unter Nutzer erscheint dein Gerät, im Protokoll die Anfrage mit Modell und Tokens, aber ohne Inhalt.</p></div>
+<li>Sieh im Node unter <b>Personen › Nutzer</b> und <b>Routing › Protokoll</b> nach.</li></ol><p class="expect"><b>Das sollte passieren:</b> Unter Nutzer erscheint dein Gerät, im Protokoll die Anfrage mit Modell und Tokens, aber ohne Inhalt.</p></div>
 <div class="pager"><a href="verteilung.html">← Verteilung per MDM</a><a href="routing.html">Router und Auto-Routing →</a></div>
 </article>
 </div>
