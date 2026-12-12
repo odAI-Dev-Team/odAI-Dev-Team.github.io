@@ -15,7 +15,7 @@
 <body class="">
 <header class="nav"><div class="wrap">
   <a class="brand" href="../index.html"><img src="../../assets/img/icon.png" alt="">odAI</a>
-  <nav class="links" aria-label="Main navigation"><a href="../index.html#funktionen" class="opt">Features</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page">Documentation</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases" class="">Download</a><a class="lang" href="../../docs/cluster.html" hreflang="de" lang="de">Deutsch</a></nav>
+  <nav class="links" aria-label="Main navigation"><a href="../index.html#funktionen" class="opt">Features</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page">Documentation</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases/latest" class="">Download</a><a class="lang" href="../../docs/cluster.html" hreflang="de" lang="de">Deutsch</a></nav>
 </div></header>
 <main>
 <div class="wrap docs">
@@ -24,7 +24,7 @@
 <h1>Cluster</h1>
 <p class="intro">Several Macs work together as one odAI Node.</p>
 
-<div class="note soon"><p>Splitting one model across several Macs is a preview. It's built; the connection over Thunderbolt 5 is still being tested.</p></div>
+<div class="note soon"><p>One model across several Macs is a preview and comes with the next Node version. So far it has only been tested on a single Mac, not yet with real Thunderbolt 5 connections.</p></div>
 <h2>Load balancing</h2>
 <p>Several nodes work together. Each request goes to the Mac that has the model loaded and is least busy at the moment. You connect another Mac with a 4-digit code. If one Mac fails, the others take over.</p>
 <h2>What each Mac contributes</h2>
@@ -39,8 +39,23 @@
 <p>CPU cores aren't assigned, because models run on the GPU. All limits can be set via MDM, see <a href="verteilung.html#cluster-keys">cluster keys</a>.</p>
 <h2>Live view</h2>
 <p>The node's <b>Resources › Cluster</b> section shows which Macs are connected and, live, the tokens per second per Mac.</p>
-<h2>One model across several Macs (preview)</h2>
-<p>odAI Node splits a large model layer by layer across several Macs and starts the parts itself. Each Mac computes its part; together they run models that are too large for a single Mac. This pays off most with several Mac Studio connected over Thunderbolt 5.</p>
+<h2 id="one-model">One model across several Macs (preview)</h2>
+<p>odAI Node can spread one model across several Macs and starts the parts itself. How depends on the connection:</p>
+<ul>
+  <li><b>Over Ethernet or Wi-Fi</b>, each Mac takes whole layers of the model, in proportion to its memory. This runs models that fit on no single Mac. It doesn't make them faster.</li>
+  <li><b>Over Thunderbolt 5 with RDMA</b>, all Macs compute every layer together.</li>
+</ul>
+<p>odAI checks on each Mac whether RDMA is ready. If not, it automatically uses the network split.</p>
+<h3>Preparing Thunderbolt 5</h3>
+<p>RDMA needs macOS 26.2 or later and must be turned on once on each Mac in Recovery:</p>
+<ol>
+  <li>Start the Mac in Recovery (hold the power button until the startup options appear, then choose <b>Options</b>).</li>
+  <li>Open <b>Utilities › Terminal</b> from the menu.</li>
+  <li>Enter: <code>rdma_ctl enable</code></li>
+  <li>Restart the Mac. Then connect the Macs with Thunderbolt 5 cables.</li>
+</ol>
+<p>The live view then shows, for the distributed model, the connection type, how it's split across the Macs, tokens per second and time to first token.</p>
+<div class="note"><p>How fast a distributed model runs on your Macs depends on the model, the Macs and the connection. We'll publish reliable numbers only after testing with real Thunderbolt 5 hardware.</p></div>
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on two Macs on the same network.</li>
 <li>On the second Mac, open <b>Resources › Cluster</b> in the “odAI Node” window and click <b>Join a Cluster…</b>. The Mac shows a 4-digit code.</li>
