@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approvals, youth protection and pseudonymization – odAI Documentation</title>
+<link rel="alternate" hreflang="de" href="../../docs/datenschutz-funktionen.html">
+<meta name="description" content="Tools to decide what AI may and may not do in your organization.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="../../assets/img/icon.png">
+<link rel="apple-touch-icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+
+</head>
+<body class="">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../../assets/img/icon.png" alt="">odAI</a>
+  <nav class="links" aria-label="Main navigation"><a href="../index.html#funktionen" class="opt">Features</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page">Documentation</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases" class="">Download</a><a class="lang" href="../../docs/datenschutz-funktionen.html" hreflang="de" lang="de">Deutsch</a></nav>
+</div></header>
+<main>
+<div class="wrap docs">
+<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="erste-schritte.html">Getting started</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html" aria-current="page">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav>
+<article>
+<h1>Approvals, youth protection and pseudonymization</h1>
+<p class="intro">Tools to decide what AI may and may not do in your organization.</p>
+
+<h2>Approvals</h2>
+<p>Tools that change something ask before every call. For scheduled agents, the question arrives as a notification; without an answer, the step is skipped after 30 minutes. See <a href="agenten.html#freigaben">Agents</a>.</p>
+
+<h2>Youth protection</h2>
+<p>For certain groups, such as students, turn on a youth protection filter in the node. It checks requests and answers and blocks unsuitable content, no matter which model replies.</p>
+
+<h2 id="pseudonymisierung">Pseudonymization</h2>
+<p>In categories with the level <b>cloud cleaned only</b>, the node replaces personal data such as names, addresses or phone numbers with placeholders before the request goes to the cloud. It puts the real data back into the answer. The mapping stays on the node.</p>
+<div class="note"><p>Detection of personal data is automatic and can't reliably catch every detail. For strictly confidential content we recommend the level “local only”.</p></div>
+
+<div class="pager"><a href="routing.html">← Router and auto-routing</a><a href="cluster.html">Cluster →</a></div>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud and Mac Studio are trademarks of Apple Inc. Claude is a trademark of Anthropic, OpenAI a trademark of OpenAI. Images show pre-release versions.</div>
+  <nav><a href="../impressum.html">Imprint</a><a href="../datenschutz.html">Privacy</a><a href="../lizenz.html">License</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev">GitHub</a></nav>
+</div></footer>
+</body>
+</html>

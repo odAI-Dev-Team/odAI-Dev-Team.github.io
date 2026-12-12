@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools and MCP – odAI Documentation</title>
+<link rel="alternate" hreflang="de" href="../../docs/werkzeuge.html">
+<meta name="description" content="Tools give models and agents access to apps and services. odAI supports the Model Context Protocol (MCP).">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="../../assets/img/icon.png">
+<link rel="apple-touch-icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+
+</head>
+<body class="">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../../assets/img/icon.png" alt="">odAI</a>
+  <nav class="links" aria-label="Main navigation"><a href="../index.html#funktionen" class="opt">Features</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page">Documentation</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases" class="">Download</a><a class="lang" href="../../docs/werkzeuge.html" hreflang="de" lang="de">Deutsch</a></nav>
+</div></header>
+<main>
+<div class="wrap docs">
+<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="erste-schritte.html">Getting started</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html" aria-current="page">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav>
+<article>
+<h1>Tools and MCP</h1>
+<p class="intro">Tools give models and agents access to apps and services. odAI supports the Model Context Protocol (MCP).</p>
+
+<h2>Built-in tools</h2>
+<ul>
+  <li>Date and time</li>
+  <li>Read a web page (HTTPS only)</li>
+  <li>Write a file, to odAI's results folder</li>
+  <li>Calendar, Reminders, Contacts, Notes, mail drafts and Shortcuts. Reading works without asking, creating only after your approval.</li>
+</ul>
+
+<h2>Add MCP servers</h2>
+<p>Add MCP servers under <b>Settings › Tools</b>. odAI Pro supports local MCP servers (stdio) that run as a program on your Mac, and remote servers over HTTPS. Sign-in to remote servers happens in the browser (OAuth). The App Store variant runs in the app sandbox and supports remote servers only.</p>
+<div class="note"><p>MCP servers can access data and take actions. Only add servers from trusted sources.</p></div>
+
+<h2>Examples</h2>
+<table>
+<tr><th>Area</th><th>What you can do</th></tr>
+<tr><td>Apple apps</td><td>Read and edit Calendar, Reminders, Contacts, Notes and Mail, after your approval.</td></tr>
+<tr><td>iWork</td><td>Pages, Numbers and Keynote via the tools of Apple Creator Studio.</td></tr>
+<tr><td>Microsoft 365</td><td>Mail, calendar, OneDrive and SharePoint via an MCP server for Microsoft 365.</td></tr>
+<tr><td>Confluence</td><td>Search and read pages via an MCP server for Atlassian.</td></tr>
+</table>
+<p>For companies, odAI Node can provide MCP servers centrally, so agents on the node can use them.</p>
+
+<div class="pager"><a href="agenten.html">← Agents and schedules</a><a href="vorlagen.html">Template gallery →</a></div>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud and Mac Studio are trademarks of Apple Inc. Claude is a trademark of Anthropic, OpenAI a trademark of OpenAI. Images show pre-release versions.</div>
+  <nav><a href="../impressum.html">Imprint</a><a href="../datenschutz.html">Privacy</a><a href="../lizenz.html">License</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev">GitHub</a></nav>
+</div></footer>
+</body>
+</html>

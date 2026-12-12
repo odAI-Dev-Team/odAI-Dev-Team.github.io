@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verteilung per MDM – odAI Dokumentation</title>
+<link rel="alternate" hreflang="en" href="../en/docs/verteilung.html">
+<meta name="description" content="Diese Anleitung richtet sich an IT-Admins. Sie zeigt Schritt für Schritt, wie du odAI mit deinem MDM verteilst, voreinstellst und absicherst, zum Beispiel mit Jamf Pro, Intune, Kandji oder Mosyle.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="../assets/img/icon.png">
+<link rel="apple-touch-icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body class="">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/img/icon.png" alt="">odAI</a>
+  <nav class="links" aria-label="Hauptnavigation"><a href="../index.html#funktionen" class="opt">Funktionen</a><a href="../index.html#node" class="opt">Für Teams</a><a href="../docs/index.html" class="" aria-current="page">Dokumentation</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases" class="">Download</a><a class="lang" href="../en/docs/verteilung.html" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main>
+<div class="wrap docs">
+<nav class="sidebar" aria-label="Dokumentation"><h4>Start</h4><a href="index.html">Übersicht</a><a href="installation.html">Installation</a><a href="erste-schritte.html">Erste Schritte</a><h4>Funktionen</h4><a href="modelle.html">Modelle</a><a href="wissen.html">Wissen und Sammlungen</a><a href="projekte.html">Projekte</a><a href="agenten.html">Agenten und Zeitplan</a><a href="werkzeuge.html">Werkzeuge und MCP</a><a href="vorlagen.html">Vorlagen-Galerie</a><a href="meetings.html">Meeting-Aufnahme</a><h4>Administration</h4><a href="verteilung.html" aria-current="page">Verteilung per MDM</a><a href="node.html">odAI Node einrichten</a><a href="routing.html">Router und Auto-Routing</a><a href="datenschutz-funktionen.html">Freigaben, Jugendschutz und Pseudonymisierung</a><a href="cluster.html">Cluster</a></nav>
+<article>
+<h1>Verteilung per MDM</h1>
+<p class="intro">Diese Anleitung richtet sich an IT-Admins. Sie zeigt Schritt für Schritt, wie du odAI mit deinem MDM verteilst, voreinstellst und absicherst, zum Beispiel mit Jamf Pro, Intune, Kandji oder Mosyle.</p>
+
+<div class="note"><p><b>Kurz gesagt:</b> Pakete per MDM verteilen, ein Profil mit Node-Adresse, Fingerabdruck und Firmen-Token zuweisen, fertig. odAI meldet sich beim ersten Start selbst an. Alles, was du per Profil setzt, ist in der App gesperrt.</p></div>
+
+<h2>Was du brauchst</h2>
+<ul>
+  <li>Ein MDM, das Pakete und eigene Einstellungen („Custom Settings“) verteilen kann. Optional Apple Business Manager oder Apple School Manager für die Zero-Touch-Einschreibung.</li>
+  <li>Macs mit Apple Silicon und macOS 27 oder neuer.</li>
+  <li>Für den Firmenbetrieb einen Mac als <b>odAI Node</b>, zum Beispiel einen Mac mini oder Mac Studio. Ohne Node kannst du odAI Pro trotzdem verteilen und einschränken.</li>
+  <li>Die Pakete <code>odAI-Pro-&lt;Version&gt;.pkg</code> und <code>odAI-Node-&lt;Version&gt;.pkg</code>. Beide sind mit Developer ID signiert und notarisiert.</li>
+</ul>
+
+<h2>So funktioniert die Verwaltung</h2>
+<ul>
+  <li>odAI liest Einstellungen aus einem Konfigurationsprofil. Am Mac sind das Managed Preferences für die Domain <code>de.odAI.AppPro</code> (App) und <code>de.odAI.Node</code> (Node). Auf iPhone und iPad ist es die verwaltete App-Konfiguration, mit denselben Schlüsseln.</li>
+  <li>Was du setzt, ist in der App ausgegraut und trägt den Hinweis <b>„Von deiner Organisation verwaltet“</b>. Abgeschaltete Funktionen verschwinden ganz.</li>
+  <li>Was du nicht setzt, bleibt beim Standard. Die Person darf es dann selbst ändern.</li>
+  <li>Das Firmen-Token übernimmt odAI beim ersten Lesen in den Schlüsselbund.</li>
+</ul>
+
+<h2>Schritt für Schritt</h2>
+
+<h3>Schritt 1: Node vorbereiten</h3>
+<ol>
+  <li>Installiere <code>odAI-Node-&lt;Version&gt;.pkg</code> auf dem Server-Mac, per MDM oder per Doppelklick.</li>
+  <li>Öffne im Node <b>Router und Nutzer › Teams</b> und lege je Team ein Team an, z. B. „Vertrieb“. Jedes Team bekommt ein Firmen-Token (<code>TEAM-…</code>), ein Cloud-Budget für das ganze Team und ein Budget für jede neue Person.</li>
+  <li>Kopiere in den Node-Einstellungen den <b>Fingerabdruck</b> des Zertifikats.</li>
+</ol>
+<p>Du kannst Teams und Tokens auch per Profil vorgeben, siehe <a href="#node-schluessel">Schlüssel für den Node</a>.</p>
+
+<h3>Schritt 2: odAI Pro verteilen</h3>
+<ol>
+  <li>Lade <code>odAI-Pro-&lt;Version&gt;.pkg</code> in dein MDM hoch.</li>
+  <li>Weise das Paket den gewünschten Macs oder Gruppen zu. Die Installation läuft ohne Zutun der Nutzer.</li>
+</ol>
+
+<h3>Schritt 3: Profil anlegen</h3>
+<ol>
+  <li>Lege in deinem MDM ein Konfigurationsprofil mit eigenen Einstellungen an. Das heißt je nach MDM „Application &amp; Custom Settings“ (Jamf Pro), „Preference file“ (Intune), „Custom Profile“ (Kandji) oder ähnlich.</li>
+  <li>Trage als Domain <code>de.odAI.AppPro</code> ein.</li>
+  <li>Füge die Schlüssel ein. Für den Start reichen diese vier:</li>
+</ol>
+<pre><code>&lt;key&gt;NodeAddress&lt;/key&gt;&lt;string&gt;ki.firma.local&lt;/string&gt;
+&lt;key&gt;NodeCertificateFingerprint&lt;/key&gt;&lt;string&gt;FINGERABDRUCK-AUS-DEM-NODE&lt;/string&gt;
+&lt;key&gt;NodeEnrollmentToken&lt;/key&gt;&lt;string&gt;TEAM-XXXX-XXXX-XXXX-XXXX&lt;/string&gt;
+&lt;key&gt;UserEmail&lt;/key&gt;&lt;string&gt;$EMAIL&lt;/string&gt;</code></pre>
+<ol start="4">
+  <li>Weise das Profil denselben Macs zu wie das Paket.</li>
+</ol>
+<p>Eine fertige Vorlage mit allen Feldern steht <a href="#beispiele">unten</a>.</p>
+
+<h3>Schritt 4: Testen</h3>
+<ol>
+  <li>Prüfe auf einem Test-Mac unter <b>Systemeinstellungen › Allgemein › Geräteverwaltung</b>, ob das Profil installiert ist.</li>
+  <li>Starte odAI. Es meldet sich ohne Eingabe am Node an.</li>
+  <li>Im Node erscheint die Person unter <b>Nutzer</b>, mit E-Mail und persönlichem Code.</li>
+  <li>In den Einstellungen von odAI sind die gesetzten Werte ausgegraut.</li>
+</ol>
+
+<h3>Schritt 5: iPhone und iPad</h3>
+<p>Die iPhone- und iPad-App verteilst du über den App Store und Apple Business Manager. Die Einstellungen kommen als verwaltete App-Konfiguration, mit denselben Schlüsseln wie am Mac. Die Verfügbarkeit wird zur Beta bekanntgegeben.</p>
+
+<h3>Ohne MDM</h3>
+<p>Einzelne Geräte meldest du von Hand an: Trag das Firmen-Token in odAI unter <b>Einstellungen › Nodes</b> ins Feld für den Zugangscode ein.</p>
+
+<h2>Typische Szenarien</h2>
+
+<h3>Alles über den Firmen-Node</h3>
+<p>Für Firmen, in denen nichts am Node vorbei laufen soll. Die Person nutzt nur die Modelle des Node, kann keine eigenen Schlüssel eintragen und nichts in iCloud ablegen.</p>
+<pre><code>&lt;key&gt;NodeOnly&lt;/key&gt;&lt;true/&gt;
+&lt;key&gt;AllowOwnAPIKeys&lt;/key&gt;&lt;false/&gt;
+&lt;key&gt;AllowICloudSync&lt;/key&gt;&lt;false/&gt;</code></pre>
+
+<h3>Lokal auf dem Mac, Cloud nur über die Firma</h3>
+<p>Modelle dürfen auf dem Mac laufen, aber nur vom eigenen Node und bis 20 GB. Cloud-Anfragen gehen nur über den Node, mit dessen Regeln, Budgets und Pseudonymisierung. Neue Chats nutzen „Automatisch“.</p>
+<pre><code>&lt;key&gt;DefaultModel&lt;/key&gt;&lt;string&gt;auto&lt;/string&gt;
+&lt;key&gt;AllowOwnAPIKeys&lt;/key&gt;&lt;false/&gt;
+&lt;key&gt;AllowedCloudProviders&lt;/key&gt;&lt;array/&gt;
+&lt;key&gt;AllowedModelSources&lt;/key&gt;&lt;array&gt;&lt;string&gt;node&lt;/string&gt;&lt;/array&gt;
+&lt;key&gt;MaxModelSizeGB&lt;/key&gt;&lt;integer&gt;20&lt;/integer&gt;</code></pre>
+
+<h3>Schule oder Ausbildung</h3>
+<p>Nur Node-Modelle, keine Agenten und keine Werkzeuge. Den Jugendschutz-Filter schaltest du zusätzlich im Node für die Gruppe ein.</p>
+<pre><code>&lt;key&gt;NodeOnly&lt;/key&gt;&lt;true/&gt;
+&lt;key&gt;AllowAgents&lt;/key&gt;&lt;false/&gt;
+&lt;key&gt;AllowStdioMCP&lt;/key&gt;&lt;false/&gt;
+&lt;key&gt;AllowedMCPServers&lt;/key&gt;&lt;array/&gt;
+&lt;key&gt;AllowICloudSync&lt;/key&gt;&lt;false/&gt;</code></pre>
+
+<h3>Entwicklungsteam mit Werkzeugen</h3>
+<p>Volle Freiheit bei Modellen, aber nur geprüfte MCP-Server: Confluence, ein interner Server und Programme über <code>uvx</code>.</p>
+<pre><code>&lt;key&gt;AllowedMCPServers&lt;/key&gt;
+&lt;array&gt;
+  &lt;string&gt;mcp.atlassian.com&lt;/string&gt;
+  &lt;string&gt;https://intern.firma.de/mcp*&lt;/string&gt;
+  &lt;string&gt;uvx&lt;/string&gt;
+&lt;/array&gt;
+&lt;key&gt;RequireApprovalForWrites&lt;/key&gt;&lt;true/&gt;</code></pre>
+
+<h2>Schlüssel für die App</h2>
+<p>Gilt für odAI Pro und die iPhone- und iPad-App (Domain <code>de.odAI.AppPro</code>), außer wo eine App genannt ist.</p>
+<h3>Verbindung zum Node</h3>
+<div class="scroll"><table><tr><th>Schlüssel</th><th>Typ</th><th>Standard</th><th>Was passiert</th></tr><tr><td><code>NodeAddress</code></td><td>String</td><td>leer</td><td>Adresse deines odAI Node, z. B. <code>ki.firma.local</code>. Port 52525 ist Standard, ein anderer Port kommt dahinter: <code>ki.firma.local:6000</code>. Leer: odAI sucht Nodes nur im eigenen Netz (Bonjour).</td></tr><tr><td><code>NodeCertificateFingerprint</code></td><td>String</td><td>leer</td><td>Fingerabdruck des Node-Zertifikats. Du findest ihn in den Node-Einstellungen. Damit vertraut odAI dem Node ohne Rückfrage und verbindet sich mit keinem anderen.</td></tr><tr><td><code>NodeEnrollmentToken</code></td><td>String</td><td>leer</td><td>Firmen-Token des Teams (<code>TEAM-…</code>). Damit meldet sich odAI beim ersten Start selbst am Node an.</td></tr><tr><td><code>UserEmail</code></td><td>String</td><td>leer</td><td>E-Mail der Person. Setz hier die Variable deines MDM ein, z. B. <code>$EMAIL</code> in Jamf. Der Node legt die Person mit dieser E-Mail an.</td></tr><tr><td><code>UserTeam</code></td><td>String</td><td>leer</td><td>Erwartetes Team, z. B. <code>Vertrieb</code>. Passt das Token zu einem anderen Team, meldet sich odAI nicht an und zeigt einen Hinweis. Schützt vor vertauschten Profilen.</td></tr><tr><td><code>NodeOnly</code></td><td>Bool</td><td>aus</td><td><code>true</code>: odAI nutzt nur die Modelle des Node. Keine Downloads, keine eigenen API-Schlüssel, keine lokalen Modelle auf dem Gerät.</td></tr></table></div>
+<h3>Modelle</h3>
+<div class="scroll"><table><tr><th>Schlüssel</th><th>Typ</th><th>Standard</th><th>Was passiert</th></tr><tr><td><code>DefaultModel</code></td><td>String</td><td>Apple On-Device</td><td>Modell für neue Chats. <code>auto</code> steht für „Automatisch“, also das Routing des Node.</td></tr><tr><td><code>AllowModelDownloads</code></td><td>Bool</td><td>an</td><td><code>false</code>: Niemand kann Modelle auf das Gerät laden.</td></tr><tr><td><code>AllowedModelSources</code></td><td>Array</td><td>alle</td><td>Woher Modelle kommen dürfen: <code>huggingface</code>, <code>node</code> (vom eigenen Node), <code>folder</code> (lokaler Ordner).</td></tr><tr><td><code>ModelAllowList</code></td><td>Array</td><td>leer</td><td>Nur diese Modelle oder Anbieter sind erlaubt, z. B. <code>mlx-community/*</code>. Leer: keine Einschränkung.</td></tr><tr><td><code>ModelBlockList</code></td><td>Array</td><td>leer</td><td>Diese Modelle oder Anbieter sind gesperrt. Gesperrte Einträge erscheinen gar nicht erst in der Suche.</td></tr><tr><td><code>MaxModelSizeGB</code></td><td>Zahl</td><td>keine</td><td>Größte erlaubte Modellgröße in GB, z. B. <code>20</code>. Größere Modelle werden nicht geladen.</td></tr></table></div>
+<h3>Cloud</h3>
+<div class="scroll"><table><tr><th>Schlüssel</th><th>Typ</th><th>Standard</th><th>Was passiert</th></tr><tr><td><code>AllowedCloudProviders</code></td><td>Array</td><td>alle</td><td>Welche Cloud-Anbieter die App direkt nutzen darf: <code>anthropic</code>, <code>openai</code>, <code>pcc</code> (Apple Private Cloud Compute). Leere Liste: keine Cloud vom Gerät aus.</td></tr><tr><td><code>AllowOwnAPIKeys</code></td><td>Bool</td><td>an</td><td><code>false</code>: Personen können keine eigenen API-Schlüssel eintragen. Cloud gibt es dann nur über den Node.</td></tr></table></div>
+<h3>Daten</h3>
+<div class="scroll"><table><tr><th>Schlüssel</th><th>Typ</th><th>Standard</th><th>Was passiert</th></tr><tr><td><code>AllowICloudSync</code></td><td>Bool</td><td>an</td><td><code>false</code>: Chats werden nicht über iCloud abgeglichen. Der Schalter in der App ist gesperrt.</td></tr><tr><td><code>AllowKnowledgeFolders</code></td><td>Bool</td><td>an</td><td><code>false</code>: Als Wissen sind nur einzelne Dateien erlaubt, keine ganzen Ordner (gilt für Auswahl, Ziehen und Vorlagen).</td></tr></table></div>
+<h3>Agenten und Werkzeuge</h3>
+<div class="scroll"><table><tr><th>Schlüssel</th><th>Typ</th><th>Standard</th><th>Was passiert</th></tr><tr><td><code>AllowAgents</code></td><td>Bool</td><td>an</td><td><code>false</code>: Agenten-Fenster und Kurzbefehle sind ausgeblendet.</td></tr><tr><td><code>AllowedMCPServers</code></td><td>Array</td><td>alle</td><td>Erlaubte MCP-Server: ein Host (<code>mcp.atlassian.com</code>), eine Adresse (<code>https://intern.firma.de/mcp</code>) oder ein Befehl (<code>uvx</code>). Ein <code>*</code> am Ende erlaubt alles mit diesem Anfang. Andere Server verbindet odAI nicht.</td></tr><tr><td><code>AllowStdioMCP</code></td><td>Bool</td><td>an</td><td><code>false</code>: Lokale MCP-Programme sind ausgeblendet und werden nicht gestartet. Nur odAI Pro.</td></tr><tr><td><code>RequireApprovalForWrites</code></td><td>Bool</td><td>an</td><td>Schreibende Schritte brauchen eine Freigabe. Geplante Agenten, bei denen niemand freigeben kann, überspringen schreibende Schritte dann.</td></tr></table></div>
+
+<h2 id="node-schluessel">Schlüssel für den Node</h2>
+<p>Domain <code>de.odAI.Node</code>, als Profil auf dem Node-Mac. Personen und Verbrauch, die schon auf dem Node liegen, bleiben bei zentraler Konfiguration erhalten. Modell-Downloads steuerst du mit denselben Schlüsseln wie bei der App.</p>
+<div class="scroll"><table><tr><th>Schlüssel</th><th>Typ</th><th>Standard</th><th>Was passiert</th></tr><tr><td><code>NodeName</code></td><td>String</td><td>Rechnername</td><td>Name des Node im Netzwerk.</td></tr><tr><td><code>Port</code></td><td>Zahl</td><td>52525</td><td>Port, auf dem der Node erreichbar ist.</td></tr><tr><td><code>ServeOnLaunch</code></td><td>Bool</td><td>an</td><td>Der Node ist nach dem Start sofort im Netzwerk erreichbar.</td></tr><tr><td><code>RouterConfig</code></td><td>Dictionary oder JSON-Text</td><td>–</td><td>Kategorien, Modelle, Budgets und Teams, im selben Format wie der Export im Router-Fenster.</td></tr><tr><td><code>RouterConfigURL</code></td><td>String</td><td>–</td><td>Adresse einer zentralen Router-Konfiguration (JSON). Der Node lädt sie stündlich. Praktisch für mehrere Nodes.</td></tr><tr><td><code>EnrollmentTokens</code></td><td>Array</td><td>–</td><td>Firmen-Tokens als Liste mit <code>Token</code>, <code>Team</code>, <code>TeamBudget</code> und <code>MemberBudget</code>. Fehlende Teams legt der Node selbst an.</td></tr><tr><td><code>AllowManualUsers</code></td><td>Bool</td><td>an</td><td><code>false</code>: Personen kommen nur über Firmen-Tokens dazu, nicht von Hand.</td></tr><tr><td><code>ShareModelsWithClients</code></td><td>Bool</td><td>aus</td><td>Der Node stellt seine Modelle für die Geräte bereit. Die Geräte laden dann zuerst vom Node und erst danach aus dem Internet.</td></tr><tr><td><code>LogRetentionDays</code></td><td>Zahl</td><td>90</td><td>Protokolleinträge, die älter sind, werden gelöscht.</td></tr><tr><td><code>LogExportPath</code></td><td>String</td><td>–</td><td>Ordner für einen täglichen CSV-Export des Protokolls, eine Datei je Tag. Gut für Audits.</td></tr><tr><td><code>CloudKeysFromKeychain</code></td><td>Bool</td><td>aus</td><td>Cloud-Schlüssel werden nicht im Fenster gepflegt, sondern aus dem Schlüsselbund gelesen: Dienst <code>de.odAI.Node</code>, Account <code>anthropic</code> bzw. <code>openai</code>. So kannst du sie per MDM verteilen.</td></tr></table></div>
+<p>Teams, Budgets, erlaubte Modelle je Team, Kategorien, Pseudonymisierung und Jugendschutz kannst du außerdem direkt im Node einstellen. Siehe <a href="node.html">odAI Node einrichten</a> und <a href="routing.html">Router und Auto-Routing</a>.</p>
+
+<h2 id="beispiele">Beispielprofile</h2>
+<h3>odAI Pro</h3>
+<p>Verbindet sich mit dem Node, nutzt nur dessen Modelle, sperrt eigene Schlüssel und iCloud und verlangt Freigaben für schreibende Schritte:</p>
+<pre><code>&lt;key&gt;NodeAddress&lt;/key&gt;&lt;string&gt;ki.firma.local&lt;/string&gt;
+&lt;key&gt;NodeCertificateFingerprint&lt;/key&gt;&lt;string&gt;FINGERABDRUCK-AUS-DEM-NODE&lt;/string&gt;
+&lt;key&gt;NodeEnrollmentToken&lt;/key&gt;&lt;string&gt;TEAM-XXXX-XXXX-XXXX-XXXX&lt;/string&gt;
+&lt;key&gt;UserEmail&lt;/key&gt;&lt;string&gt;$EMAIL&lt;/string&gt;
+&lt;key&gt;NodeOnly&lt;/key&gt;&lt;true/&gt;
+&lt;key&gt;AllowOwnAPIKeys&lt;/key&gt;&lt;false/&gt;
+&lt;key&gt;AllowICloudSync&lt;/key&gt;&lt;false/&gt;
+&lt;key&gt;RequireApprovalForWrites&lt;/key&gt;&lt;true/&gt;</code></pre>
+<h3>odAI Node</h3>
+<p>Fester Name und Port, Personen nur über Tokens, Modelle für die Geräte freigegeben, Protokoll 90 Tage mit täglichem CSV-Export:</p>
+<pre><code>&lt;key&gt;NodeName&lt;/key&gt;&lt;string&gt;KI-Server&lt;/string&gt;
+&lt;key&gt;Port&lt;/key&gt;&lt;integer&gt;52525&lt;/integer&gt;
+&lt;key&gt;ServeOnLaunch&lt;/key&gt;&lt;true/&gt;
+&lt;key&gt;AllowManualUsers&lt;/key&gt;&lt;false/&gt;
+&lt;key&gt;ShareModelsWithClients&lt;/key&gt;&lt;true/&gt;
+&lt;key&gt;LogRetentionDays&lt;/key&gt;&lt;integer&gt;90&lt;/integer&gt;
+&lt;key&gt;LogExportPath&lt;/key&gt;&lt;string&gt;/Users/Shared/odAI-Audit&lt;/string&gt;
+&lt;key&gt;EnrollmentTokens&lt;/key&gt;
+&lt;array&gt;
+  &lt;dict&gt;
+    &lt;key&gt;Token&lt;/key&gt;&lt;string&gt;TEAM-VERTRIEB-XXXX-XXXX&lt;/string&gt;
+    &lt;key&gt;Team&lt;/key&gt;&lt;string&gt;Vertrieb&lt;/string&gt;
+    &lt;key&gt;TeamBudget&lt;/key&gt;&lt;integer&gt;200000&lt;/integer&gt;
+    &lt;key&gt;MemberBudget&lt;/key&gt;&lt;integer&gt;50000&lt;/integer&gt;
+  &lt;/dict&gt;
+&lt;/array&gt;</code></pre>
+<p>Die Ausschnitte gehören in den Bereich „Custom Settings“ deines MDM. Vollständige <code>.mobileconfig</code>-Dateien bekommst du von uns auf Anfrage.</p>
+
+<h2>Anmeldung und Abmeldung</h2>
+<ul>
+  <li>Beim ersten Start meldet sich odAI mit Token und E-Mail am Node an. Der Node legt die Person an, ordnet sie dem Team zu und gibt einen persönlichen Code zurück. Der liegt nur im Schlüsselbund des Geräts.</li>
+  <li>Dieselbe E-Mail auf einem zweiten Gerät bekommt denselben Code.</li>
+  <li>Das Token allein reicht nicht zum Chatten, nur zur Anmeldung.</li>
+  <li><b>Person sperren:</b> Im Node unter <b>Nutzer</b> den Haken „Aktiv“ entfernen. Der Code gilt sofort nicht mehr, und das Token legt die Person nicht neu an.</li>
+  <li><b>Neue Anmeldungen stoppen:</b> Unter <b>Teams</b> „Anmeldung“ ausschalten oder ein neues Token erzeugen. Vorhandene Codes bleiben gültig.</li>
+  <li><b>Budgets:</b> Es gilt das kleinere Restbudget von Person und Team. Leer heißt unbegrenzt, 0 heißt nur lokale Modelle.</li>
+</ul>
+
+<h2>Wenn etwas nicht klappt</h2>
+<table>
+<tr><th>Was du siehst</th><th>Woran es liegt</th></tr>
+<tr><td>Einstellungen sind nicht gesperrt</td><td>Profil fehlt oder hat die falsche Domain. Sie muss genau <code>de.odAI.AppPro</code> heißen (bzw. <code>de.odAI.Node</code>).</td></tr>
+<tr><td>odAI meldet sich nicht am Node an</td><td>Token falsch, Anmeldung für das Team ausgeschaltet oder <code>UserTeam</code> passt nicht zum Token. odAI zeigt dazu einen Hinweis.</td></tr>
+<tr><td>odAI fragt, ob es dem Node vertrauen soll, oder verbindet nicht</td><td><code>NodeCertificateFingerprint</code> fehlt oder stimmt nicht mit dem Fingerabdruck in den Node-Einstellungen überein.</td></tr>
+<tr><td>Ein Modell erscheint nicht in der Suche</td><td>Es steht auf der Sperrliste, nicht auf der Erlaubnisliste, ist größer als <code>MaxModelSizeGB</code> oder seine Quelle ist nicht erlaubt.</td></tr>
+<tr><td>Ein MCP-Server verbindet nicht</td><td>Er steht nicht in <code>AllowedMCPServers</code>, oder <code>AllowStdioMCP</code> ist aus.</td></tr>
+</table>
+
+<h2>Noch ohne Wirkung</h2>
+<ul>
+  <li><code>AutomaticUpdates</code>: odAI Pro hat noch keinen eingebauten Updater. Neue Versionen verteilst du als neues Paket per MDM.</li>
+  <li><code>ModelMirrorURL</code>: Ein eigener Datei-Server statt Hugging Face ist geplant.</li>
+  <li>Anmeldung mit dem Firmenkonto (Platform SSO oder OpenID Connect, z. B. Entra ID oder Okta) ist geplant.</li>
+</ul>
+
+<div class="pager"><a href="meetings.html">← Meeting-Aufnahme</a><a href="node.html">odAI Node einrichten →</a></div>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud und Mac Studio sind Marken der Apple Inc. Claude ist eine Marke von Anthropic, OpenAI eine Marke von OpenAI. Abbildungen zeigen Vorabversionen.</div>
+  <nav><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a><a href="../lizenz.html">Lizenz</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev">GitHub</a></nav>
+</div></footer>
+</body>
+</html>

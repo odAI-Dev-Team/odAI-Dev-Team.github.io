@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models – odAI Documentation</title>
+<link rel="alternate" hreflang="de" href="../../docs/modelle.html">
+<meta name="description" content="odAI uses models on your device first. Cloud models only come in when you want them.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="../../assets/img/icon.png">
+<link rel="apple-touch-icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+
+</head>
+<body class="">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../../assets/img/icon.png" alt="">odAI</a>
+  <nav class="links" aria-label="Main navigation"><a href="../index.html#funktionen" class="opt">Features</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page">Documentation</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases" class="">Download</a><a class="lang" href="../../docs/modelle.html" hreflang="de" lang="de">Deutsch</a></nav>
+</div></header>
+<main>
+<div class="wrap docs">
+<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="erste-schritte.html">Getting started</a><h4>Features</h4><a href="modelle.html" aria-current="page">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav>
+<article>
+<h1>Models</h1>
+<p class="intro">odAI uses models on your device first. Cloud models only come in when you want them.</p>
+
+<h2>Local models</h2>
+<table>
+<tr><th>Model</th><th>Runs on</th><th>Good for</th></tr>
+<tr><td>Apple On-Device</td><td>the device, via Apple Intelligence</td><td>quick, short tasks, summarizing, rewriting</td></tr>
+<tr><td>open MLX models</td><td>the Mac, via Apple's MLX</td><td>longer texts, knowledge questions, agents</td></tr>
+</table>
+<p>odAI suggests models that fit your Mac, depending on its memory. Manage downloaded models in Settings under “Models”. Local models work without internet and cost nothing per request.</p>
+
+<h2>Cloud models with your own key</h2>
+<p>odAI supports Claude (Anthropic) and OpenAI. You bring your own API key (“bring your own key”). The key is stored in the macOS keychain and only sent to that provider. Billing is directly between you and the provider.</p>
+<ol>
+  <li>Open Settings and choose “Models”.</li>
+  <li>Add a provider and enter your key.</li>
+  <li>The provider's models then appear in the model picker.</li>
+</ol>
+<div class="note"><p>In a company, the node can provide cloud access centrally. Then individual people don't need their own key, and the team's budgets apply.</p></div>
+
+<h2>Big models with little memory</h2>
+<p>Many current models consist of many “experts”, of which only a few work on each word. odAI takes advantage of this with <b>expert streaming</b>: instead of loading the whole model into memory, odAI fetches the experts it needs from the SSD on demand.</p>
+<ul>
+  <li>Example: a model with around 30 billion parameters runs on a Mac with 16 GB of memory at about 10 words per second.</li>
+  <li>With more memory, more experts stay loaded and the model gets faster.</li>
+</ul>
+<div class="note"><p>Speed depends on Mac, SSD and model. The figure above was measured in our tests and is not a guarantee.</p></div>
+
+<h2>Model profiles</h2>
+<p>A model profile saves a model together with settings such as system instructions, temperature and context length under its own name, for example “Legal and precise” or “Creative”. You pick profiles just like models.</p>
+
+<h2>Automatic</h2>
+<p>With odAI Node, the <b>Automatic</b> model is available. The node picks the right model for every request according to your organization's rules. The answer shows which model replied. See <a href="routing.html">Router and auto-routing</a>.</p>
+
+<h2>Model workshop</h2>
+<p>In odAI Pro you adapt local MLX models with your own examples. The base model stays unchanged; the workshop only learns a small add-on of a few megabytes (LoRA).</p>
+<ol>
+  <li><b>Examples</b>: Each example is a request with the answer you want. Get them from a project, from answers with a thumbs-up, or import a file (JSONL or CSV). Results get good from about 100 examples.</li>
+  <li><b>Training</b>: Choose a downloaded MLX model as the base and name the new model. Small models learn fastest. The Mac is under heavy load during training.</li>
+  <li><b>Check</b>: The workshop holds back a tenth of the examples and uses them to compare the adapted model with the base model.</li>
+</ol>
+<p>Adapted models can be picked in chat like any other model and only run on that Mac.</p>
+
+<div class="pager"><a href="erste-schritte.html">← Getting started</a><a href="wissen.html">Knowledge and collections →</a></div>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud and Mac Studio are trademarks of Apple Inc. Claude is a trademark of Anthropic, OpenAI a trademark of OpenAI. Images show pre-release versions.</div>
+  <nav><a href="../impressum.html">Imprint</a><a href="../datenschutz.html">Privacy</a><a href="../lizenz.html">License</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev">GitHub</a></nav>
+</div></footer>
+</body>
+</html>

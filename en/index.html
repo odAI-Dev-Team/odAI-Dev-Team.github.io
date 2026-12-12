@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>odAI – On-Device AI for Mac, iPhone and iPad</title>
+<link rel="alternate" hreflang="de" href="../index.html">
+<meta name="description" content="odAI: chat, knowledge and agents as a native Apple app. Local models first, automatic routing to your company network or the cloud.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="../assets/img/icon.png">
+<link rel="apple-touch-icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/home.css">
+</head>
+<body class="home">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="../assets/img/icon.png" alt="">odAI</a>
+  <nav class="links" aria-label="Main navigation"><a href="index.html#funktionen" class="opt">Features</a><a href="index.html#node" class="opt">For teams</a><a href="docs/index.html" class="">Documentation</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases" class="">Download</a><a class="lang" href="../index.html" hreflang="de" lang="de">Deutsch</a></nav>
+</div></header>
+<main>
+
+<div class="h-hero"><div class="aura a1"></div><div class="aura a2"></div><div class="aura a3"></div><div class="h-wrap">
+  <p class="wordmark grad">odAI</p>
+  <p class="expand"><b>o</b>n-<b>d</b>evice <b>AI</b></p>
+  <h1>AI that thinks on your Mac first.</h1>
+  <p class="lead">odAI picks the right model for every request. On the device, in your company network or in the cloud. Confidential stays where it belongs.</p>
+  <div class="actions"><a class="btn" href="mailto:odAIDevTeam@icloud.com?subject=odAI%20demo">Request a demo</a><a class="btn ghost" href="docs/index.html">Documentation</a></div>
+
+  <div class="router-demo glass" aria-live="polite">
+    <div class="mdm-head">
+      <label class="switch"><input type="checkbox" id="mdm-toggle" checked><span></span>Manage company devices with MDM <em>optional</em></label>
+      <a href="docs/verteilung.html">How it works</a>
+    </div>
+    <ol class="mdm" id="mdm">
+      <li><b>Zero-touch</b><span>Apple Business Manager enrolls the new Mac in your MDM automatically on first start.</span></li>
+      <li><b>Deploy the app</b><span>Your MDM, e.g. Jamf, installs odAI as a signed .pkg, with no user action.</span></li>
+      <li><b>Configure</b><span>A profile sets node address, company token and email. odAI enrolls itself.</span></li>
+      <li><b>Secure</b><span>The node sets models, budgets and youth protection per team. FileVault and device lock come from your MDM.</span></li>
+      <li class="go"><b>Routing</b><span>From now on, “Automatic” picks the right model for every request.</span></li>
+    </ol>
+    <div class="rd-top">
+      <div class="rd-prompt"><span class="who">Request</span><span id="rd-text">What time is it in Tokyo right now?</span></div>
+      <span class="rd-tag" id="rd-tag">General</span>
+    </div>
+    <svg class="rd-svg" viewBox="0 0 1000 300" role="img" aria-label="A request travels from the Mac to the odAI Router and from there to one of three destinations: Apple On-Device on the Mac, a local model on the node in the company network, or a cloud model.">
+  <g id="rd-lanes">
+    <path id="lane-in" class="lane" d="M120 150 H330"/>
+    <path id="lane-0" class="lane" d="M530 150 C 640 150, 640 60, 750 60"/>
+    <path id="lane-1" class="lane" d="M530 150 H750"/>
+    <path id="lane-2" class="lane" d="M530 150 C 640 150, 640 240, 750 240"/>
+  </g>
+  <g>
+    <rect x="20" y="105" width="100" height="70" rx="10" class="dest" id="src"/>
+    <rect x="35" y="117" width="70" height="40" rx="4" fill="none" stroke="#1d1d1f" stroke-width="2"/>
+    <path d="M28 165 H112" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/>
+    <text x="70" y="205" text-anchor="middle" class="t2" id="src-label">Your request</text>
+  </g>
+  <defs>
+    <linearGradient id="rg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0A84FF"/><stop offset=".5" stop-color="#5E5CE6"/><stop offset="1" stop-color="#BF5AF2"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect x="330" y="95" width="200" height="110" rx="26" fill="url(#rg)" opacity=".45" filter="url(#glow)"/>
+  <rect x="330" y="95" width="200" height="110" rx="26" fill="#ffffff" stroke="url(#rg)" stroke-width="2.5"/>
+  <text x="430" y="140" text-anchor="middle" class="t1">odAI Router</text>
+  <text x="430" y="166" text-anchor="middle" class="t2">“Automatic”</text>
+  <g id="dest-0"><rect x="750" y="23" width="230" height="74" rx="16" class="dest"/><text x="770" y="54" class="t1">On your Mac</text><text x="770" y="78" class="t2">Apple On-Device</text></g>
+  <g id="dest-1"><rect x="750" y="113" width="230" height="74" rx="16" class="dest"/><text x="770" y="144" class="t1">In your network</text><text x="770" y="168" class="t2">MLX model on the node</text></g>
+  <g id="dest-2"><rect x="750" y="203" width="230" height="74" rx="16" class="dest"/><text x="770" y="234" class="t1">Cloud, optional</text><text x="770" y="258" class="t2">Claude · OpenAI</text></g>
+  <circle id="rd-dot" r="7" cx="120" cy="150" fill="#1d1d1f" opacity="0"/>
+</svg>
+    <div class="rd-bottom"><span id="rd-result">Answer from <b>Apple On-Device</b></span><span class="rd-clean" id="rd-cleaned"></span></div>
+  </div>
+  <p class="note-s">Example requests. Your organization sets the rules.</p>
+</div></div>
+
+<section class="h-sec"><div class="h-wrap h-split">
+  <div>
+    <p class="eyebrow">On-Device AI</p>
+    <h2>The best cloud is <span class="grad">no cloud.</span></h2>
+    <p class="sub">odAI runs Apple On-Device and open MLX models directly on Apple silicon. No internet, no cost per request, and your data never leaves the Mac. odAI picks which models run based on your hardware.</p>
+    <p class="sub" style="margin-top:14px"><b style="color:#1d1d1f">Big models, little memory.</b> With expert streaming, odAI only loads the parts of a model that are needed right now. That lets large models with around 30 billion parameters run on a Mac with 16 GB, at about 10 words per second.</p>
+    <div class="facts">
+      <div><b>Private</b><p>Chats, index and search stay on the device.</p></div>
+      <div><b>Fast</b><p>Neural Engine and GPU, no detour over the network.</p></div>
+      <div><b>Offline</b><p>Works on the train and on the plane.</p></div>
+    </div>
+  </div>
+  <div class="chip" aria-hidden="true"><div class="pins"></div><div class="die"><i style="animation-delay:0.0s"></i><i style="animation-delay:0.8s"></i><i style="animation-delay:1.6s"></i><i style="animation-delay:2.4s"></i><i style="animation-delay:0.3s"></i><i style="animation-delay:1.1s"></i><i style="animation-delay:1.9s"></i><i style="animation-delay:2.7s"></i><i style="animation-delay:0.6s"></i><i style="animation-delay:1.4s"></i><i style="animation-delay:2.2s"></i><i style="animation-delay:0.1s"></i><i style="animation-delay:0.9s"></i><i style="animation-delay:1.7s"></i><i style="animation-delay:2.5s"></i><i style="animation-delay:0.4s"></i><i style="animation-delay:1.2s"></i><i style="animation-delay:2.0s"></i><i style="animation-delay:2.8s"></i><i style="animation-delay:0.7s"></i><i style="animation-delay:1.5s"></i><i style="animation-delay:2.3s"></i><i style="animation-delay:0.2s"></i><i style="animation-delay:1.0s"></i><i style="animation-delay:1.8s"></i><i style="animation-delay:2.6s"></i><i style="animation-delay:0.5s"></i><i style="animation-delay:1.3s"></i><i style="animation-delay:2.1s"></i><i style="animation-delay:0.0s"></i><i style="animation-delay:0.8s"></i><i style="animation-delay:1.6s"></i><i style="animation-delay:2.4s"></i><i style="animation-delay:0.3s"></i><i style="animation-delay:1.1s"></i><i style="animation-delay:1.9s"></i></div><div class="label"><b>On-Device</b><span>Apple silicon</span></div></div>
+</div></section>
+
+<section id="node" class="h-sec tint"><div class="h-wrap h-split">
+  <div class="pseudo">
+    <div class="row"><span class="k">YOU WRITE</span><span>Reply to <mark>Jana Becker</mark> about her complaint from <mark>May 3</mark>, customer number <mark>48213</mark>.</span></div>
+    <div class="row"><span class="k">THE CLOUD SEES</span><span>Reply to <mark class="ok">⟨Person 1⟩</mark> about her complaint from <mark class="ok">⟨Date 1⟩</mark>, customer number <mark class="ok">⟨Number 1⟩</mark>.</span></div>
+    <div class="row"><span class="k">YOU GET</span><span>Dear Ms. <mark class="back">Becker</mark>, thank you for your message from <mark class="back">May 3</mark> …</span></div>
+  </div>
+  <div>
+    <p class="eyebrow">Routing with privacy</p>
+    <h2>Cloud only when it sees <span class="grad">nothing personal.</span></h2>
+    <p class="sub">For each category, your organization decides: local only, cloud cleaned only, or cloud allowed. Cleaned means odAI Node replaces names, dates and numbers before sending and puts them back into the answer.</p>
+  </div>
+</div></section>
+
+<section id="funktionen" class="h-sec"><div class="h-wrap">
+  <p class="eyebrow">All in one app</p>
+  <h2>Chat. Knowledge. Agents.</h2>
+  <p class="sub">A native Apple app, built with SwiftUI. Looks and feels like your Mac.</p>
+  <div class="devices"><img class="mac" src="../assets/img/mac.png" alt="odAI Pro on the Mac"><img class="phone" src="../assets/img/iphone.png" alt="odAI on iPhone"></div>
+  <div class="tiles" style="margin-top:80px">
+    <div class="tile"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><h3>Chat for every day</h3><p>Projects, prompt library, model profiles, attachments and dictation. On all your devices via iCloud.</p></div>
+    <div class="tile"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><h3>Knowledge with sources</h3><p>PDF, Office, iWork, mail and web pages as collections. Answers cite file and page.</p></div>
+    <div class="tile"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Agents on a schedule</h3><p>With tools via MCP, budget and schedule. Steps that change something only with your approval.</p></div>
+    <div class="tile"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v12M18 9v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 15c0-4 12-2 12-6"/></svg><h3>odAI Node</h3><p>A Mac mini or Mac Studio becomes your team's AI. With teams, budgets and a log without content.</p></div>
+    <div class="tile"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><h3>For business</h3><p>Deployment via .pkg and MDM, enrollment with a company token, youth protection filters per group.</p></div>
+    <div class="tile"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/></svg><h3>Template gallery</h3><p>30 ready-made templates to get started, organized like in Shortcuts. Your own company templates come through the node.</p></div>
+    <div class="tile"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/></svg><h3>Big models, little memory</h3><p>Expert streaming: models with around 30 billion parameters run on a Mac with 16 GB, at about 10 words per second.</p></div>
+    <div class="tile"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><h3>Meeting recording</h3><p>Transcription right on the device, minutes as a chat in the project. With a reminder that everyone has to agree.</p></div>
+    <div class="tile"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><h3>Cluster</h3><p>Several Macs share the requests, with a live view. Splitting one model across several Macs: preview, Thunderbolt 5 still in testing.</p></div>
+  </div>
+</div></section>
+
+<section class="h-sec tint"><div class="h-wrap">
+  <p class="eyebrow">Platforms</p>
+  <h2>One odAI. <span class="grad">Every Apple device.</span></h2>
+  <p class="sub">Your chats, your knowledge and your agents go wherever you go. From the iPhone in your pocket to the Mac Studio in the server room.</p>
+  <div class="plats">
+    <div><b>Mac</b><p>odAI Pro with everything, including local MCP servers.</p></div>
+    <div><b>iPad</b><p>Chats, knowledge and agents with pencil and keyboard.</p></div>
+    <div><b>iPhone</b><p>Ask, dictate, approve on the go.</p></div>
+    <div class="later"><b>Apple Vision Pro</b><p>odAI in your space.</p><i>Outlook</i></div>
+    <div class="later"><b>Apple TV</b><p>odAI in the meeting room.</p><i>Outlook</i></div>
+    <div class="later"><b>AirPods</b><p>odAI in your ear.</p><i>Outlook</i></div>
+  </div>
+  <div class="h-variants">
+    <div><b>odAI Pro</b><p>The Mac app with everything.</p></div>
+    <div><b>odAI for iPhone and iPad</b><p>In sync via iCloud or through your node.</p></div>
+    <div><b>odAI Node</b><p>Server app and model router for your team, from Mac mini to Mac Studio cluster.</p></div>
+  </div>
+  <p class="note-s">Requires macOS 27, iOS 27 or iPadOS 27. Mac with Apple silicon.</p>
+</div></section>
+
+<section id="contact" class="h-cta"><div class="aura a1"></div><div class="aura a2"></div><div class="h-wrap">
+  <h2>Try odAI <span class="grad">with your team.</span></h2>
+  <p>We'll show you odAI live and set up a test environment with your models.</p>
+  <a class="btn" href="mailto:odAIDevTeam@icloud.com?subject=odAI%20demo">Request a demo</a>
+  <p class="contact">Contact: <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a></p>
+</div></section>
+<script>
+{
+  const ex = [{"p": "What time is it in Tokyo right now?", "tag": "General", "d": 0, "m": "Apple On-Device", "n": "right on the device, no internet"}, {"p": "Summarize the March payroll.", "tag": "HR · local only", "d": 1, "m": "local MLX model on the node", "n": "never leaves the company network"}, {"p": "Reply to Jana Becker about her complaint from May 3.", "tag": "Customers · cloud cleaned", "d": 2, "m": "Claude", "n": "", "c": "Reply to ⟨Person 1⟩ about her complaint from ⟨Date 1⟩."}, {"p": "Draft an architecture for our new warehouse system.", "tag": "Complex · cloud allowed", "d": 2, "m": "Claude", "n": "with your company's key"}];
+  const L = {"answer": "Answer from ", "detect": "Detecting category …", "cleaned": "Sent cleaned: ", "managed": "Managed Mac", "src": "Your request"};
+  const col = ["#34C759", "#007AFF", "#AF52DE"];
+  const $ = id => document.getElementById(id);
+  const prompt = $("rd-text"), tag = $("rd-tag"), res = $("rd-result"), clean = $("rd-cleaned"), dot = $("rd-dot");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0;
+  function along(path, ms, done) {
+    const L = path.getTotalLength(), t0 = performance.now();
+    function step(t) {
+      const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2*k*k : 1 - ((-2*k + 2) ** 2) / 2;
+      const pt = path.getPointAtLength(L * e);
+      dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
+      k < 1 ? requestAnimationFrame(step) : done();
+    }
+    requestAnimationFrame(step);
+  }
+  function reset() {
+    for (let k = 0; k < 3; k++) {
+      const l = $("lane-" + k); l.classList.remove("on"); l.style.stroke = "";
+      const r = $("dest-" + k).querySelector("rect"); r.classList.remove("on"); r.style.stroke = ""; r.style.filter = "";
+    }
+    $("lane-in").style.stroke = "";
+    tag.style.background = ""; tag.style.color = "";
+  }
+  function arrive(e) {
+    const c = col[e.d], l = $("lane-" + e.d), r = $("dest-" + e.d).querySelector("rect");
+    l.classList.add("on"); l.style.stroke = c;
+    r.classList.add("on"); r.style.stroke = c; r.style.filter = "drop-shadow(0 0 12px " + c + ")";
+    res.innerHTML = "";
+    const b = document.createElement("b"); b.textContent = e.m;
+    res.append(L.answer, b, e.n ? " · " + e.n : "");
+  }
+  function run() {
+    const e = ex[i++ % ex.length];
+    reset();
+    prompt.style.opacity = 0;
+    setTimeout(() => {
+      prompt.textContent = e.p; prompt.style.opacity = 1;
+      tag.textContent = L.detect;
+      res.textContent = "\u00a0"; clean.textContent = "";
+      if (reduce) { tag.textContent = e.tag; tag.style.color = col[e.d]; if (e.c) clean.textContent = L.cleaned + e.c; arrive(e); return; }
+      dot.setAttribute("opacity", 1); dot.setAttribute("fill", "#1d1d1f");
+      $("lane-in").style.stroke = "#8e8e93";
+      along($("lane-in"), 800, () => {
+        tag.textContent = e.tag; tag.style.color = col[e.d]; tag.style.background = "#fff";
+        if (e.c) clean.textContent = L.cleaned + e.c;
+        dot.setAttribute("fill", col[e.d]);
+        setTimeout(() => along($("lane-" + e.d), 1000, () => { dot.setAttribute("opacity", 0); arrive(e); }), 350);
+      });
+    }, 300);
+  }
+  run();
+  const mt = $("mdm-toggle"), ml = $("mdm"), lab = $("src-label");
+  let mi = 0, mtimer;
+  function mdmStep() {
+    const items = ml.children;
+    for (let k = 0; k < items.length; k++) items[k].classList.toggle("on", k <= mi);
+    mi = (mi + 1) % (items.length + 2);
+  }
+  function mdmSet() {
+    ml.hidden = !mt.checked;
+    lab.textContent = mt.checked ? L.managed : L.src;
+    clearInterval(mtimer);
+    if (mt.checked) {
+      if (reduce) { mi = ml.children.length - 1; mdmStep(); }
+      else { mi = 0; mdmStep(); mtimer = setInterval(mdmStep, 1100); }
+    }
+  }
+  mt.addEventListener("change", mdmSet);
+  mdmSet();
+  setInterval(run, reduce ? 6000 : 5200);
+}
+</script>
+
+</main>
+<footer><div class="wrap">
+  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud and Mac Studio are trademarks of Apple Inc. Claude is a trademark of Anthropic, OpenAI a trademark of OpenAI. Images show pre-release versions.</div>
+  <nav><a href="impressum.html">Imprint</a><a href="datenschutz.html">Privacy</a><a href="lizenz.html">License</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev">GitHub</a></nav>
+</div></footer>
+</body>
+</html>

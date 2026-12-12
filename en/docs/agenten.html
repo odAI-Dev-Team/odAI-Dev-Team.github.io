@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents and schedules – odAI Documentation</title>
+<link rel="alternate" hreflang="de" href="../../docs/agenten.html">
+<meta name="description" content="Agents get tasks done with tools, regularly and automatically if you like.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="../../assets/img/icon.png">
+<link rel="apple-touch-icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+
+</head>
+<body class="">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../../assets/img/icon.png" alt="">odAI</a>
+  <nav class="links" aria-label="Main navigation"><a href="../index.html#funktionen" class="opt">Features</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page">Documentation</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases" class="">Download</a><a class="lang" href="../../docs/agenten.html" hreflang="de" lang="de">Deutsch</a></nav>
+</div></header>
+<main>
+<div class="wrap docs">
+<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="erste-schritte.html">Getting started</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html" aria-current="page">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav>
+<article>
+<h1>Agents and schedules</h1>
+<p class="intro">Agents get tasks done with tools, regularly and automatically if you like.</p>
+
+<h2>Create an agent</h2>
+<ol>
+  <li>Open the “Agents” window and create a new agent.</li>
+  <li>Enter a name, a model and, under “Goal and approach”, a description of what the agent should do and what to watch out for.</li>
+  <li>Turn on the tools the agent may use and set the maximum number of tool calls per run.</li>
+  <li>Enter a task at the bottom to start the agent right away.</li>
+</ol>
+
+<h2>Schedule</h2>
+<p>Under “Schedule”, turn on <b>Run automatically</b>, pick a repeat (for example weekdays) and a time, and enter the task, such as “Summarize today's new emails”.</p>
+<ul>
+  <li>If a run is still going, the next one is skipped.</li>
+  <li>odAI catches up on a missed run once.</li>
+  <li><b>Even when odAI is closed</b>: the agent keeps running in the background.</li>
+  <li><b>Run on the node</b>: the schedule runs on odAI Node, even while your device sleeps.</li>
+</ul>
+
+<h2 id="freigaben">Approvals</h2>
+<p>Tools marked <b>writes</b> change something, such as a file or a calendar event. odAI asks before every such call. For scheduled runs, the question arrives as a notification. If you don't approve the step within 30 minutes, it's skipped.</p>
+
+<h2>Review runs</h2>
+<p>Every run is shown with its result and all tool calls, so you can always see what the agent did.</p>
+
+<div class="pager"><a href="projekte.html">← Projects</a><a href="werkzeuge.html">Tools and MCP →</a></div>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud and Mac Studio are trademarks of Apple Inc. Claude is a trademark of Anthropic, OpenAI a trademark of OpenAI. Images show pre-release versions.</div>
+  <nav><a href="../impressum.html">Imprint</a><a href="../datenschutz.html">Privacy</a><a href="../lizenz.html">License</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev">GitHub</a></nav>
+</div></footer>
+</body>
+</html>
