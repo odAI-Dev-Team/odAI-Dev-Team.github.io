@@ -1,0 +1,27 @@
+<key>NodeName</key>
+<string>KI-Server</string>
+<key>ServeOnLaunch</key>
+<true/>
+<key>AlwaysOn</key>
+<true/>
+<key>AutomaticUpdates</key>
+<false/>
+<key>AllowManualUsers</key>
+<false/>
+<key>ShareModelsWithClients</key>
+<true/>
+<key>LogRetentionDays</key>
+<integer>90</integer>
+<key>EnrollmentTokens</key>
+<array>
+  <dict>
+    <key>Token</key>
+    <string>TEAM-VERTRIEB-XXXX-XXXX</string>
+    <key>Team</key>
+    <string>Vertrieb</string>
+    <key>TeamBudget</key>
+    <integer>200000</integer>
+    <key>MemberBudget</key>
+    <integer>50000</integer>
+  </dict>
+</array>

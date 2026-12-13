@@ -19,8 +19,8 @@
 </div></header>
 <main>
 <div class="wrap docs">
-<details class="toc"><summary><span>Contents</span>Projects</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html" aria-current="page">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
-<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html" aria-current="page">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav>
+<details class="toc"><summary><span>Contents</span>Projects</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html" aria-current="page">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
+<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html" aria-current="page">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav>
 <article>
 <h1>Projects</h1>
 <p class="intro">A project bundles everything on one topic: chats, files, instructions and knowledge.</p>
@@ -45,7 +45,41 @@
   <li>Tasks can repeat regularly, for example every Monday.</li>
   <li>With a connected node, turn on <b>Keep running on the node</b> per task. It then runs even while your device sleeps. On the node, only its data and tools are available, and approvals arrive as notifications.</li>
 </ul>
-<div class="try"><h2>Try it</h2><ol>
+
+<h2 id="memory">Memory</h2>
+<p>Every project has a memory of things odAI should keep in mind, such as “We address customers informally”. Open it with <b>Instructions, Model and Memory</b> (<kbd>⌥⌘I</kbd>) or from the project overview.</p>
+<ul>
+  <li><b>Suggestions</b>: odAI suggests memories from your chats. They only apply once you tap <b>Remember</b>.</li>
+  <li><b>Fading</b>: memories grow weaker when they don't come up for a long time, and stronger again when you use them. Set how fast under <b>Fade after</b>.</li>
+  <li><b>Pin</b> keeps a memory fresh for good.</li>
+  <li><b>Tidy Up Memory</b>: odAI shows which memories are fading. You decide: keep them or let them go.</li>
+  <li><b>Forget…</b> deletes a memory for good, including from the search index. Only a note that something was forgotten remains, without content.</li>
+</ul>
+<p>In a company, the node can set a retention period (<a href="verteilung.html#node-keys">MemoryRetentionDays</a>). On Vision Pro you experience memory in space, see <a href="plattformen.html#vision">Platforms</a>.</p>
+
+<h2 id="archive">Archive</h2>
+<p>Archive finished projects instead of deleting them: right-click (Mac) or swipe (iPhone, iPad) and choose <b>Archive</b>. Archived projects live in the <b>Archive</b> section of the sidebar, with their own search.</p>
+<ul>
+  <li>The chats stay readable. The memory is frozen and only feeds into new chats again after you <b>Restore</b> the project.</li>
+  <li>When you delete, odAI offers <b>Archive Instead</b>.</li>
+  <li>In a company, IT can archive projects automatically after a period and prohibit deletion (see <a href="verteilung.html">MDM</a>).</li>
+</ul>
+
+<h2 id="weekly-review">Weekly review</h2>
+<p>If you like, odAI sums up once a week what happened in your projects: new chats, decisions, tasks, files, minutes and next week's deadlines. It's off by default.</p>
+<ol>
+  <li>Open <b>Settings › Weekly Review</b> and turn on <b>Weekly Review</b>.</li>
+  <li>Choose day and time, the projects (or <b>All Projects</b>) and a model.</li>
+  <li>With <b>Even when odAI is closed</b>, the review runs in the background.</li>
+</ol>
+<p>With one project, the review lands as a chat in that project; with several, as its own chat in the overview. A notification lets you know. A cloud model only writes it if you've already agreed to that provider. The setting applies to that device only.</p>
+<div class="try"><h3>Try it: Remember and forget</h3><ol>
+<li>In a project chat, write: <code>Remember: our client Miller always wants quotes as PDF.</code></li>
+<li>Open the memory (<kbd>⌥⌘I</kbd>) and tap <b>Remember</b> on the suggestion.</li>
+<li>Start a new chat in the project and ask: <code>In which format do I send Miller the quote?</code></li>
+<li>Then choose <b>Forget…</b> on the memory and ask again.</li></ol><p class="expect"><b>What should happen:</b> First odAI answers “as PDF”. After forgetting, it no longer knows, and the memory only shows a note without content.</p></div><div class="try"><h3>Try it: Weekly review right now</h3><ol>
+<li>Turn on the review under <b>Settings › Weekly Review</b>.</li>
+<li>Tap <b>Create Now</b>.</li></ol><p class="expect"><b>What should happen:</b> Shortly after, the notification “Your weekly review is ready” arrives. Tapping it opens the chat with the summary.</p></div><div class="try"><h2>Try it</h2><ol>
 <li>Click <b>New Project</b> in the sidebar, name <code>Move</code>.</li>
 <li>Instructions: <code>We're moving from Berlin to Hamburg on March 1. Answer briefly and with checklists.</code></li>
 <li>Under <b>Files</b>, add the rental contract or another document.</li>

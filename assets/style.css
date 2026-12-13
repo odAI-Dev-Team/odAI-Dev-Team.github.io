@@ -133,8 +133,8 @@ article .scroll table { min-width: 620px; }
 
 /* Probier es aus / Try it */
 article .try{margin:40px 0 8px;padding:22px 24px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(0,122,255,.07),rgba(175,82,222,.07));border:1px solid rgba(0,122,255,.18)}
-article .try h2{margin:0 0 10px;font-size:20px;border:0;padding:0}
-article .try h2::before{content:"▶︎ ";color:#007AFF;font-size:.8em}
+article .try h2,article .try h3{margin:0 0 10px;font-size:20px;border:0;padding:0}
+article .try h2::before,article .try h3::before{content:"▶︎ ";color:#007AFF;font-size:.8em}
 article .try ol{margin:0 0 8px}
 article .try .expect{margin:10px 0 6px;padding-top:10px;border-top:1px solid rgba(0,0,0,.08)}
 

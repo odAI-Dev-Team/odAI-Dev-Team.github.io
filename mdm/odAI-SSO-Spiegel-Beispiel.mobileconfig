@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Beispielprofil für odAI Pro und odAI (iOS): Firmen-Anmeldung (SSO), SharePoint und Modell-Spiegel.
+  Werte in GROSSBUCHSTABEN ersetzen. Im MDM als „Custom Settings“ für die Domain
+  de.odAI.AppPro (Mac) bzw. die App-Konfiguration von odAI (iOS) hinterlegen.
+  Den Zugangscode für den Spiegel (ModelMirrorToken) übernimmt odAI beim ersten Start in den Schlüsselbund.
+  Alle Schlüssel und ihre Bedeutung: https://odai-dev-team.github.io/docs/verteilung.html#sso.
+-->
+<plist version="1.0">
+<dict>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadVersion</key><integer>1</integer>
+  <key>PayloadIdentifier</key><string>de.odAI.AppPro.sso</string>
+  <key>PayloadUUID</key><string>5F30D8DA-350E-44B6-8C8B-B3E5CAB55C8F</string>
+  <key>PayloadDisplayName</key><string>odAI Firmen-Anmeldung und Modell-Spiegel</string>
+  <key>PayloadScope</key><string>System</string>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>PayloadType</key><string>de.odAI.AppPro</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>PayloadIdentifier</key><string>de.odAI.AppPro.sso.settings</string>
+      <key>PayloadUUID</key><string>A223D631-8595-43F9-8B5B-7E4A65A02D68</string>
+      <key>SSOIssuer</key><string>https://login.microsoftonline.com/TENANT-ID/v2.0</string>
+      <key>SSOClientID</key><string>CLIENT-ID-DER-APP-REGISTRIERUNG</string>
+      <key>SSOGroupClaim</key><string>groups</string>
+      <key>AllowSharePoint</key><true/>
+      <key>NodeAddress</key><string>NODE-ADRESSE.firma.local</string>
+      <key>NodeCertificateFingerprint</key><string>FINGERABDRUCK-AUS-DEM-NODE-MENÜ</string>
+      <key>ModelMirrorURL</key><string>https://modelle.firma.example/hub</string>
+      <key>ModelMirrorToken</key><string>ZUGANGSCODE-FÜR-DEN-SPIEGEL</string>
+      <key>AllowedModelSources</key>
+      <array>
+        <string>node</string>
+        <string>mirror</string>
+      </array>
+    </dict>
+  </array>
+</dict>
+</plist>

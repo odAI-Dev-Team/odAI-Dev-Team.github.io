@@ -1,0 +1,823 @@
+{
+  "title": "odAI Pro (de.odAI.AppPro)",
+  "description": "Verwaltete Einstellungen für odAI Pro (Domain de.odAI.AppPro). Nur ausgefüllte Schlüssel werden erzwungen; alles andere bleibt Entscheidung der Person.",
+  "__preferencedomain": "de.odAI.AppPro",
+  "__version": "1.0",
+  "options": {
+    "remove_empty_properties": true
+  },
+  "properties": {
+    "NodeAddress": {
+      "title": "NodeAddress",
+      "description": "Adresse des odAI Node (Host oder Host:Port). Port 52525 ist Standard. Standard: –.",
+      "property_order": 5,
+      "options": {
+        "infoText": "Key: NodeAddress"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "NodeCertificateFingerprint": {
+      "title": "NodeCertificateFingerprint",
+      "description": "SHA-256-Fingerabdruck des Node-Zertifikats aus den Node-Einstellungen. odAI vertraut dann nur diesem Zertifikat. Standard: –.",
+      "property_order": 10,
+      "options": {
+        "infoText": "Key: NodeCertificateFingerprint"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "NodeEnrollmentToken": {
+      "title": "NodeEnrollmentToken",
+      "description": "Firmen-Token des Teams. odAI meldet sich damit beim ersten Start selbst am Node an. Standard: –. Geheim: nur über verschlüsselte Profile verteilen und nicht in Berichte kopieren.",
+      "property_order": 15,
+      "options": {
+        "infoText": "Key: NodeEnrollmentToken"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "UserEmail": {
+      "title": "UserEmail",
+      "description": "E-Mail der Person für die Anmeldung am Node. Am besten als MDM-Variable: Jamf $EMAIL, Intune {{mail}}. Standard: –.",
+      "property_order": 20,
+      "options": {
+        "infoText": "Key: UserEmail"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "UserTeam": {
+      "title": "UserTeam",
+      "description": "Erwartetes Team. Gehört das Firmen-Token zu einem anderen Team, meldet sich odAI nicht an und zeigt einen Hinweis. Standard: –.",
+      "property_order": 25,
+      "options": {
+        "infoText": "Key: UserTeam"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "NodeOnly": {
+      "title": "NodeOnly",
+      "description": "Nur Modelle vom Node: keine Downloads, keine Cloud-Anbieter, keine eigenen API-Schlüssel. Standard: false.",
+      "property_order": 30,
+      "options": {
+        "infoText": "Key: NodeOnly"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "DefaultModel": {
+      "title": "DefaultModel",
+      "description": "Modell für neue Chats, z. B. auto (Router des Nodes). Standard: –.",
+      "property_order": 35,
+      "options": {
+        "infoText": "Key: DefaultModel"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "AllowModelDownloads": {
+      "title": "AllowModelDownloads",
+      "description": "false: keine Modelle aus dem Internet laden (Hugging Face oder Spiegel). Standard: true.",
+      "property_order": 40,
+      "options": {
+        "infoText": "Key: AllowModelDownloads"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "AllowedModelSources": {
+      "title": "AllowedModelSources",
+      "description": "Erlaubte Modellquellen: huggingface, node, mirror. Standard: alle.",
+      "property_order": 45,
+      "options": {
+        "infoText": "Key: AllowedModelSources"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "huggingface",
+              "node",
+              "mirror"
+            ]
+          }
+        }
+      ]
+    },
+    "ModelAllowList": {
+      "title": "ModelAllowList",
+      "description": "Nur diese Modell-Repos laden. * am Ende erlaubt alles mit diesem Anfang. Standard: –.",
+      "property_order": 50,
+      "options": {
+        "infoText": "Key: ModelAllowList"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "ModelBlockList": {
+      "title": "ModelBlockList",
+      "description": "Diese Modell-Repos nie laden (gilt vor der Erlaubnisliste). Standard: –.",
+      "property_order": 55,
+      "options": {
+        "infoText": "Key: ModelBlockList"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "MaxModelSizeGB": {
+      "title": "MaxModelSizeGB",
+      "description": "Größte erlaubte Modellgröße in GB. Standard: ohne Grenze.",
+      "property_order": 60,
+      "options": {
+        "infoText": "Key: MaxModelSizeGB"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "number"
+        }
+      ]
+    },
+    "ModelMirrorURL": {
+      "title": "ModelMirrorURL",
+      "description": "Firmen-Spiegel für Modelle. Gesetzt heißt: nie Hugging Face, auch nicht als Ersatz. Standard: –.",
+      "property_order": 65,
+      "options": {
+        "infoText": "Key: ModelMirrorURL"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "ModelMirrorToken": {
+      "title": "ModelMirrorToken",
+      "description": "Zugangscode für den Spiegel (Authorization: Bearer). odAI legt ihn beim Start im Schlüsselbund ab. Standard: –. Geheim: nur über verschlüsselte Profile verteilen und nicht in Berichte kopieren.",
+      "property_order": 70,
+      "options": {
+        "infoText": "Key: ModelMirrorToken"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "AllowedCloudProviders": {
+      "title": "AllowedCloudProviders",
+      "description": "Erlaubte Cloud-Anbieter: anthropic, openai, pcc (Private Cloud Compute). Leere Liste: keiner. Standard: alle.",
+      "property_order": 75,
+      "options": {
+        "infoText": "Key: AllowedCloudProviders"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "anthropic",
+              "openai",
+              "pcc"
+            ]
+          }
+        }
+      ]
+    },
+    "AllowOwnAPIKeys": {
+      "title": "AllowOwnAPIKeys",
+      "description": "false: Personen dürfen keine eigenen API-Schlüssel eintragen. Standard: true.",
+      "property_order": 80,
+      "options": {
+        "infoText": "Key: AllowOwnAPIKeys"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "CloudConsentGranted": {
+      "title": "CloudConsentGranted",
+      "description": "Zustimmung zur Cloud-Übermittlung vorab erteilt: true für alle oder Liste (anthropic, openai). Standard: die Person entscheidet.",
+      "property_order": 85,
+      "options": {
+        "infoText": "Key: CloudConsentGranted"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Alle (true)",
+          "type": "boolean",
+          "enum": [
+            true
+          ]
+        },
+        {
+          "title": "Liste",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "anthropic",
+              "openai"
+            ]
+          }
+        }
+      ]
+    },
+    "AllowICloudSync": {
+      "title": "AllowICloudSync",
+      "description": "false: iCloud-Synchronisierung gesperrt. Standard: true.",
+      "property_order": 90,
+      "options": {
+        "infoText": "Key: AllowICloudSync"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "AllowKnowledgeFolders": {
+      "title": "AllowKnowledgeFolders",
+      "description": "false: nur einzelne Dateien als Wissen, keine Ordner. Standard: true.",
+      "property_order": 95,
+      "options": {
+        "infoText": "Key: AllowKnowledgeFolders"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "AllowAgents": {
+      "title": "AllowAgents",
+      "description": "false: Agenten und Projekt-Aufgaben ausgeblendet. Standard: true.",
+      "property_order": 100,
+      "options": {
+        "infoText": "Key: AllowAgents"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "AllowedMCPServers": {
+      "title": "AllowedMCPServers",
+      "description": "Erlaubte MCP-Server: Host, Adresse oder Befehl; * am Ende erlaubt alles mit diesem Anfang. Standard: alle.",
+      "property_order": 105,
+      "options": {
+        "infoText": "Key: AllowedMCPServers"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "AllowStdioMCP": {
+      "title": "AllowStdioMCP",
+      "description": "Nur Mac. false: keine lokalen MCP-Programme. Standard: true.",
+      "property_order": 110,
+      "options": {
+        "infoText": "Key: AllowStdioMCP"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "RequireApprovalForWrites": {
+      "title": "RequireApprovalForWrites",
+      "description": "Agenten fragen vor schreibenden Aktionen; geplante Agenten ohne Person lehnen sie ab. Standard: true.",
+      "property_order": 115,
+      "options": {
+        "infoText": "Key: RequireApprovalForWrites"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "AutomaticUpdates": {
+      "title": "AutomaticUpdates",
+      "description": "Nur Mac. false: eingebauter Updater aus, Updates nur per MDM-Paket. Standard: true.",
+      "property_order": 120,
+      "options": {
+        "infoText": "Key: AutomaticUpdates"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "AutoArchiveProjectsAfterDays": {
+      "title": "AutoArchiveProjectsAfterDays",
+      "description": "Projekte ohne Änderung seit so vielen Tagen automatisch archivieren. Standard: aus.",
+      "property_order": 125,
+      "options": {
+        "infoText": "Key: AutoArchiveProjectsAfterDays"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer"
+        }
+      ]
+    },
+    "AllowProjectDeletion": {
+      "title": "AllowProjectDeletion",
+      "description": "false: Projekte lassen sich nur archivieren, nicht löschen. Standard: true.",
+      "property_order": 130,
+      "options": {
+        "infoText": "Key: AllowProjectDeletion"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "SSOIssuer": {
+      "title": "SSOIssuer",
+      "description": "OpenID-Connect-Aussteller für die Firmen-Anmeldung. Standard: –.",
+      "property_order": 135,
+      "options": {
+        "infoText": "Key: SSOIssuer"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "SSOClientID": {
+      "title": "SSOClientID",
+      "description": "Client-ID der App-Registrierung (öffentlicher Client, ohne Geheimnis). Standard: –.",
+      "property_order": 140,
+      "options": {
+        "infoText": "Key: SSOClientID"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "SSOGroupClaim": {
+      "title": "SSOGroupClaim",
+      "description": "Claim mit den Gruppen. Standard: groups.",
+      "property_order": 145,
+      "options": {
+        "infoText": "Key: SSOGroupClaim"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string",
+          "default": "groups"
+        }
+      ]
+    },
+    "SSOScopes": {
+      "title": "SSOScopes",
+      "description": "Zusätzliche Berechtigungen. Ohne Angabe bei Entra: Files.Read.All und Sites.Read.All. Standard: –.",
+      "property_order": 150,
+      "options": {
+        "infoText": "Key: SSOScopes"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "AllowSharePoint": {
+      "title": "AllowSharePoint",
+      "description": "false: keine SharePoint/OneDrive-Quellen und keine Graph-Berechtigungen. Standard: true.",
+      "property_order": 155,
+      "options": {
+        "infoText": "Key: AllowSharePoint"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "BlockedKnowledgeSources": {
+      "title": "BlockedKnowledgeSources",
+      "description": "Quellarten für Wissenssammlungen, die abgeschaltet sind. Vorhandene Quellen dieser Art fallen aus dem Index. Standard: keine.",
+      "property_order": 160,
+      "options": {
+        "infoText": "Key: BlockedKnowledgeSources"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "web",
+              "notes",
+              "node",
+              "sharePoint",
+              "mail",
+              "calendar",
+              "reminders",
+              "photos",
+              "googleDrive",
+              "dropbox",
+              "notion",
+              "confluence",
+              "github",
+              "mcp"
+            ]
+          }
+        }
+      ]
+    },
+    "GoogleDriveClientID": {
+      "title": "GoogleDriveClientID",
+      "description": "Client-ID der App-Registrierung bei Google Drive für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
+      "property_order": 165,
+      "options": {
+        "infoText": "Key: GoogleDriveClientID"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "DropboxClientID": {
+      "title": "DropboxClientID",
+      "description": "Client-ID der App-Registrierung bei Dropbox (App key) für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
+      "property_order": 170,
+      "options": {
+        "infoText": "Key: DropboxClientID"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "NotionClientID": {
+      "title": "NotionClientID",
+      "description": "Client-ID der App-Registrierung bei Notion für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
+      "property_order": 175,
+      "options": {
+        "infoText": "Key: NotionClientID"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "NotionClientSecret": {
+      "title": "NotionClientSecret",
+      "description": "Client-Secret der App-Registrierung bei Notion. odAI legt es im Schlüsselbund ab. Standard: –. Geheim: nur über verschlüsselte Profile verteilen und nicht in Berichte kopieren.",
+      "property_order": 180,
+      "options": {
+        "infoText": "Key: NotionClientSecret"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "ConfluenceClientID": {
+      "title": "ConfluenceClientID",
+      "description": "Client-ID der App-Registrierung bei Atlassian (Confluence) für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
+      "property_order": 185,
+      "options": {
+        "infoText": "Key: ConfluenceClientID"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "ConfluenceClientSecret": {
+      "title": "ConfluenceClientSecret",
+      "description": "Client-Secret der App-Registrierung bei Atlassian (Confluence). odAI legt es im Schlüsselbund ab. Standard: –. Geheim: nur über verschlüsselte Profile verteilen und nicht in Berichte kopieren.",
+      "property_order": 190,
+      "options": {
+        "infoText": "Key: ConfluenceClientSecret"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "GitHubClientID": {
+      "title": "GitHubClientID",
+      "description": "Client-ID der App-Registrierung bei GitHub für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
+      "property_order": 195,
+      "options": {
+        "infoText": "Key: GitHubClientID"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "GitHubClientSecret": {
+      "title": "GitHubClientSecret",
+      "description": "Client-Secret der App-Registrierung bei GitHub. odAI legt es im Schlüsselbund ab. Standard: –. Geheim: nur über verschlüsselte Profile verteilen und nicht in Berichte kopieren.",
+      "property_order": 200,
+      "options": {
+        "infoText": "Key: GitHubClientSecret"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "AllowSameAccountPairing": {
+      "title": "AllowSameAccountPairing",
+      "description": "false: keine Kopplung mit einem Node ohne Code, auch wenn Gerät und Node denselben privaten Apple Account nutzen. Auf verwalteten Geräten ohnehin aus. Standard: true.",
+      "property_order": 205,
+      "options": {
+        "infoText": "Key: AllowSameAccountPairing"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    }
+  }
+}

@@ -19,8 +19,8 @@
 </div></header>
 <main>
 <div class="wrap docs">
-<details class="toc"><summary><span>Contents</span>Knowledge and collections</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html" aria-current="page">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
-<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html" aria-current="page">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav>
+<details class="toc"><summary><span>Contents</span>Knowledge and collections</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html" aria-current="page">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
+<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html" aria-current="page">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav>
 <article>
 <h1>Knowledge and collections</h1>
 <p class="intro">odAI answers questions from your own documents, citing file and page.</p>
@@ -46,6 +46,44 @@
 
 <h2>Team collections</h2>
 <p>With odAI Node, admins provide collections for whole teams, such as policies or handbooks. The documents then live on the node, not on every single device.</p>
+
+<h2 id="sources">More sources</h2>
+<p>Besides files and folders, odAI draws knowledge from Apple apps and online services. You always choose what's included, such as a mailbox, an album or a folder. odAI only reads, changes nothing at the provider, and the search index stays on your device.</p>
+<ol>
+  <li>Open <b>Knowledge</b> and pick a collection or create a new one.</li>
+  <li>Click <b>Add</b> and choose the source, for example <b>Calendar …</b>.</li>
+  <li>Follow the dialog. The first time, the system asks whether odAI may access it.</li>
+</ol>
+<div class="scroll"><table>
+<tr><th>Source</th><th>Devices</th><th>What you need</th><th>Sync</th></tr>
+<tr><td><b>Mailbox …</b></td><td>Mac only</td><td>Full Disk Access for odAI Pro (the dialog opens the setting)</td><td>every 5 minutes</td></tr>
+<tr><td><b>Calendar …</b></td><td>Mac, iPhone, iPad, Vision Pro</td><td>Calendar permission, time range of your choice</td><td>every 15 minutes</td></tr>
+<tr><td><b>Reminders …</b></td><td>Mac, iPhone, iPad, Vision Pro</td><td>Reminders permission, optionally including completed ones</td><td>every 15 minutes</td></tr>
+<tr><td><b>Text in Photos …</b></td><td>Mac, iPhone, iPad, Vision Pro</td><td>Photos permission and an album, e.g. “Screenshots”</td><td>hourly</td></tr>
+<tr><td><b>MCP Resources …</b></td><td>all</td><td>an MCP server under <a href="werkzeuge.html">Tools</a> that offers resources</td><td>hourly</td></tr>
+<tr><td><b>Google Drive, Dropbox</b></td><td>all</td><td>sign-in with the service</td><td>every 15 minutes</td></tr>
+<tr><td><b>Notion, Confluence, GitHub</b></td><td>all</td><td>sign-in or a personal token</td><td>ongoing, full pass daily</td></tr>
+<tr><td><b>SharePoint and OneDrive</b></td><td>all</td><td>company sign-in (see <a href="verteilung.html#sharepoint">MDM</a>)</td><td>ongoing</td></tr>
+</table></div>
+<ul>
+  <li><b>Text in Photos</b> is recognized on the device. odAI only includes photos with at least 12 characters of text, such as receipts, signs or screenshots. Each pass takes at most 200 new photos; the rest follow next time.</li>
+  <li><b>MCP Resources</b>: optionally only addresses with a given prefix, at most 300 per source.</li>
+  <li><b>iCloud Drive</b> is chosen like a regular folder. Files not yet downloaded are fetched and then read.</li>
+</ul>
+<div class="try"><h3>Try it: Appointments as knowledge</h3><ol>
+<li>In <b>Knowledge</b>, create the collection <code>Everyday</code>.</li>
+<li><b>Add › Calendar …</b>, choose your calendar and allow access.</li>
+<li>In a chat, choose the collection <b>Everyday</b> and ask: <code>When did I last see the dentist?</code></li></ol><p class="expect"><b>What should happen:</b> The answer names the appointment and shows it as a source. Appointments you add later are found within 15 minutes.</p></div>
+<h3 id="online-services">Connect online services</h3>
+<div class="note soon"><p>Google Drive, Dropbox, Notion, Confluence and GitHub are a preview. They're fully built but not yet tested with real accounts. Google Drive and Dropbox still need odAI's own registration with the provider. Until then they only work with your organization's client ID.</p></div>
+<p>Each service has its own dialog under <b>Add</b>. You sign in in the provider's window or paste a personal token under <b>Or with a Token</b>. Credentials are kept in the keychain.</p>
+<ul>
+  <li><b>Notion</b>: Easiest with your own token. Create an internal integration at notion.so/my-integrations that can only read content, and copy the token. Then share the pages you want with the integration in Notion (<b>…</b> › <b>Connections</b>). Subpages are included automatically.</li>
+  <li><b>Confluence</b> (Cloud): Create an API token at id.atlassian.com › Security. In odAI, enter the site (<code>company.atlassian.net</code>), your email and the token.</li>
+  <li><b>GitHub</b>: Create a fine-grained token for just the repositories you want, with read access to Contents, Issues and Metadata. odAI reads the README, Markdown and text files, and issues if you like. For a subfolder use <code>owner/repo@main:docs</code>.</li>
+  <li><b>Google Drive and Dropbox</b>: sign in in the provider's window. odAI reads Google Docs, Sheets and Slides as text, plus PDF and Office files.</li>
+</ul>
+<p>In a company, IT distributes the registrations via MDM and can turn off each source kind individually. See <a href="verteilung.html#knowledge-keys">Keys for knowledge sources</a>.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Open <b>Knowledge</b> (<kbd>⇧⌘K</kbd>) and click <b>New Collection</b>, name <code>Manuals</code>.</li>
 <li>Click <b>+ › Files or Folders…</b> and pick a few PDFs or Word files, such as user manuals.</li>

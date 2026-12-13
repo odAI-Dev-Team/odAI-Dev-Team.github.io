@@ -19,8 +19,8 @@
 </div></header>
 <main>
 <div class="wrap docs">
-<details class="toc"><summary><span>Contents</span>Set up odAI Node</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html" aria-current="page">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
-<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html" aria-current="page">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav>
+<details class="toc"><summary><span>Contents</span>Set up odAI Node</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html" aria-current="page">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
+<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html" aria-current="page">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav>
 <article>
 <h1>Set up odAI Node</h1>
 <p class="intro">odAI Node turns a Mac into your team's central AI: with teams, budgets and a log without content.</p>
@@ -64,7 +64,37 @@
 
 <h2>Always on</h2>
 <p>With the MDM key <code>AlwaysOn</code>, the node runs permanently: it starts at login, “Quit” is missing from the menu, and the “Offer on the network” switch is locked. See <a href="verteilung.html#node-keys">Keys for the node</a>.</p>
-<div class="try"><h2>Try it</h2><ol>
+
+<h2 id="setup">Set up a node with your iPhone</h2>
+<p>A Mac without a display, say a Mac mini in a cupboard, can be set up entirely from your iPhone. Install odAI Node on the Mac. After each start, setup stays open for 15 minutes as long as the node has no admin.</p>
+<ol>
+  <li>On your iPhone, open odAI and choose <b>Settings › Nodes › Set Up Node</b>.</li>
+  <li>Hold the iPhone next to the Mac (about 20 cm). The card <b>Set Up as odAI Node</b> appears.</li>
+  <li>Scan or type the Mac's serial number. It's on the packaging label (barcode “Serial No.”), on the bottom of the Mac, or under <b>Apple menu › About This Mac</b>.</li>
+  <li>Follow the assistant: name, network, models, cloud, teams and whether the node should run <b>Always in the Background</b>.</li>
+</ol>
+<p>After three wrong attempts, pairing is locked until the next restart. Other ways:</p>
+<ul>
+  <li><b>Over the network</b>: without Bluetooth, for example before anyone logs in on the Mac, the iPhone finds the node on the same network and you confirm with the serial number.</li>
+  <li><b>QR code or code</b>: on the Mac under <b>Launch Mode and Setup</b>, as before.</li>
+  <li><b>Same Apple Account</b>: if iPhone and Mac use the same personal Apple Account, no code is needed. Off on managed devices.</li>
+  <li><b>MDM</b>: in a company, IT sets up the node with a profile and certificate, and admins sign in with company sign-in. See <a href="verteilung.html#node-setup">Setup and launch mode</a>.</li>
+</ul>
+<p>Later, you manage your nodes under <b>Settings › Nodes</b>, also on the go (on your own network or via VPN), and restart a Mac with <b>Restart Mac</b>. You remove a node under <b>Settings › Nodes › Connections</b>.</p>
+
+<h2 id="launch-mode">Launch mode</h2>
+<p>Under <b>Launch Mode and Setup</b> you choose when the node runs:</p>
+<ul>
+  <li><b>Only When I’m Logged In</b>: starts when you log in on the Mac. The default when you set up the node on the Mac itself.</li>
+  <li><b>Always in the Background</b>: runs as a system service, even before login and after a restart. The default when set up via iPhone or MDM. macOS asks once; allow it under <b>System Settings › General › Login Items</b>.</li>
+</ul>
+<p><b>FileVault</b>: with FileVault on, the Mac waits to be unlocked after a restart. From macOS 26 you can do this via SSH. Turn on <b>Remote Login</b> on the Mac and log in from your iPhone with an SSH app (<code>ssh name@mac.local</code>, then the password). odAI shows you the right command.</p>
+<div class="try"><h3>Try it: Set up a Mac mini from your iPhone</h3><ol>
+<li>Install odAI Node on the Mac and restart it.</li>
+<li>On the iPhone, open <b>Settings › Nodes › Set Up Node</b> and hold it next to the Mac.</li>
+<li>Tap <b>Set Up as odAI Node</b> and scan the serial number from the packaging.</li>
+<li>In the assistant, choose <b>Always in the Background</b> and a model.</li>
+<li>Restart the Mac with <b>Restart Mac</b>, then ask in a chat with <b>Automatic</b>: <code>Are you there?</code></li></ol><p class="expect"><b>What should happen:</b> The Mac appears under Nodes with you as admin. After the restart the node is reachable again without anyone logging in on the Mac (with FileVault, after unlocking).</p></div><div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on a second Mac (or, for testing, the same one) and choose <b>Manage Node…</b> from the menu bar icon.</li>
 <li>Under <b>People › Teams</b>, create the team <code>Test</code> and copy its company token.</li>
 <li>In odAI Pro, enter the token in the access code field under <b>Settings › Nodes</b>.</li>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Datenschutz-Freigaben (PPPC/TCC) für odAI Pro, vorab erteilt per MDM.
+  Privacy Preferences Policy Control for odAI Pro, pre-approved via MDM.
+
+  Nur was macOS per MDM erlauben lässt: Kontakte, Kalender, Erinnerungen, Spracherkennung,
+  Apple Events an Notizen und Mail. Bildschirm- und Systemaudio-Aufnahme (Meeting-Aufnahme)
+  lässt sich nicht vorab erlauben; der Eintrag unten erlaubt nur Standardnutzern, selbst zuzustimmen.
+  Mikrofon lässt sich per MDM nur verbieten, nicht erlauben: die Person bestätigt beim ersten Diktat.
+
+  Braucht ein Gerät mit benutzergenehmigter MDM-Registrierung (oder ADE). Unnötige Einträge einfach löschen.
+  Jamf Pro: als eigenes Profil hochladen oder die Werte in den Payload „Privacy Preferences Policy Control“ übernehmen.
+  Intune: Geräte › Konfiguration › Erstellen › macOS › Vorlagen › Benutzerdefiniert, Kanal „Gerätekanal“.
+-->
+<plist version="1.0">
+<dict>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadVersion</key><integer>1</integer>
+  <key>PayloadIdentifier</key><string>de.odAI.AppPro.pppc</string>
+  <key>PayloadUUID</key><string>C5F6BC07-92F8-4B57-9937-9EC19FAE5478</string>
+  <key>PayloadDisplayName</key><string>odAI Pro – Datenschutz-Freigaben</string>
+  <key>PayloadDescription</key><string>Erlaubt odAI Pro Kontakte, Kalender, Erinnerungen, Spracherkennung und Apple Events an Notizen und Mail.</string>
+  <key>PayloadScope</key><string>System</string>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>PayloadType</key><string>com.apple.TCC.configuration-profile-policy</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>PayloadIdentifier</key><string>de.odAI.AppPro.pppc.tcc</string>
+      <key>PayloadUUID</key><string>DDA0B1D5-5205-4555-BC9E-320AF7F47CE8</string>
+      <key>PayloadDisplayName</key><string>Privacy Preferences Policy Control</string>
+      <key>Services</key>
+      <dict>
+        <key>AddressBook</key>
+        <array>
+          <dict>
+            <key>Identifier</key><string>de.odAI.AppPro</string>
+            <key>IdentifierType</key><string>bundleID</string>
+            <key>CodeRequirement</key><string>anchor apple generic and identifier "de.odAI.AppPro" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "26CGE3XLGK")</string>
+            <key>Authorization</key><string>Allow</string>
+            <key>Comment</key><string>Agenten suchen Kontakte</string>
+          </dict>
+        </array>
+        <key>Calendar</key>
+        <array>
+          <dict>
+            <key>Identifier</key><string>de.odAI.AppPro</string>
+            <key>IdentifierType</key><string>bundleID</string>
+            <key>CodeRequirement</key><string>anchor apple generic and identifier "de.odAI.AppPro" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "26CGE3XLGK")</string>
+            <key>Authorization</key><string>Allow</string>
+            <key>Comment</key><string>Agenten lesen Termine</string>
+          </dict>
+        </array>
+        <key>Reminders</key>
+        <array>
+          <dict>
+            <key>Identifier</key><string>de.odAI.AppPro</string>
+            <key>IdentifierType</key><string>bundleID</string>
+            <key>CodeRequirement</key><string>anchor apple generic and identifier "de.odAI.AppPro" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "26CGE3XLGK")</string>
+            <key>Authorization</key><string>Allow</string>
+            <key>Comment</key><string>Agenten lesen Erinnerungen</string>
+          </dict>
+        </array>
+        <key>SpeechRecognition</key>
+        <array>
+          <dict>
+            <key>Identifier</key><string>de.odAI.AppPro</string>
+            <key>IdentifierType</key><string>bundleID</string>
+            <key>CodeRequirement</key><string>anchor apple generic and identifier "de.odAI.AppPro" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "26CGE3XLGK")</string>
+            <key>Authorization</key><string>Allow</string>
+            <key>Comment</key><string>Diktat und Meeting-Protokolle</string>
+          </dict>
+        </array>
+        <key>AppleEvents</key>
+        <array>
+          <dict>
+            <key>Identifier</key><string>de.odAI.AppPro</string>
+            <key>IdentifierType</key><string>bundleID</string>
+            <key>CodeRequirement</key><string>anchor apple generic and identifier "de.odAI.AppPro" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "26CGE3XLGK")</string>
+            <key>AEReceiverIdentifier</key><string>com.apple.Notes</string>
+            <key>AEReceiverIdentifierType</key><string>bundleID</string>
+            <key>AEReceiverCodeRequirement</key><string>identifier "com.apple.Notes" and anchor apple</string>
+            <key>Authorization</key><string>Allow</string>
+            <key>Comment</key><string>Apple Notizen als Wissensquelle und für Agenten</string>
+          </dict>
+          <dict>
+            <key>Identifier</key><string>de.odAI.AppPro</string>
+            <key>IdentifierType</key><string>bundleID</string>
+            <key>CodeRequirement</key><string>anchor apple generic and identifier "de.odAI.AppPro" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "26CGE3XLGK")</string>
+            <key>AEReceiverIdentifier</key><string>com.apple.mail</string>
+            <key>AEReceiverIdentifierType</key><string>bundleID</string>
+            <key>AEReceiverCodeRequirement</key><string>identifier "com.apple.mail" and anchor apple</string>
+            <key>Authorization</key><string>Allow</string>
+            <key>Comment</key><string>Mail-Entwürfe durch Agenten (nach Freigabe)</string>
+          </dict>
+        </array>
+        <key>ScreenCapture</key>
+        <array>
+          <dict>
+            <key>Identifier</key><string>de.odAI.AppPro</string>
+            <key>IdentifierType</key><string>bundleID</string>
+            <key>CodeRequirement</key><string>anchor apple generic and identifier "de.odAI.AppPro" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "26CGE3XLGK")</string>
+            <key>Authorization</key><string>AllowStandardUserToSetSystemService</string>
+            <key>Comment</key><string>Meeting-Aufnahme: Ton vom Mac. Standardnutzer dürfen selbst zustimmen.</string>
+          </dict>
+        </array>
+      </dict>
+    </dict>
+  </array>
+</dict>
+</plist>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Beispielprofil für odAI Node: Firmen-Anmeldung (SSO) mit Zuordnung Gruppe → Team.
+  Werte in GROSSBUCHSTABEN ersetzen. Im MDM als „Custom Settings“ für die Domain de.odAI.Node hinterlegen.
+  Aussteller und Client-ID müssen dieselben sein wie im Profil der Geräte.
+  Die Teams (hier „Vertrieb“, „Technik“) müssen auf dem Node existieren, z. B. über EnrollmentTokens.
+-->
+<plist version="1.0">
+<dict>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadVersion</key><integer>1</integer>
+  <key>PayloadIdentifier</key><string>de.odAI.Node.sso</string>
+  <key>PayloadUUID</key><string>27D3E48B-B484-45EC-8E29-29BF9DB99E37</string>
+  <key>PayloadDisplayName</key><string>odAI Node Firmen-Anmeldung</string>
+  <key>PayloadScope</key><string>System</string>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>PayloadType</key><string>de.odAI.Node</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>PayloadIdentifier</key><string>de.odAI.Node.sso.settings</string>
+      <key>PayloadUUID</key><string>5B8E7FAB-B935-47BB-B6E0-82A7D3BC918D</string>
+      <key>SSOIssuer</key><string>https://login.microsoftonline.com/TENANT-ID/v2.0</string>
+      <key>SSOClientID</key><string>CLIENT-ID-DER-APP-REGISTRIERUNG</string>
+      <key>SSOGroupClaim</key><string>groups</string>
+      <key>SSOGroupTeams</key>
+      <dict>
+        <key>OBJEKT-ID-GRUPPE-VERTRIEB</key><string>Vertrieb</string>
+        <key>OBJEKT-ID-GRUPPE-TECHNIK</key><string>Technik</string>
+      </dict>
+      <key>SSODefaultTeam</key><string>Vertrieb</string>
+    </dict>
+  </array>
+</dict>
+</plist>

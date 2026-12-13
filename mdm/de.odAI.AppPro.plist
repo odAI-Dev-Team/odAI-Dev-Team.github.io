@@ -1,0 +1,16 @@
+<key>NodeAddress</key>
+<string>NODE-ADRESSE.firma.local</string>
+<key>NodeCertificateFingerprint</key>
+<string>FINGERABDRUCK-AUS-DEN-NODE-EINSTELLUNGEN</string>
+<key>NodeEnrollmentToken</key>
+<string>TEAM-XXXX-XXXX-XXXX-XXXX</string>
+<key>NodeOnly</key>
+<true/>
+<key>AllowOwnAPIKeys</key>
+<false/>
+<key>AllowICloudSync</key>
+<false/>
+<key>RequireApprovalForWrites</key>
+<true/>
+<key>AutomaticUpdates</key>
+<false/>

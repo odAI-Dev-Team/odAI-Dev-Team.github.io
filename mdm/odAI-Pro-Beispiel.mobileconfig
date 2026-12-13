@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Beispielprofil für odAI Pro auf verwalteten Macs.
+  Werte in GROSSBUCHSTABEN ersetzen. Im MDM (z. B. Jamf, Kandji, Mosyle, Intune)
+  als „Custom Settings“ für die Domain de.odAI.AppPro hinterlegen.
+  UserEmail kommt meist als Variable des MDM, z. B. $EMAIL (Jamf) oder {{email}}.
+  Alle Schlüssel und ihre Bedeutung: https://odai-dev-team.github.io/docs/verteilung.html
+-->
+<plist version="1.0">
+<dict>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadVersion</key><integer>1</integer>
+  <key>PayloadIdentifier</key><string>de.odAI.AppPro.config</string>
+  <key>PayloadUUID</key><string>D5808D57-4475-456C-B2FF-C0B380E9D74C</string>
+  <key>PayloadDisplayName</key><string>odAI Pro</string>
+  <key>PayloadScope</key><string>System</string>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>PayloadType</key><string>de.odAI.AppPro</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>PayloadIdentifier</key><string>de.odAI.AppPro.config.settings</string>
+      <key>PayloadUUID</key><string>67B7DF51-803C-4BF8-B32D-BC81D7716400</string>
+      <key>NodeAddress</key><string>NODE-ADRESSE.firma.local</string>
+      <key>NodeCertificateFingerprint</key><string>FINGERABDRUCK-AUS-DEM-NODE-MENÜ</string>
+      <key>NodeEnrollmentToken</key><string>TEAM-XXXX-XXXX-XXXX-XXXX</string>
+      <key>UserEmail</key><string>$EMAIL</string>
+      <key>NodeOnly</key><true/>
+      <key>AllowOwnAPIKeys</key><false/>
+      <key>AllowICloudSync</key><false/>
+      <key>RequireApprovalForWrites</key><true/>
+    </dict>
+  </array>
+</dict>
+</plist>

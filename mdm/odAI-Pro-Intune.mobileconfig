@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Intune: Geräte › Konfiguration › Erstellen › macOS › Vorlagen › Benutzerdefiniert.
+  Bereitstellungskanal „Benutzerkanal“, weil {{mail}} zur angemeldeten Person gehört
+  (für Geräte ohne Benutzeraffinität: „Gerätekanal“ und UserEmail weglassen).
+  Werte in GROSSBUCHSTABEN ersetzen. Jeder gesetzte Schlüssel sperrt die Einstellung in odAI Pro.
+  Alle Schlüssel: https://odai-dev-team.github.io/docs/verteilung.html
+-->
+<plist version="1.0">
+<dict>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadVersion</key><integer>1</integer>
+  <key>PayloadIdentifier</key><string>de.odAI.AppPro.intune</string>
+  <key>PayloadUUID</key><string>B86C4CDE-F011-46AA-A761-51474CCFBA35</string>
+  <key>PayloadDisplayName</key><string>odAI Pro</string>
+  <key>PayloadScope</key><string>User</string>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>PayloadType</key><string>de.odAI.AppPro</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>PayloadIdentifier</key><string>de.odAI.AppPro.intune.settings</string>
+      <key>PayloadUUID</key><string>54955495-C747-48A4-ADDE-AAB5EC1D2706</string>
+      <key>PayloadDisplayName</key><string>odAI Pro Einstellungen</string>
+      <key>NodeAddress</key><string>NODE-ADRESSE.firma.local</string>
+      <key>NodeCertificateFingerprint</key><string>FINGERABDRUCK-AUS-DEN-NODE-EINSTELLUNGEN</string>
+      <key>NodeEnrollmentToken</key><string>TEAM-XXXX-XXXX-XXXX-XXXX</string>
+      <key>UserEmail</key><string>{{mail}}</string>
+      <key>SSOIssuer</key><string>https://login.microsoftonline.com/TENANT-ID/v2.0</string>
+      <key>SSOClientID</key><string>CLIENT-ID-DER-APP-REGISTRIERUNG</string>
+      <key>NodeOnly</key><true/>
+      <key>AllowOwnAPIKeys</key><false/>
+      <key>AllowICloudSync</key><false/>
+      <key>AutomaticUpdates</key><false/>
+    </dict>
+  </array>
+</dict>
+</plist>

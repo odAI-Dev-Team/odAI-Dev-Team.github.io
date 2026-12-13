@@ -1,0 +1,765 @@
+{
+  "title": "odAI Node (de.odAI.Node)",
+  "description": "Verwaltete Einstellungen für odAI Node (Domain de.odAI.Node). Nur ausgefüllte Schlüssel werden erzwungen; alles andere bleibt Entscheidung der Person.",
+  "__preferencedomain": "de.odAI.Node",
+  "__version": "1.0",
+  "options": {
+    "remove_empty_properties": true
+  },
+  "properties": {
+    "NodeName": {
+      "title": "NodeName",
+      "description": "Name im Netzwerk (Bonjour). Standard: Rechnername.",
+      "property_order": 5,
+      "options": {
+        "infoText": "Key: NodeName"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "Port": {
+      "title": "Port",
+      "description": "Port des Nodes. Standard: 52525.",
+      "property_order": 10,
+      "options": {
+        "infoText": "Key: Port"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer",
+          "default": 52525
+        }
+      ]
+    },
+    "ServeOnLaunch": {
+      "title": "ServeOnLaunch",
+      "description": "Beim Start im Netzwerk anbieten. Standard: true.",
+      "property_order": 15,
+      "options": {
+        "infoText": "Key: ServeOnLaunch"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "AlwaysOn": {
+      "title": "AlwaysOn",
+      "description": "Node läuft immer: kein Beenden, Schalter gesperrt, Start beim Anmelden (Anmeldeobjekt). Standard: false.",
+      "property_order": 20,
+      "options": {
+        "infoText": "Key: AlwaysOn"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "AutomaticUpdates": {
+      "title": "AutomaticUpdates",
+      "description": "false: eingebauter Updater aus, Updates nur per MDM-Paket. Standard: true.",
+      "property_order": 25,
+      "options": {
+        "infoText": "Key: AutomaticUpdates"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "RouterConfig": {
+      "title": "RouterConfig",
+      "description": "Router-Konfiguration wie im Export des Routers, als Dictionary oder JSON-Text. Standard: –.",
+      "property_order": 30,
+      "options": {
+        "infoText": "Key: RouterConfig"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert (JSON-Text)",
+          "type": "string"
+        }
+      ]
+    },
+    "RouterConfigURL": {
+      "title": "RouterConfigURL",
+      "description": "Adresse einer zentralen Router-Konfiguration (JSON), wird stündlich geladen. Standard: –.",
+      "property_order": 35,
+      "options": {
+        "infoText": "Key: RouterConfigURL"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "EnrollmentTokens": {
+      "title": "EnrollmentTokens",
+      "description": "Firmen-Tokens je Team; fehlende Teams legt der Node an. Standard: –. Geheim: nur über verschlüsselte Profile verteilen und nicht in Berichte kopieren.",
+      "property_order": 40,
+      "options": {
+        "infoText": "Key: EnrollmentTokens"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "Token": {
+                "type": "string",
+                "title": "Token",
+                "description": "Firmen-Token (TEAM-…)"
+              },
+              "Team": {
+                "type": "string",
+                "title": "Team",
+                "description": "Teamname"
+              },
+              "TeamBudget": {
+                "type": "integer",
+                "title": "TeamBudget",
+                "description": "Cloud-Tokens je Monat für das Team"
+              },
+              "MemberBudget": {
+                "type": "integer",
+                "title": "MemberBudget",
+                "description": "Cloud-Tokens je Monat je Person"
+              }
+            },
+            "required": [
+              "Token",
+              "Team"
+            ]
+          }
+        }
+      ]
+    },
+    "AllowManualUsers": {
+      "title": "AllowManualUsers",
+      "description": "false: Nutzer nur über Firmen-Tokens oder SSO, nicht von Hand. Standard: true.",
+      "property_order": 45,
+      "options": {
+        "infoText": "Key: AllowManualUsers"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "ShareModelsWithClients": {
+      "title": "ShareModelsWithClients",
+      "description": "Geladene Modelle für Geräte als Quelle bereitstellen. Standard: false.",
+      "property_order": 50,
+      "options": {
+        "infoText": "Key: ShareModelsWithClients"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "RoutingLearning": {
+      "title": "RoutingLearning",
+      "description": "Auto-Routing lernt aus Rückmeldungen (Stufe 3). Nie Wechsel von lokal zur Cloud. Standard: false.",
+      "property_order": 55,
+      "options": {
+        "infoText": "Key: RoutingLearning"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "RoutingLearningProbePercent": {
+      "title": "RoutingLearningProbePercent",
+      "description": "Anteil der Anfragen in Prozent, der probeweise an das nächstkleinere lokale Modell geht (0–50). Standard: 5.",
+      "property_order": 60,
+      "options": {
+        "infoText": "Key: RoutingLearningProbePercent"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer",
+          "default": 5
+        }
+      ]
+    },
+    "RoutingLearningMinRatings": {
+      "title": "RoutingLearningMinRatings",
+      "description": "Bewertungen je Modell, bevor ein kleineres Modell Standard werden kann (mindestens 10). Standard: 50.",
+      "property_order": 65,
+      "options": {
+        "infoText": "Key: RoutingLearningMinRatings"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer",
+          "default": 50
+        }
+      ]
+    },
+    "RoutingLearningTolerancePercent": {
+      "title": "RoutingLearningTolerancePercent",
+      "description": "Erlaubter Abstand in Prozentpunkten der vorsichtigen Schätzung des kleineren Modells (0–30). Standard: 5.",
+      "property_order": 70,
+      "options": {
+        "infoText": "Key: RoutingLearningTolerancePercent"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer",
+          "default": 5
+        }
+      ]
+    },
+    "RoutingLearningEscalationThreshold": {
+      "title": "RoutingLearningEscalationThreshold",
+      "description": "So oft „Mit stärkerem Modell neu“, dann rückt die Kategorie ein lokales Modell höher. Standard: 5.",
+      "property_order": 75,
+      "options": {
+        "infoText": "Key: RoutingLearningEscalationThreshold"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer",
+          "default": 5
+        }
+      ]
+    },
+    "RoutingLearningCorrectionThreshold": {
+      "title": "RoutingLearningCorrectionThreshold",
+      "description": "So viele gleiche Kategorie-Korrekturen, dann werden sie als Beispiele übernommen. Standard: 3.",
+      "property_order": 80,
+      "options": {
+        "infoText": "Key: RoutingLearningCorrectionThreshold"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer",
+          "default": 3
+        }
+      ]
+    },
+    "RoutingLearningWindowDays": {
+      "title": "RoutingLearningWindowDays",
+      "description": "Nur Rückmeldungen der letzten so vielen Tage zählen. Standard: 30.",
+      "property_order": 85,
+      "options": {
+        "infoText": "Key: RoutingLearningWindowDays"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer",
+          "default": 30
+        }
+      ]
+    },
+    "LogRetentionDays": {
+      "title": "LogRetentionDays",
+      "description": "Ältere Protokolleinträge werden gelöscht. Standard: 90.",
+      "property_order": 90,
+      "options": {
+        "infoText": "Key: LogRetentionDays"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer",
+          "default": 90
+        }
+      ]
+    },
+    "LogExportPath": {
+      "title": "LogExportPath",
+      "description": "Ordner für den täglichen CSV-Export. Standard: –.",
+      "property_order": 95,
+      "options": {
+        "infoText": "Key: LogExportPath"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "MemoryRetentionDays": {
+      "title": "MemoryRetentionDays",
+      "description": "Löschfrist für Erinnerungen auf den Geräten, die diesen Node nutzen. Standard: –.",
+      "property_order": 100,
+      "options": {
+        "infoText": "Key: MemoryRetentionDays"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer"
+        }
+      ]
+    },
+    "CloudKeysFromKeychain": {
+      "title": "CloudKeysFromKeychain",
+      "description": "Cloud-Schlüssel nur aus dem Schlüsselbund (Dienst de.odAI.Node, Account anthropic/openai). Standard: false.",
+      "property_order": 105,
+      "options": {
+        "infoText": "Key: CloudKeysFromKeychain"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "ClusterMaxMemoryGB": {
+      "title": "ClusterMaxMemoryGB",
+      "description": "Arbeitsspeicher, den Modelle auf diesem Mac höchstens belegen. Standard: ohne Grenze.",
+      "property_order": 110,
+      "options": {
+        "infoText": "Key: ClusterMaxMemoryGB"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer"
+        }
+      ]
+    },
+    "ClusterMaxConcurrentRequests": {
+      "title": "ClusterMaxConcurrentRequests",
+      "description": "Gleichzeitige Anfragen auf diesem Mac. Standard: ohne Grenze.",
+      "property_order": 115,
+      "options": {
+        "infoText": "Key: ClusterMaxConcurrentRequests"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer"
+        }
+      ]
+    },
+    "ClusterHours": {
+      "title": "ClusterHours",
+      "description": "Zeitfenster, z. B. 08-18, Mo-Fr 08-18 oder 18-07. Standard: immer.",
+      "property_order": 120,
+      "options": {
+        "infoText": "Key: ClusterHours"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "ClusterIdleMinutes": {
+      "title": "ClusterIdleMinutes",
+      "description": "Nur rechnen, wenn seit so vielen Minuten niemand den Mac benutzt. Standard: aus.",
+      "property_order": 125,
+      "options": {
+        "infoText": "Key: ClusterIdleMinutes"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer"
+        }
+      ]
+    },
+    "ClusterAllowedModels": {
+      "title": "ClusterAllowedModels",
+      "description": "Nur diese Modelle im Cluster anbieten. Standard: alle.",
+      "property_order": 130,
+      "options": {
+        "infoText": "Key: ClusterAllowedModels"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "ClusterAllowSplitParts": {
+      "title": "ClusterAllowSplitParts",
+      "description": "Darf Teile aufgeteilter Modelle rechnen. Standard: true.",
+      "property_order": 135,
+      "options": {
+        "infoText": "Key: ClusterAllowSplitParts"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "ClusterAllowWiFi": {
+      "title": "ClusterAllowWiFi",
+      "description": "false: nicht einsetzen, wenn der Mac nur per WLAN erreichbar ist. Standard: true.",
+      "property_order": 140,
+      "options": {
+        "infoText": "Key: ClusterAllowWiFi"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "SSOIssuer": {
+      "title": "SSOIssuer",
+      "description": "OpenID-Connect-Aussteller, wie auf den Geräten. Standard: –.",
+      "property_order": 145,
+      "options": {
+        "infoText": "Key: SSOIssuer"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "SSOClientID": {
+      "title": "SSOClientID",
+      "description": "Client-ID der App-Registrierung, wie auf den Geräten. Standard: –.",
+      "property_order": 150,
+      "options": {
+        "infoText": "Key: SSOClientID"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "SSOGroupClaim": {
+      "title": "SSOGroupClaim",
+      "description": "Claim mit den Gruppen. Standard: groups.",
+      "property_order": 155,
+      "options": {
+        "infoText": "Key: SSOGroupClaim"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string",
+          "default": "groups"
+        }
+      ]
+    },
+    "SSOGroupTeams": {
+      "title": "SSOGroupTeams",
+      "description": "Gruppe → Team, als Dictionary oder JSON-Text, z. B. {\"<Objekt-ID>\":\"Vertrieb\"}. Standard: –.",
+      "property_order": 160,
+      "options": {
+        "infoText": "Key: SSOGroupTeams"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert (JSON-Text)",
+          "type": "string"
+        }
+      ]
+    },
+    "SSODefaultTeam": {
+      "title": "SSODefaultTeam",
+      "description": "Team für Personen ohne passende Gruppe; fehlt es, kein Zugang. Standard: –.",
+      "property_order": 165,
+      "options": {
+        "infoText": "Key: SSODefaultTeam"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "SetupModeDisabled": {
+      "title": "SetupModeDisabled",
+      "description": "true: kein Einrichtungsfenster nach dem Start (keine Bluetooth-Werbung, keine Kopplung per Seriennummer oder QR). Kopplung dann nur per Code, Firmen-Token oder SSO. Standard: false.",
+      "property_order": 170,
+      "options": {
+        "infoText": "Key: SetupModeDisabled"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "LaunchMode": {
+      "title": "LaunchMode",
+      "description": "Startart: background = immer im Hintergrund (LaunchDaemon, vor der Anmeldung, System-Schlüsselbund), userSession = nur wenn angemeldet (Anmeldeobjekt, Nutzer-Schlüsselbund). Gesetzt ist die Wahl gesperrt. Ohne Wert gilt: per MDM eingerichtet = background. Standard: –.",
+      "property_order": 175,
+      "options": {
+        "infoText": "Key: LaunchMode"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "NodeAddress": {
+      "title": "NodeAddress",
+      "description": "Adresse, unter der Geräte den Node erreichen (DNS-Name oder IP, optional :Port). Steht in QR-Codes und im Kopplungsergebnis statt der automatisch gefundenen IPv4-Adresse. Standard: –.",
+      "property_order": 180,
+      "options": {
+        "infoText": "Key: NodeAddress"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "NodeCertificateName": {
+      "title": "NodeCertificateName",
+      "description": "Common Name eines Zertifikats mit privatem Schlüssel, das per Zertifikats-Payload (PKCS#12) in den System-Schlüsselbund kommt. Der Node nutzt es statt des selbst signierten Zertifikats; Clients pinnen dessen Fingerabdruck (NodeCertificateFingerprint). Standard: –.",
+      "property_order": 185,
+      "options": {
+        "infoText": "Key: NodeCertificateName"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
+    "AllowSameAccountPairing": {
+      "title": "AllowSameAccountPairing",
+      "description": "false: keine Kopplung ohne Code bei gleichem privatem Apple Account. Verwaltete Macs bieten sie ohnehin nicht an. Standard: true.",
+      "property_order": 190,
+      "options": {
+        "infoText": "Key: AllowSameAccountPairing"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "SSOAdminGroup": {
+      "title": "SSOAdminGroup",
+      "description": "Gruppe im Gruppen-Claim (z. B. Entra-Objekt-ID), deren Mitglieder nach der Firmen-Anmeldung Admin des Nodes sind. Standard: –.",
+      "property_order": 195,
+      "options": {
+        "infoText": "Key: SSOAdminGroup"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    }
+  }
+}

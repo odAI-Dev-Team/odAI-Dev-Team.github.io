@@ -19,8 +19,8 @@
 </div></header>
 <main>
 <div class="wrap docs">
-<details class="toc"><summary><span>Inhalt</span>Cluster</summary><nav class="sidebar-m" aria-label="Dokumentation"><h4>Start</h4><a href="index.html">Übersicht</a><a href="installation.html">Installation</a><a href="plattformen.html">Plattformen</a><a href="erste-schritte.html">Erste Schritte</a><h4>Funktionen</h4><a href="modelle.html">Modelle</a><a href="wissen.html">Wissen und Sammlungen</a><a href="projekte.html">Projekte</a><a href="agenten.html">Agenten und Zeitplan</a><a href="werkzeuge.html">Werkzeuge und MCP</a><a href="vorlagen.html">Vorlagen-Galerie</a><a href="meetings.html">Meeting-Aufnahme</a><h4>Administration</h4><a href="verteilung.html">Verteilung per MDM</a><a href="node.html">odAI Node einrichten</a><a href="routing.html">Router und Auto-Routing</a><a href="datenschutz-funktionen.html">Freigaben, Jugendschutz und Pseudonymisierung</a><a href="cluster.html" aria-current="page">Cluster</a></nav></details>
-<nav class="sidebar" aria-label="Dokumentation"><h4>Start</h4><a href="index.html">Übersicht</a><a href="installation.html">Installation</a><a href="plattformen.html">Plattformen</a><a href="erste-schritte.html">Erste Schritte</a><h4>Funktionen</h4><a href="modelle.html">Modelle</a><a href="wissen.html">Wissen und Sammlungen</a><a href="projekte.html">Projekte</a><a href="agenten.html">Agenten und Zeitplan</a><a href="werkzeuge.html">Werkzeuge und MCP</a><a href="vorlagen.html">Vorlagen-Galerie</a><a href="meetings.html">Meeting-Aufnahme</a><h4>Administration</h4><a href="verteilung.html">Verteilung per MDM</a><a href="node.html">odAI Node einrichten</a><a href="routing.html">Router und Auto-Routing</a><a href="datenschutz-funktionen.html">Freigaben, Jugendschutz und Pseudonymisierung</a><a href="cluster.html" aria-current="page">Cluster</a></nav>
+<details class="toc"><summary><span>Inhalt</span>Cluster</summary><nav class="sidebar-m" aria-label="Dokumentation"><h4>Start</h4><a href="index.html">Übersicht</a><a href="installation.html">Installation</a><a href="plattformen.html">Plattformen</a><a href="erste-schritte.html">Erste Schritte</a><a href="beta.html">Beta testen</a><h4>Funktionen</h4><a href="modelle.html">Modelle</a><a href="wissen.html">Wissen und Sammlungen</a><a href="projekte.html">Projekte</a><a href="agenten.html">Agenten und Zeitplan</a><a href="werkzeuge.html">Werkzeuge und MCP</a><a href="vorlagen.html">Vorlagen-Galerie</a><a href="meetings.html">Meeting-Aufnahme</a><a href="apple-funktionen.html">Siri, Widgets und mehr</a><a href="familie.html">Familie und Teilen</a><h4>Administration</h4><a href="verteilung.html">Verteilung per MDM</a><a href="node.html">odAI Node einrichten</a><a href="routing.html">Router und Auto-Routing</a><a href="datenschutz-funktionen.html">Freigaben, Jugendschutz und Pseudonymisierung</a><a href="cluster.html" aria-current="page">Cluster</a></nav></details>
+<nav class="sidebar" aria-label="Dokumentation"><h4>Start</h4><a href="index.html">Übersicht</a><a href="installation.html">Installation</a><a href="plattformen.html">Plattformen</a><a href="erste-schritte.html">Erste Schritte</a><a href="beta.html">Beta testen</a><h4>Funktionen</h4><a href="modelle.html">Modelle</a><a href="wissen.html">Wissen und Sammlungen</a><a href="projekte.html">Projekte</a><a href="agenten.html">Agenten und Zeitplan</a><a href="werkzeuge.html">Werkzeuge und MCP</a><a href="vorlagen.html">Vorlagen-Galerie</a><a href="meetings.html">Meeting-Aufnahme</a><a href="apple-funktionen.html">Siri, Widgets und mehr</a><a href="familie.html">Familie und Teilen</a><h4>Administration</h4><a href="verteilung.html">Verteilung per MDM</a><a href="node.html">odAI Node einrichten</a><a href="routing.html">Router und Auto-Routing</a><a href="datenschutz-funktionen.html">Freigaben, Jugendschutz und Pseudonymisierung</a><a href="cluster.html" aria-current="page">Cluster</a></nav>
 <article>
 <h1>Cluster</h1>
 <p class="intro">Mehrere Macs arbeiten als ein odAI Node zusammen.</p>
@@ -57,6 +57,21 @@
 </ol>
 <p>Die Live-Ansicht zeigt dann für das verteilte Modell die Verbindungsart, die Aufteilung auf die Macs, die Tokens pro Sekunde und die Zeit bis zum ersten Token.</p>
 <div class="note"><p>Wie schnell ein verteiltes Modell auf deinen Macs läuft, hängt von Modell, Macs und Verbindung ab. Verlässliche Zahlen veröffentlichen wir erst nach Tests mit echter Thunderbolt-5-Hardware.</p></div>
+
+<h2 id="aufteilen">Sehr große Modelle aufteilen (Vorschau)</h2>
+<p>So verteilst du ein Modell, das auf keinen einzelnen Mac passt:</p>
+<ol>
+  <li>Öffne im Fenster <b>odAI Node</b> den Bereich <b>Ressourcen › Cluster</b> und wähle <b>Modell aufteilen …</b>.</li>
+  <li>Wähle ein Modell oder gib einen Namen von Hugging Face ein.</li>
+  <li>Hake die Macs an, die mitrechnen sollen, und klick auf <b>Aufteilung prüfen</b>.</li>
+  <li>Die Vorschau zeigt, wie groß das Modell ist und wie viele Schichten und Gigabyte jeder Mac übernimmt. Passt alles, starte die Aufteilung.</li>
+</ol>
+<ul>
+  <li>Jeder Mac lädt nur seinen Teil herunter. Die Aufteilung richtet sich nach dem Arbeitsspeicher.</li>
+  <li>Modelle mit vielen Experten (MoE) werden unterstützt. Geht ein Modell nicht, nennt odAI den Grund.</li>
+  <li>Reicht der Grafikspeicher knapp nicht, schlägt odAI einen Terminal-Befehl vor, den du selbst ausführst.</li>
+  <li>Antwortet ein Mac nicht mehr, stoppt odAI das Modell auf allen Macs und sagt dir, welcher Mac fehlt.</li>
+</ul>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Installiere odAI Node auf zwei Macs im selben Netz.</li>
 <li>Öffne auf dem zweiten Mac im Fenster „odAI Node“ <b>Ressourcen › Cluster</b> und klick auf <b>Einem Cluster beitreten …</b>. Der Mac zeigt einen Code mit 4 Ziffern.</li>

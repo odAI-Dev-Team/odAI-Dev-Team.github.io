@@ -19,8 +19,8 @@
 </div></header>
 <main>
 <div class="wrap docs">
-<details class="toc"><summary><span>Contents</span>Getting started</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html" aria-current="page">Getting started</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
-<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html" aria-current="page">Getting started</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav>
+<details class="toc"><summary><span>Contents</span>Getting started</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html" aria-current="page">Getting started</a><a href="beta.html">Beta testing</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
+<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html" aria-current="page">Getting started</a><a href="beta.html">Beta testing</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav>
 <article>
 <h1>Getting started</h1>
 <p class="intro">Your first chat in a few minutes, local and without an account.</p>
@@ -48,12 +48,38 @@
 
 <h2>Connect to your company node</h2>
 <p>If your IT has preconfigured odAI, the app connects automatically. Otherwise, enter the node address and the company token you got from your IT in Settings. After that, the <b>Automatic</b> model is available.</p>
-<div class="try"><h2>Try it</h2><ol>
+
+<h2 id="first-launch">First launch</h2>
+<p>On first launch, odAI assesses your device and recommends a local model. Then you can start with a template or chat right away. A new chat greets you with four suggestions you can tap.</p>
+
+<h2 id="model-advisor">Which model fits?</h2>
+<p>Under <b>Settings › Models</b>, odAI suggests up to three local models that suit your device's chip and memory:</p>
+<ul>
+  <li><b>Fast</b>: answers quickly, good for short tasks.</li>
+  <li><b>Balanced</b>: the everyday middle ground.</li>
+  <li><b>Smart</b>: the strongest model that runs well on your device.</li>
+</ul>
+
+<h2 id="import">Import chats from ChatGPT or Claude</h2>
+<ol>
+  <li>Export your data from the old service. In ChatGPT: <b>Settings › Data Controls › Export Data</b>. In Claude: <b>Settings › Privacy › Export data</b>. Either way you get a link to a ZIP file by email.</li>
+  <li>In odAI's settings, choose <b>Import Chats from ChatGPT or Claude…</b> and then the ZIP file.</li>
+  <li>If you like, turn on <b>Create memory suggestions</b>.</li>
+</ol>
+<p>The chats go into the project “From ChatGPT” or “From Claude”. You'll find memory suggestions in the project under <b>Memory</b>. They only take effect once you confirm them. Importing again doesn't create duplicate chats.</p>
+
+<h2 id="about">About odAI and crash reports</h2>
+<p><b>About odAI</b> shows the version, license agreement, privacy policy, open source licenses and a link to this documentation. On the Mac it's in the <b>odAI</b> menu, in odAI Node under <b>About odAI Node</b>, on iPhone, iPad, Vision Pro and Apple TV under <b>Settings › About odAI</b>, and on the Watch as the last entry.</p>
+<p>odAI records crashes only on the device (using Apple's MetricKit) and never sends anything by itself. You'll find them on the Mac under <b>Settings › Updates › Crash Reports</b>, in odAI Node under <b>General › Crash Reports</b>, and on iPhone and iPad under <b>Settings › Crash Reports</b>. You can view and delete them there. If you run into a problem, feel free to email us the report.</p>
+<div class="try"><h3>Try it: Move over from ChatGPT</h3><ol>
+<li>Request a data export from ChatGPT and download the ZIP file.</li>
+<li>In odAI, choose <b>Import Chats from ChatGPT or Claude…</b> and the ZIP file.</li>
+<li>Open the project <b>From ChatGPT</b> and search for a word from an old chat.</li></ol><p class="expect"><b>What should happen:</b> Your old chats are in the project with their dates and can be searched and continued. odAI rejects a wrong file with “This doesn’t look like an export from ChatGPT or Claude.”</p></div><div class="try"><h2>Try it</h2><ol>
 <li>New chat with <kbd>⌘N</kbd>, model <b>Apple On-Device</b>.</li>
 <li>Type: <code>Explain in three sentences what a home savings plan is.</code></li>
 <li>Then drag a PDF into the input field and ask: <code>Summarize this document in five bullet points.</code></li>
 <li>Also ask: <code>What's on my calendar tomorrow?</code> and allow macOS access.</li></ol><p class="expect"><b>What should happen:</b> Three answers, all generated right on your Mac. For the calendar question you briefly see the tool call and then your events.</p></div>
-<div class="pager"><a href="plattformen.html">← Platforms</a><a href="modelle.html">Models →</a></div>
+<div class="pager"><a href="plattformen.html">← Platforms</a><a href="beta.html">Beta testing →</a></div>
 </article>
 </div>
 </main>

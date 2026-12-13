@@ -1,0 +1,26 @@
+<!--
+  Jamf Pro: Geräte › Mobilgeräte-Apps › odAI › App Configuration › Preferences.
+  Inhalt ab <dict> einfügen (dieser Kommentar darf mit). Jamf ersetzt $EMAIL beim Verteilen.
+  Gilt für iPhone, iPad und Apple Vision Pro (Bundle-ID de.odAI.App). Nicht gebrauchte Schlüssel löschen:
+  jeder gesetzte Schlüssel sperrt die Einstellung in der App. Alle Schlüssel: https://odai-dev-team.github.io/docs/verteilung.html
+-->
+<dict>
+  <key>NodeAddress</key>
+  <string>NODE-ADRESSE.firma.local</string>
+  <key>NodeCertificateFingerprint</key>
+  <string>FINGERABDRUCK-AUS-DEN-NODE-EINSTELLUNGEN</string>
+  <key>NodeEnrollmentToken</key>
+  <string>TEAM-XXXX-XXXX-XXXX-XXXX</string>
+  <key>UserEmail</key>
+  <string>$EMAIL</string>
+  <key>NodeOnly</key>
+  <true/>
+  <key>AllowOwnAPIKeys</key>
+  <false/>
+  <key>AllowICloudSync</key>
+  <false/>
+  <key>RequireApprovalForWrites</key>
+  <true/>
+  <key>KeychainReadableWhenLocked</key>
+  <false/>
+</dict>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Beispielprofil für odAI Node auf dem Server-Mac.
+  Werte in GROSSBUCHSTABEN ersetzen. Im MDM als „Custom Settings“ für die Domain de.odAI.Node hinterlegen.
+  Alle Schlüssel und ihre Bedeutung: https://odai-dev-team.github.io/docs/verteilung.html
+-->
+<plist version="1.0">
+<dict>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadVersion</key><integer>1</integer>
+  <key>PayloadIdentifier</key><string>de.odAI.Node.config</string>
+  <key>PayloadUUID</key><string>AEF863C5-D54F-4F95-9251-217C4813D4BB</string>
+  <key>PayloadDisplayName</key><string>odAI Node</string>
+  <key>PayloadScope</key><string>System</string>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>PayloadType</key><string>de.odAI.Node</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>PayloadIdentifier</key><string>de.odAI.Node.config.settings</string>
+      <key>PayloadUUID</key><string>D3DF11F5-026B-44B0-A9CE-07C105ED68EC</string>
+      <key>NodeName</key><string>KI-Server</string>
+      <key>Port</key><integer>52525</integer>
+      <key>ServeOnLaunch</key><true/>
+      <key>AlwaysOn</key><true/>
+      <key>ClusterHours</key><string>Mo-Fr 07-20</string>
+      <key>ClusterMaxConcurrentRequests</key><integer>4</integer>
+      <key>AllowManualUsers</key><false/>
+      <key>ShareModelsWithClients</key><true/>
+      <key>LogRetentionDays</key><integer>90</integer>
+      <key>LogExportPath</key><string>/Users/Shared/odAI-Audit</string>
+      <key>RoutingLearning</key><true/>
+      <key>RoutingLearningProbePercent</key><integer>5</integer>
+      <key>RoutingLearningMinRatings</key><integer>50</integer>
+      <key>RoutingLearningEscalationThreshold</key><integer>5</integer>
+      <key>RoutingLearningCorrectionThreshold</key><integer>3</integer>
+      <key>EnrollmentTokens</key>
+      <array>
+        <dict>
+          <key>Token</key><string>TEAM-VERTRIEB-XXXX-XXXX</string>
+          <key>Team</key><string>Vertrieb</string>
+          <key>TeamBudget</key><integer>200000</integer>
+          <key>MemberBudget</key><integer>50000</integer>
+        </dict>
+        <dict>
+          <key>Token</key><string>TEAM-ENTWICKLUNG-XXXX-XXXX</string>
+          <key>Team</key><string>Entwicklung</string>
+        </dict>
+      </array>
+    </dict>
+  </array>
+</dict>
+</plist>

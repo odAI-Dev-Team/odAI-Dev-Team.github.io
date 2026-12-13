@@ -1,0 +1,540 @@
+{
+  "about": "Alle verwalteten Schlüssel von odAI (Typ, Standard, Plattform, Beschreibung DE/EN). / All managed keys of odAI.",
+  "teamIdentifier": "26CGE3XLGK",
+  "apps": [
+    {
+      "id": "pro",
+      "name": "odAI Pro",
+      "platforms": ["macOS"],
+      "domain": "de.odAI.AppPro",
+      "delivery": "Managed Preferences (Configuration Profile, PayloadType = Domain). Nur erzwungene Werte zählen (CFPreferencesAppValueIsForced).",
+      "keySet": "client"
+    },
+    {
+      "id": "mobile",
+      "name": "odAI (iPhone, iPad, Apple Vision Pro)",
+      "platforms": ["iOS", "iPadOS", "visionOS"],
+      "domain": "de.odAI.App",
+      "delivery": "Managed App Configuration (UserDefaults-Schlüssel com.apple.configuration.managed). App muss vom MDM verwaltet sein (VPP/Apps and Books).",
+      "keySet": "client"
+    },
+    {
+      "id": "node",
+      "name": "odAI Node",
+      "platforms": ["macOS"],
+      "domain": "de.odAI.Node",
+      "delivery": "Managed Preferences (Configuration Profile, PayloadType = Domain). Nur erzwungene Werte zählen.",
+      "keySet": "node"
+    }
+  ],
+  "keySets": {
+    "client": [
+      {
+        "key": "NodeAddress", "type": "string", "default": null, "apps": ["pro", "mobile"], "group": "node",
+        "example": "studio.firma.local",
+        "de": "Adresse des odAI Node (Host oder Host:Port). Port 52525 ist Standard.",
+        "en": "Address of the odAI Node (host or host:port). Port 52525 is the default."
+      },
+      {
+        "key": "NodeCertificateFingerprint", "type": "string", "default": null, "apps": ["pro", "mobile"], "group": "node",
+        "example": "AB:CD:EF:01:23:45",
+        "de": "SHA-256-Fingerabdruck des Node-Zertifikats aus den Node-Einstellungen. odAI vertraut dann nur diesem Zertifikat.",
+        "en": "SHA-256 fingerprint of the node certificate (shown in the node settings). odAI then trusts only this certificate."
+      },
+      {
+        "key": "NodeEnrollmentToken", "type": "string", "default": null, "apps": ["pro", "mobile"], "group": "node", "secret": true,
+        "example": "TEAM-XXXX-XXXX-XXXX-XXXX",
+        "de": "Firmen-Token des Teams. odAI meldet sich damit beim ersten Start selbst am Node an.",
+        "en": "Team enrollment token. odAI uses it to enroll itself with the node on first launch."
+      },
+      {
+        "key": "UserEmail", "type": "string", "default": null, "apps": ["pro", "mobile"], "group": "node",
+        "example": "person@firma.de",
+        "de": "E-Mail der Person für die Anmeldung am Node. Am besten als MDM-Variable: Jamf $EMAIL, Intune {{mail}}.",
+        "en": "The person's email for node enrollment. Best set via MDM variable: Jamf $EMAIL, Intune {{mail}}."
+      },
+      {
+        "key": "UserTeam", "type": "string", "default": null, "apps": ["pro", "mobile"], "group": "node",
+        "example": "Vertrieb",
+        "de": "Erwartetes Team. Gehört das Firmen-Token zu einem anderen Team, meldet sich odAI nicht an und zeigt einen Hinweis.",
+        "en": "Expected team. If the enrollment token belongs to another team, odAI does not enroll and shows a notice."
+      },
+      {
+        "key": "NodeOnly", "type": "boolean", "default": false, "apps": ["pro", "mobile"], "group": "models",
+        "example": true,
+        "de": "Nur Modelle vom Node: keine Downloads, keine Cloud-Anbieter, keine eigenen API-Schlüssel.",
+        "en": "Node models only: no downloads, no cloud providers, no own API keys."
+      },
+      {
+        "key": "DefaultModel", "type": "string", "default": null, "apps": ["pro", "mobile"], "group": "models",
+        "example": "auto",
+        "de": "Modell für neue Chats, z. B. auto (Router des Nodes).",
+        "en": "Model for new chats, e.g. auto (node router)."
+      },
+      {
+        "key": "AllowModelDownloads", "type": "boolean", "default": true, "apps": ["pro", "mobile"], "group": "models",
+        "example": false,
+        "de": "false: keine Modelle aus dem Internet laden (Hugging Face oder Spiegel).",
+        "en": "false: do not download models from the internet (Hugging Face or mirror)."
+      },
+      {
+        "key": "AllowedModelSources", "type": "array<string>", "enum": ["huggingface", "node", "mirror"], "default": null, "defaultNote": "alle / all", "apps": ["pro", "mobile"], "group": "models",
+        "example": ["node", "mirror"],
+        "de": "Erlaubte Modellquellen: huggingface, node, mirror.",
+        "en": "Allowed model sources: huggingface, node, mirror."
+      },
+      {
+        "key": "ModelAllowList", "type": "array<string>", "default": null, "apps": ["pro", "mobile"], "group": "models",
+        "example": ["mlx-community/*"],
+        "de": "Nur diese Modell-Repos laden. * am Ende erlaubt alles mit diesem Anfang.",
+        "en": "Only download these model repos. A trailing * allows every repo with that prefix."
+      },
+      {
+        "key": "ModelBlockList", "type": "array<string>", "default": null, "apps": ["pro", "mobile"], "group": "models",
+        "example": ["mlx-community/Bad-Model"],
+        "de": "Diese Modell-Repos nie laden (gilt vor der Erlaubnisliste).",
+        "en": "Never download these model repos (checked before the allow list)."
+      },
+      {
+        "key": "MaxModelSizeGB", "type": "number", "default": null, "defaultNote": "ohne Grenze / unlimited", "apps": ["pro", "mobile"], "group": "models",
+        "example": 20,
+        "de": "Größte erlaubte Modellgröße in GB.",
+        "en": "Largest allowed model size in GB."
+      },
+      {
+        "key": "ModelMirrorURL", "type": "string", "default": null, "apps": ["pro", "mobile"], "group": "models",
+        "example": "https://modelle.firma.de",
+        "de": "Firmen-Spiegel für Modelle. Gesetzt heißt: nie Hugging Face, auch nicht als Ersatz.",
+        "en": "Company model mirror. If set, odAI never downloads from Hugging Face, not even as a fallback."
+      },
+      {
+        "key": "ModelMirrorToken", "type": "string", "default": null, "apps": ["pro", "mobile"], "group": "models", "secret": true,
+        "example": "SPIEGEL-TOKEN",
+        "de": "Zugangscode für den Spiegel (Authorization: Bearer). odAI legt ihn beim Start im Schlüsselbund ab.",
+        "en": "Access token for the mirror (Authorization: Bearer). odAI stores it in the keychain on launch."
+      },
+      {
+        "key": "AllowedCloudProviders", "type": "array<string>", "enum": ["anthropic", "openai", "pcc"], "default": null, "defaultNote": "alle / all", "apps": ["pro", "mobile"], "group": "cloud",
+        "example": ["pcc"],
+        "de": "Erlaubte Cloud-Anbieter: anthropic, openai, pcc (Private Cloud Compute). Leere Liste: keiner.",
+        "en": "Allowed cloud providers: anthropic, openai, pcc (Private Cloud Compute). Empty list: none."
+      },
+      {
+        "key": "AllowOwnAPIKeys", "type": "boolean", "default": true, "apps": ["pro", "mobile"], "group": "cloud",
+        "example": false,
+        "de": "false: Personen dürfen keine eigenen API-Schlüssel eintragen.",
+        "en": "false: people may not enter their own API keys."
+      },
+      {
+        "key": "CloudConsentGranted", "type": "boolean-or-array<string>", "enum": ["anthropic", "openai"], "default": null, "defaultNote": "die Person entscheidet / the person decides", "apps": ["pro", "mobile"], "group": "cloud",
+        "example": ["anthropic"],
+        "de": "Zustimmung zur Cloud-Übermittlung vorab erteilt: true für alle oder Liste (anthropic, openai).",
+        "en": "Consent to sending data to cloud providers granted in advance: true for all, or a list (anthropic, openai)."
+      },
+      {
+        "key": "AllowICloudSync", "type": "boolean", "default": true, "apps": ["pro", "mobile"], "group": "features",
+        "example": false,
+        "de": "false: iCloud-Synchronisierung gesperrt.",
+        "en": "false: iCloud sync is blocked."
+      },
+      {
+        "key": "AllowKnowledgeFolders", "type": "boolean", "default": true, "apps": ["pro", "mobile"], "group": "features",
+        "example": false,
+        "de": "false: nur einzelne Dateien als Wissen, keine Ordner.",
+        "en": "false: only single files as knowledge, no folders."
+      },
+      {
+        "key": "AllowAgents", "type": "boolean", "default": true, "apps": ["pro", "mobile"], "group": "features",
+        "example": true,
+        "de": "false: Agenten und Projekt-Aufgaben ausgeblendet.",
+        "en": "false: agents and project tasks are hidden."
+      },
+      {
+        "key": "AllowedMCPServers", "type": "array<string>", "default": null, "defaultNote": "alle / all", "apps": ["pro", "mobile"], "group": "features",
+        "example": ["mcp.atlassian.com", "https://intern.firma.de/mcp"],
+        "de": "Erlaubte MCP-Server: Host, Adresse oder Befehl; * am Ende erlaubt alles mit diesem Anfang.",
+        "en": "Allowed MCP servers: host, URL or command; a trailing * allows everything with that prefix."
+      },
+      {
+        "key": "AllowStdioMCP", "type": "boolean", "default": true, "apps": ["pro"], "group": "features",
+        "example": false,
+        "de": "Nur Mac. false: keine lokalen MCP-Programme.",
+        "en": "Mac only. false: no local MCP programs."
+      },
+      {
+        "key": "RequireApprovalForWrites", "type": "boolean", "default": true, "apps": ["pro", "mobile"], "group": "features",
+        "example": true,
+        "de": "Agenten fragen vor schreibenden Aktionen; geplante Agenten ohne Person lehnen sie ab.",
+        "en": "Agents ask before write actions; scheduled agents without a person decline them."
+      },
+      {
+        "key": "AutomaticUpdates", "type": "boolean", "default": true, "apps": ["pro"], "group": "features",
+        "example": false,
+        "de": "Nur Mac. false: eingebauter Updater aus, Updates nur per MDM-Paket.",
+        "en": "Mac only. false: built-in updater off, updates only via MDM package."
+      },
+      {
+        "key": "KeychainReadableWhenLocked", "type": "boolean", "default": null, "defaultNote": "true, die Person kann umschalten / true, user can switch", "apps": ["mobile"], "group": "features",
+        "example": false,
+        "de": "Nur iPhone, iPad, Vision Pro. true: Zugangscodes nach dem ersten Entsperren lesbar (Siri über AirPods bei gesperrtem Gerät). false: nur entsperrt.",
+        "en": "iPhone, iPad, Vision Pro only. true: access codes readable after first unlock (Siri via AirPods while locked). false: only while unlocked."
+      },
+      {
+        "key": "MemorySpaceStyle", "type": "string", "enum": ["constellations", "timeline", "places"], "default": null, "defaultNote": "timeline", "apps": ["mobile"], "group": "features",
+        "example": "timeline",
+        "de": "Nur Vision Pro. Ansicht für das Gedächtnis im Raum: constellations, timeline oder places.",
+        "en": "Vision Pro only. Memory space view: constellations, timeline or places."
+      },
+      {
+        "key": "MemorySpaceStyleLocked", "type": "boolean", "default": false, "apps": ["mobile"], "group": "features",
+        "example": true,
+        "de": "Nur Vision Pro. true: MemorySpaceStyle gilt fest, kein Umschalter.",
+        "en": "Vision Pro only. true: MemorySpaceStyle is fixed, no switcher."
+      },
+      {
+        "key": "AutoArchiveProjectsAfterDays", "type": "integer", "default": null, "defaultNote": "aus / off", "apps": ["pro", "mobile"], "group": "projects",
+        "example": 180,
+        "de": "Projekte ohne Änderung seit so vielen Tagen automatisch archivieren.",
+        "en": "Automatically archive projects unchanged for this many days."
+      },
+      {
+        "key": "AllowProjectDeletion", "type": "boolean", "default": true, "apps": ["pro", "mobile"], "group": "projects",
+        "example": false,
+        "de": "false: Projekte lassen sich nur archivieren, nicht löschen.",
+        "en": "false: projects can only be archived, not deleted."
+      },
+      {
+        "key": "SSOIssuer", "type": "string", "default": null, "apps": ["pro", "mobile"], "group": "sso",
+        "example": "https://login.microsoftonline.com/TENANT-ID/v2.0",
+        "de": "OpenID-Connect-Aussteller für die Firmen-Anmeldung.",
+        "en": "OpenID Connect issuer for company sign-in."
+      },
+      {
+        "key": "SSOClientID", "type": "string", "default": null, "apps": ["pro", "mobile"], "group": "sso",
+        "example": "00000000-0000-0000-0000-000000000000",
+        "de": "Client-ID der App-Registrierung (öffentlicher Client, ohne Geheimnis).",
+        "en": "Client ID of the app registration (public client, no secret)."
+      },
+      {
+        "key": "SSOGroupClaim", "type": "string", "default": "groups", "apps": ["pro", "mobile"], "group": "sso",
+        "example": "groups",
+        "de": "Claim mit den Gruppen.",
+        "en": "Claim that holds the groups."
+      },
+      {
+        "key": "SSOScopes", "type": "array<string>", "default": null, "apps": ["pro", "mobile"], "group": "sso",
+        "example": ["Files.Read.All", "Sites.Read.All"],
+        "de": "Zusätzliche Berechtigungen. Ohne Angabe bei Entra: Files.Read.All und Sites.Read.All.",
+        "en": "Additional scopes. Default for Entra: Files.Read.All and Sites.Read.All."
+      },
+      {
+        "key": "AllowSharePoint", "type": "boolean", "default": true, "apps": ["pro", "mobile"], "group": "sso",
+        "example": true,
+        "de": "false: keine SharePoint/OneDrive-Quellen und keine Graph-Berechtigungen.",
+        "en": "false: no SharePoint/OneDrive sources and no Graph permissions."
+      },
+      {
+        "key": "BlockedKnowledgeSources", "type": "array<string>", "enum": ["web", "notes", "node", "sharePoint", "mail", "calendar", "reminders", "photos", "googleDrive", "dropbox", "notion", "confluence", "github", "mcp"], "default": null, "defaultNote": "keine / none", "apps": ["pro", "mobile"], "group": "knowledge",
+        "example": ["mail", "photos"],
+        "de": "Quellarten für Wissenssammlungen, die abgeschaltet sind. Vorhandene Quellen dieser Art fallen aus dem Index.",
+        "en": "Knowledge source kinds that are turned off. Existing sources of these kinds are removed from the index."
+      },
+      {
+        "key": "GoogleDriveClientID", "type": "string", "default": null, "apps": ["pro", "mobile"], "group": "knowledge",
+        "example": "CLIENT-ID",
+        "de": "Client-ID der App-Registrierung bei Google Drive für die Anmeldung per OAuth. Sperrt das Feld in odAI.",
+        "en": "Client ID of the Google Drive app registration for OAuth sign-in. Locks the field in odAI."
+      },
+      {
+        "key": "DropboxClientID", "type": "string", "default": null, "apps": ["pro", "mobile"], "group": "knowledge",
+        "example": "CLIENT-ID",
+        "de": "Client-ID der App-Registrierung bei Dropbox (App key) für die Anmeldung per OAuth. Sperrt das Feld in odAI.",
+        "en": "Client ID of the Dropbox (App key) app registration for OAuth sign-in. Locks the field in odAI."
+      },
+      {
+        "key": "NotionClientID", "type": "string", "default": null, "apps": ["pro", "mobile"], "group": "knowledge",
+        "example": "CLIENT-ID",
+        "de": "Client-ID der App-Registrierung bei Notion für die Anmeldung per OAuth. Sperrt das Feld in odAI.",
+        "en": "Client ID of the Notion app registration for OAuth sign-in. Locks the field in odAI."
+      },
+      {
+        "key": "NotionClientSecret", "type": "string", "default": null, "apps": ["pro", "mobile"], "group": "knowledge", "secret": true,
+        "example": "SECRET",
+        "de": "Client-Secret der App-Registrierung bei Notion. odAI legt es im Schlüsselbund ab.",
+        "en": "Client secret of the Notion app registration. odAI keeps it in the keychain."
+      },
+      {
+        "key": "ConfluenceClientID", "type": "string", "default": null, "apps": ["pro", "mobile"], "group": "knowledge",
+        "example": "CLIENT-ID",
+        "de": "Client-ID der App-Registrierung bei Atlassian (Confluence) für die Anmeldung per OAuth. Sperrt das Feld in odAI.",
+        "en": "Client ID of the Atlassian (Confluence) app registration for OAuth sign-in. Locks the field in odAI."
+      },
+      {
+        "key": "ConfluenceClientSecret", "type": "string", "default": null, "apps": ["pro", "mobile"], "group": "knowledge", "secret": true,
+        "example": "SECRET",
+        "de": "Client-Secret der App-Registrierung bei Atlassian (Confluence). odAI legt es im Schlüsselbund ab.",
+        "en": "Client secret of the Atlassian (Confluence) app registration. odAI keeps it in the keychain."
+      },
+      {
+        "key": "GitHubClientID", "type": "string", "default": null, "apps": ["pro", "mobile"], "group": "knowledge",
+        "example": "CLIENT-ID",
+        "de": "Client-ID der App-Registrierung bei GitHub für die Anmeldung per OAuth. Sperrt das Feld in odAI.",
+        "en": "Client ID of the GitHub app registration for OAuth sign-in. Locks the field in odAI."
+      },
+      {
+        "key": "GitHubClientSecret", "type": "string", "default": null, "apps": ["pro", "mobile"], "group": "knowledge", "secret": true,
+        "example": "SECRET",
+        "de": "Client-Secret der App-Registrierung bei GitHub. odAI legt es im Schlüsselbund ab.",
+        "en": "Client secret of the GitHub app registration. odAI keeps it in the keychain."
+      },
+      {
+        "key": "AllowSameAccountPairing", "type": "boolean", "default": true, "apps": ["pro", "mobile"], "group": "node",
+        "example": false,
+        "de": "false: keine Kopplung mit einem Node ohne Code, auch wenn Gerät und Node denselben privaten Apple Account nutzen. Auf verwalteten Geräten ohnehin aus.",
+        "en": "false: no code-free pairing with a node, even if device and node use the same private Apple Account. Always off on managed devices."
+      }
+    ],
+    "node": [
+      {
+        "key": "NodeName", "type": "string", "default": null, "defaultNote": "Rechnername / computer name", "apps": ["node"], "group": "server",
+        "example": "KI-Server",
+        "de": "Name im Netzwerk (Bonjour).",
+        "en": "Name on the network (Bonjour)."
+      },
+      {
+        "key": "Port", "type": "integer", "default": 52525, "apps": ["node"], "group": "server",
+        "example": 52525,
+        "de": "Port des Nodes.",
+        "en": "Node port."
+      },
+      {
+        "key": "ServeOnLaunch", "type": "boolean", "default": true, "apps": ["node"], "group": "server",
+        "example": true,
+        "de": "Beim Start im Netzwerk anbieten.",
+        "en": "Serve on the network at launch."
+      },
+      {
+        "key": "AlwaysOn", "type": "boolean", "default": false, "apps": ["node"], "group": "server",
+        "example": true,
+        "de": "Node läuft immer: kein Beenden, Schalter gesperrt, Start beim Anmelden (Anmeldeobjekt).",
+        "en": "Node always runs: no quit, switch locked, starts at login (login item)."
+      },
+      {
+        "key": "AutomaticUpdates", "type": "boolean", "default": true, "apps": ["node"], "group": "server",
+        "example": false,
+        "de": "false: eingebauter Updater aus, Updates nur per MDM-Paket.",
+        "en": "false: built-in updater off, updates only via MDM package."
+      },
+      {
+        "key": "RouterConfig", "type": "dict-or-json-string", "default": null, "apps": ["node"], "group": "router",
+        "example": "{\"categories\":[]}",
+        "de": "Router-Konfiguration wie im Export des Routers, als Dictionary oder JSON-Text.",
+        "en": "Router configuration as exported by the router, as dictionary or JSON text."
+      },
+      {
+        "key": "RouterConfigURL", "type": "string", "default": null, "apps": ["node"], "group": "router",
+        "example": "https://intern.firma.de/odai/router.json",
+        "de": "Adresse einer zentralen Router-Konfiguration (JSON), wird stündlich geladen.",
+        "en": "URL of a central router configuration (JSON), loaded hourly."
+      },
+      {
+        "key": "EnrollmentTokens", "type": "array<object>", "default": null, "apps": ["node"], "group": "router", "secret": true,
+        "itemProperties": {
+          "Token": {"type": "string", "required": true, "de": "Firmen-Token (TEAM-…)", "en": "Enrollment token (TEAM-…)"},
+          "Team": {"type": "string", "required": true, "de": "Teamname", "en": "Team name"},
+          "TeamBudget": {"type": "integer", "de": "Cloud-Tokens je Monat für das Team", "en": "Cloud tokens per month for the team"},
+          "MemberBudget": {"type": "integer", "de": "Cloud-Tokens je Monat je Person", "en": "Cloud tokens per month per person"}
+        },
+        "example": [{"Token": "TEAM-VERTRIEB-XXXX-XXXX", "Team": "Vertrieb", "TeamBudget": 200000, "MemberBudget": 50000}],
+        "de": "Firmen-Tokens je Team; fehlende Teams legt der Node an.",
+        "en": "Enrollment tokens per team; missing teams are created by the node."
+      },
+      {
+        "key": "AllowManualUsers", "type": "boolean", "default": true, "apps": ["node"], "group": "router",
+        "example": false,
+        "de": "false: Nutzer nur über Firmen-Tokens oder SSO, nicht von Hand.",
+        "en": "false: users only via enrollment tokens or SSO, not manually."
+      },
+      {
+        "key": "ShareModelsWithClients", "type": "boolean", "default": false, "apps": ["node"], "group": "router",
+        "example": true,
+        "de": "Geladene Modelle für Geräte als Quelle bereitstellen.",
+        "en": "Offer downloaded models to devices as a model source."
+      },
+      {
+        "key": "RoutingLearning", "type": "boolean", "default": false, "apps": ["node"], "group": "router",
+        "example": true,
+        "de": "Auto-Routing lernt aus Rückmeldungen (Stufe 3). Nie Wechsel von lokal zur Cloud.",
+        "en": "Auto-routing learns from feedback (level 3). Never switches from local to cloud."
+      },
+      {
+        "key": "RoutingLearningProbePercent", "type": "integer", "default": 5, "apps": ["node"], "group": "router",
+        "example": 5,
+        "de": "Anteil der Anfragen in Prozent, der probeweise an das nächstkleinere lokale Modell geht (0–50).",
+        "en": "Share of requests in percent sent on trial to the next smaller local model (0–50)."
+      },
+      {
+        "key": "RoutingLearningMinRatings", "type": "integer", "default": 50, "apps": ["node"], "group": "router",
+        "example": 50,
+        "de": "Bewertungen je Modell, bevor ein kleineres Modell Standard werden kann (mindestens 10).",
+        "en": "Ratings per model before a smaller model can become the default (at least 10)."
+      },
+      {
+        "key": "RoutingLearningTolerancePercent", "type": "integer", "default": 5, "apps": ["node"], "group": "router",
+        "example": 5,
+        "de": "Erlaubter Abstand in Prozentpunkten der vorsichtigen Schätzung des kleineren Modells (0–30).",
+        "en": "Allowed gap in percentage points for the cautious estimate of the smaller model (0–30)."
+      },
+      {
+        "key": "RoutingLearningEscalationThreshold", "type": "integer", "default": 5, "apps": ["node"], "group": "router",
+        "example": 5,
+        "de": "So oft „Mit stärkerem Modell neu“, dann rückt die Kategorie ein lokales Modell höher.",
+        "en": "After this many “Retry with stronger model”, the category moves up one local model."
+      },
+      {
+        "key": "RoutingLearningCorrectionThreshold", "type": "integer", "default": 3, "apps": ["node"], "group": "router",
+        "example": 3,
+        "de": "So viele gleiche Kategorie-Korrekturen, dann werden sie als Beispiele übernommen.",
+        "en": "After this many identical category corrections, they are adopted as examples."
+      },
+      {
+        "key": "RoutingLearningWindowDays", "type": "integer", "default": 30, "apps": ["node"], "group": "router",
+        "example": 30,
+        "de": "Nur Rückmeldungen der letzten so vielen Tage zählen.",
+        "en": "Only feedback from the last this many days counts."
+      },
+      {
+        "key": "LogRetentionDays", "type": "integer", "default": 90, "apps": ["node"], "group": "audit",
+        "example": 90,
+        "de": "Ältere Protokolleinträge werden gelöscht.",
+        "en": "Older log entries are deleted."
+      },
+      {
+        "key": "LogExportPath", "type": "string", "default": null, "apps": ["node"], "group": "audit",
+        "example": "/Users/Shared/odAI-Audit",
+        "de": "Ordner für den täglichen CSV-Export.",
+        "en": "Folder for the daily CSV export."
+      },
+      {
+        "key": "MemoryRetentionDays", "type": "integer", "default": null, "apps": ["node"], "group": "audit",
+        "example": 365,
+        "de": "Löschfrist für Erinnerungen auf den Geräten, die diesen Node nutzen.",
+        "en": "Retention period for memories on devices that use this node."
+      },
+      {
+        "key": "CloudKeysFromKeychain", "type": "boolean", "default": false, "apps": ["node"], "group": "audit",
+        "example": true,
+        "de": "Cloud-Schlüssel nur aus dem Schlüsselbund (Dienst de.odAI.Node, Account anthropic/openai).",
+        "en": "Cloud keys only from the keychain (service de.odAI.Node, account anthropic/openai)."
+      },
+      {
+        "key": "ClusterMaxMemoryGB", "type": "integer", "default": null, "defaultNote": "ohne Grenze / unlimited", "apps": ["node"], "group": "cluster",
+        "example": 96,
+        "de": "Arbeitsspeicher, den Modelle auf diesem Mac höchstens belegen.",
+        "en": "Maximum memory models may use on this Mac."
+      },
+      {
+        "key": "ClusterMaxConcurrentRequests", "type": "integer", "default": null, "defaultNote": "ohne Grenze / unlimited", "apps": ["node"], "group": "cluster",
+        "example": 4,
+        "de": "Gleichzeitige Anfragen auf diesem Mac.",
+        "en": "Concurrent requests on this Mac."
+      },
+      {
+        "key": "ClusterHours", "type": "string", "default": null, "defaultNote": "immer / always", "apps": ["node"], "group": "cluster",
+        "example": "Mo-Fr 07-20",
+        "de": "Zeitfenster, z. B. 08-18, Mo-Fr 08-18 oder 18-07.",
+        "en": "Time window, e.g. 08-18, Mo-Fr 08-18 or 18-07."
+      },
+      {
+        "key": "ClusterIdleMinutes", "type": "integer", "default": null, "defaultNote": "aus / off", "apps": ["node"], "group": "cluster",
+        "example": 10,
+        "de": "Nur rechnen, wenn seit so vielen Minuten niemand den Mac benutzt.",
+        "en": "Only compute after this many minutes without user input."
+      },
+      {
+        "key": "ClusterAllowedModels", "type": "array<string>", "default": null, "defaultNote": "alle / all", "apps": ["node"], "group": "cluster",
+        "example": ["mlx:mlx-community/Qwen3-8B-4bit"],
+        "de": "Nur diese Modelle im Cluster anbieten.",
+        "en": "Only offer these models to the cluster."
+      },
+      {
+        "key": "ClusterAllowSplitParts", "type": "boolean", "default": true, "apps": ["node"], "group": "cluster",
+        "example": true,
+        "de": "Darf Teile aufgeteilter Modelle rechnen.",
+        "en": "May compute parts of split models."
+      },
+      {
+        "key": "ClusterAllowWiFi", "type": "boolean", "default": true, "apps": ["node"], "group": "cluster",
+        "example": false,
+        "de": "false: nicht einsetzen, wenn der Mac nur per WLAN erreichbar ist.",
+        "en": "false: not used when the Mac is reachable over Wi-Fi only."
+      },
+      {
+        "key": "SSOIssuer", "type": "string", "default": null, "apps": ["node"], "group": "sso",
+        "example": "https://login.microsoftonline.com/TENANT-ID/v2.0",
+        "de": "OpenID-Connect-Aussteller, wie auf den Geräten.",
+        "en": "OpenID Connect issuer, same as on the devices."
+      },
+      {
+        "key": "SSOClientID", "type": "string", "default": null, "apps": ["node"], "group": "sso",
+        "example": "00000000-0000-0000-0000-000000000000",
+        "de": "Client-ID der App-Registrierung, wie auf den Geräten.",
+        "en": "Client ID of the app registration, same as on the devices."
+      },
+      {
+        "key": "SSOGroupClaim", "type": "string", "default": "groups", "apps": ["node"], "group": "sso",
+        "example": "groups",
+        "de": "Claim mit den Gruppen.",
+        "en": "Claim that holds the groups."
+      },
+      {
+        "key": "SSOGroupTeams", "type": "dict-or-json-string", "default": null, "apps": ["node"], "group": "sso",
+        "example": "{\"GRUPPEN-OBJEKT-ID\":\"Vertrieb\"}",
+        "de": "Gruppe → Team, als Dictionary oder JSON-Text, z. B. {\"<Objekt-ID>\":\"Vertrieb\"}.",
+        "en": "Group → team, as dictionary or JSON text, e.g. {\"<object id>\":\"Sales\"}."
+      },
+      {
+        "key": "SSODefaultTeam", "type": "string", "default": null, "apps": ["node"], "group": "sso",
+        "example": "Allgemein",
+        "de": "Team für Personen ohne passende Gruppe; fehlt es, kein Zugang.",
+        "en": "Team for people without a matching group; if missing, no access."
+      },
+      {
+        "key": "SetupModeDisabled", "type": "boolean", "default": false, "apps": ["node"], "group": "setup",
+        "example": true,
+        "de": "true: kein Einrichtungsfenster nach dem Start (keine Bluetooth-Werbung, keine Kopplung per Seriennummer oder QR). Kopplung dann nur per Code, Firmen-Token oder SSO.",
+        "en": "true: no setup window after start (no Bluetooth advertising, no pairing via serial number or QR). Pairing then only via code, enrollment token or SSO."
+      },
+      {
+        "key": "LaunchMode", "type": "string", "default": null, "apps": ["node"], "group": "setup",
+        "example": "background",
+        "de": "Startart: background = immer im Hintergrund (LaunchDaemon, vor der Anmeldung, System-Schlüsselbund), userSession = nur wenn angemeldet (Anmeldeobjekt, Nutzer-Schlüsselbund). Gesetzt ist die Wahl gesperrt. Ohne Wert gilt: per MDM eingerichtet = background.",
+        "en": "Launch mode: background = always in the background (LaunchDaemon, before login, System keychain), userSession = only while logged in (login item, user keychain). When set the choice is locked. Without a value: set up via MDM = background."
+      },
+      {
+        "key": "NodeAddress", "type": "string", "default": null, "apps": ["node"], "group": "setup",
+        "example": "studio.firma.local:52525",
+        "de": "Adresse, unter der Geräte den Node erreichen (DNS-Name oder IP, optional :Port). Steht in QR-Codes und im Kopplungsergebnis statt der automatisch gefundenen IPv4-Adresse.",
+        "en": "Address devices use to reach the node (DNS name or IP, optional :port). Used in QR codes and pairing results instead of the auto-detected IPv4 address."
+      },
+      {
+        "key": "NodeCertificateName", "type": "string", "default": null, "apps": ["node"], "group": "setup",
+        "example": "odai-node.firma.local",
+        "de": "Common Name eines Zertifikats mit privatem Schlüssel, das per Zertifikats-Payload (PKCS#12) in den System-Schlüsselbund kommt. Der Node nutzt es statt des selbst signierten Zertifikats; Clients pinnen dessen Fingerabdruck (NodeCertificateFingerprint).",
+        "en": "Common name of a certificate with private key delivered via certificate payload (PKCS#12) into the System keychain. The node uses it instead of its self-signed certificate; clients pin its fingerprint (NodeCertificateFingerprint)."
+      },
+      {
+        "key": "AllowSameAccountPairing", "type": "boolean", "default": true, "apps": ["node"], "group": "setup",
+        "example": false,
+        "de": "false: keine Kopplung ohne Code bei gleichem privatem Apple Account. Verwaltete Macs bieten sie ohnehin nicht an.",
+        "en": "false: no code-free pairing with the same private Apple Account. Managed Macs never offer it anyway."
+      },
+      {
+        "key": "SSOAdminGroup", "type": "string", "default": null, "apps": ["node"], "group": "sso",
+        "example": "GRUPPEN-OBJEKT-ID",
+        "de": "Gruppe im Gruppen-Claim (z. B. Entra-Objekt-ID), deren Mitglieder nach der Firmen-Anmeldung Admin des Nodes sind.",
+        "en": "Group in the group claim (e.g. Entra object ID) whose members become node admins after company sign-in."
+      }
+    ]
+  }
+}
