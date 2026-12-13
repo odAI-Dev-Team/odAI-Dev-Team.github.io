@@ -460,3 +460,6 @@ body.home .btn { background: #0071e3; color: #fff; }
 .th-l img { height: auto; }
 .pb .tag { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 99px; background: rgba(0,122,255,.12); color: #0066cc; font-size: 12px; font-weight: 600; vertical-align: 1px; }
 @media (max-width: 800px) { .pb .d-ipad { width: 52%; } .pb .d-iphone { width: 36%; } .pb .d-watch { width: 34%; } .pb .ax-fig { width: min(100%, 300px); } }
+/* Mini-Vorschauen vollständig zeigen, nicht beschneiden */
+.th-p, .th-w { aspect-ratio: auto; }
+.th-p img, .th-w img { height: auto; }
