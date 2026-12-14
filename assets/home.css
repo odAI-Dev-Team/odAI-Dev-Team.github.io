@@ -841,3 +841,15 @@ body.home .btn { background: #0071e3; color: #fff; }
 .mk-dlg > .pb { margin: 0 40px; }
 .mk-dlg > h3:first-of-type { padding-top: 36px; margin-bottom: 8px; }
 @media (max-width: 640px) { .mk-dlg > .pb { margin: 0 20px; } }
+
+/* Karussell v2: läuft bis an den rechten Bildschirmrand, nächste Karte angeschnitten, Punkte + Pfeile mit Endzustand */
+.mk-car { margin-right: calc(50% - 50vw); padding-right: max(22px, calc(50vw - 50% + 22px)); scroll-padding-right: 22px; }
+.mk-pc { flex-basis: 340px; }
+.mk-sec { flex-basis: 290px; }
+.mk-arr { align-items: center; gap: 10px; margin-top: 4px; }
+.mk-dots { display: flex; gap: 8px; margin-right: auto; }
+.mk-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(0,0,0,.18); transition: background .2s, width .2s; }
+.mk-dots i.on { background: #1d1d1f; width: 22px; border-radius: 99px; }
+.mk-arr button:disabled { opacity: .35; cursor: default; }
+.mk-arr button:not(:disabled):hover { background: rgba(118,118,128,.24); }
+@media (max-width: 860px) { .mk-pc { flex-basis: 78vw; } .mk-sec { flex-basis: 74vw; } .mk-arr button { display: none; } .mk-dots { margin: 0 auto; } }
