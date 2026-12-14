@@ -191,3 +191,13 @@ table.keys .kx { display: inline-block; margin-top: 4px; font-size: 13px; color:
   table.keys td[data-l]:not(:nth-child(4))::after { content: " · "; }
   table.keys td:last-child { margin-top: 4px; }
 }
+.pfilter { position: sticky; top: 56px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 28px 0 8px; padding: 10px 0; background: var(--bg, #fff); border-bottom: 1px solid var(--separator); }
+.pfilter span { font-size: 14px; color: var(--secondary); margin-right: 4px; }
+.pfilter input { position: absolute; opacity: 0; pointer-events: none; }
+.pfilter label { font-size: 14px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--separator); cursor: pointer; color: var(--label); }
+.pfilter input:checked + label { background: var(--blue); border-color: var(--blue); color: #fff; }
+.pfilter input:focus-visible + label { outline: 2px solid var(--blue); outline-offset: 2px; }
+article:has(#pf-mac:checked) :is(.ks, .kg, table.keys tr[class]):not(.p-mac),
+article:has(#pf-iphone:checked) :is(.ks, .kg, table.keys tr[class]):not(.p-iphone),
+article:has(#pf-vision:checked) :is(.ks, .kg, table.keys tr[class]):not(.p-vision),
+article:has(#pf-node:checked) :is(.ks, .kg, table.keys tr[class]):not(.p-node) { display: none; }
