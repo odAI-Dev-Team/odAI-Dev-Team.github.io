@@ -182,3 +182,12 @@ article .try .expect{margin:10px 0 6px;padding-top:10px;border-top:1px solid rgb
   article td code { white-space: normal; }
 }
 html, body { overflow-x: clip; }
+table.keys td:first-child { white-space: nowrap; }
+table.keys .kx { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--secondary, #6e6e73); }
+@media (max-width: 640px) {
+  table.keys td:first-child { white-space: normal; }
+  table.keys td[data-l] { display: inline; font-size: 14px; color: var(--secondary); }
+  table.keys td[data-l]::before { content: attr(data-l) ": "; }
+  table.keys td[data-l]:not(:nth-child(4))::after { content: " · "; }
+  table.keys td:last-child { margin-top: 4px; }
+}
