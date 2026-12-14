@@ -506,3 +506,6 @@ body.home .btn { background: #0071e3; color: #fff; }
 @media (max-width: 800px) { .nd-modes, .nd-cards { grid-template-columns: minmax(0,1fr); } .nd-cards { gap: 24px; } }
 .plats .pl-subs.one { grid-template-columns: 1fr; }
 .plats .pl-pr { display: block; font-size: 14px; font-weight: 600; color: #0066CC; margin-top: 2px; }
+.plats .pl { position: relative; }
+.plats .pl > i { position: absolute; top: 22px; right: 18px; margin: 0; }
+.plats .nw { white-space: nowrap; }
