@@ -622,6 +622,9 @@ body.home .btn { background: #0071e3; color: #fff; }
 @media (prefers-reduced-motion: reduce) { .nd-dlg[open] { animation: none; } .nd-open { transition: none; } .nd-open:hover { transform: none; } }
 .nd-x { position: sticky; top: 0; float: right; margin: -16px -20px 0 0; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(0,0,0,.06); color: #6e6e73; font-size: 20px; line-height: 32px; cursor: pointer; z-index: 2; }
 .nd-x:hover { background: rgba(0,0,0,.1); }
+.nd-dlg:focus { outline: none; }
+.nd-x:focus { outline: none; }
+.nd-x:focus-visible { outline: 2px solid #0071e3; outline-offset: 2px; }
 .nd-dlg .nd-subv { display: none; }
 .nd-dlg.is-sub .nd-subv { display: block; }
 .nd-dlg.is-sub .nd-main { display: none; }
