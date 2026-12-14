@@ -51,24 +51,30 @@ body.home .btn { background: #0071e3; color: #fff; }
 .rd-svg .t1 { fill: #1d1d1f; font-size: 17px; font-weight: 600; }
 .rd-svg .t2 { fill: #6e6e73; font-size: 13px; }
 .rd-svg .t3 { fill: #1d1d1f; font-size: 15px; font-weight: 500; }
+.rd-svg .rn2 { fill: #3a3a3c; font-size: 13px; font-weight: 500; }
+.rd-svg .rn3 { fill: #6e6e73; font-size: 11px; }
 .rd-svg .t4 { fill: #6e6e73; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; }
-.rd-svg .t4.sync { letter-spacing: 0; font-weight: 500; font-size: 12.5px; }
+.rd-svg .t4.sync { letter-spacing: 0; font-weight: 400; font-size: 10.5px; fill: #aeaeb2; }
 .rd-svg .devs { fill: rgba(255,255,255,.55); stroke: rgba(0,122,255,.35); stroke-width: 1.4; stroke-dasharray: 5 4; }
 .rd-svg .devbg { fill: transparent; stroke: none; transition: all .35s; }
 .rd-svg .dev .ico { fill: none; stroke: #1d1d1f; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; transition: stroke .35s; }
 .rd-svg .dev.on .devbg { fill: #fff; }
 .rd-svg .dev.on .ico { stroke: #007AFF; }
 .rd-svg .dev.on .t3 { fill: #007AFF; font-weight: 600; }
-.rd-svg .cloud { fill: none; stroke: #007AFF; stroke-width: 1.6; stroke-linejoin: round; }
+.rd-svg .cloud { fill: none; stroke: #aeaeb2; stroke-width: 1.2; stroke-linejoin: round; }
 .rd-bottom { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; color: #6e6e73; margin-top: 8px; }
 .rd-bottom b { color: #1d1d1f; font-weight: 600; }
 .rd-clean { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; color: #8944AB; }
 @media (max-width: 600px) {
   .router-demo { padding: 16px; border-radius: 24px; }
-  .rd-svg .t1 { font-size: 24px; }
-  .rd-svg .t2 { display: none; }
-  .rd-svg .t3 { font-size: 22px; }
-  .rd-svg .t4 { display: none; }
+  /* gleiche Verhältnisse wie am Desktop, alles 1,3-fach */
+  .rd-svg .t1 { font-size: 22px; }
+  .rd-svg .t2 { font-size: 15.5px; }
+  .rd-svg .t3 { font-size: 19.5px; }
+  .rd-svg .t4 { font-size: 13.5px; }
+  .rd-svg .t4.sync { font-size: 12.5px; }
+  .rd-svg .rn2 { font-size: 17px; }
+  .rd-svg .rn3 { font-size: 14.3px; }
   .rd-prompt { font-size: 16px; }
 }
 

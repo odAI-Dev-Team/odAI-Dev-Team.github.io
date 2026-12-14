@@ -42,7 +42,7 @@
       <div class="rd-prompt"><span class="who">Anfrage · iPhone</span><span id="rd-text">Wie spät ist es gerade in Tokio?</span></div>
       <span class="rd-tag" id="rd-tag">Allgemein</span>
     </div>
-    <svg class="rd-svg" viewBox="0 0 1000 300" role="img" aria-label="Anfragen kommen von Mac, iPhone, iPad, Apple Watch, Vision Pro oder AirPods, die per iCloud abgeglichen sind. Der odAI Router schickt jede Anfrage an eines von drei Zielen: ein Modell auf deinem Gerät, ein lokales Modell auf dem Node im Firmennetz oder ein Cloud-Modell.">
+    <svg class="rd-svg" viewBox="0 0 1000 300" role="img" aria-label="Anfragen kommen von Mac, iPhone, iPad, Apple Watch, Vision Pro oder AirPods, auf Wunsch per iCloud abgeglichen. Der odAI Node schickt als Orchestrator und Router im Modus Automatisch jede Anfrage an eines von drei Zielen: ein Modell auf deinem Gerät, ein lokales Modell auf dem Node im Firmennetz oder ein Cloud-Modell.">
   <g id="rd-lanes">
     <path id="lane-in" class="lane" d="M230 62 C 300 62, 300 150, 360 150"/>
     <path id="lane-0" class="lane" d="M540 150 C 650 150, 650 60, 760 60"/>
@@ -52,16 +52,17 @@
   <rect x="12" y="8" width="228" height="284" rx="20" class="devs"/>
   <text x="30" y="33" class="t4" id="src-label">DEINE GERÄTE</text>
   <g class="dev" id="dev-0"><rect x="22" y="45" width="208" height="34" rx="10" class="devbg"/><g class="ico"><rect x="40" y="51" width="28" height="17" rx="2.5"/><path d="M36 72 H72"/></g><text x="88" y="67" class="t3">Mac</text></g><g class="dev" id="dev-1"><rect x="22" y="81" width="208" height="34" rx="10" class="devbg"/><g class="ico"><rect x="47.5" y="86" width="13" height="24" rx="3.5"/></g><text x="88" y="103" class="t3">iPhone</text></g><g class="dev" id="dev-2"><rect x="22" y="117" width="208" height="34" rx="10" class="devbg"/><g class="ico"><rect x="42" y="122" width="24" height="24" rx="3.5"/></g><text x="88" y="139" class="t3">iPad</text></g><g class="dev" id="dev-3"><rect x="22" y="153" width="208" height="34" rx="10" class="devbg"/><g class="ico"><rect x="46.5" y="161.5" width="15" height="17" rx="4.5"/><path d="M50.5 161.5 V158 M57.5 161.5 V158 M50.5 178.5 V182 M57.5 178.5 V182"/></g><text x="88" y="175" class="t3">Apple Watch</text></g><g class="dev" id="dev-4"><rect x="22" y="189" width="208" height="34" rx="10" class="devbg"/><g class="ico"><path d="M44 198 h20 a8 8 0 0 1 0 16 h-5 l-3 -3 h-4 l-3 3 h-5 a8 8 0 0 1 0 -16z"/></g><text x="88" y="211" class="t3">Vision Pro</text></g><g class="dev" id="dev-5"><rect x="22" y="225" width="208" height="34" rx="10" class="devbg"/><g class="ico"><circle cx="47" cy="236" r="4.5"/><path d="M50.5 236 V253"/><circle cx="61" cy="236" r="4.5"/><path d="M57.5 236 V253"/></g><text x="88" y="247" class="t3">AirPods</text></g>
-  <path class="cloud" d="M36 283 h20 a5.5 5.5 0 0 0 0 -11 a7.5 7.5 0 0 0 -14 -2.5 a5.5 5.5 0 0 0 -6 13.5z"/>
-  <text x="66" y="282" class="t4 sync">per iCloud abgeglichen</text>
+  <path class="cloud" d="M33 282 h13 a3.6 3.6 0 0 0 0 -7.2 a4.9 4.9 0 0 0 -9.2 -1.6 a3.6 3.6 0 0 0 -3.8 8.8z"/>
+  <text x="54" y="281" class="t4 sync">iCloud-Abgleich optional</text>
   <defs>
     <linearGradient id="rg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0A84FF"/><stop offset=".5" stop-color="#5E5CE6"/><stop offset="1" stop-color="#BF5AF2"/></linearGradient>
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
   </defs>
   <rect x="360" y="95" width="180" height="110" rx="26" fill="url(#rg)" opacity=".45" filter="url(#glow)"/>
   <rect x="360" y="95" width="180" height="110" rx="26" fill="#ffffff" stroke="url(#rg)" stroke-width="2.5"/>
-  <text x="450" y="140" text-anchor="middle" class="t1">odAI Router</text>
-  <text x="450" y="166" text-anchor="middle" class="t2">„Automatisch“</text>
+  <text x="450" y="134" text-anchor="middle" class="t1 rn1">odAI Node</text>
+  <text x="450" y="160" text-anchor="middle" class="rn2">Orchestrator/Router</text>
+  <text x="450" y="182" text-anchor="middle" class="rn3">Modus Automatisch</text>
   <g id="dest-0"><rect x="760" y="23" width="226" height="74" rx="16" class="dest"/><text x="780" y="54" class="t1">Auf deinem Gerät</text><text x="780" y="78" class="t2">Apple On-Device · MLX</text></g>
   <g id="dest-1"><rect x="760" y="113" width="226" height="74" rx="16" class="dest"/><text x="780" y="144" class="t1">Im Firmennetz</text><text x="780" y="168" class="t2">MLX-Modell auf dem Node</text></g>
   <g id="dest-2"><rect x="760" y="203" width="226" height="74" rx="16" class="dest"/><text x="780" y="234" class="t1">Cloud, optional</text><text x="780" y="258" class="t2">Claude · OpenAI</text></g>
