@@ -662,3 +662,13 @@ body.home .btn { background: #0071e3; color: #fff; }
 .nd-hero img { display: block; width: 100%; border-radius: 14px; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 18px 44px rgba(30,40,90,.16); }
 .nd-hero figcaption { margin-top: 10px; font-size: 13px; color: #6e6e73; text-align: center; }
 .nd-dlg .nd-x { background: rgba(255,255,255,.85); box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.nd-var { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 22px; }
+.nd-var > div, .nd-combo > div { background: #f5f5f7; border-radius: 18px; padding: 16px 18px 18px; }
+.nd-vfig { background: #fff; border-radius: 12px; padding: 8px; margin-bottom: 12px; }
+.nd-var b, .nd-combo b { font-size: 16px; }
+.nd-var p, .nd-combo p { margin: 4px 0 0; color: #6e6e73; font-size: 14.5px; line-height: 1.45; }
+.nd-combo { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.nd-combo b i { font-style: normal; font-size: 11px; font-weight: 600; color: #C93400; background: rgba(255,149,0,.12); border-radius: 980px; padding: 2px 8px; margin-left: 4px; vertical-align: 2px; }
+.nd-cnote { margin: 12px 0 0; color: #6e6e73; font-size: 14.5px; }
+@media (max-width: 800px) { .nd-var, .nd-combo { grid-template-columns: minmax(0,1fr); } }
+.nd-dlg .nw, .nd-modes .nw { white-space: nowrap; }
