@@ -853,3 +853,12 @@ body.home .btn { background: #0071e3; color: #fff; }
 .mk-arr button:disabled { opacity: .35; cursor: default; }
 .mk-arr button:not(:disabled):hover { background: rgba(118,118,128,.24); }
 @media (max-width: 860px) { .mk-pc { flex-basis: 78vw; } .mk-sec { flex-basis: 74vw; } .mk-arr button { display: none; } .mk-dots { margin: 0 auto; } }
+
+/* Runde Knöpfe: SVG-Symbole exakt mittig (Alex 14.12.) */
+.nd-x, .mk-arr button, .mk-plus { display: grid !important; place-items: center; padding: 0; line-height: 0 !important; font-size: 0 !important; }
+.nd-x svg, .mk-arr button svg, .mk-plus svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.nd-x svg { width: 16px; height: 16px; stroke-width: 2.2; }
+.mk-arr button svg { width: 20px; height: 20px; stroke-width: 2.4; }
+.mk-plus svg { width: 18px; height: 18px; stroke-width: 2.4; }
+.mk-sec .mk-plus svg { width: 15px; height: 15px; }
+@media (max-width: 860px) { .mk-arr button { display: none !important; } }
