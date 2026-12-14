@@ -31,15 +31,46 @@
   <li><b>Local or network?</b> Briefly turn off Wi-Fi and ask with an on-device model. If that works, the problem is the connection to the node or the cloud.</li>
   <li><b>Local network allowed?</b> If odAI finds no node, check <b>System Settings › Privacy &amp; Security › Local Network</b> (Mac) or <b>Settings › Privacy &amp; Security › Local Network</b> (iPhone, iPad) and make sure odAI is on.</li>
   <li><b>Check the version</b> under <b>About odAI</b>. Many issues are fixed in newer versions.</li>
-  <li><b>Restart</b>: quit and reopen odAI. For local models, reloading the model in <b>Settings › Models</b> helps.</li>
+  <li><b>Restart</b>: quit and reopen odAI. For local models, reloading the model in <b>Settings › Models › Models on this device</b> helps.</li>
 </ol>
+
+<h2 id="diagnose">Diagnostics &amp; Support</h2>
+<p>Everything that helps with troubleshooting is in one place:</p>
+<ul>
+  <li>Mac: <b>Settings › General › Diagnostics &amp; Support</b></li>
+  <li>iPhone, iPad and Vision Pro: <b>Settings › About odAI › Diagnostics &amp; Support</b> (at the bottom)</li>
+  <li>odAI Node: <b>About odAI Node › Diagnostics &amp; Support</b></li>
+</ul>
+<div class="scroll"><table>
+<tr><th>Item</th><th>What it does</th></tr>
+<tr><td><b>Verbose Logging</b></td><td>Writes details to the system log in addition to errors and warnings. Default: off. Turn it on before you reproduce a problem, and off again afterwards.</td></tr>
+<tr><td><b>Export Diagnostic Data…</b> (iPhone and iPad: <b>Share Diagnostic Data…</b>)</td><td>Creates a file with version, device, settings and log. It is redacted: no content, no codes, no email addresses. It only leaves the device if you share it yourself.</td></tr>
+<tr><td><b>Managed Settings</b></td><td>Shows every value your MDM has set. <b>Locked</b> means you can't change it. <b>Variable not replaced</b> and <b>Wrong type</b> point to a mistake in the profile.</td></tr>
+</table></div>
+<p>In a company, your IT can force verbose logging on and turn the export off via MDM, see <a href="verteilung.html#diagnose-schluessel">Diagnostics &amp; Support</a>.</p>
+
+<h2 id="logs">Logs in Console</h2>
+<p>odAI writes to the system log. On the Mac you see it in the <b>Console</b> app or in Terminal. Filter by these subsystems:</p>
+<div class="scroll"><table>
+<tr><th>Subsystem</th><th>App</th></tr>
+<tr><td><code>de.odAI.AppPro</code></td><td>odAI Pro (Mac)</td></tr>
+<tr><td><code>de.odAI.App</code></td><td>iPhone, iPad, Vision Pro and Apple TV</td></tr>
+<tr><td><code>de.odAI.App.watchkitapp</code></td><td>Apple Watch</td></tr>
+<tr><td><code>de.odAI.Node</code></td><td>odAI Node, app and background service</td></tr>
+</table></div>
+<p>Categories narrow it down further: <code>app</code>, <code>routing</code>, <code>node</code>, <code>cluster</code>, <code>knowledge</code>, <code>agents</code>, <code>mdm</code>, <code>models</code>, <code>sync</code>, <code>sso</code> and <code>diagnostics</code>.</p>
+<p>Follow what the node does, live:</p>
+<pre><code>log stream --predicate 'subsystem == "de.odAI.Node"' --level debug</code></pre>
+<p>Look at the last hour of odAI Pro:</p>
+<pre><code>log show --last 1h --predicate 'subsystem == "de.odAI.AppPro"' --info --debug</code></pre>
+<p>Just one category, for example routing: <code>--predicate 'subsystem == "de.odAI.Node" AND category == "routing"'</code>. For the background service, put <code>sudo</code> in front. Names and IDs appear as <code>&lt;private&gt;</code> on purpose, and chat content is never logged.</p>
 
 <h2 id="crashes">Crash reports</h2>
 <p>If odAI crashes, the system delivers a report on the next launch (via Apple's MetricKit). It stays on the device and only goes to someone if you share it yourself.</p>
 <ul>
-  <li>Mac: <b>Settings › Updates › Crash Reports</b></li>
-  <li>odAI Node: <b>General › Crash Reports</b></li>
-  <li>iPhone and iPad: <b>Settings › Crash Reports</b></li>
+  <li>Mac: <b>Settings › General › Diagnostics &amp; Support</b></li>
+  <li>odAI Node: <b>About odAI Node › Diagnostics &amp; Support</b></li>
+  <li>iPhone and iPad: <b>Settings › About odAI › Diagnostics &amp; Support</b></li>
 </ul>
 <p>Use <b>Share Reports…</b> to email them to us, <b>Delete All…</b> to remove them.</p>
 
@@ -76,6 +107,7 @@
 <h2 id="mdm-check">MDM: are my settings applied?</h2>
 <ul>
   <li><b>In the app</b>, managed settings are locked and marked “Your organization manages this setting.”, in the cluster section shown in gray (“Gray: set by your organization.”).</li>
+  <li><b>Managed Settings</b> under <a href="#diagnose">Diagnostics &amp; Support</a> lists every value that arrived, with a note for a wrong type or an unreplaced variable.</li>
   <li><b>On the Mac</b> in Terminal: <code>sudo profiles show -type configuration</code> lists the profiles. <code>defaults read "/Library/Managed Preferences/de.odAI.AppPro"</code> (or <code>de.odAI.Node</code>) shows the values that arrive.</li>
   <li><b>iPhone and iPad</b>: <b>Settings › General › VPN &amp; Device Management</b> shows the profile. You see the app configuration for <code>de.odAI.App</code> in your MDM under the managed app.</li>
   <li>odAI only reads enforced values. A key that doesn't arrive is usually misspelled or has the wrong type. Compare with <a href="mdm-einstellungen.html">All MDM settings</a>.</li>
@@ -94,11 +126,15 @@
   <li>Version (from <b>About odAI</b>) and device, for example “MacBook Pro M3, macOS 27.1”</li>
   <li>What you did, what should have happened and what happened instead</li>
   <li>The exact message, ideally as a screenshot, and the crash report if there is one</li>
+  <li>The file from <b>Export Diagnostic Data…</b>, ideally with verbose logging turned on</li>
 </ul>
-<p>Don't send us confidential content, tokens or keys.</p>
+<p>Don't send us confidential content, tokens or keys. The diagnostic file is already redacted for that.</p>
 <div class="try"><h3>Try it: Is the node reachable?</h3><ol>
 <li>Open Terminal on a Mac on the same network.</li>
-<li>Type: <code>curl -k https://&lt;node address&gt;:52525/health</code></li></ol><p class="expect"><b>What should happen:</b> You see <code>{"status":"ok","version":…}</code>. If nothing comes back or you get “Connection refused”, the node isn't running, “Offer on the network” is off, or a firewall blocks port 52525.</p></div>
+<li>Type: <code>curl -k https://&lt;node address&gt;:52525/health</code></li></ol><p class="expect"><b>What should happen:</b> You see <code>{"status":"ok","version":…}</code>. If nothing comes back or you get “Connection refused”, the node isn't running, “Offer on the network” is off, or a firewall blocks port 52525.</p></div><div class="try"><h3>Try it: Follow the log</h3><ol>
+<li>Open <b>Diagnostics &amp; Support</b> and turn on <b>Verbose Logging</b>.</li>
+<li>In Terminal, type: <code>log stream --predicate 'subsystem == "de.odAI.AppPro"' --level debug</code></li>
+<li>Ask odAI a question.</li></ol><p class="expect"><b>What should happen:</b> Lines from the <code>app</code> and <code>routing</code> categories scroll by in Terminal, without the text of your question. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop. Turn verbose logging off again afterwards.</p></div>
 <div class="pager"><a href="beta.html">← Beta testing</a><a href="modelle.html">Models →</a></div>
 </article>
 </div>

@@ -192,7 +192,7 @@ body.home .btn { background: #0071e3; color: #fff; }
 .plats .pl .pl-a { margin-top: 10px; }
 .plats .pl.wide { grid-column: span 2; }
 @media (max-width: 1000px) { .plats .pl.wide { order: 2; } }
-.plats .pl-subs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 14px; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+.plats .pl-subs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; width: 100%; margin-top: 14px; padding: 0; background: none; box-shadow: none; border-radius: 0; }
 .plats .pl-subs em { grid-column: 1 / -1; font-style: normal; font-size: 12px; color: #6e6e73; }
 .plats .pl-sub { display: flex; align-items: center; gap: 10px; background: #f5f5f7; border-radius: 14px; padding: 10px 12px; }
 .plats .pl-sub b { font-size: 14px; }
@@ -509,3 +509,116 @@ body.home .btn { background: #0071e3; color: #fff; }
 .plats .pl { position: relative; }
 .plats .pl > i { position: absolute; top: 22px; right: 18px; margin: 0; }
 .plats .nw { white-space: nowrap; }
+
+/* Node per iPhone (nodeiphone.py) */
+#node-iphone { background: #f5f5f7; }
+.nh-stage { margin-top: 44px; background: #fff; border-radius: 28px; padding: 36px 40px; display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 48px; align-items: center; }
+.nh-phone { width: 220px; height: auto; border-radius: 34px; box-shadow: 0 0 0 8px #1d1d1f, 0 18px 40px rgba(0,0,0,.18); display: block; margin: 8px; }
+.nh-grid { display: block; width: 100%; height: auto; }
+.nh-l { display: block; font-size: 19px; margin-top: 22px; letter-spacing: -0.01em; }
+.nh-s { margin: 6px 0 0; color: #6e6e73; font-size: 15px; line-height: 1.45; max-width: 560px; }
+.nh-box { fill: #f5f5f7; stroke: #c7c7cc; stroke-width: 1.4; }
+.nh-led { fill: #c7c7cc; }
+.nh-ring { fill: rgba(0,122,255,.08); stroke: #007AFF; stroke-width: 2; opacity: 0; }
+.nh-ok circle { fill: #34C759; }
+.nh-ok path { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.nh-ok { opacity: 0; }
+.nh-ways { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 16px; }
+.nh-way { background: #fff; border-radius: 24px; padding: 22px 24px 24px; }
+.nh-fig { height: 190px; border-radius: 16px; overflow: hidden; background: #f2f2f7; margin-bottom: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.nh-fig img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.nh-fig-nearby img { object-position: center 30%; }
+.nh-fig-mdm { background: #fff; border: 1px solid rgba(0,0,0,.06); padding: 18px 22px 12px; }
+.nh-fig-mdm .nh-grid { max-width: 300px; }
+.nh-cap { font-size: 12px; font-weight: 600; color: #6e6e73; margin-top: 10px; }
+.nh-way b { display: block; font-size: 19px; letter-spacing: -0.01em; }
+.nh-way p { margin: 6px 0 0; color: #6e6e73; font-size: 15px; line-height: 1.45; }
+.nh-facts { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+.nh-facts li { border-top: 1px solid rgba(0,0,0,.1); padding-top: 16px; }
+.nh-facts b { font-size: 17px; }
+.nh-facts p { margin: 6px 0 0; color: #6e6e73; font-size: 15px; line-height: 1.45; }
+.nh-facts p b { font-size: inherit; font-weight: 600; color: #1d1d1f; }
+@media (max-width: 800px) {
+  .nh-stage { grid-template-columns: minmax(0,1fr); padding: 28px 22px; gap: 24px; justify-items: center; }
+  .nh-phone { width: 180px; }
+  .nh-right { width: 100%; }
+  .nh-ways, .nh-facts { grid-template-columns: minmax(0,1fr); }
+}
+.nh-all .nh-ring { animation: nh-all-r 12s infinite; }
+.nh-all .nh-ok { animation: nh-all-o 12s infinite; }
+@keyframes nh-all-r { 0%, 20% { opacity: 0 } 23%, 40% { opacity: 1 } 44%, 100% { opacity: 0 } }
+@keyframes nh-all-o { 0%, 40% { opacity: 0 } 44%, 94% { opacity: 1 } 100% { opacity: 0 } }
+
+.nh-seq[style='--i:0'] .nh-ring { animation: nh-r0 20s infinite; }
+.nh-seq[style='--i:0'] .nh-ok { animation: nh-o0 20s infinite; }
+@keyframes nh-r0 { 0%, 3.0% { opacity: 0 } 4.0%, 7.0% { opacity: 1 } 8.0%, 100% { opacity: 0 } }
+@keyframes nh-o0 { 0%, 7.0% { opacity: 0 } 8.0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.nh-seq[style='--i:1'] .nh-ring { animation: nh-r1 20s infinite; }
+.nh-seq[style='--i:1'] .nh-ok { animation: nh-o1 20s infinite; }
+@keyframes nh-r1 { 0%, 8.0% { opacity: 0 } 9.0%, 12.0% { opacity: 1 } 13.0%, 100% { opacity: 0 } }
+@keyframes nh-o1 { 0%, 12.0% { opacity: 0 } 13.0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.nh-seq[style='--i:2'] .nh-ring { animation: nh-r2 20s infinite; }
+.nh-seq[style='--i:2'] .nh-ok { animation: nh-o2 20s infinite; }
+@keyframes nh-r2 { 0%, 13.0% { opacity: 0 } 14.0%, 17.0% { opacity: 1 } 18.0%, 100% { opacity: 0 } }
+@keyframes nh-o2 { 0%, 17.0% { opacity: 0 } 18.0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.nh-seq[style='--i:3'] .nh-ring { animation: nh-r3 20s infinite; }
+.nh-seq[style='--i:3'] .nh-ok { animation: nh-o3 20s infinite; }
+@keyframes nh-r3 { 0%, 18.0% { opacity: 0 } 19.0%, 22.0% { opacity: 1 } 23.0%, 100% { opacity: 0 } }
+@keyframes nh-o3 { 0%, 22.0% { opacity: 0 } 23.0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.nh-seq[style='--i:4'] .nh-ring { animation: nh-r4 20s infinite; }
+.nh-seq[style='--i:4'] .nh-ok { animation: nh-o4 20s infinite; }
+@keyframes nh-r4 { 0%, 23.0% { opacity: 0 } 24.0%, 27.0% { opacity: 1 } 28.0%, 100% { opacity: 0 } }
+@keyframes nh-o4 { 0%, 27.0% { opacity: 0 } 28.0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.nh-seq[style='--i:5'] .nh-ring { animation: nh-r5 20s infinite; }
+.nh-seq[style='--i:5'] .nh-ok { animation: nh-o5 20s infinite; }
+@keyframes nh-r5 { 0%, 28.0% { opacity: 0 } 29.0%, 32.0% { opacity: 1 } 33.0%, 100% { opacity: 0 } }
+@keyframes nh-o5 { 0%, 32.0% { opacity: 0 } 33.0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.nh-seq[style='--i:6'] .nh-ring { animation: nh-r6 20s infinite; }
+.nh-seq[style='--i:6'] .nh-ok { animation: nh-o6 20s infinite; }
+@keyframes nh-r6 { 0%, 33.0% { opacity: 0 } 34.0%, 37.0% { opacity: 1 } 38.0%, 100% { opacity: 0 } }
+@keyframes nh-o6 { 0%, 37.0% { opacity: 0 } 38.0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.nh-seq[style='--i:7'] .nh-ring { animation: nh-r7 20s infinite; }
+.nh-seq[style='--i:7'] .nh-ok { animation: nh-o7 20s infinite; }
+@keyframes nh-r7 { 0%, 38.0% { opacity: 0 } 39.0%, 42.0% { opacity: 1 } 43.0%, 100% { opacity: 0 } }
+@keyframes nh-o7 { 0%, 42.0% { opacity: 0 } 43.0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.nh-seq[style='--i:8'] .nh-ring { animation: nh-r8 20s infinite; }
+.nh-seq[style='--i:8'] .nh-ok { animation: nh-o8 20s infinite; }
+@keyframes nh-r8 { 0%, 43.0% { opacity: 0 } 44.0%, 47.0% { opacity: 1 } 48.0%, 100% { opacity: 0 } }
+@keyframes nh-o8 { 0%, 47.0% { opacity: 0 } 48.0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.nh-seq[style='--i:9'] .nh-ring { animation: nh-r9 20s infinite; }
+.nh-seq[style='--i:9'] .nh-ok { animation: nh-o9 20s infinite; }
+@keyframes nh-r9 { 0%, 48.0% { opacity: 0 } 49.0%, 52.0% { opacity: 1 } 53.0%, 100% { opacity: 0 } }
+@keyframes nh-o9 { 0%, 52.0% { opacity: 0 } 53.0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.nh-seq[style='--i:10'] .nh-ring { animation: nh-r10 20s infinite; }
+.nh-seq[style='--i:10'] .nh-ok { animation: nh-o10 20s infinite; }
+@keyframes nh-r10 { 0%, 53.0% { opacity: 0 } 54.0%, 57.0% { opacity: 1 } 58.0%, 100% { opacity: 0 } }
+@keyframes nh-o10 { 0%, 57.0% { opacity: 0 } 58.0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.nh-seq[style='--i:11'] .nh-ring { animation: nh-r11 20s infinite; }
+.nh-seq[style='--i:11'] .nh-ok { animation: nh-o11 20s infinite; }
+@keyframes nh-r11 { 0%, 58.0% { opacity: 0 } 59.0%, 62.0% { opacity: 1 } 63.0%, 100% { opacity: 0 } }
+@keyframes nh-o11 { 0%, 62.0% { opacity: 0 } 63.0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.nh-seq[style='--i:12'] .nh-ring { animation: nh-r12 20s infinite; }
+.nh-seq[style='--i:12'] .nh-ok { animation: nh-o12 20s infinite; }
+@keyframes nh-r12 { 0%, 63.0% { opacity: 0 } 64.0%, 67.0% { opacity: 1 } 68.0%, 100% { opacity: 0 } }
+@keyframes nh-o12 { 0%, 67.0% { opacity: 0 } 68.0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.nh-seq[style='--i:13'] .nh-ring { animation: nh-r13 20s infinite; }
+.nh-seq[style='--i:13'] .nh-ok { animation: nh-o13 20s infinite; }
+@keyframes nh-r13 { 0%, 68.0% { opacity: 0 } 69.0%, 72.0% { opacity: 1 } 73.0%, 100% { opacity: 0 } }
+@keyframes nh-o13 { 0%, 72.0% { opacity: 0 } 73.0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.nh-seq[style='--i:14'] .nh-ring { animation: nh-r14 20s infinite; }
+.nh-seq[style='--i:14'] .nh-ok { animation: nh-o14 20s infinite; }
+@keyframes nh-r14 { 0%, 73.0% { opacity: 0 } 74.0%, 77.0% { opacity: 1 } 78.0%, 100% { opacity: 0 } }
+@keyframes nh-o14 { 0%, 77.0% { opacity: 0 } 78.0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.nh-seq[style='--i:15'] .nh-ring { animation: nh-r15 20s infinite; }
+.nh-seq[style='--i:15'] .nh-ok { animation: nh-o15 20s infinite; }
+@keyframes nh-r15 { 0%, 78.0% { opacity: 0 } 79.0%, 82.0% { opacity: 1 } 83.0%, 100% { opacity: 0 } }
+@keyframes nh-o15 { 0%, 82.0% { opacity: 0 } 83.0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.nh-seq[style='--i:16'] .nh-ring { animation: nh-r16 20s infinite; }
+.nh-seq[style='--i:16'] .nh-ok { animation: nh-o16 20s infinite; }
+@keyframes nh-r16 { 0%, 83.0% { opacity: 0 } 84.0%, 87.0% { opacity: 1 } 88.0%, 100% { opacity: 0 } }
+@keyframes nh-o16 { 0%, 87.0% { opacity: 0 } 88.0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+.nh-seq[style='--i:17'] .nh-ring { animation: nh-r17 20s infinite; }
+.nh-seq[style='--i:17'] .nh-ok { animation: nh-o17 20s infinite; }
+@keyframes nh-r17 { 0%, 88.0% { opacity: 0 } 89.0%, 92.0% { opacity: 1 } 93.0%, 100% { opacity: 0 } }
+@keyframes nh-o17 { 0%, 92.0% { opacity: 0 } 93.0%, 96% { opacity: 1 } 100% { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .nh-m .nh-ring, .nh-m .nh-ok { animation: none !important; } .nh-all .nh-ok, .nh-seq[style='--i:0'] .nh-ok, .nh-seq[style='--i:1'] .nh-ok, .nh-seq[style='--i:2'] .nh-ok, .nh-seq[style='--i:3'] .nh-ok, .nh-seq[style='--i:4'] .nh-ok, .nh-seq[style='--i:5'] .nh-ok, .nh-seq[style='--i:6'] .nh-ok { opacity: 1; } .nh-seq[style='--i:7'] .nh-ring { opacity: 1; } }

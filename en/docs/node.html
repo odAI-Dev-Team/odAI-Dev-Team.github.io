@@ -68,7 +68,7 @@
 <h2 id="setup">Set up a node with your iPhone</h2>
 <p>A Mac without a display, say a Mac mini in a cupboard, can be set up entirely from your iPhone. Install odAI Node on the Mac. After each start, setup stays open for 15 minutes as long as the node has no admin.</p>
 <ol>
-  <li>On your iPhone, open odAI and choose <b>Settings › Nodes › Set Up Node</b>.</li>
+  <li>On your iPhone, open odAI and choose <b>Settings › Models › Nodes › Set Up Node</b>.</li>
   <li>Hold the iPhone next to the Mac (about 20 cm). The card <b>Set Up as odAI Node</b> appears.</li>
   <li>Scan or type the Mac's serial number. It's on the packaging label (barcode “Serial No.”), on the bottom of the Mac, or under <b>Apple menu › About This Mac</b>.</li>
   <li>Follow the assistant: name, network, models, cloud, teams and whether the node should run <b>Always in the Background</b>.</li>
@@ -80,7 +80,7 @@
   <li><b>Same Apple Account</b>: if iPhone and Mac use the same personal Apple Account, no code is needed. Off on managed devices.</li>
   <li><b>MDM</b>: in a company, IT sets up the node with a profile and certificate, and admins sign in with company sign-in. See <a href="verteilung.html#node-setup">Setup and launch mode</a>.</li>
 </ul>
-<p>Later, you manage your nodes under <b>Settings › Nodes</b>, also on the go (on your own network or via VPN), and restart a Mac with <b>Restart Mac</b>. You remove a node under <b>Settings › Nodes › Connections</b>.</p>
+<p>Later, you manage your nodes under <b>Settings › Models › Nodes</b>, also on the go (on your own network or via VPN), and restart a Mac with <b>Restart Mac</b>. You remove a node under <b>Settings › Models › Nodes › Connections</b>.</p>
 
 <h2 id="launch-mode">Launch mode</h2>
 <p>Under <b>Launch Mode and Setup</b> you choose when the node runs:</p>
@@ -91,13 +91,23 @@
 <p><b>FileVault</b>: with FileVault on, the Mac waits to be unlocked after a restart. From macOS 26 you can do this via SSH. Turn on <b>Remote Login</b> on the Mac and log in from your iPhone with an SSH app (<code>ssh name@mac.local</code>, then the password). odAI shows you the right command.</p>
 <div class="try"><h3>Try it: Set up a Mac mini from your iPhone</h3><ol>
 <li>Install odAI Node on the Mac and restart it.</li>
-<li>On the iPhone, open <b>Settings › Nodes › Set Up Node</b> and hold it next to the Mac.</li>
+<li>On the iPhone, open <b>Settings › Models › Nodes › Set Up Node</b> and hold it next to the Mac.</li>
 <li>Tap <b>Set Up as odAI Node</b> and scan the serial number from the packaging.</li>
 <li>In the assistant, choose <b>Always in the Background</b> and a model.</li>
-<li>Restart the Mac with <b>Restart Mac</b>, then ask in a chat with <b>Automatic</b>: <code>Are you there?</code></li></ol><p class="expect"><b>What should happen:</b> The Mac appears under Nodes with you as admin. After the restart the node is reachable again without anyone logging in on the Mac (with FileVault, after unlocking).</p></div><div class="try"><h2>Try it</h2><ol>
+<li>Restart the Mac with <b>Restart Mac</b>, then ask in a chat with <b>Automatic</b>: <code>Are you there?</code></li></ol><p class="expect"><b>What should happen:</b> The Mac appears under Nodes with you as admin. After the restart the node is reachable again without anyone logging in on the Mac (with FileVault, after unlocking).</p></div>
+<h2 id="core-ai-distribute">Distributing Core AI models to devices (Preview)</h2>
+<p>The node can hold Core AI models for iPhone, iPad and Mac, so each device doesn't have to get them itself.</p>
+<ol>
+  <li>Under <b>Node › General</b>, turn on <b>Provide models to devices</b>.</li>
+  <li>Open <b>Resources › Models</b>, section <b>Core AI Models for Devices</b>, and choose <b>Add Core AI Model…</b>. Pick the model's folder and confirm model and platform. The node checks the model, keeps its own copy and computes a checksum for every file.</li>
+  <li>On the devices, people choose <b>Download from Node</b> in <b>Settings › Models › Models on this device</b>. Each device only sees models for its platform. If a download breaks off, the next attempt picks up where it stopped.</li>
+</ol>
+<p>If a team has model permissions, Core AI models need their own entry there. Via MDM you decide whether the node accepts Core AI at all and which models, see <a href="verteilung.html#node-keys">Keys for the node</a>.</p>
+<p>If the node runs <b>Always in the background</b>, the window only lists the models. You then hand new models to the service through an inbox folder, and the service picks them up within a minute.</p>
+<div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on a second Mac (or, for testing, the same one) and choose <b>Manage Node…</b> from the menu bar icon.</li>
 <li>Under <b>People › Teams</b>, create the team <code>Test</code> and copy its company token.</li>
-<li>In odAI Pro, enter the token in the access code field under <b>Settings › Nodes</b>.</li>
+<li>In odAI Pro, enter the token in the access code field under <b>Settings › Models › Nodes</b>.</li>
 <li>Pick the model <b>Automatic</b> in a chat and ask something.</li>
 <li>Look at <b>People › Users</b> and <b>Routing › Log</b> in the node.</li></ol><p class="expect"><b>What should happen:</b> Your device appears under Users, and the log shows the request with model and tokens, but without content.</p></div>
 <div class="pager"><a href="mdm-einstellungen.html">← All MDM settings</a><a href="routing.html">Router and auto-routing →</a></div>

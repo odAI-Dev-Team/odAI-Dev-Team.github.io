@@ -31,15 +31,46 @@
   <li><b>Lokal oder Netz?</b> Schalte kurz das WLAN aus und frag mit einem Modell auf dem Gerät. Klappt das, liegt das Problem bei der Verbindung zum Node oder zur Cloud.</li>
   <li><b>Lokales Netzwerk erlaubt?</b> Findet odAI keinen Node, prüfe unter <b>Systemeinstellungen › Datenschutz &amp; Sicherheit › Lokales Netzwerk</b> (Mac) bzw. <b>Einstellungen › Datenschutz &amp; Sicherheit › Lokales Netzwerk</b> (iPhone, iPad), ob odAI eingeschaltet ist.</li>
   <li><b>Version prüfen</b> unter <b>Über odAI</b>. Viele Fehler sind in neueren Versionen behoben.</li>
-  <li><b>Neu starten</b>: odAI beenden und neu öffnen. Bei lokalen Modellen hilft es, das Modell in <b>Einstellungen › Modelle</b> neu zu laden.</li>
+  <li><b>Neu starten</b>: odAI beenden und neu öffnen. Bei lokalen Modellen hilft es, das Modell in <b>Einstellungen › Modelle › Modelle auf diesem Gerät</b> neu zu laden.</li>
 </ol>
+
+<h2 id="diagnose">Diagnose und Support</h2>
+<p>Hier findest du alles, was bei der Fehlersuche hilft:</p>
+<ul>
+  <li>Mac: <b>Einstellungen › Allgemein › Diagnose und Support</b></li>
+  <li>iPhone, iPad und Vision Pro: <b>Einstellungen › Über odAI › Diagnose und Support</b> (ganz unten)</li>
+  <li>odAI Node: <b>Über odAI Node › Diagnose und Support</b></li>
+</ul>
+<div class="scroll"><table>
+<tr><th>Eintrag</th><th>Was er tut</th></tr>
+<tr><td><b>Ausführliche Protokolle</b></td><td>Schreibt zusätzlich zu Fehlern und Warnungen auch Details ins Protokoll des Systems. Standard: aus. Schalte es ein, bevor du einen Fehler nachstellst, und danach wieder aus.</td></tr>
+<tr><td><b>Diagnosedaten exportieren …</b> (iPhone und iPad: <b>Diagnosedaten teilen …</b>)</td><td>Erstellt eine Datei mit Version, Gerät, Einstellungen und Protokoll. Sie ist geschwärzt: keine Inhalte, keine Codes, keine E-Mail-Adressen. Sie verlässt das Gerät nur, wenn du sie selbst teilst.</td></tr>
+<tr><td><b>Verwaltete Einstellungen</b></td><td>Zeigt jeden Wert, den dein MDM gesetzt hat. <b>Gesperrt</b> heißt, du kannst ihn nicht ändern. <b>Variable nicht ersetzt</b> und <b>Typ passt nicht</b> weisen auf einen Fehler im Profil hin.</td></tr>
+</table></div>
+<p>Im Unternehmen kann deine IT die ausführlichen Protokolle per MDM fest einschalten und den Export abschalten, siehe <a href="verteilung.html#diagnose-schluessel">Diagnose und Support</a>.</p>
+
+<h2 id="protokolle">Protokolle in der Konsole</h2>
+<p>odAI schreibt ins Protokoll des Systems. Am Mac siehst du es in der App <b>Konsole</b> oder im Terminal. Filtere nach diesen Subsystemen:</p>
+<div class="scroll"><table>
+<tr><th>Subsystem</th><th>App</th></tr>
+<tr><td><code>de.odAI.AppPro</code></td><td>odAI Pro (Mac)</td></tr>
+<tr><td><code>de.odAI.App</code></td><td>iPhone, iPad, Vision Pro und Apple TV</td></tr>
+<tr><td><code>de.odAI.App.watchkitapp</code></td><td>Apple Watch</td></tr>
+<tr><td><code>de.odAI.Node</code></td><td>odAI Node, App und Hintergrunddienst</td></tr>
+</table></div>
+<p>Die Kategorien grenzen weiter ein: <code>app</code>, <code>routing</code>, <code>node</code>, <code>cluster</code>, <code>knowledge</code>, <code>agents</code>, <code>mdm</code>, <code>models</code>, <code>sync</code>, <code>sso</code> und <code>diagnostics</code>.</p>
+<p>Live mitlesen, was der Node tut:</p>
+<pre><code>log stream --predicate 'subsystem == "de.odAI.Node"' --level debug</code></pre>
+<p>Die letzte Stunde von odAI Pro ansehen:</p>
+<pre><code>log show --last 1h --predicate 'subsystem == "de.odAI.AppPro"' --info --debug</code></pre>
+<p>Nur eine Kategorie, etwa das Routing: <code>--predicate 'subsystem == "de.odAI.Node" AND category == "routing"'</code>. Für den Hintergrunddienst stellst du <code>sudo</code> voran. Namen und Kennungen erscheinen absichtlich als <code>&lt;private&gt;</code>, Inhalte von Chats stehen nie im Protokoll.</p>
 
 <h2 id="abstuerze">Absturzberichte</h2>
 <p>Stürzt odAI ab, liefert das System beim nächsten Start einen Bericht (über Apples MetricKit). Er bleibt auf dem Gerät und geht nur an jemanden, wenn du ihn selbst teilst.</p>
 <ul>
-  <li>Mac: <b>Einstellungen › Updates › Absturzberichte</b></li>
-  <li>odAI Node: <b>Allgemein › Absturzberichte</b></li>
-  <li>iPhone und iPad: <b>Einstellungen › Absturzberichte</b></li>
+  <li>Mac: <b>Einstellungen › Allgemein › Diagnose und Support</b></li>
+  <li>odAI Node: <b>Über odAI Node › Diagnose und Support</b></li>
+  <li>iPhone und iPad: <b>Einstellungen › Über odAI › Diagnose und Support</b></li>
 </ul>
 <p>Mit <b>Berichte teilen …</b> schickst du sie per Mail an uns, mit <b>Alle löschen …</b> entfernst du sie.</p>
 
@@ -76,6 +107,7 @@
 <h2 id="mdm-pruefen">MDM: Greifen meine Einstellungen?</h2>
 <ul>
   <li><b>In der App</b> sind verwaltete Einstellungen gesperrt und mit „Deine Organisation legt das fest.“ markiert, im Cluster-Bereich grau („Grau: von deiner Organisation festgelegt.“).</li>
+  <li><b>Verwaltete Einstellungen</b> unter <a href="#diagnose">Diagnose und Support</a> listen alle Werte, die angekommen sind, mit Hinweis bei falschem Typ oder nicht ersetzter Variable.</li>
   <li><b>Am Mac</b> im Terminal: <code>sudo profiles show -type configuration</code> listet die Profile. <code>defaults read "/Library/Managed Preferences/de.odAI.AppPro"</code> (bzw. <code>de.odAI.Node</code>) zeigt die Werte, die ankommen.</li>
   <li><b>iPhone und iPad</b>: <b>Einstellungen › Allgemein › VPN und Geräteverwaltung</b> zeigt das Profil. Die App-Konfiguration für <code>de.odAI.App</code> siehst du in deinem MDM unter der verwalteten App.</li>
   <li>odAI liest nur erzwungene Werte. Ein Schlüssel, der nicht ankommt, ist meist falsch geschrieben oder hat den falschen Typ. Vergleiche mit <a href="mdm-einstellungen.html">Alle MDM-Einstellungen</a>.</li>
@@ -94,11 +126,15 @@
   <li>Version (aus <b>Über odAI</b>) und Gerät, zum Beispiel „MacBook Pro M3, macOS 27.1“</li>
   <li>Was du getan hast, was passieren sollte und was stattdessen passiert ist</li>
   <li>Die genaue Meldung, gern als Bildschirmfoto, und, wenn vorhanden, den Absturzbericht</li>
+  <li>Die Datei aus <b>Diagnosedaten exportieren …</b>, am besten mit eingeschalteten ausführlichen Protokollen</li>
 </ul>
-<p>Schick uns keine vertraulichen Inhalte, Tokens oder Schlüssel.</p>
+<p>Schick uns keine vertraulichen Inhalte, Tokens oder Schlüssel. Die Diagnosedatei ist dafür schon geschwärzt.</p>
 <div class="try"><h3>Probier es aus: Node erreichbar?</h3><ol>
 <li>Öffne auf einem Mac im selben Netz das Terminal.</li>
-<li>Gib ein: <code>curl -k https://&lt;Adresse des Node&gt;:52525/health</code></li></ol><p class="expect"><b>Das sollte passieren:</b> Du siehst <code>{"status":"ok","version":…}</code>. Kommt nichts oder „Connection refused“, läuft der Node nicht, „Im Netzwerk anbieten“ ist aus oder eine Firewall blockiert Port 52525.</p></div>
+<li>Gib ein: <code>curl -k https://&lt;Adresse des Node&gt;:52525/health</code></li></ol><p class="expect"><b>Das sollte passieren:</b> Du siehst <code>{"status":"ok","version":…}</code>. Kommt nichts oder „Connection refused“, läuft der Node nicht, „Im Netzwerk anbieten“ ist aus oder eine Firewall blockiert Port 52525.</p></div><div class="try"><h3>Probier es aus: Protokoll mitlesen</h3><ol>
+<li>Öffne <b>Diagnose und Support</b> und schalte <b>Ausführliche Protokolle</b> ein.</li>
+<li>Gib im Terminal ein: <code>log stream --predicate 'subsystem == "de.odAI.AppPro"' --level debug</code></li>
+<li>Stell in odAI eine Frage.</li></ol><p class="expect"><b>Das sollte passieren:</b> Im Terminal laufen Zeilen der Kategorien <code>app</code> und <code>routing</code> mit, ohne den Text deiner Frage. Mit <kbd>Ctrl</kbd>+<kbd>C</kbd> beendest du das Mitlesen. Schalte die ausführlichen Protokolle danach wieder aus.</p></div>
 <div class="pager"><a href="beta.html">← Beta testen</a><a href="modelle.html">Modelle →</a></div>
 </article>
 </div>

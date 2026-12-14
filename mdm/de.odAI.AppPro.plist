@@ -4,13 +4,114 @@
 <string>FINGERABDRUCK-AUS-DEN-NODE-EINSTELLUNGEN</string>
 <key>NodeEnrollmentToken</key>
 <string>TEAM-XXXX-XXXX-XXXX-XXXX</string>
+<key>UserEmail</key>
+<string>{{mail}}</string>
+<key>UserTeam</key>
+<string>Vertrieb</string>
 <key>NodeOnly</key>
 <true/>
+<key>DefaultModel</key>
+<string>auto</string>
+<key>AllowModelDownloads</key>
+<false/>
+<key>AllowModelComparison</key>
+<false/>
+<key>AllowedModelSources</key>
+<array>
+  <string>node</string>
+  <string>mirror</string>
+</array>
+<key>ModelAllowList</key>
+<array>
+  <string>mlx-community/*</string>
+</array>
+<key>ModelBlockList</key>
+<array>
+  <string>mlx-community/Bad-Model</string>
+</array>
+<key>MaxModelSizeGB</key>
+<real>20</real>
+<key>ModelMirrorURL</key>
+<string>https://modelle.firma.de</string>
+<key>ModelMirrorToken</key>
+<string>SPIEGEL-TOKEN</string>
+<key>AllowedCloudProviders</key>
+<array>
+  <string>pcc</string>
+</array>
 <key>AllowOwnAPIKeys</key>
 <false/>
+<key>CloudConsentGranted</key>
+<array>
+  <string>anthropic</string>
+</array>
 <key>AllowICloudSync</key>
+<false/>
+<key>AllowKnowledgeFolders</key>
+<false/>
+<key>AllowAgents</key>
+<true/>
+<key>AllowedMCPServers</key>
+<array>
+  <string>mcp.atlassian.com</string>
+  <string>https://intern.firma.de/mcp</string>
+</array>
+<key>AllowStdioMCP</key>
 <false/>
 <key>RequireApprovalForWrites</key>
 <true/>
 <key>AutomaticUpdates</key>
+<false/>
+<key>AutoArchiveProjectsAfterDays</key>
+<integer>180</integer>
+<key>AllowProjectDeletion</key>
+<false/>
+<key>SSOIssuer</key>
+<string>https://login.microsoftonline.com/TENANT-ID/v2.0</string>
+<key>SSOClientID</key>
+<string>00000000-0000-0000-0000-000000000000</string>
+<key>SSOGroupClaim</key>
+<string>groups</string>
+<key>SSOScopes</key>
+<array>
+  <string>Files.Read.All</string>
+  <string>Sites.Read.All</string>
+</array>
+<key>AllowSharePoint</key>
+<true/>
+<key>BlockedKnowledgeSources</key>
+<array>
+  <string>mail</string>
+  <string>photos</string>
+</array>
+<key>GoogleDriveClientID</key>
+<string>CLIENT-ID</string>
+<key>DropboxClientID</key>
+<string>CLIENT-ID</string>
+<key>NotionClientID</key>
+<string>CLIENT-ID</string>
+<key>NotionClientSecret</key>
+<string>SECRET</string>
+<key>ConfluenceClientID</key>
+<string>CLIENT-ID</string>
+<key>ConfluenceClientSecret</key>
+<string>SECRET</string>
+<key>GitHubClientID</key>
+<string>CLIENT-ID</string>
+<key>GitHubClientSecret</key>
+<string>SECRET</string>
+<key>AllowSameAccountPairing</key>
+<false/>
+<key>AllowCoreAI</key>
+<false/>
+<key>CoreAIEnabled</key>
+<true/>
+<key>CoreAIModels</key>
+<array>
+  <string>qwen3.5-2b</string>
+  <string>qwen3.5-4b</string>
+</array>
+<key>DebugLoggingEnabled</key>
+<true/>
+<key>AllowDiagnosticsExport</key>
 <false/>

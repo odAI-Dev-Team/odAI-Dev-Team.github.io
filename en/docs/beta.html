@@ -40,7 +40,7 @@
   <li><b>Screenshot with a comment (iPhone, iPad, Vision Pro):</b> Take a screenshot, tap the preview, then <b>Share › Share Beta Feedback</b>. Write what you expected and what happened.</li>
   <li><b>Without a screenshot:</b> Open TestFlight, tap odAI, then <b>Send Beta Feedback</b>.</li>
   <li><b>Crash:</b> After a crash, TestFlight asks at the next launch whether you want to share the report. Please say yes and add two sentences about what you were doing.</li>
-  <li><b>Mac (odAI Pro and Node):</b> Email us at <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>. Crash reports are in odAI Pro under <b>Settings › Updates › Crash Reports</b> and in the “odAI Node” window under <b>General › Crash Reports</b>. You can share them right from there.</li>
+  <li><b>Mac (odAI Pro and Node):</b> Email us at <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>. Crash reports are under <b>Diagnostics &amp; Support</b>: in odAI Pro in <b>Settings › General</b>, in odAI Node under <b>About odAI Node</b>. You can share them right from there.</li>
 </ul>
 <p>Good feedback names the device, the build number, the steps, what you expected and the result. One sentence each is enough.</p>
 
@@ -64,7 +64,7 @@
 <h2 id="iphone">iPhone</h2>
 <div class="try"><h3>1. Siri and Live Activity</h3><ol>
 <li>Say: <code>Hey Siri, ask odAI</code>, then: <code>What's the difference between renting and leasing?</code></li>
-<li>Then give the app a long task, such as <code>Write a detailed packing list for two weeks of camping.</code>, and lock your iPhone right away.</li></ol><p class="expect"><b>What should happen:</b> Siri reads the answer aloud, and the chat lands in your history. On the Lock Screen and in the Dynamic Island you see the progress of the long answer. You can turn this off under <b>Settings › Live Activities</b>.</p></div><div class="try"><h3>2. Share and Spotlight</h3><ol>
+<li>Then give the app a long task, such as <code>Write a detailed packing list for two weeks of camping.</code>, and lock your iPhone right away.</li></ol><p class="expect"><b>What should happen:</b> Siri reads the answer aloud, and the chat lands in your history. On the Lock Screen and in the Dynamic Island you see the progress of the long answer. You can turn this off under <b>Settings › On the Go › Live Activities</b>.</p></div><div class="try"><h3>2. Share and Spotlight</h3><ol>
 <li>Select a paragraph in Safari, tap <b>Share</b> and choose odAI.</li>
 <li>Then search Spotlight (swipe down on the Home Screen) for the title of one of your chats.</li></ol><p class="expect"><b>What should happen:</b> The text lands as a draft in a new chat; it's only sent when you want. Spotlight finds the chat, and a tap opens it.</p></div><div class="try"><h3>3. Widgets and approvals</h3><ol>
 <li>Add odAI's <b>Approvals</b> widget to your Home Screen.</li>
@@ -108,7 +108,7 @@
 <h2 id="node">odAI Node (business test)</h2>
 <div class="try"><h3>1. Set up a node with your iPhone</h3><ol>
 <li>Install odAI Node on a second Mac and start it.</li>
-<li>On the iPhone, open <b>Settings › Nodes › Set Up Node</b> and place the iPhone next to the Mac.</li>
+<li>On the iPhone, open <b>Settings › Models › Nodes › Set Up Node</b> and place the iPhone next to the Mac.</li>
 <li>Tap <b>Set Up as odAI Node</b>, scan or type the Mac's serial number and go through the assistant.</li></ol><p class="expect"><b>What should happen:</b> The Mac is then set up as a node, and your iPhone is an admin. After three wrong serial numbers, setup is locked until the Mac restarts.</p></div><div class="try"><h3>2. Automatic and learning from feedback</h3><ol>
 <li>In the “odAI Node” window under <b>Routing</b>, turn on <b>Learn from feedback</b>.</li>
 <li>In odAI, choose <b>Automatic</b> as the model, ask a question and give the answer a thumbs down.</li>

@@ -598,7 +598,7 @@
     },
     "SSOGroupClaim": {
       "title": "SSOGroupClaim",
-      "description": "Claim mit den Gruppen. Standard: groups.",
+      "description": "Claim(s) mit den Gruppen; mehrere durch Leerzeichen oder Komma (z. B. „groups roles“ für Entra-Gruppen und App-Rollen), verschachtelte mit Punkt (z. B. „realm_access.roles“ für Keycloak). Okta: Gruppen-Claim im Autorisierungsserver anlegen und Scope groups anfordern. Standard: groups.",
       "property_order": 155,
       "options": {
         "infoText": "Key: SSOGroupClaim"
@@ -745,7 +745,7 @@
     },
     "SSOAdminGroup": {
       "title": "SSOAdminGroup",
-      "description": "Gruppe im Gruppen-Claim (z. B. Entra-Objekt-ID), deren Mitglieder nach der Firmen-Anmeldung Admin des Nodes sind. Standard: –.",
+      "description": "Gruppe im Gruppen-Claim (Entra: Objekt-ID oder App-Rolle, Okta/Keycloak: Gruppenname), deren Mitglieder nach der Firmen-Anmeldung Admin des Nodes sind; mehrere als Liste. Gilt je Sitzung und wird bei jeder Anmeldung und stillen Erneuerung neu aus dem ID-Token bestimmt: Nur ganze Einträge im Claim zählen (nie Name oder E-Mail), nur vom eingerichteten Aussteller. Fehlt die Gruppe im Token, ist die nächste Sitzung ohne Admin; Entfernen des Schlüssels oder eine andere Gruppe stuft laufende Admin-Sitzungen sofort herab. Entra mit mehr als 200 Gruppen (Overage) gibt keine Admin-Rechte: Gruppen auf die App beschränken oder App-Rollen mit SSOGroupClaim „groups roles“ nutzen. Google Workspace liefert keine Gruppen im ID-Token. Standard: –.",
       "property_order": 195,
       "options": {
         "infoText": "Key: SSOAdminGroup"
@@ -758,6 +758,102 @@
         {
           "title": "Konfiguriert",
           "type": "string"
+        }
+      ]
+    },
+    "AllowCoreAI": {
+      "title": "AllowCoreAI",
+      "description": "false: Der Node nimmt keine Core-AI-Bündel an und gibt keine an Geräte weiter. Standard: true.",
+      "property_order": 200,
+      "options": {
+        "infoText": "Key: AllowCoreAI"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "CoreAIEnabled": {
+      "title": "CoreAIEnabled",
+      "description": "false: Core AI auf dem Node aus (wie AllowCoreAI = false). true: an, auch ohne Einstellung am Node. Standard: –.",
+      "property_order": 205,
+      "options": {
+        "infoText": "Key: CoreAIEnabled"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean"
+        }
+      ]
+    },
+    "CoreAIModels": {
+      "title": "CoreAIModels",
+      "description": "Nur diese Core-AI-Modelle (Katalog-IDs) nimmt der Node an und verteilt sie. Leere Liste: keines. Standard: alle.",
+      "property_order": 210,
+      "options": {
+        "infoText": "Key: CoreAIModels"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "DebugLoggingEnabled": {
+      "title": "DebugLoggingEnabled",
+      "description": "Ausführliche Protokolle (Debug/Info) in der Konsole, auch im Hintergrunddienst. Fehler und Warnungen protokolliert der Node immer. Gesetzt: Schalter unter „Diagnose und Support“ gesperrt. Prompts, Antworten, Codes und Schlüssel stehen nie im Protokoll. Standard: false.",
+      "property_order": 215,
+      "options": {
+        "infoText": "Key: DebugLoggingEnabled"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "AllowDiagnosticsExport": {
+      "title": "AllowDiagnosticsExport",
+      "description": "false: „Diagnosedaten exportieren …“ ist in „Über odAI Node“ › „Diagnose und Support“ ausgeblendet. Standard: true.",
+      "property_order": 220,
+      "options": {
+        "infoText": "Key: AllowDiagnosticsExport"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
         }
       ]
     }

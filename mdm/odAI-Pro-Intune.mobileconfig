@@ -5,7 +5,7 @@
   Bereitstellungskanal „Benutzerkanal“, weil {{mail}} zur angemeldeten Person gehört
   (für Geräte ohne Benutzeraffinität: „Gerätekanal“ und UserEmail weglassen).
   Werte in GROSSBUCHSTABEN ersetzen. Jeder gesetzte Schlüssel sperrt die Einstellung in odAI Pro.
-  Alle Schlüssel: https://odai-dev-team.github.io/docs/verteilung.html
+  Alle Schlüssel: https://odai-dev-team.github.io/docs/mdm-einstellungen.html
 -->
 <plist version="1.0">
 <dict>

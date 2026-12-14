@@ -31,12 +31,12 @@
 <tr><td>Apple On-Device</td><td>dem Gerät, über Apple Intelligence</td><td>schnelle, kurze Aufgaben, Zusammenfassen, Umformulieren</td></tr>
 <tr><td>offene MLX-Modelle</td><td>dem Mac, über Apples MLX</td><td>längere Texte, Wissensfragen, Agenten</td></tr>
 </table>
-<p>odAI schlägt Modelle passend zu deinem Mac vor, abhängig vom Arbeitsspeicher. Heruntergeladene Modelle verwaltest du in den Einstellungen unter „Modelle“. Lokale Modelle funktionieren ohne Internet und verursachen keine Kosten pro Anfrage.</p>
+<p>odAI schlägt Modelle passend zu deinem Mac vor, abhängig vom Arbeitsspeicher. Heruntergeladene Modelle verwaltest du unter <b>Einstellungen › Modelle › Modelle auf diesem Gerät</b>. Lokale Modelle funktionieren ohne Internet und verursachen keine Kosten pro Anfrage.</p>
 
 <h2>Cloud-Modelle mit eigenem Schlüssel</h2>
 <p>odAI unterstützt Claude (Anthropic) und OpenAI. Du bringst deinen eigenen API-Schlüssel mit („Bring Your Own Key“). Der Schlüssel wird im macOS-Schlüsselbund gespeichert und nur an den jeweiligen Anbieter gesendet. Die Abrechnung läuft direkt zwischen dir und dem Anbieter.</p>
 <ol>
-  <li>Öffne die Einstellungen und wähle „Modelle“.</li>
+  <li>Öffne die Einstellungen und wähle <b>Modelle › Cloud-Anbieter</b>.</li>
   <li>Füge einen Anbieter hinzu und trag deinen Schlüssel ein.</li>
   <li>Die Modelle des Anbieters erscheinen danach in der Modellauswahl.</li>
 </ol>
@@ -64,11 +64,25 @@
   <li><b>Prüfen</b>: Ein Zehntel der Beispiele hält die Werkstatt zurück und vergleicht damit das angepasste Modell mit dem Grundmodell.</li>
 </ol>
 <p>Angepasste Modelle stehen im Chat wie jedes andere Modell zur Wahl und laufen nur auf diesem Mac.</p>
+
+<h2 id="core-ai">Core AI (Vorschau)</h2>
+<p>Core AI ist Apples Laufzeit für eigene Modelle auf Prozessor, Grafikeinheit und Neural Engine, ab macOS 27.2 und iOS 27.2. odAI nutzt Core AI als dritten Weg für Modelle auf dem Gerät, neben Apple On-Device und MLX. Besonders auf iPhone und iPad kann das sparsamer laufen.</p>
+<ol>
+  <li>Öffne <b>Einstellungen › Modelle › Modelle auf diesem Gerät</b> und schalte <b>Core AI (Vorschau)</b> ein. Standardmäßig ist es aus.</li>
+  <li>Hol ein Modell: <b>Vom Node laden</b>, wenn dein Node Core-AI-Modelle bereitstellt, oder <b>Core-AI-Modell aus Dateien laden …</b> bzw. <b>Ordner importieren …</b> für ein Modell, das du schon hast.</li>
+  <li>Das Modell erscheint danach in der Modellauswahl wie jedes andere.</li>
+</ol>
+<p>Apple liefert keine fertigen Core-AI-Modelle zum Herunterladen. Ein Core-AI-Modell ist ein Ordner, den ein Admin auf einem Mac mit Apples Werkzeugen aus offenen Modellen erstellt. Jedes Modell ist für eine Plattform gebaut: Ein Mac-Modell läuft nicht auf dem iPhone und umgekehrt. Beim ersten Start auf dem iPhone bereitet das System das Modell einige Minuten lang vor.</p>
+<div class="note soon"><p>Core AI ist eine Vorschau und braucht macOS bzw. iOS 27.2. Auf älteren Systemen läuft odAI ganz normal, nur ohne Core AI, und der Schalter zeigt „braucht System 27.2“. Bei zu wenig Arbeitsspeicher bleibt Core AI ebenfalls aus. Im Unternehmen kann deine IT es per MDM erlauben, sperren oder fest einschalten, siehe <a href="verteilung.html">Verteilung per MDM</a>.</p></div>
+
+<h2 id="modellvergleich">Modellvergleich</h2>
+<p>Welches Modell ist auf deinem Gerät am besten? Unter <b>Einstellungen › Modelle › Modellvergleich</b> lässt odAI die Modelle auf deinem Gerät dieselben Aufgaben lösen und zeigt die <b>Ergebnisse</b> nebeneinander. Über <b>Messwert</b> wählst du, wonach du vergleichst.</p>
+<p>Der Modell-Berater nutzt diese Messungen für seine Empfehlung und kennzeichnet sie mit <b>Gemessen auf diesem Gerät</b>. Die Messungen bleiben auf dem Gerät.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
-<li>Öffne <b>Einstellungen › Modelle</b> und klick bei einem empfohlenen MLX-Modell auf <b>Laden</b>.</li>
+<li>Öffne <b>Einstellungen › Modelle › Modelle auf diesem Gerät</b> und klick bei einem empfohlenen MLX-Modell auf <b>Laden</b>.</li>
 <li>Wenn der Download fertig ist, wähle das Modell oben im Chat aus.</li>
 <li>Stell dieselbe Frage zweimal, einmal mit Apple On-Device und einmal mit dem MLX-Modell: <code>Schreib eine höfliche Absage für ein Meeting am Freitag, mit einem Alternativtermin.</code></li>
-<li>Für die Cloud: Füge unter <b>Einstellungen › Modelle</b> einen Anbieter hinzu, trag deinen Schlüssel ein und wiederhole die Frage mit dem Cloud-Modell.</li></ol><p class="expect"><b>Das sollte passieren:</b> Unter jeder Antwort steht, welches Modell geantwortet hat. Lokale Antworten funktionieren auch ohne WLAN, probier es mit ausgeschaltetem WLAN.</p></div>
+<li>Für die Cloud: Füge unter <b>Einstellungen › Modelle › Cloud-Anbieter</b> einen Anbieter hinzu, trag deinen Schlüssel ein und wiederhole die Frage mit dem Cloud-Modell.</li></ol><p class="expect"><b>Das sollte passieren:</b> Unter jeder Antwort steht, welches Modell geantwortet hat. Lokale Antworten funktionieren auch ohne WLAN, probier es mit ausgeschaltetem WLAN.</p></div>
 <div class="pager"><a href="fehlersuche.html">← Fehlersuche</a><a href="wissen.html">Wissen und Sammlungen →</a></div>
 </article>
 </div>

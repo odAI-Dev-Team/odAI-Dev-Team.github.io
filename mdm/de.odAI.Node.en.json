@@ -598,7 +598,7 @@
     },
     "SSOGroupClaim": {
       "title": "SSOGroupClaim",
-      "description": "Claim that holds the groups. Default: groups.",
+      "description": "Claim(s) holding the groups; several separated by space or comma (e.g. \"groups roles\" for Entra groups and app roles), nested ones with a dot (e.g. \"realm_access.roles\" for Keycloak). Okta: add a groups claim to the authorization server and request the groups scope. Default: groups.",
       "property_order": 155,
       "options": {
         "infoText": "Key: SSOGroupClaim"
@@ -745,7 +745,7 @@
     },
     "SSOAdminGroup": {
       "title": "SSOAdminGroup",
-      "description": "Group in the group claim (e.g. Entra object ID) whose members become node admins after company sign-in. Default: –.",
+      "description": "Group in the group claim (Entra: object ID or app role, Okta/Keycloak: group name) whose members become node admins after company sign-in; several as a list. Applies per session and is re-evaluated from the ID token at every sign-in and silent renewal: only whole claim entries count (never name or email), only from the configured issuer. If the group is missing from the token, the next session has no admin rights; removing the key or changing the group downgrades running admin sessions immediately. Entra with more than 200 groups (overage) grants no admin rights: limit groups to the app or use app roles with SSOGroupClaim \"groups roles\". Google Workspace does not put groups in the ID token. Default: –.",
       "property_order": 195,
       "options": {
         "infoText": "Key: SSOAdminGroup"
@@ -758,6 +758,102 @@
         {
           "title": "Configured",
           "type": "string"
+        }
+      ]
+    },
+    "AllowCoreAI": {
+      "title": "AllowCoreAI",
+      "description": "false: the node does not accept Core AI bundles and does not pass any on to devices. Default: true.",
+      "property_order": 200,
+      "options": {
+        "infoText": "Key: AllowCoreAI"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "CoreAIEnabled": {
+      "title": "CoreAIEnabled",
+      "description": "false: Core AI off on the node (like AllowCoreAI = false). true: on, even without the setting on the node. Default: –.",
+      "property_order": 205,
+      "options": {
+        "infoText": "Key: CoreAIEnabled"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean"
+        }
+      ]
+    },
+    "CoreAIModels": {
+      "title": "CoreAIModels",
+      "description": "The node only accepts and distributes these Core AI models (catalog IDs). Empty list: none. Default: all.",
+      "property_order": 210,
+      "options": {
+        "infoText": "Key: CoreAIModels"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "DebugLoggingEnabled": {
+      "title": "DebugLoggingEnabled",
+      "description": "Verbose logging (debug/info) to the console, including the background service. The node always logs errors and warnings. When set, the switch under \"Diagnostics & Support\" is locked. Prompts, replies, codes and keys are never logged. Default: false.",
+      "property_order": 215,
+      "options": {
+        "infoText": "Key: DebugLoggingEnabled"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "AllowDiagnosticsExport": {
+      "title": "AllowDiagnosticsExport",
+      "description": "false: \"Export Diagnostic Data…\" is hidden in \"About odAI Node\" › \"Diagnostics & Support\". Default: true.",
+      "property_order": 220,
+      "options": {
+        "infoText": "Key: AllowDiagnosticsExport"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": true
         }
       ]
     }

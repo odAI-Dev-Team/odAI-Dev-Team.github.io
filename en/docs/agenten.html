@@ -49,6 +49,15 @@
 
 <h2>Review runs</h2>
 <p>Every run is shown with its result and all tool calls, so you can always see what the agent did.</p>
+
+<h2 id="questions">Questions</h2>
+<p>When something is unclear, an agent can ask you instead of guessing. You see the question in the app, as a notification or on Apple Watch, and answer right there.</p>
+<ul>
+  <li>In the agent's settings, <b>Questions › Wait for Answer</b> sets how long it waits: 5 to 120 minutes, 30 by default.</li>
+  <li>If nobody answers, the agent decides on its own and notes what it assumed.</li>
+  <li>If <b>Content on Lock Screen</b> is off on the iPhone (the default, under <b>Settings › On the Go › Live Activities</b>), an approval notification only says “An agent needs approval” and has no buttons. You then approve in the app.</li>
+  <li>If agents are turned off via MDM (<code>AllowAgents</code>), there are no questions either.</li>
+</ul>
 <div class="try"><h2>Try it</h2><ol>
 <li>Open <b>Agents</b> (<kbd>⌥⌘A</kbd>) and click <b>New Agent</b>, name <code>Daily briefing</code>.</li>
 <li>Goal: <code>Summarize my day: events and open reminders, short and friendly.</code></li>

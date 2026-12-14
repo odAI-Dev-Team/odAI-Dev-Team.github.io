@@ -31,12 +31,12 @@
 <tr><td>Apple On-Device</td><td>the device, via Apple Intelligence</td><td>quick, short tasks, summarizing, rewriting</td></tr>
 <tr><td>open MLX models</td><td>the Mac, via Apple's MLX</td><td>longer texts, knowledge questions, agents</td></tr>
 </table>
-<p>odAI suggests models that fit your Mac, depending on its memory. Manage downloaded models in Settings under “Models”. Local models work without internet and cost nothing per request.</p>
+<p>odAI suggests models that fit your Mac, depending on its memory. Manage downloaded models under <b>Settings › Models › Models on this device</b>. Local models work without internet and cost nothing per request.</p>
 
 <h2>Cloud models with your own key</h2>
 <p>odAI supports Claude (Anthropic) and OpenAI. You bring your own API key (“bring your own key”). The key is stored in the macOS keychain and only sent to that provider. Billing is directly between you and the provider.</p>
 <ol>
-  <li>Open Settings and choose “Models”.</li>
+  <li>Open Settings and choose <b>Models › Cloud Provider</b>.</li>
   <li>Add a provider and enter your key.</li>
   <li>The provider's models then appear in the model picker.</li>
 </ol>
@@ -64,11 +64,25 @@
   <li><b>Check</b>: The workshop holds back a tenth of the examples and uses them to compare the adapted model with the base model.</li>
 </ol>
 <p>Adapted models can be picked in chat like any other model and only run on that Mac.</p>
+
+<h2 id="core-ai">Core AI (Preview)</h2>
+<p>Core AI is Apple's runtime for custom models on the CPU, GPU and Neural Engine, from macOS 27.2 and iOS 27.2. odAI uses Core AI as a third way to run models on your device, next to Apple On-Device and MLX. On iPhone and iPad in particular, it can be more efficient.</p>
+<ol>
+  <li>Open <b>Settings › Models › Models on this device</b> and turn on <b>Core AI (Preview)</b>. It's off by default.</li>
+  <li>Get a model: <b>Download from Node</b> if your node provides Core AI models, or <b>Load Core AI Model from Files…</b> or <b>Import Folder…</b> for a model you already have.</li>
+  <li>The model then shows up in the model picker like any other.</li>
+</ol>
+<p>Apple doesn't offer ready-made Core AI models for download. A Core AI model is a folder that an admin creates on a Mac from open models using Apple's tools. Each model is built for one platform: a Mac model doesn't run on iPhone and vice versa. The first time it starts on iPhone, the system prepares the model for a few minutes.</p>
+<div class="note soon"><p>Core AI is a preview and needs macOS or iOS 27.2. On older systems odAI runs normally, just without Core AI, and the switch says it needs 27.2. With too little memory, Core AI stays off as well. In a company, your IT can allow, block or force it on via MDM, see <a href="verteilung.html">Deploying with MDM</a>.</p></div>
+
+<h2 id="model-comparison">Model Comparison</h2>
+<p>Which model works best on your device? In <b>Settings › Models › Model Comparison</b>, odAI has the models on your device solve the same tasks and shows the <b>Results</b> side by side. Use <b>Metric</b> to choose what you compare.</p>
+<p>The model advisor uses these measurements for its recommendation and marks them <b>Measured on This Device</b>. The measurements stay on the device.</p>
 <div class="try"><h2>Try it</h2><ol>
-<li>Open <b>Settings › Models</b> and click <b>Download</b> next to a recommended MLX model.</li>
+<li>Open <b>Settings › Models › Models on this device</b> and click <b>Download</b> next to a recommended MLX model.</li>
 <li>When the download is done, pick the model at the top of the chat.</li>
 <li>Ask the same question twice, once with Apple On-Device and once with the MLX model: <code>Write a polite note declining a meeting on Friday, with an alternative time.</code></li>
-<li>For the cloud: add a provider under <b>Settings › Models</b>, enter your key and repeat the question with the cloud model.</li></ol><p class="expect"><b>What should happen:</b> Each answer shows which model replied. Local answers also work without Wi-Fi; try it with Wi-Fi turned off.</p></div>
+<li>For the cloud: add a provider under <b>Settings › Models › Cloud Provider</b>, enter your key and repeat the question with the cloud model.</li></ol><p class="expect"><b>What should happen:</b> Each answer shows which model replied. Local answers also work without Wi-Fi; try it with Wi-Fi turned off.</p></div>
 <div class="pager"><a href="fehlersuche.html">← Troubleshooting</a><a href="wissen.html">Knowledge and collections →</a></div>
 </article>
 </div>
