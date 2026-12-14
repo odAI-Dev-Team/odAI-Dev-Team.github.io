@@ -171,8 +171,10 @@ body.home .btn { background: #0071e3; color: #fff; }
 @media (max-width: 480px) { .mdm { grid-template-columns: minmax(0,1fr); } }
 
 /* Plattformen */
-.plats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 44px; }
-@media (max-width: 1000px) { .plats { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+.plats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 12px; }
+.plats-h { font-size: 15px; font-weight: 600; color: #6e6e73; margin: 36px 0 0; }
+@media (max-width: 1000px) { .plats { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.plats-h + .plats { margin-top: 12px; }
 @media (max-width: 560px) { .plats { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 .plats div { background: #fff; border-radius: 22px; padding: 20px 18px; box-shadow: 0 0 0 1px rgba(0,0,0,.05); }
 .plats b { font-size: 18px; display: block; }
@@ -181,6 +183,21 @@ body.home .btn { background: #0071e3; color: #fff; }
 .plats i { display: inline-block; font-style: normal; font-size: 12px; font-weight: 600; color: #8944AB; background: rgba(175,82,222,.1); border-radius: 980px; padding: 2px 9px; margin-top: 10px; }
 
 .plats div:not(.later) i { color: #0066CC; background: rgba(0,122,255,.1); }
+.plats .pl-a { display: block; margin-top: 10px; font-size: 14px; font-weight: 500; color: #0066CC; text-decoration: none; }
+.plats .pl-a:hover { text-decoration: underline; }
+.plats .pl-a.off { color: #6e6e73; font-weight: 400; }
+.plats .pl { display: flex; flex-direction: column; align-items: flex-start; }
+.plats .pl-ic { width: 34px; height: 34px; fill: none; stroke: #1d1d1f; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 12px; }
+.plats .pl p { flex: 1; }
+.plats .pl .pl-a { margin-top: 10px; }
+.plats .pl.wide { grid-column: span 2; }
+@media (max-width: 1000px) { .plats .pl.wide { order: 2; } }
+.plats .pl-subs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 14px; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+.plats .pl-subs em { grid-column: 1 / -1; font-style: normal; font-size: 12px; color: #6e6e73; }
+.plats .pl-sub { display: flex; align-items: center; gap: 10px; background: #f5f5f7; border-radius: 14px; padding: 10px 12px; }
+.plats .pl-sub b { font-size: 14px; }
+.plats .pl-sub small { display: block; font-size: 12px; color: #6e6e73; }
+.plats .pl-si { width: 24px; height: 24px; flex: none; fill: none; stroke: #1d1d1f; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .plats-more { margin-top: 18px; font-size: 15px; }
 
 .levels { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
