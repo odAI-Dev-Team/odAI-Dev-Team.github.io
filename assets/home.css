@@ -862,3 +862,20 @@ body.home .btn { background: #0071e3; color: #fff; }
 .mk-plus svg { width: 18px; height: 18px; stroke-width: 2.4; }
 .mk-sec .mk-plus svg { width: 15px; height: 15px; }
 @media (max-width: 860px) { .mk-arr button { display: none !important; } }
+
+/* Karten-Bilder v3: markanter Screen je Plattform, optional Bildwechsel */
+.mk-pci { display: grid; }
+.mk-pci > img { grid-area: 1 / 1; }
+.s-fit .mk-pci { align-items: center; justify-items: center; margin: 22px 0 0; }
+.s-fit .mk-pci img { width: 100%; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 14px 36px rgba(30,40,90,.16); }
+.s-tabq .mk-pci { align-items: start; justify-items: center; margin-top: 30px; }
+.s-tabq .mk-pci img { width: 100%; border-radius: 18px; border: 8px solid #1d1d1f; box-shadow: 0 14px 36px rgba(30,40,90,.16); }
+.s-watch .mk-pci { align-items: center; justify-items: center; }
+.s-watch .mk-pci img { width: 52%; border-radius: 40px; border: 8px solid #1d1d1f; background: #000; }
+.mk-pci.n2 > img, .mk-pci.n3 > img { opacity: 0; }
+.mk-pci.n2 > img { animation: mk-f2 8s infinite; animation-delay: calc(var(--i) * 4s); }
+.mk-pci.n3 > img { animation: mk-f3 12s infinite; animation-delay: calc(var(--i) * 4s); }
+@keyframes mk-f2 { 0% { opacity: 0; } 6%, 50% { opacity: 1; } 56%, 100% { opacity: 0; } }
+@keyframes mk-f3 { 0% { opacity: 0; } 4%, 33% { opacity: 1; } 37%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mk-pci > img { animation: none !important; opacity: 0; } .mk-pci > img:first-child { opacity: 1; } }
+.mk-pci { grid-template-columns: 100%; }
