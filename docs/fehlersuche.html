@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fehlersuche – odAI Dokumentation</title>
+<link rel="alternate" hreflang="en" href="../en/docs/fehlersuche.html">
+<meta name="description" content="Wenn etwas nicht klappt: So findest du heraus, woran es liegt, für dich als Nutzer und für Admins von Node, Cluster und MDM.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="../assets/img/icon.png">
+<link rel="apple-touch-icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body class="">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/img/icon.png" alt="">odAI</a>
+  <nav class="links" aria-label="Hauptnavigation"><a href="../index.html#funktionen" class="opt">Funktionen</a><a href="../index.html#node" class="opt">Für Teams</a><a href="../docs/index.html" class="" aria-current="page"><span class="lg">Dokumentation</span><span class="sh">Doku</span></a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases/latest" class="">Download</a><a class="lang" href="../en/docs/fehlersuche.html" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main>
+<div class="wrap docs">
+<details class="toc"><summary><span>Inhalt</span>Fehlersuche</summary><nav class="sidebar-m" aria-label="Dokumentation"><h4>Start</h4><a href="index.html">Übersicht</a><a href="installation.html">Installation</a><a href="plattformen.html">Plattformen</a><a href="erste-schritte.html">Erste Schritte</a><a href="beta.html">Beta testen</a><a href="fehlersuche.html" aria-current="page">Fehlersuche</a><h4>Funktionen</h4><a href="modelle.html">Modelle</a><a href="wissen.html">Wissen und Sammlungen</a><a href="projekte.html">Projekte</a><a href="agenten.html">Agenten und Zeitplan</a><a href="werkzeuge.html">Werkzeuge und MCP</a><a href="vorlagen.html">Vorlagen-Galerie</a><a href="meetings.html">Meeting-Aufnahme</a><a href="apple-funktionen.html">Siri, Widgets und mehr</a><a href="familie.html">Familie und Teilen</a><h4>Administration</h4><a href="verteilung.html">Verteilung per MDM</a><a href="mdm-einstellungen.html">Alle MDM-Einstellungen</a><a href="node.html">odAI Node einrichten</a><a href="routing.html">Router und Auto-Routing</a><a href="datenschutz-funktionen.html">Freigaben, Jugendschutz und Pseudonymisierung</a><a href="cluster.html">Cluster</a></nav></details>
+<nav class="sidebar" aria-label="Dokumentation"><h4>Start</h4><a href="index.html">Übersicht</a><a href="installation.html">Installation</a><a href="plattformen.html">Plattformen</a><a href="erste-schritte.html">Erste Schritte</a><a href="beta.html">Beta testen</a><a href="fehlersuche.html" aria-current="page">Fehlersuche</a><h4>Funktionen</h4><a href="modelle.html">Modelle</a><a href="wissen.html">Wissen und Sammlungen</a><a href="projekte.html">Projekte</a><a href="agenten.html">Agenten und Zeitplan</a><a href="werkzeuge.html">Werkzeuge und MCP</a><a href="vorlagen.html">Vorlagen-Galerie</a><a href="meetings.html">Meeting-Aufnahme</a><a href="apple-funktionen.html">Siri, Widgets und mehr</a><a href="familie.html">Familie und Teilen</a><h4>Administration</h4><a href="verteilung.html">Verteilung per MDM</a><a href="mdm-einstellungen.html">Alle MDM-Einstellungen</a><a href="node.html">odAI Node einrichten</a><a href="routing.html">Router und Auto-Routing</a><a href="datenschutz-funktionen.html">Freigaben, Jugendschutz und Pseudonymisierung</a><a href="cluster.html">Cluster</a></nav>
+<article>
+<h1>Fehlersuche</h1>
+<p class="intro">Wenn etwas nicht klappt: So findest du heraus, woran es liegt, für dich als Nutzer und für Admins von Node, Cluster und MDM.</p>
+
+<h2 id="erste-hilfe">Erste Hilfe</h2>
+<ol>
+  <li><b>Welches Modell hat geantwortet?</b> Unter jeder Antwort steht das Modell. Bei <b>Automatisch</b> zeigt das Etikett auch die Kategorie des Node. Passt das Modell nicht, wähle oben im Chat ein anderes und frag noch einmal.</li>
+  <li><b>Lokal oder Netz?</b> Schalte kurz das WLAN aus und frag mit einem Modell auf dem Gerät. Klappt das, liegt das Problem bei der Verbindung zum Node oder zur Cloud.</li>
+  <li><b>Lokales Netzwerk erlaubt?</b> Findet odAI keinen Node, prüfe unter <b>Systemeinstellungen › Datenschutz &amp; Sicherheit › Lokales Netzwerk</b> (Mac) bzw. <b>Einstellungen › Datenschutz &amp; Sicherheit › Lokales Netzwerk</b> (iPhone, iPad), ob odAI eingeschaltet ist.</li>
+  <li><b>Version prüfen</b> unter <b>Über odAI</b>. Viele Fehler sind in neueren Versionen behoben.</li>
+  <li><b>Neu starten</b>: odAI beenden und neu öffnen. Bei lokalen Modellen hilft es, das Modell in <b>Einstellungen › Modelle</b> neu zu laden.</li>
+</ol>
+
+<h2 id="abstuerze">Absturzberichte</h2>
+<p>Stürzt odAI ab, liefert das System beim nächsten Start einen Bericht (über Apples MetricKit). Er bleibt auf dem Gerät und geht nur an jemanden, wenn du ihn selbst teilst.</p>
+<ul>
+  <li>Mac: <b>Einstellungen › Updates › Absturzberichte</b></li>
+  <li>odAI Node: <b>Allgemein › Absturzberichte</b></li>
+  <li>iPhone und iPad: <b>Einstellungen › Absturzberichte</b></li>
+</ul>
+<p>Mit <b>Berichte teilen …</b> schickst du sie per Mail an uns, mit <b>Alle löschen …</b> entfernst du sie.</p>
+
+<h2 id="node-verbindung">Verbindung zum Node</h2>
+<div class="scroll"><table>
+<tr><th>Meldung</th><th>Ursache</th><th>Was du tust</th></tr>
+<tr><td>„Zertifikat des Nodes geändert“</td><td>Der Node wurde neu eingerichtet, oder jemand steht dazwischen.</td><td>Nur wenn du den Node wirklich neu eingerichtet hast: Fingerabdruck am Node unter <b>Node › Zugang und Sicherheit</b> vergleichen, dann <b>Neuem Zertifikat vertrauen</b>. Sonst die IT fragen.</td></tr>
+<tr><td>„Das Zertifikat passt nicht zur Kopplung …“</td><td>Der Fingerabdruck beim Koppeln stimmt nicht.</td><td>Kopplung abbrechen und am selben Netz neu starten. Bei MDM <code>NodeCertificateFingerprint</code> prüfen.</td></tr>
+<tr><td>„Firmen-Token fehlt, ist falsch oder für dieses Team gesperrt.“</td><td>Token falsch abgetippt, erneuert oder falsches Team.</td><td>Aktuelles Token unter <b>Personen › Teams</b> holen. Bei MDM <code>NodeEnrollmentToken</code> und <code>UserTeam</code> prüfen.</td></tr>
+<tr><td>Node wird nicht gefunden</td><td>Anderes Netz, Firewall oder Lokales Netzwerk nicht erlaubt.</td><td>Adresse von Hand eintragen. Port 52525 (TCP) muss offen sein. Unterwegs per VPN.</td></tr>
+</table></div>
+<p><b>Ist der Node erreichbar?</b> Im Terminal eines Macs im selben Netz:</p>
+<pre><code>curl -k https://ki.firma.local:52525/health</code></pre>
+<p>Antwortet der Node mit <code>{"status":"ok", …}</code>, läuft er und ist erreichbar. Das <code>-k</code> ist nötig, weil der Node ein eigenes Zertifikat nutzt. odAI selbst prüft es über den Fingerabdruck.</p>
+
+<h2 id="node-protokoll">Node: Protokoll und Hintergrunddienst</h2>
+<ul>
+  <li><b>Routing › Protokoll</b> zeigt, wer wann welches Modell mit wie vielen Tokens genutzt hat, ohne Inhalte. Mit <code>LogExportPath</code> schreibt der Node jeden Tag eine CSV-Datei, etwa für Audits.</li>
+  <li><b>Startart</b>: Läuft der Node <b>Immer im Hintergrund</b>, muss er unter <b>Systemeinstellungen › Allgemein › Anmeldeobjekte</b> erlaubt sein. Seine Einstellungen liegen dann unter <code>/Library/Application Support/odAI Node/</code>, seine Schlüssel im Schlüsselbund <b>System</b>.</li>
+  <li>Startet ein Mac mit FileVault neu, wartet er aufs Entsperren, siehe <a href="node.html#startart">Startart</a>.</li>
+</ul>
+<h3 id="dienst-testen">Hintergrunddienst prüfen</h3>
+<p>So prüfst du auf einem Mac, den du dafür nutzen kannst (nicht auf deinem Arbeits-Mac), ob der Dienst richtig läuft:</p>
+<ol>
+  <li>Startart <b>Immer im Hintergrund</b> wählen und erlauben. Die Menüleisten-App startet einmal neu.</li>
+  <li>Im Terminal: <code>sudo defaults read "/Library/Application Support/odAI Node/settings.plist"</code> zeigt die Einstellungen des Dienstes. In der Schlüsselbundverwaltung stehen die Einträge von <code>de.odAI.Node</code> jetzt unter <b>System</b>.</li>
+  <li>Im Bereich <b>Cluster</b> steht: „Cluster und Bildschirme laufen im Hintergrunddienst. Änderungen hier gelten dort.“</li>
+  <li>Menüleisten-App beenden. Cluster und gekoppeltes Apple TV laufen weiter.</li>
+  <li>Grenzen ändern und den Dienst über die Admin-Aktion <b>Dienst neu starten</b> neu starten. Die Werte bleiben.</li>
+  <li>Zurück auf <b>Nur wenn ich angemeldet bin</b>: Die Einträge wandern in den Anmelde-Schlüsselbund zurück, der Fingerabdruck bleibt gleich.</li>
+</ol>
+<div class="note soon"><p>Vorschau: Läuft der Dienst, zeigen die Bereiche Routing, Personen und Wissen im Fenster noch nicht die Daten des Dienstes. Das kommt mit der nächsten Node-Version.</p></div>
+
+<h2 id="mdm-pruefen">MDM: Greifen meine Einstellungen?</h2>
+<ul>
+  <li><b>In der App</b> sind verwaltete Einstellungen gesperrt und mit „Deine Organisation legt das fest.“ markiert, im Cluster-Bereich grau („Grau: von deiner Organisation festgelegt.“).</li>
+  <li><b>Am Mac</b> im Terminal: <code>sudo profiles show -type configuration</code> listet die Profile. <code>defaults read "/Library/Managed Preferences/de.odAI.AppPro"</code> (bzw. <code>de.odAI.Node</code>) zeigt die Werte, die ankommen.</li>
+  <li><b>iPhone und iPad</b>: <b>Einstellungen › Allgemein › VPN und Geräteverwaltung</b> zeigt das Profil. Die App-Konfiguration für <code>de.odAI.App</code> siehst du in deinem MDM unter der verwalteten App.</li>
+  <li>odAI liest nur erzwungene Werte. Ein Schlüssel, der nicht ankommt, ist meist falsch geschrieben oder hat den falschen Typ. Vergleiche mit <a href="mdm-einstellungen.html">Alle MDM-Einstellungen</a>.</li>
+</ul>
+
+<h2 id="cluster">Cluster und große Modelle</h2>
+<ul>
+  <li>Die <b>Live-Ansicht</b> unter <b>Ressourcen › Cluster</b> zeigt, welche Macs verbunden sind und wie viel jeder rechnet. Ein Mac ohne Werte ist nicht erreichbar oder außerhalb seiner Zeiten (<code>ClusterHours</code>, <code>ClusterIdleMinutes</code>).</li>
+  <li>„… antwortet nicht mehr. Das Modell wurde auf allen Macs gestoppt.“: Netz und Strom des genannten Macs prüfen, dann <b>Modell aufteilen …</b> neu starten.</li>
+  <li>Thunderbolt 5: Ist RDMA nicht bereit, nutzt odAI automatisch die Netzwerk-Verteilung. Prüfe <code>rdma_ctl enable</code>, siehe <a href="cluster.html#ein-modell">Cluster</a>.</li>
+</ul>
+
+<h2 id="melden">Fehler melden</h2>
+<p>Schreib uns an <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>, in TestFlight per Bildschirmfoto mit Feedback. Hilfreich sind:</p>
+<ul>
+  <li>Version (aus <b>Über odAI</b>) und Gerät, zum Beispiel „MacBook Pro M3, macOS 27.1“</li>
+  <li>Was du getan hast, was passieren sollte und was stattdessen passiert ist</li>
+  <li>Die genaue Meldung, gern als Bildschirmfoto, und, wenn vorhanden, den Absturzbericht</li>
+</ul>
+<p>Schick uns keine vertraulichen Inhalte, Tokens oder Schlüssel.</p>
+<div class="try"><h3>Probier es aus: Node erreichbar?</h3><ol>
+<li>Öffne auf einem Mac im selben Netz das Terminal.</li>
+<li>Gib ein: <code>curl -k https://&lt;Adresse des Node&gt;:52525/health</code></li></ol><p class="expect"><b>Das sollte passieren:</b> Du siehst <code>{"status":"ok","version":…}</code>. Kommt nichts oder „Connection refused“, läuft der Node nicht, „Im Netzwerk anbieten“ ist aus oder eine Firewall blockiert Port 52525.</p></div>
+<div class="pager"><a href="beta.html">← Beta testen</a><a href="modelle.html">Modelle →</a></div>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud und Mac Studio sind Marken der Apple Inc. Claude ist eine Marke von Anthropic, OpenAI eine Marke von OpenAI. Abbildungen zeigen Vorabversionen.</div>
+  <nav><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a><a href="../lizenz.html">Lizenz</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev">GitHub</a></nav>
+</div></footer>
+</body>
+</html>

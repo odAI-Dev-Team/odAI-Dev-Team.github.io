@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting – odAI Documentation</title>
+<link rel="alternate" hreflang="de" href="../../docs/fehlersuche.html">
+<meta name="description" content="When something doesn&#x27;t work: how to find out why, for users and for admins of node, cluster and MDM.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="../../assets/img/icon.png">
+<link rel="apple-touch-icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+
+</head>
+<body class="">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../../assets/img/icon.png" alt="">odAI</a>
+  <nav class="links" aria-label="Main navigation"><a href="../index.html#funktionen" class="opt">Features</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page"><span class="lg">Documentation</span><span class="sh">Docs</span></a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases/latest" class="">Download</a><a class="lang" href="../../docs/fehlersuche.html" hreflang="de" lang="de">Deutsch</a></nav>
+</div></header>
+<main>
+<div class="wrap docs">
+<details class="toc"><summary><span>Contents</span>Troubleshooting</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html" aria-current="page">Troubleshooting</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
+<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html" aria-current="page">Troubleshooting</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav>
+<article>
+<h1>Troubleshooting</h1>
+<p class="intro">When something doesn't work: how to find out why, for users and for admins of node, cluster and MDM.</p>
+
+<h2 id="first-aid">First aid</h2>
+<ol>
+  <li><b>Which model answered?</b> Every answer shows its model. With <b>Automatic</b>, the label also shows the node's category. If the model doesn't fit, pick another one at the top of the chat and ask again.</li>
+  <li><b>Local or network?</b> Briefly turn off Wi-Fi and ask with an on-device model. If that works, the problem is the connection to the node or the cloud.</li>
+  <li><b>Local network allowed?</b> If odAI finds no node, check <b>System Settings › Privacy &amp; Security › Local Network</b> (Mac) or <b>Settings › Privacy &amp; Security › Local Network</b> (iPhone, iPad) and make sure odAI is on.</li>
+  <li><b>Check the version</b> under <b>About odAI</b>. Many issues are fixed in newer versions.</li>
+  <li><b>Restart</b>: quit and reopen odAI. For local models, reloading the model in <b>Settings › Models</b> helps.</li>
+</ol>
+
+<h2 id="crashes">Crash reports</h2>
+<p>If odAI crashes, the system delivers a report on the next launch (via Apple's MetricKit). It stays on the device and only goes to someone if you share it yourself.</p>
+<ul>
+  <li>Mac: <b>Settings › Updates › Crash Reports</b></li>
+  <li>odAI Node: <b>General › Crash Reports</b></li>
+  <li>iPhone and iPad: <b>Settings › Crash Reports</b></li>
+</ul>
+<p>Use <b>Share Reports…</b> to email them to us, <b>Delete All…</b> to remove them.</p>
+
+<h2 id="node-connection">Connecting to the node</h2>
+<div class="scroll"><table>
+<tr><th>Message</th><th>Cause</th><th>What to do</th></tr>
+<tr><td>“Node Certificate Changed”</td><td>The node was set up again, or someone is in between.</td><td>Only if you really set up the node again: compare the fingerprint on the node under <b>Node › Access and Security</b>, then <b>Trust New Certificate</b>. Otherwise ask IT.</td></tr>
+<tr><td>Certificate doesn't match the pairing</td><td>The fingerprint didn't match during pairing.</td><td>Cancel and pair again on the same network. With MDM, check <code>NodeCertificateFingerprint</code>.</td></tr>
+<tr><td>Enrollment token missing, wrong or blocked for this team</td><td>Token mistyped, renewed, or wrong team.</td><td>Get the current token under <b>People › Teams</b>. With MDM, check <code>NodeEnrollmentToken</code> and <code>UserTeam</code>.</td></tr>
+<tr><td>Node not found</td><td>Different network, firewall, or Local Network not allowed.</td><td>Enter the address by hand. Port 52525 (TCP) must be open. On the go, use VPN.</td></tr>
+</table></div>
+<p><b>Is the node reachable?</b> In Terminal on a Mac on the same network:</p>
+<pre><code>curl -k https://ai.company.local:52525/health</code></pre>
+<p>If the node answers <code>{"status":"ok", …}</code>, it's running and reachable. The <code>-k</code> is needed because the node uses its own certificate. odAI itself checks it by fingerprint.</p>
+
+<h2 id="node-log">Node: log and background service</h2>
+<ul>
+  <li><b>Routing › Log</b> shows who used which model when and with how many tokens, without content. With <code>LogExportPath</code>, the node writes a CSV file every day, for audits for example.</li>
+  <li><b>Launch mode</b>: if the node runs <b>Always in the Background</b>, it must be allowed under <b>System Settings › General › Login Items</b>. Its settings then live in <code>/Library/Application Support/odAI Node/</code>, its keys in the <b>System</b> keychain.</li>
+  <li>A Mac with FileVault waits to be unlocked after a restart, see <a href="node.html#launch-mode">Launch mode</a>.</li>
+</ul>
+<h3 id="service-check">Check the background service</h3>
+<p>Here's how to check on a Mac you can use for this (not your work Mac) that the service runs correctly:</p>
+<ol>
+  <li>Choose launch mode <b>Always in the Background</b> and allow it. The menu bar app restarts once.</li>
+  <li>In Terminal: <code>sudo defaults read "/Library/Application Support/odAI Node/settings.plist"</code> shows the service's settings. In Keychain Access, the <code>de.odAI.Node</code> entries are now under <b>System</b>.</li>
+  <li>The <b>Cluster</b> section says: “Cluster and screens run in the background service. Changes made here apply there.”</li>
+  <li>Quit the menu bar app. Cluster and a paired Apple TV keep running.</li>
+  <li>Change limits and restart the service with the admin action to restart the service. The values stay.</li>
+  <li>Switch back to <b>Only When I’m Logged In</b>: the entries move back to the login keychain and the fingerprint stays the same.</li>
+</ol>
+<div class="note soon"><p>Preview: while the service runs, the Routing, People and Knowledge sections in the window don't yet show the service's data. That comes with the next node version.</p></div>
+
+<h2 id="mdm-check">MDM: are my settings applied?</h2>
+<ul>
+  <li><b>In the app</b>, managed settings are locked and marked “Your organization manages this setting.”, in the cluster section shown in gray (“Gray: set by your organization.”).</li>
+  <li><b>On the Mac</b> in Terminal: <code>sudo profiles show -type configuration</code> lists the profiles. <code>defaults read "/Library/Managed Preferences/de.odAI.AppPro"</code> (or <code>de.odAI.Node</code>) shows the values that arrive.</li>
+  <li><b>iPhone and iPad</b>: <b>Settings › General › VPN &amp; Device Management</b> shows the profile. You see the app configuration for <code>de.odAI.App</code> in your MDM under the managed app.</li>
+  <li>odAI only reads enforced values. A key that doesn't arrive is usually misspelled or has the wrong type. Compare with <a href="mdm-einstellungen.html">All MDM settings</a>.</li>
+</ul>
+
+<h2 id="cluster">Cluster and large models</h2>
+<ul>
+  <li>The <b>live view</b> under <b>Resources › Cluster</b> shows which Macs are connected and how much each is computing. A Mac without values is unreachable or outside its hours (<code>ClusterHours</code>, <code>ClusterIdleMinutes</code>).</li>
+  <li>A Mac “stopped responding” and the model was stopped on all Macs: check network and power of that Mac, then start <b>Split Model…</b> again.</li>
+  <li>Thunderbolt 5: if RDMA isn't ready, odAI automatically uses network distribution. Check <code>rdma_ctl enable</code>, see <a href="cluster.html#one-model">Cluster</a>.</li>
+</ul>
+
+<h2 id="report">Report a problem</h2>
+<p>Write to us at <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>, or in TestFlight with a screenshot and feedback. Helpful details:</p>
+<ul>
+  <li>Version (from <b>About odAI</b>) and device, for example “MacBook Pro M3, macOS 27.1”</li>
+  <li>What you did, what should have happened and what happened instead</li>
+  <li>The exact message, ideally as a screenshot, and the crash report if there is one</li>
+</ul>
+<p>Don't send us confidential content, tokens or keys.</p>
+<div class="try"><h3>Try it: Is the node reachable?</h3><ol>
+<li>Open Terminal on a Mac on the same network.</li>
+<li>Type: <code>curl -k https://&lt;node address&gt;:52525/health</code></li></ol><p class="expect"><b>What should happen:</b> You see <code>{"status":"ok","version":…}</code>. If nothing comes back or you get “Connection refused”, the node isn't running, “Offer on the network” is off, or a firewall blocks port 52525.</p></div>
+<div class="pager"><a href="beta.html">← Beta testing</a><a href="modelle.html">Models →</a></div>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud and Mac Studio are trademarks of Apple Inc. Claude is a trademark of Anthropic, OpenAI a trademark of OpenAI. Images show pre-release versions.</div>
+  <nav><a href="../impressum.html">Imprint</a><a href="../datenschutz.html">Privacy</a><a href="../lizenz.html">License</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev">GitHub</a></nav>
+</div></footer>
+</body>
+</html>
