@@ -19,8 +19,8 @@
 </div></header>
 <main>
 <div class="wrap docs">
-<details class="toc"><summary><span>Contents</span>Models</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Features</h4><a href="modelle.html" aria-current="page">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
-<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Features</h4><a href="modelle.html" aria-current="page">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav>
+<details class="toc"><summary><span>Contents</span>Models</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Features</h4><a href="modelle.html" aria-current="page">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and <span class="nw">auto-routing</span></a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
+<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Features</h4><a href="modelle.html" aria-current="page">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and <span class="nw">auto-routing</span></a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav>
 <article>
 <h1>Models</h1>
 <p class="intro">odAI uses models on your device first. Cloud models only come in when you want them.</p>
@@ -28,10 +28,10 @@
 <h2>Local models</h2>
 <table>
 <tr><th>Model</th><th>Runs on</th><th>Good for</th></tr>
-<tr><td>Apple On-Device</td><td>the device, via Apple Intelligence</td><td>quick, short tasks, summarizing, rewriting</td></tr>
+<tr><td>Apple <span class="nw">On-Device</span></td><td>the device, via Apple Intelligence</td><td>quick, short tasks, summarizing, rewriting</td></tr>
 <tr><td>open MLX models</td><td>the Mac, via Apple's MLX</td><td>longer texts, knowledge questions, agents</td></tr>
 </table>
-<p>odAI suggests models that fit your Mac, depending on its memory. Manage downloaded models under <b>Settings › Models › Models on this device</b>. Local models work without internet and cost nothing per request.</p>
+<p>odAI suggests models that fit your Mac, depending on its memory. Manage downloaded models under <b>Settings › Models › On This Mac</b>. Local models work without internet and cost nothing per request.</p>
 
 <h2>Cloud models with your own key</h2>
 <p>odAI supports Claude (Anthropic) and OpenAI. You bring your own API key (“bring your own key”). The key is stored in the macOS keychain and only sent to that provider. Billing is directly between you and the provider.</p>
@@ -54,41 +54,51 @@
 <p>A model profile saves a model together with settings such as system instructions, temperature and context length under its own name, for example “Legal and precise” or “Creative”. You pick profiles just like models.</p>
 
 <h2>Automatic</h2>
-<p>With odAI Node, the <b>Automatic</b> model is available. The node picks the right model for every request according to your organization's rules. The answer shows which model replied. See <a href="routing.html">Router and auto-routing</a>.</p>
+<p>With odAI Node, the <b>Automatic</b> model is available. The node picks the right model for every request according to your organization's rules. The answer shows which model replied. See <a href="routing.html">Router and <span class="nw">auto-routing</span></a>.</p>
 
 <h2>Model workshop</h2>
-<p>In odAI Pro you adapt local MLX models with your own examples. The base model stays unchanged; the workshop only learns a small add-on of a few megabytes (LoRA).</p>
+<p>In odAI Pro you adapt local MLX models with your own examples. The base model stays unchanged; the workshop only learns a small <span class="nw">add-on</span> of a few megabytes (LoRA).</p>
 <ol>
-  <li><b>Examples</b>: Each example is a request with the answer you want. Get them from a project, from answers with a thumbs-up, or import a file (JSONL or CSV). Results get good from about 100 examples.</li>
+  <li><b>Examples</b>: Each example is a request with the answer you want. Get them from a project, from answers with a <span class="nw">thumbs-up</span>, or import a file (JSONL or CSV). Results get good from about 100 examples.</li>
   <li><b>Training</b>: Choose a downloaded MLX model as the base and name the new model. Small models learn fastest. The Mac is under heavy load during training.</li>
   <li><b>Check</b>: The workshop holds back a tenth of the examples and uses them to compare the adapted model with the base model.</li>
 </ol>
 <p>Adapted models can be picked in chat like any other model and only run on that Mac.</p>
 
 <h2 id="core-ai">Core AI (Preview)</h2>
-<p>Core AI is Apple's runtime for custom models on the CPU, GPU and Neural Engine, from macOS 27.2 and iOS 27.2. odAI uses Core AI as a third way to run models on your device, next to Apple On-Device and MLX. On iPhone and iPad in particular, it can be more efficient.</p>
+<p>Core AI is Apple's runtime for custom models on the CPU, GPU and Neural Engine, from macOS 27.2 and iOS 27.2. odAI uses Core AI as a third way to run models on your device, next to Apple <span class="nw">On-Device</span> and MLX. On iPhone and iPad in particular, it can be more efficient.</p>
 <ol>
-  <li>Open <b>Settings › Models › Models on this device</b> and turn on <b>Core AI (Preview)</b>. It's off by default.</li>
+  <li>Open <b>Settings › Models › Models on this device</b> (on the Mac <b>Models › On This Mac</b>) and turn on <b>Core AI (Preview)</b>. It's off by default.</li>
   <li>Get a model: <b>Download from Node</b> if your node provides Core AI models, or <b>Load Core AI Model from Files…</b> or <b>Import Folder…</b> for a model you already have.</li>
   <li>The model then shows up in the model picker like any other.</li>
 </ol>
-<p>Apple doesn't offer ready-made Core AI models for download. A Core AI model is a folder that an admin creates on a Mac from open models using Apple's tools. Each model is built for one platform: a Mac model doesn't run on iPhone and vice versa. The first time it starts on iPhone, the system prepares the model for a few minutes.</p>
+<p>Apple doesn't offer <span class="nw">ready-made</span> Core AI models for download. A Core AI model is a folder that an admin creates on a Mac from open models using Apple's tools. Each model is built for one platform: a Mac model doesn't run on iPhone and vice versa. The first time it starts on iPhone, the system prepares the model for a few minutes.</p>
 <div class="note soon"><p>Core AI is a preview and needs macOS or iOS 27.2. On older systems odAI runs normally, just without Core AI, and the switch says it needs 27.2. With too little memory, Core AI stays off as well. In a company, your IT can allow, block or force it on via MDM, see <a href="verteilung.html">Deploying with MDM</a>.</p></div>
 
 <h2 id="model-comparison">Model Comparison</h2>
-<p>Which model works best on your device? In <b>Settings › Models › Model Comparison</b>, odAI has the models on your device solve the same tasks and shows the <b>Results</b> side by side. Use <b>Metric</b> to choose what you compare.</p>
+<p>Which model works best on your device? In <b>Settings › Models › Model Comparison</b> (on the Mac <b>Models › Comparison</b>), odAI has the models on your device solve the same tasks and shows the <b>Results</b> side by side. Use <b>Metric</b> to choose what you compare.</p>
 <p>The model advisor uses these measurements for its recommendation and marks them <b>Measured on This Device</b>. The measurements stay on the device.</p>
+
+<h2 id="storage">Model storage location</h2>
+<p>Models take up a lot of space. That's why you can also keep them on another drive, such as an external SSD.</p>
+<ol>
+  <li>Open <b>Settings › Models › On This Mac</b> and click <b>Change…</b> next to <b>Model Storage Location</b>.</li>
+  <li>Choose a folder.</li>
+  <li>odAI asks: <b>Move existing models to the new location?</b> With <b>Move</b>, odAI copies the models and deletes them at the old location only once everything has arrived. <b>Use New Location Only</b> leaves them where they are.</li>
+</ol>
+<p><b>Show in Finder</b> opens the folder, <b>Restore Default</b> goes back to the folder in your Library. If the drive isn't connected, odAI shows a warning and the models there are unavailable until you reconnect it. The location can't be changed while models are downloading.</p>
+<p>On the node it works the same way under <b>Resources › Models</b>. Via MDM you set the location with <code>ModelsDirectory</code>.</p>
 <div class="try"><h2>Try it</h2><ol>
-<li>Open <b>Settings › Models › Models on this device</b> and click <b>Download</b> next to a recommended MLX model.</li>
+<li>Open <b>Settings › Models › On This Mac</b> and click <b>Download</b> next to a recommended MLX model.</li>
 <li>When the download is done, pick the model at the top of the chat.</li>
-<li>Ask the same question twice, once with Apple On-Device and once with the MLX model: <code>Write a polite note declining a meeting on Friday, with an alternative time.</code></li>
-<li>For the cloud: add a provider under <b>Settings › Models › Cloud Provider</b>, enter your key and repeat the question with the cloud model.</li></ol><p class="expect"><b>What should happen:</b> Each answer shows which model replied. Local answers also work without Wi-Fi; try it with Wi-Fi turned off.</p></div>
+<li>Ask the same question twice, once with Apple <span class="nw">On-Device</span> and once with the MLX model: <code>Write a polite note declining a meeting on Friday, with an alternative time.</code></li>
+<li>For the cloud: add a provider under <b>Settings › Models › Cloud</b>, enter your key and repeat the question with the cloud model.</li></ol><p class="expect"><b>What should happen:</b> Each answer shows which model replied. Local answers also work without <span class="nw">Wi-Fi</span>; try it with <span class="nw">Wi-Fi</span> turned off.</p></div>
 <div class="pager"><a href="fehlersuche.html">← Troubleshooting</a><a href="wissen.html">Knowledge and collections →</a></div>
 </article>
 </div>
 </main>
 <footer><div class="wrap">
-  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud and Mac Studio are trademarks of Apple Inc. Claude is a trademark of Anthropic, OpenAI a trademark of OpenAI. Images show pre-release versions.</div>
+  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud and Mac Studio are trademarks of Apple Inc. Claude is a trademark of Anthropic, OpenAI a trademark of OpenAI. Images show <span class="nw">pre-release</span> versions.</div>
   <nav><a href="../impressum.html">Imprint</a><a href="../datenschutz.html">Privacy</a><a href="../lizenz.html">License</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev">GitHub</a></nav>
 </div></footer>
 </body>

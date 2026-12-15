@@ -222,10 +222,28 @@
         }
       ]
     },
+    "ModelsDirectory": {
+      "title": "ModelsDirectory",
+      "description": "Speicherort für Modelle von App und Hintergrunddienst (Pfad, auch externe Laufwerke). Gesetzt: Auswahl auf der Seite „Modelle“ gesperrt. Nichts wird automatisch verschoben oder gelöscht. Fehlt der Ordner, sind die Modelle dort nicht verfügbar (Warnung im Menü). Der Dienst läuft als root und braucht auf Wechseldatenträgern ggf. Festplattenvollzugriff (PPPC-Profil für de.odAI.Node). Standard: angemeldet ~/Library/Application Support/odAI/Models, Hintergrunddienst /Library/Application Support/odAI Node/Models.",
+      "property_order": 55,
+      "options": {
+        "infoText": "Key: ModelsDirectory"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
     "RoutingLearning": {
       "title": "RoutingLearning",
       "description": "Auto-Routing lernt aus Rückmeldungen (Stufe 3). Nie Wechsel von lokal zur Cloud. Standard: false.",
-      "property_order": 55,
+      "property_order": 60,
       "options": {
         "infoText": "Key: RoutingLearning"
       },
@@ -244,7 +262,7 @@
     "RoutingLearningProbePercent": {
       "title": "RoutingLearningProbePercent",
       "description": "Anteil der Anfragen in Prozent, der probeweise an das nächstkleinere lokale Modell geht (0–50). Standard: 5.",
-      "property_order": 60,
+      "property_order": 65,
       "options": {
         "infoText": "Key: RoutingLearningProbePercent"
       },
@@ -263,7 +281,7 @@
     "RoutingLearningMinRatings": {
       "title": "RoutingLearningMinRatings",
       "description": "Bewertungen je Modell, bevor ein kleineres Modell Standard werden kann (mindestens 10). Standard: 50.",
-      "property_order": 65,
+      "property_order": 70,
       "options": {
         "infoText": "Key: RoutingLearningMinRatings"
       },
@@ -282,7 +300,7 @@
     "RoutingLearningTolerancePercent": {
       "title": "RoutingLearningTolerancePercent",
       "description": "Erlaubter Abstand in Prozentpunkten der vorsichtigen Schätzung des kleineren Modells (0–30). Standard: 5.",
-      "property_order": 70,
+      "property_order": 75,
       "options": {
         "infoText": "Key: RoutingLearningTolerancePercent"
       },
@@ -301,7 +319,7 @@
     "RoutingLearningEscalationThreshold": {
       "title": "RoutingLearningEscalationThreshold",
       "description": "So oft „Mit stärkerem Modell neu“, dann rückt die Kategorie ein lokales Modell höher. Standard: 5.",
-      "property_order": 75,
+      "property_order": 80,
       "options": {
         "infoText": "Key: RoutingLearningEscalationThreshold"
       },
@@ -320,7 +338,7 @@
     "RoutingLearningCorrectionThreshold": {
       "title": "RoutingLearningCorrectionThreshold",
       "description": "So viele gleiche Kategorie-Korrekturen, dann werden sie als Beispiele übernommen. Standard: 3.",
-      "property_order": 80,
+      "property_order": 85,
       "options": {
         "infoText": "Key: RoutingLearningCorrectionThreshold"
       },
@@ -339,7 +357,7 @@
     "RoutingLearningWindowDays": {
       "title": "RoutingLearningWindowDays",
       "description": "Nur Rückmeldungen der letzten so vielen Tage zählen. Standard: 30.",
-      "property_order": 85,
+      "property_order": 90,
       "options": {
         "infoText": "Key: RoutingLearningWindowDays"
       },
@@ -358,7 +376,7 @@
     "LogRetentionDays": {
       "title": "LogRetentionDays",
       "description": "Ältere Protokolleinträge werden gelöscht. Standard: 90.",
-      "property_order": 90,
+      "property_order": 95,
       "options": {
         "infoText": "Key: LogRetentionDays"
       },
@@ -377,7 +395,7 @@
     "LogExportPath": {
       "title": "LogExportPath",
       "description": "Ordner für den täglichen CSV-Export. Standard: –.",
-      "property_order": 95,
+      "property_order": 100,
       "options": {
         "infoText": "Key: LogExportPath"
       },
@@ -395,7 +413,7 @@
     "MemoryRetentionDays": {
       "title": "MemoryRetentionDays",
       "description": "Löschfrist für Erinnerungen auf den Geräten, die diesen Node nutzen. Standard: –.",
-      "property_order": 100,
+      "property_order": 105,
       "options": {
         "infoText": "Key: MemoryRetentionDays"
       },
@@ -413,7 +431,7 @@
     "CloudKeysFromKeychain": {
       "title": "CloudKeysFromKeychain",
       "description": "Cloud-Schlüssel nur aus dem Schlüsselbund (Dienst de.odAI.Node, Account anthropic/openai). Standard: false.",
-      "property_order": 105,
+      "property_order": 110,
       "options": {
         "infoText": "Key: CloudKeysFromKeychain"
       },
@@ -429,10 +447,33 @@
         }
       ]
     },
+    "KnowledgeCloudPolicy": {
+      "title": "KnowledgeCloudPolicy",
+      "description": "Cloud-Stufe für alle Team-Sammlungen des Nodes: localOnly (Treffer nie an Cloud-Modelle), redacted (nur bereinigt) oder allowed. Überschreibt die Einstellung je Sammlung und sperrt sie im Node-Fenster. Standard: je Sammlung im Node-Fenster, sonst allowed.",
+      "property_order": 115,
+      "options": {
+        "infoText": "Key: KnowledgeCloudPolicy"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string",
+          "enum": [
+            "localOnly",
+            "redacted",
+            "allowed"
+          ]
+        }
+      ]
+    },
     "ClusterMaxMemoryGB": {
       "title": "ClusterMaxMemoryGB",
       "description": "Arbeitsspeicher, den Modelle auf diesem Mac höchstens belegen. Standard: ohne Grenze.",
-      "property_order": 110,
+      "property_order": 120,
       "options": {
         "infoText": "Key: ClusterMaxMemoryGB"
       },
@@ -450,7 +491,7 @@
     "ClusterMaxConcurrentRequests": {
       "title": "ClusterMaxConcurrentRequests",
       "description": "Gleichzeitige Anfragen auf diesem Mac. Standard: ohne Grenze.",
-      "property_order": 115,
+      "property_order": 125,
       "options": {
         "infoText": "Key: ClusterMaxConcurrentRequests"
       },
@@ -468,7 +509,7 @@
     "ClusterHours": {
       "title": "ClusterHours",
       "description": "Zeitfenster, z. B. 08-18, Mo-Fr 08-18 oder 18-07. Standard: immer.",
-      "property_order": 120,
+      "property_order": 130,
       "options": {
         "infoText": "Key: ClusterHours"
       },
@@ -486,7 +527,7 @@
     "ClusterIdleMinutes": {
       "title": "ClusterIdleMinutes",
       "description": "Nur rechnen, wenn seit so vielen Minuten niemand den Mac benutzt. Standard: aus.",
-      "property_order": 125,
+      "property_order": 135,
       "options": {
         "infoText": "Key: ClusterIdleMinutes"
       },
@@ -504,7 +545,7 @@
     "ClusterAllowedModels": {
       "title": "ClusterAllowedModels",
       "description": "Nur diese Modelle im Cluster anbieten. Standard: alle.",
-      "property_order": 130,
+      "property_order": 140,
       "options": {
         "infoText": "Key: ClusterAllowedModels"
       },
@@ -525,7 +566,7 @@
     "ClusterAllowSplitParts": {
       "title": "ClusterAllowSplitParts",
       "description": "Darf Teile aufgeteilter Modelle rechnen. Standard: true.",
-      "property_order": 135,
+      "property_order": 145,
       "options": {
         "infoText": "Key: ClusterAllowSplitParts"
       },
@@ -544,7 +585,7 @@
     "ClusterAllowWiFi": {
       "title": "ClusterAllowWiFi",
       "description": "false: nicht einsetzen, wenn der Mac nur per WLAN erreichbar ist. Standard: true.",
-      "property_order": 140,
+      "property_order": 150,
       "options": {
         "infoText": "Key: ClusterAllowWiFi"
       },
@@ -563,7 +604,7 @@
     "SSOIssuer": {
       "title": "SSOIssuer",
       "description": "OpenID-Connect-Aussteller, wie auf den Geräten. Standard: –.",
-      "property_order": 145,
+      "property_order": 155,
       "options": {
         "infoText": "Key: SSOIssuer"
       },
@@ -581,7 +622,7 @@
     "SSOClientID": {
       "title": "SSOClientID",
       "description": "Client-ID der App-Registrierung, wie auf den Geräten. Standard: –.",
-      "property_order": 150,
+      "property_order": 160,
       "options": {
         "infoText": "Key: SSOClientID"
       },
@@ -599,7 +640,7 @@
     "SSOGroupClaim": {
       "title": "SSOGroupClaim",
       "description": "Claim(s) mit den Gruppen; mehrere durch Leerzeichen oder Komma (z. B. „groups roles“ für Entra-Gruppen und App-Rollen), verschachtelte mit Punkt (z. B. „realm_access.roles“ für Keycloak). Okta: Gruppen-Claim im Autorisierungsserver anlegen und Scope groups anfordern. Standard: groups.",
-      "property_order": 155,
+      "property_order": 165,
       "options": {
         "infoText": "Key: SSOGroupClaim"
       },
@@ -618,7 +659,7 @@
     "SSOGroupTeams": {
       "title": "SSOGroupTeams",
       "description": "Gruppe → Team, als Dictionary oder JSON-Text, z. B. {\"<Objekt-ID>\":\"Vertrieb\"}. Standard: –.",
-      "property_order": 160,
+      "property_order": 170,
       "options": {
         "infoText": "Key: SSOGroupTeams"
       },
@@ -636,7 +677,7 @@
     "SSODefaultTeam": {
       "title": "SSODefaultTeam",
       "description": "Team für Personen ohne passende Gruppe; fehlt es, kein Zugang. Standard: –.",
-      "property_order": 165,
+      "property_order": 175,
       "options": {
         "infoText": "Key: SSODefaultTeam"
       },
@@ -654,7 +695,7 @@
     "SetupModeDisabled": {
       "title": "SetupModeDisabled",
       "description": "true: kein Einrichtungsfenster nach dem Start (keine Bluetooth-Werbung, keine Kopplung per Seriennummer oder QR). Kopplung dann nur per Code, Firmen-Token oder SSO. Standard: false.",
-      "property_order": 170,
+      "property_order": 180,
       "options": {
         "infoText": "Key: SetupModeDisabled"
       },
@@ -673,7 +714,7 @@
     "LaunchMode": {
       "title": "LaunchMode",
       "description": "Startart: background = immer im Hintergrund (LaunchDaemon, vor der Anmeldung, System-Schlüsselbund), userSession = nur wenn angemeldet (Anmeldeobjekt, Nutzer-Schlüsselbund). Gesetzt ist die Wahl gesperrt. Ohne Wert gilt: per MDM eingerichtet = background. Standard: –.",
-      "property_order": 175,
+      "property_order": 185,
       "options": {
         "infoText": "Key: LaunchMode"
       },
@@ -691,7 +732,7 @@
     "NodeAddress": {
       "title": "NodeAddress",
       "description": "Adresse, unter der Geräte den Node erreichen (DNS-Name oder IP, optional :Port). Steht in QR-Codes und im Kopplungsergebnis statt der automatisch gefundenen IPv4-Adresse. Standard: –.",
-      "property_order": 180,
+      "property_order": 190,
       "options": {
         "infoText": "Key: NodeAddress"
       },
@@ -709,7 +750,7 @@
     "NodeCertificateName": {
       "title": "NodeCertificateName",
       "description": "Common Name eines Zertifikats mit privatem Schlüssel, das per Zertifikats-Payload (PKCS#12) in den System-Schlüsselbund kommt. Der Node nutzt es statt des selbst signierten Zertifikats; Clients pinnen dessen Fingerabdruck (NodeCertificateFingerprint). Standard: –.",
-      "property_order": 185,
+      "property_order": 195,
       "options": {
         "infoText": "Key: NodeCertificateName"
       },
@@ -727,7 +768,7 @@
     "AllowSameAccountPairing": {
       "title": "AllowSameAccountPairing",
       "description": "false: keine Kopplung ohne Code bei gleichem privatem Apple Account. Verwaltete Macs bieten sie ohnehin nicht an. Standard: true.",
-      "property_order": 190,
+      "property_order": 200,
       "options": {
         "infoText": "Key: AllowSameAccountPairing"
       },
@@ -746,7 +787,7 @@
     "SSOAdminGroup": {
       "title": "SSOAdminGroup",
       "description": "Gruppe im Gruppen-Claim (Entra: Objekt-ID oder App-Rolle, Okta/Keycloak: Gruppenname), deren Mitglieder nach der Firmen-Anmeldung Admin des Nodes sind; mehrere als Liste. Gilt je Sitzung und wird bei jeder Anmeldung und stillen Erneuerung neu aus dem ID-Token bestimmt: Nur ganze Einträge im Claim zählen (nie Name oder E-Mail), nur vom eingerichteten Aussteller. Fehlt die Gruppe im Token, ist die nächste Sitzung ohne Admin; Entfernen des Schlüssels oder eine andere Gruppe stuft laufende Admin-Sitzungen sofort herab. Entra mit mehr als 200 Gruppen (Overage) gibt keine Admin-Rechte: Gruppen auf die App beschränken oder App-Rollen mit SSOGroupClaim „groups roles“ nutzen. Google Workspace liefert keine Gruppen im ID-Token. Standard: –.",
-      "property_order": 195,
+      "property_order": 205,
       "options": {
         "infoText": "Key: SSOAdminGroup"
       },
@@ -764,7 +805,7 @@
     "AllowCoreAI": {
       "title": "AllowCoreAI",
       "description": "false: Der Node nimmt keine Core-AI-Bündel an und gibt keine an Geräte weiter. Standard: true.",
-      "property_order": 200,
+      "property_order": 210,
       "options": {
         "infoText": "Key: AllowCoreAI"
       },
@@ -783,7 +824,7 @@
     "CoreAIEnabled": {
       "title": "CoreAIEnabled",
       "description": "false: Core AI auf dem Node aus (wie AllowCoreAI = false). true: an, auch ohne Einstellung am Node. Standard: –.",
-      "property_order": 205,
+      "property_order": 215,
       "options": {
         "infoText": "Key: CoreAIEnabled"
       },
@@ -801,7 +842,7 @@
     "CoreAIModels": {
       "title": "CoreAIModels",
       "description": "Nur diese Core-AI-Modelle (Katalog-IDs) nimmt der Node an und verteilt sie. Leere Liste: keines. Standard: alle.",
-      "property_order": 210,
+      "property_order": 220,
       "options": {
         "infoText": "Key: CoreAIModels"
       },
@@ -822,7 +863,7 @@
     "DebugLoggingEnabled": {
       "title": "DebugLoggingEnabled",
       "description": "Ausführliche Protokolle (Debug/Info) in der Konsole, auch im Hintergrunddienst. Fehler und Warnungen protokolliert der Node immer. Gesetzt: Schalter unter „Diagnose und Support“ gesperrt. Prompts, Antworten, Codes und Schlüssel stehen nie im Protokoll. Standard: false.",
-      "property_order": 215,
+      "property_order": 225,
       "options": {
         "infoText": "Key: DebugLoggingEnabled"
       },
@@ -841,7 +882,7 @@
     "AllowDiagnosticsExport": {
       "title": "AllowDiagnosticsExport",
       "description": "false: „Diagnosedaten exportieren …“ ist in „Über odAI Node“ › „Diagnose und Support“ ausgeblendet. Standard: true.",
-      "property_order": 220,
+      "property_order": 230,
       "options": {
         "infoText": "Key: AllowDiagnosticsExport"
       },

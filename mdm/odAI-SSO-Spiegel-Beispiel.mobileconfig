@@ -5,7 +5,7 @@
   Werte in GROSSBUCHSTABEN ersetzen. Im MDM als „Custom Settings“ für die Domain
   de.odAI.AppPro (Mac) bzw. die App-Konfiguration von odAI (iOS) hinterlegen.
   Den Zugangscode für den Spiegel (ModelMirrorToken) übernimmt odAI beim ersten Start in den Schlüsselbund.
-  Alle Schlüssel und ihre Bedeutung: https://odai-dev-team.github.io/docs/verteilung.html.
+  Alle Schlüssel und ihre Bedeutung: https://odai-dev-team.github.io/docs/verteilung.html
 -->
 <plist version="1.0">
 <dict>

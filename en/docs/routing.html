@@ -19,10 +19,10 @@
 </div></header>
 <main>
 <div class="wrap docs">
-<details class="toc"><summary><span>Contents</span>Router and auto-routing</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html" aria-current="page">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
-<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html" aria-current="page">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav>
+<details class="toc"><summary><span>Contents</span>Router and <span class="nw">auto-routing</span></summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html" aria-current="page">Router and <span class="nw">auto-routing</span></a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
+<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html" aria-current="page">Router and <span class="nw">auto-routing</span></a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav>
 <article>
-<h1>Router and auto-routing</h1>
+<h1>Router and <span class="nw">auto-routing</span></h1>
 <p class="intro">With “Automatic”, the node decides for every request which model answers.</p>
 
 <h2>Categories</h2>
@@ -31,7 +31,7 @@
 <tr><th>Category</th><th>Model</th><th>Cloud</th></tr>
 <tr><td>HR and payroll</td><td>local MLX model</td><td>local only</td></tr>
 <tr><td>Customer correspondence</td><td>Claude</td><td>cleaned only</td></tr>
-<tr><td>General</td><td>Apple On-Device</td><td>allowed</td></tr>
+<tr><td>General</td><td>Apple <span class="nw">On-Device</span></td><td>allowed</td></tr>
 </table>
 <p>Each category has one of three levels: <b>local only</b>, <b>cloud cleaned only</b> (see <a href="datenschutz-funktionen.html#pseudonymisierung">Pseudonymization</a>) or <b>cloud allowed</b>.</p>
 
@@ -45,7 +45,7 @@
 <h2 id="learning">Learn from feedback</h2>
 <p>If you want, the node learns over time which model is enough for each category. This is off by default. Turn it on under <b>Routing</b> with <b>Learn from feedback</b>.</p>
 <ul>
-  <li><b>What counts:</b> thumbs up or down, follow-up questions in the same chat, stopped answers and <b>Retry with stronger model</b>. This button appears below an answer after a thumbs down. It asks the question again, and the node uses a stronger model.</li>
+  <li><b>What counts:</b> thumbs up or down, <span class="nw">follow-up</span> questions in the same chat, stopped answers and <b>Retry with stronger model</b>. This button appears below an answer after a thumbs down. It asks the question again, and the node uses a stronger model.</li>
   <li><b>Smaller model when it's enough:</b> A small share of requests goes on trial to the next smaller local model. If, after enough ratings (50 by default), it isn't worse even by a cautious estimate, it becomes the category's default. That saves memory and waiting time.</li>
   <li><b>Larger model when it's lacking:</b> If retries with a stronger model pile up, the category moves up one local model. If people correct the category the same way several times, the node adopts it as an example.</li>
   <li><b>Limits:</b> Learning never switches from local to cloud. Confidential categories and teams with parental controls are excluded.</li>
@@ -64,7 +64,7 @@
 </div>
 </main>
 <footer><div class="wrap">
-  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud and Mac Studio are trademarks of Apple Inc. Claude is a trademark of Anthropic, OpenAI a trademark of OpenAI. Images show pre-release versions.</div>
+  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud and Mac Studio are trademarks of Apple Inc. Claude is a trademark of Anthropic, OpenAI a trademark of OpenAI. Images show <span class="nw">pre-release</span> versions.</div>
   <nav><a href="../impressum.html">Imprint</a><a href="../datenschutz.html">Privacy</a><a href="../lizenz.html">License</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev">GitHub</a></nav>
 </div></footer>
 </body>

@@ -33,6 +33,11 @@
       <key>AllowOwnAPIKeys</key><false/>
       <key>AllowICloudSync</key><false/>
       <key>AutomaticUpdates</key><false/>
+      <!-- Bei Fehlern (optional, ohne Schlüssel entscheidet Node bzw. Person): 0–2 stille Wiederholungen,
+           Rückfall off/sameTier/localAllowed/cloudAllowed, Meldung an den Node off/countOnly/withText. -->
+      <key>ReplyAutoRetry</key><integer>1</integer>
+      <key>ReplyFallback</key><string>sameTier</string>
+      <key>ReplyFailureReporting</key><string>countOnly</string>
     </dict>
   </array>
 </dict>

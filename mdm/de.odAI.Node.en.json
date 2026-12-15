@@ -222,10 +222,28 @@
         }
       ]
     },
+    "ModelsDirectory": {
+      "title": "ModelsDirectory",
+      "description": "Model storage location for the app and the background service (path, external drives allowed). Set: the choice on the Models page is locked. Nothing is moved or deleted automatically. If the folder is missing, models there are unavailable (warning in the menu). The service runs as root and may need Full Disk Access on removable volumes (PPPC profile for de.odAI.Node). Default: signed in ~/Library/Application Support/odAI/Models, background service /Library/Application Support/odAI Node/Models.",
+      "property_order": 55,
+      "options": {
+        "infoText": "Key: ModelsDirectory"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "string"
+        }
+      ]
+    },
     "RoutingLearning": {
       "title": "RoutingLearning",
       "description": "Auto-routing learns from feedback (level 3). Never switches from local to cloud. Default: false.",
-      "property_order": 55,
+      "property_order": 60,
       "options": {
         "infoText": "Key: RoutingLearning"
       },
@@ -244,7 +262,7 @@
     "RoutingLearningProbePercent": {
       "title": "RoutingLearningProbePercent",
       "description": "Share of requests in percent sent on trial to the next smaller local model (0–50). Default: 5.",
-      "property_order": 60,
+      "property_order": 65,
       "options": {
         "infoText": "Key: RoutingLearningProbePercent"
       },
@@ -263,7 +281,7 @@
     "RoutingLearningMinRatings": {
       "title": "RoutingLearningMinRatings",
       "description": "Ratings per model before a smaller model can become the default (at least 10). Default: 50.",
-      "property_order": 65,
+      "property_order": 70,
       "options": {
         "infoText": "Key: RoutingLearningMinRatings"
       },
@@ -282,7 +300,7 @@
     "RoutingLearningTolerancePercent": {
       "title": "RoutingLearningTolerancePercent",
       "description": "Allowed gap in percentage points for the cautious estimate of the smaller model (0–30). Default: 5.",
-      "property_order": 70,
+      "property_order": 75,
       "options": {
         "infoText": "Key: RoutingLearningTolerancePercent"
       },
@@ -301,7 +319,7 @@
     "RoutingLearningEscalationThreshold": {
       "title": "RoutingLearningEscalationThreshold",
       "description": "After this many “Retry with stronger model”, the category moves up one local model. Default: 5.",
-      "property_order": 75,
+      "property_order": 80,
       "options": {
         "infoText": "Key: RoutingLearningEscalationThreshold"
       },
@@ -320,7 +338,7 @@
     "RoutingLearningCorrectionThreshold": {
       "title": "RoutingLearningCorrectionThreshold",
       "description": "After this many identical category corrections, they are adopted as examples. Default: 3.",
-      "property_order": 80,
+      "property_order": 85,
       "options": {
         "infoText": "Key: RoutingLearningCorrectionThreshold"
       },
@@ -339,7 +357,7 @@
     "RoutingLearningWindowDays": {
       "title": "RoutingLearningWindowDays",
       "description": "Only feedback from the last this many days counts. Default: 30.",
-      "property_order": 85,
+      "property_order": 90,
       "options": {
         "infoText": "Key: RoutingLearningWindowDays"
       },
@@ -358,7 +376,7 @@
     "LogRetentionDays": {
       "title": "LogRetentionDays",
       "description": "Older log entries are deleted. Default: 90.",
-      "property_order": 90,
+      "property_order": 95,
       "options": {
         "infoText": "Key: LogRetentionDays"
       },
@@ -377,7 +395,7 @@
     "LogExportPath": {
       "title": "LogExportPath",
       "description": "Folder for the daily CSV export. Default: –.",
-      "property_order": 95,
+      "property_order": 100,
       "options": {
         "infoText": "Key: LogExportPath"
       },
@@ -395,7 +413,7 @@
     "MemoryRetentionDays": {
       "title": "MemoryRetentionDays",
       "description": "Retention period for memories on devices that use this node. Default: –.",
-      "property_order": 100,
+      "property_order": 105,
       "options": {
         "infoText": "Key: MemoryRetentionDays"
       },
@@ -413,7 +431,7 @@
     "CloudKeysFromKeychain": {
       "title": "CloudKeysFromKeychain",
       "description": "Cloud keys only from the keychain (service de.odAI.Node, account anthropic/openai). Default: false.",
-      "property_order": 105,
+      "property_order": 110,
       "options": {
         "infoText": "Key: CloudKeysFromKeychain"
       },
@@ -429,10 +447,33 @@
         }
       ]
     },
+    "KnowledgeCloudPolicy": {
+      "title": "KnowledgeCloudPolicy",
+      "description": "Cloud tier for all team collections on the node: localOnly (hits never go to cloud models), redacted (only redacted) or allowed. Overrides the per-collection setting and locks it in the node window. Default: per collection in the node window, otherwise allowed.",
+      "property_order": 115,
+      "options": {
+        "infoText": "Key: KnowledgeCloudPolicy"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "string",
+          "enum": [
+            "localOnly",
+            "redacted",
+            "allowed"
+          ]
+        }
+      ]
+    },
     "ClusterMaxMemoryGB": {
       "title": "ClusterMaxMemoryGB",
       "description": "Maximum memory models may use on this Mac. Default: unlimited.",
-      "property_order": 110,
+      "property_order": 120,
       "options": {
         "infoText": "Key: ClusterMaxMemoryGB"
       },
@@ -450,7 +491,7 @@
     "ClusterMaxConcurrentRequests": {
       "title": "ClusterMaxConcurrentRequests",
       "description": "Concurrent requests on this Mac. Default: unlimited.",
-      "property_order": 115,
+      "property_order": 125,
       "options": {
         "infoText": "Key: ClusterMaxConcurrentRequests"
       },
@@ -468,7 +509,7 @@
     "ClusterHours": {
       "title": "ClusterHours",
       "description": "Time window, e.g. 08-18, Mo-Fr 08-18 or 18-07. Default: always.",
-      "property_order": 120,
+      "property_order": 130,
       "options": {
         "infoText": "Key: ClusterHours"
       },
@@ -486,7 +527,7 @@
     "ClusterIdleMinutes": {
       "title": "ClusterIdleMinutes",
       "description": "Only compute after this many minutes without user input. Default: off.",
-      "property_order": 125,
+      "property_order": 135,
       "options": {
         "infoText": "Key: ClusterIdleMinutes"
       },
@@ -504,7 +545,7 @@
     "ClusterAllowedModels": {
       "title": "ClusterAllowedModels",
       "description": "Only offer these models to the cluster. Default: all.",
-      "property_order": 130,
+      "property_order": 140,
       "options": {
         "infoText": "Key: ClusterAllowedModels"
       },
@@ -525,7 +566,7 @@
     "ClusterAllowSplitParts": {
       "title": "ClusterAllowSplitParts",
       "description": "May compute parts of split models. Default: true.",
-      "property_order": 135,
+      "property_order": 145,
       "options": {
         "infoText": "Key: ClusterAllowSplitParts"
       },
@@ -544,7 +585,7 @@
     "ClusterAllowWiFi": {
       "title": "ClusterAllowWiFi",
       "description": "false: not used when the Mac is reachable over Wi-Fi only. Default: true.",
-      "property_order": 140,
+      "property_order": 150,
       "options": {
         "infoText": "Key: ClusterAllowWiFi"
       },
@@ -563,7 +604,7 @@
     "SSOIssuer": {
       "title": "SSOIssuer",
       "description": "OpenID Connect issuer, same as on the devices. Default: –.",
-      "property_order": 145,
+      "property_order": 155,
       "options": {
         "infoText": "Key: SSOIssuer"
       },
@@ -581,7 +622,7 @@
     "SSOClientID": {
       "title": "SSOClientID",
       "description": "Client ID of the app registration, same as on the devices. Default: –.",
-      "property_order": 150,
+      "property_order": 160,
       "options": {
         "infoText": "Key: SSOClientID"
       },
@@ -599,7 +640,7 @@
     "SSOGroupClaim": {
       "title": "SSOGroupClaim",
       "description": "Claim(s) holding the groups; several separated by space or comma (e.g. \"groups roles\" for Entra groups and app roles), nested ones with a dot (e.g. \"realm_access.roles\" for Keycloak). Okta: add a groups claim to the authorization server and request the groups scope. Default: groups.",
-      "property_order": 155,
+      "property_order": 165,
       "options": {
         "infoText": "Key: SSOGroupClaim"
       },
@@ -618,7 +659,7 @@
     "SSOGroupTeams": {
       "title": "SSOGroupTeams",
       "description": "Group → team, as dictionary or JSON text, e.g. {\"<object id>\":\"Sales\"}. Default: –.",
-      "property_order": 160,
+      "property_order": 170,
       "options": {
         "infoText": "Key: SSOGroupTeams"
       },
@@ -636,7 +677,7 @@
     "SSODefaultTeam": {
       "title": "SSODefaultTeam",
       "description": "Team for people without a matching group; if missing, no access. Default: –.",
-      "property_order": 165,
+      "property_order": 175,
       "options": {
         "infoText": "Key: SSODefaultTeam"
       },
@@ -654,7 +695,7 @@
     "SetupModeDisabled": {
       "title": "SetupModeDisabled",
       "description": "true: no setup window after start (no Bluetooth advertising, no pairing via serial number or QR). Pairing then only via code, enrollment token or SSO. Default: false.",
-      "property_order": 170,
+      "property_order": 180,
       "options": {
         "infoText": "Key: SetupModeDisabled"
       },
@@ -673,7 +714,7 @@
     "LaunchMode": {
       "title": "LaunchMode",
       "description": "Launch mode: background = always in the background (LaunchDaemon, before login, System keychain), userSession = only while logged in (login item, user keychain). When set the choice is locked. Without a value: set up via MDM = background. Default: –.",
-      "property_order": 175,
+      "property_order": 185,
       "options": {
         "infoText": "Key: LaunchMode"
       },
@@ -691,7 +732,7 @@
     "NodeAddress": {
       "title": "NodeAddress",
       "description": "Address devices use to reach the node (DNS name or IP, optional :port). Used in QR codes and pairing results instead of the auto-detected IPv4 address. Default: –.",
-      "property_order": 180,
+      "property_order": 190,
       "options": {
         "infoText": "Key: NodeAddress"
       },
@@ -709,7 +750,7 @@
     "NodeCertificateName": {
       "title": "NodeCertificateName",
       "description": "Common name of a certificate with private key delivered via certificate payload (PKCS#12) into the System keychain. The node uses it instead of its self-signed certificate; clients pin its fingerprint (NodeCertificateFingerprint). Default: –.",
-      "property_order": 185,
+      "property_order": 195,
       "options": {
         "infoText": "Key: NodeCertificateName"
       },
@@ -727,7 +768,7 @@
     "AllowSameAccountPairing": {
       "title": "AllowSameAccountPairing",
       "description": "false: no code-free pairing with the same private Apple Account. Managed Macs never offer it anyway. Default: true.",
-      "property_order": 190,
+      "property_order": 200,
       "options": {
         "infoText": "Key: AllowSameAccountPairing"
       },
@@ -746,7 +787,7 @@
     "SSOAdminGroup": {
       "title": "SSOAdminGroup",
       "description": "Group in the group claim (Entra: object ID or app role, Okta/Keycloak: group name) whose members become node admins after company sign-in; several as a list. Applies per session and is re-evaluated from the ID token at every sign-in and silent renewal: only whole claim entries count (never name or email), only from the configured issuer. If the group is missing from the token, the next session has no admin rights; removing the key or changing the group downgrades running admin sessions immediately. Entra with more than 200 groups (overage) grants no admin rights: limit groups to the app or use app roles with SSOGroupClaim \"groups roles\". Google Workspace does not put groups in the ID token. Default: –.",
-      "property_order": 195,
+      "property_order": 205,
       "options": {
         "infoText": "Key: SSOAdminGroup"
       },
@@ -764,7 +805,7 @@
     "AllowCoreAI": {
       "title": "AllowCoreAI",
       "description": "false: the node does not accept Core AI bundles and does not pass any on to devices. Default: true.",
-      "property_order": 200,
+      "property_order": 210,
       "options": {
         "infoText": "Key: AllowCoreAI"
       },
@@ -783,7 +824,7 @@
     "CoreAIEnabled": {
       "title": "CoreAIEnabled",
       "description": "false: Core AI off on the node (like AllowCoreAI = false). true: on, even without the setting on the node. Default: –.",
-      "property_order": 205,
+      "property_order": 215,
       "options": {
         "infoText": "Key: CoreAIEnabled"
       },
@@ -801,7 +842,7 @@
     "CoreAIModels": {
       "title": "CoreAIModels",
       "description": "The node only accepts and distributes these Core AI models (catalog IDs). Empty list: none. Default: all.",
-      "property_order": 210,
+      "property_order": 220,
       "options": {
         "infoText": "Key: CoreAIModels"
       },
@@ -822,7 +863,7 @@
     "DebugLoggingEnabled": {
       "title": "DebugLoggingEnabled",
       "description": "Verbose logging (debug/info) to the console, including the background service. The node always logs errors and warnings. When set, the switch under \"Diagnostics & Support\" is locked. Prompts, replies, codes and keys are never logged. Default: false.",
-      "property_order": 215,
+      "property_order": 225,
       "options": {
         "infoText": "Key: DebugLoggingEnabled"
       },
@@ -841,7 +882,7 @@
     "AllowDiagnosticsExport": {
       "title": "AllowDiagnosticsExport",
       "description": "false: \"Export Diagnostic Data…\" is hidden in \"About odAI Node\" › \"Diagnostics & Support\". Default: true.",
-      "property_order": 220,
+      "property_order": 230,
       "options": {
         "infoText": "Key: AllowDiagnosticsExport"
       },

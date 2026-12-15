@@ -94,6 +94,8 @@
     <string>mail</string>
     <string>photos</string>
   </array>
+  <key>TeamKnowledgeCloudPolicy</key>
+  <string>redacted</string>
   <key>GoogleDriveClientID</key>
   <string>CLIENT-ID</string>
   <key>DropboxClientID</key>
@@ -125,4 +127,21 @@
   <true/>
   <key>AllowDiagnosticsExport</key>
   <false/>
+  <key>ReplyAutoRetry</key>
+  <integer>1</integer>
+  <key>ReplyRetryDelaySeconds</key>
+  <integer>2</integer>
+  <key>ReplyFallback</key>
+  <string>sameTier</string>
+  <key>ReplyFallbackOrder</key>
+  <array>
+    <string>node:auto</string>
+    <string>apple.on-device</string>
+  </array>
+  <key>ReplyShowResendButton</key>
+  <true/>
+  <key>ReplyKeepPartialAnswer</key>
+  <true/>
+  <key>ReplyFailureReporting</key>
+  <string>countOnly</string>
 </dict>

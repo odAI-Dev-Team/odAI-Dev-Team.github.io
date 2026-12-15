@@ -202,3 +202,4 @@ article:has(#pf-iphone:checked) :is(.ks, .kg, table.keys tr[class]):not(.p-iphon
 article:has(#pf-vision:checked) :is(.ks, .kg, table.keys tr[class]):not(.p-vision),
 article:has(#pf-node:checked) :is(.ks, .kg, table.keys tr[class]):not(.p-node) { display: none; }
 .pl-pr { font-size: 13px; color: #6e6e73; font-weight: 500; }
+.nw { white-space: nowrap; }

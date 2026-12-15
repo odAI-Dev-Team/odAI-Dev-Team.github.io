@@ -19,15 +19,15 @@
 </div></header>
 <main>
 <div class="wrap docs">
-<details class="toc"><summary><span>Contents</span>Cluster</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html" aria-current="page">Cluster</a></nav></details>
-<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and auto-routing</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html" aria-current="page">Cluster</a></nav>
+<details class="toc"><summary><span>Contents</span>Cluster</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and <span class="nw">auto-routing</span></a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html" aria-current="page">Cluster</a></nav></details>
+<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and <span class="nw">auto-routing</span></a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html" aria-current="page">Cluster</a></nav>
 <article>
 <h1>Cluster</h1>
 <p class="intro">Several Macs work together as one odAI Node.</p>
 
 <div class="note soon"><p>One model across several Macs is included in the node, but still a preview. So far it has only been tested on a single Mac, not yet with real Thunderbolt 5 connections.</p></div>
 <h2>Load balancing</h2>
-<p>Several nodes work together. Each request goes to the Mac that has the model loaded and is least busy at the moment. You connect another Mac with a 4-digit code. If one Mac fails, the others take over.</p>
+<p>Several nodes work together. Each request goes to the Mac that has the model loaded and is least busy at the moment. You connect another Mac with a <span class="nw">4-digit</span> code. If one Mac fails, the others take over.</p>
 <h2>What each Mac contributes</h2>
 <p>Under <b>Resources › Cluster</b>, each Mac has a <b>Resources…</b> button. There you set for that Mac:</p>
 <ul>
@@ -35,15 +35,15 @@
   <li><b>Concurrent requests</b>. More go to other Macs.</li>
   <li><b>Hours</b>, such as Mon–Fri 8 am–6 pm or nights from 6 pm to 7 am.</li>
   <li><b>Only when idle</b>: only after a few minutes without mouse or keyboard, good for desk Macs.</li>
-  <li><b>Allowed models</b>, whether the Mac may compute <b>parts of large models</b> and whether it also takes part <b>over Wi-Fi</b>.</li>
+  <li><b>Allowed models</b>, whether the Mac may compute <b>parts of large models</b> and whether it also takes part <b>over <span class="nw">Wi-Fi</span></b>.</li>
 </ul>
 <p>CPU cores aren't assigned, because models run on the GPU. All limits can be set via MDM, see <a href="verteilung.html#cluster-keys">cluster keys</a>.</p>
 <h2>Live view</h2>
-<p>The node's <b>Resources › Cluster</b> section shows which Macs are connected and, live, the tokens per second per Mac.</p>
+<p>Under <b>Resources › Cluster</b> you see which Macs are connected. You follow them live under <b>Routing › Live › Cluster</b>, with load and memory per Mac (see <a href="node.html#live">Live view</a>).</p>
 <h2 id="one-model">One model across several Macs (preview)</h2>
 <p>odAI Node can spread one model across several Macs and starts the parts itself. How depends on the connection:</p>
 <ul>
-  <li><b>Over Ethernet or Wi-Fi</b>, each Mac takes whole layers of the model, in proportion to its memory. This runs models that fit on no single Mac. It doesn't make them faster.</li>
+  <li><b>Over Ethernet or <span class="nw">Wi-Fi</span></b>, each Mac takes whole layers of the model, in proportion to its memory. This runs models that fit on no single Mac. It doesn't make them faster.</li>
   <li><b>Over Thunderbolt 5 with RDMA</b>, all Macs compute every layer together.</li>
 </ul>
 <p>odAI checks on each Mac whether RDMA is ready. If not, it automatically uses the network split.</p>
@@ -55,7 +55,7 @@
   <li>Enter: <code>rdma_ctl enable</code></li>
   <li>Restart the Mac. Then connect the Macs with Thunderbolt 5 cables.</li>
 </ol>
-<p>The live view then shows, for the distributed model, the connection type, how it's split across the Macs, tokens per second and time to first token.</p>
+<p>Under <b>Resources › Cluster</b> you then see the connection type for the distributed model and how it's split across the Macs.</p>
 <div class="note"><p>How fast a distributed model runs on your Macs depends on the model, the Macs and the connection. We'll publish reliable numbers only after testing with real Thunderbolt 5 hardware.</p></div>
 
 <h2 id="split">Split very large models (preview)</h2>
@@ -68,13 +68,25 @@
 </ol>
 <ul>
   <li>Each Mac downloads only its part. The split follows each Mac's memory.</li>
-  <li>Mixture-of-experts (MoE) models are supported. If a model doesn't work, odAI tells you why.</li>
+  <li><span class="nw">Mixture-of-experts</span> (MoE) models are supported. If a model doesn't work, odAI tells you why.</li>
   <li>If GPU memory is just short, odAI suggests a Terminal command that you run yourself.</li>
   <li>If a Mac stops responding, odAI stops the model on all Macs and tells you which Mac is missing.</li>
 </ul>
+
+<h2 id="member">Adding a Mac as a member</h2>
+<p>A cluster has one main node. All devices connect to it. The other Macs are members: they compute for the main node but have no users, chats or collections of their own.</p>
+<ol>
+  <li>On the main node, open <b>Resources › Cluster</b> and click <b>Add Mac…</b>.</li>
+  <li>On the other Mac, open odAI Node, then <b>Cluster</b> and <b>Join a Cluster…</b>.</li>
+  <li>The Mac appears on the main node. Enter the <span class="nw">4-digit</span> code that the other Mac shows.</li>
+</ol>
+<p>The member's window then shows <b>Member of &lt;name&gt;</b> at the top and only status, resources, models and about. Mobile Macs get <b>Compute Only on Power Adapter</b> under resources. <b>Leave Cluster…</b> turns the Mac back into a node of its own.</p>
+
+<h2 id="failover">When a Mac goes down</h2>
+<p>If a Mac goes down before the answer has started, the main node sends the request once to the next suitable Mac. You won't notice. If the answer was already visible, it ends with a note to send it again. The live view counts how often that happened today.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on two Macs on the same network.</li>
-<li>On the second Mac, open <b>Resources › Cluster</b> in the “odAI Node” window and click <b>Join a Cluster…</b>. The Mac shows a 4-digit code.</li>
+<li>On the second Mac, open <b>Resources › Cluster</b> in the “odAI Node” window and click <b>Join a Cluster…</b>. The Mac shows a <span class="nw">4-digit</span> code.</li>
 <li>On the first Mac (main node), click <b>Add Mac…</b> under <b>Resources › Cluster</b> and enter the code.</li>
 <li>Click <b>Resources…</b> next to the second Mac and set the maximum concurrent requests to 1.</li>
 <li>Ask questions from several devices at the same time.</li></ol><p class="expect"><b>What should happen:</b> Both Macs are listed under “Macs in the Cluster”. The chart shows tokens per second per Mac live, so you can see how requests are shared.</p></div>
@@ -83,7 +95,7 @@
 </div>
 </main>
 <footer><div class="wrap">
-  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud and Mac Studio are trademarks of Apple Inc. Claude is a trademark of Anthropic, OpenAI a trademark of OpenAI. Images show pre-release versions.</div>
+  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud and Mac Studio are trademarks of Apple Inc. Claude is a trademark of Anthropic, OpenAI a trademark of OpenAI. Images show <span class="nw">pre-release</span> versions.</div>
   <nav><a href="../impressum.html">Imprint</a><a href="../datenschutz.html">Privacy</a><a href="../lizenz.html">License</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev">GitHub</a></nav>
 </div></footer>
 </body>

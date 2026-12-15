@@ -1,5 +1,5 @@
 {
-  "about": "Alle verwalteten Schlüssel von odAI (Typ, Standard, Plattform, Beschreibung DE/EN). / All managed keys of odAI.",
+  "about": "Alle verwalteten Schlüssel von odAI. Quelle der Wahrheit für Jamf-Schemas, Intune-Vorlagen und Doku. Der Test ManagedKeyManifestTests prüft diese Liste gegen ManagedKey und NodeManagedPolicy.Key im Code. Nach Änderungen: python3 scripts/mdm-generate.py && python3 scripts/mdm-check.py",
   "teamIdentifier": "26CGE3XLGK",
   "apps": [
     {
@@ -10,6 +10,7 @@
       ],
       "domain": "de.odAI.AppPro",
       "delivery": "Managed Preferences (Configuration Profile, PayloadType = Domain). Nur erzwungene Werte zählen (CFPreferencesAppValueIsForced).",
+      "codeConstants": "ManagedKey (Packages/odAIKit/Sources/ManagedSettings/ManagedSettings.swift)",
       "keySet": "client"
     },
     {
@@ -22,6 +23,7 @@
       ],
       "domain": "de.odAI.App",
       "delivery": "Managed App Configuration (UserDefaults-Schlüssel com.apple.configuration.managed). App muss vom MDM verwaltet sein (VPP/Apps and Books).",
+      "codeConstants": "ManagedKey (Packages/odAIKit/Sources/ManagedSettings/ManagedSettings.swift)",
       "keySet": "client"
     },
     {
@@ -32,6 +34,7 @@
       ],
       "domain": "de.odAI.Node",
       "delivery": "Managed Preferences (Configuration Profile, PayloadType = Domain). Nur erzwungene Werte zählen.",
+      "codeConstants": "NodeManagedPolicy.Key (Packages/odAIKit/Sources/Node/NodeManagedPolicy.swift) und NodeManagedPolicy.sharedClientKeys",
       "keySet": "node"
     }
   ],
@@ -220,6 +223,19 @@
         "example": 20,
         "de": "Größte erlaubte Modellgröße in GB.",
         "en": "Largest allowed model size in GB."
+      },
+      {
+        "key": "ModelsDirectory",
+        "type": "string",
+        "default": null,
+        "defaultNote": "~/Library/Application Support/odAI/Models",
+        "apps": [
+          "pro"
+        ],
+        "group": "models",
+        "example": "/Volumes/Modelle/odAI",
+        "de": "Speicherort für Modelle (Pfad, ~ für den Benutzerordner, auch externe Laufwerke). Gesetzt: Auswahl in Einstellungen › Modelle gesperrt. Modelle am bisherigen Ort werden nicht automatisch verschoben oder gelöscht; die Person kann sie per Knopf übernehmen. Fehlt der Ordner, sind die Modelle dort nicht verfügbar und odAI lädt nicht ersatzweise in den Standardordner.",
+        "en": "Model storage location (path, ~ for the home folder, external drives allowed). Set: the choice in Settings › Models is locked. Models at the previous location are never moved or deleted automatically; people can bring them over with a button. If the folder is missing, models there are unavailable and odAI does not fall back to downloading into the default folder."
       },
       {
         "key": "ModelMirrorURL",
@@ -567,6 +583,25 @@
         "en": "Knowledge source kinds that are turned off. Existing sources of these kinds are removed from the index."
       },
       {
+        "key": "TeamKnowledgeCloudPolicy",
+        "type": "string",
+        "enum": [
+          "localOnly",
+          "redacted",
+          "allowed"
+        ],
+        "default": null,
+        "defaultNote": "Stufe des Nodes / the node's tier",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "knowledge",
+        "example": "redacted",
+        "de": "Mindest-Cloud-Stufe für Team-Sammlungen vom Node: localOnly (Treffer nie an Cloud-Modelle), redacted (nur bereinigt) oder allowed. Verschärft nur; gilt die strengere Stufe aus Node und Profil.",
+        "en": "Minimum cloud tier for team collections from the node: localOnly (hits never go to cloud models), redacted (only redacted) or allowed. Can only tighten; the stricter of node and profile applies."
+      },
+      {
         "key": "GoogleDriveClientID",
         "type": "string",
         "default": null,
@@ -755,6 +790,112 @@
         "example": false,
         "de": "false: „Diagnosedaten exportieren …“ ist ausgeblendet. Der Export ist geschwärzt (keine Inhalte, Codes, E-Mails) und geht nur an jemanden, wenn die Person ihn selbst teilt.",
         "en": "false: \"Export Diagnostic Data…\" is hidden. The export is redacted (no content, codes or emails) and only goes to someone if the person shares it."
+      },
+      {
+        "key": "ReplyAutoRetry",
+        "type": "integer",
+        "default": 1,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "errors",
+        "example": 1,
+        "de": "Fehler bei Antworten: Wie oft odAI nach einem Netz- oder Serverfehler (auch Limit 429) still wiederholt, bevor Text zu sehen ist: 0 (aus), 1 oder 2. Gesetzt: in den Einstellungen gesperrt.",
+        "en": "Reply errors: how often odAI silently retries after a network or server error (including rate limit 429) before any text is shown: 0 (off), 1 or 2. When set, the setting is locked."
+      },
+      {
+        "key": "ReplyRetryDelaySeconds",
+        "type": "integer",
+        "default": 2,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "errors",
+        "example": 2,
+        "de": "Wartezeit vor dem stillen Wiederholen in Sekunden (1 bis 30). Verlangt der Anbieter mit Retry-After länger, gilt dessen Wert (bis 60 s).",
+        "en": "Delay before a silent retry in seconds (1 to 30). If the provider asks for longer via Retry-After, that value applies (up to 60 s)."
+      },
+      {
+        "key": "ReplyFallback",
+        "type": "string",
+        "enum": [
+          "off",
+          "sameTier",
+          "localAllowed",
+          "cloudAllowed"
+        ],
+        "default": "sameTier",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "errors",
+        "example": "sameTier",
+        "de": "Rückfall auf ein anderes Modell: off (aus), sameTier (lokal nur auf lokal, Cloud nur auf Cloud), localAllowed (zusätzlich Cloud auf lokal), cloudAllowed (auch lokal auf Cloud). Lokal auf Cloud nie, wenn Routing-Stufe, Fokus, Team-Sammlung, fehlende Zustimmung oder MDM das verbieten.",
+        "en": "Fall back to another model: off, sameTier (local only to local, cloud only to cloud), localAllowed (also cloud to local), cloudAllowed (also local to cloud). Never local to cloud when routing tier, Focus, team collection, missing consent or MDM forbid it."
+      },
+      {
+        "key": "ReplyFallbackOrder",
+        "type": "array<string>",
+        "default": null,
+        "defaultNote": "automatisch / automatic",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "errors",
+        "example": [
+          "node:auto",
+          "apple.on-device"
+        ],
+        "de": "Bevorzugte Ausweichmodelle in dieser Reihenfolge (Anbieter-IDs, Node-Modelle wie auto oder Anzeigenamen). Nicht genannte folgen danach.",
+        "en": "Preferred fallback models in this order (provider IDs, node models such as auto, or display names). Others follow."
+      },
+      {
+        "key": "ReplyShowResendButton",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "errors",
+        "example": true,
+        "de": "Knopf „Nochmal senden“ unter der Fehlerzeile zeigen.",
+        "en": "Show the “Send again” button below the error line."
+      },
+      {
+        "key": "ReplyKeepPartialAnswer",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "errors",
+        "example": true,
+        "de": "Bricht eine Antwort mittendrin ab, bleibt der bisherige Text stehen. false: Die Teilantwort wird entfernt.",
+        "en": "If a reply stops midway, the text so far stays. false: the partial reply is removed."
+      },
+      {
+        "key": "ReplyFailureReporting",
+        "type": "string",
+        "enum": [
+          "off",
+          "countOnly",
+          "withText"
+        ],
+        "default": "countOnly",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "errors",
+        "example": "countOnly",
+        "de": "Fehler an den Admin des Nodes melden: off, countOnly (nur Zähler je Fehlerart) oder withText (zusätzlich die gekürzte Fehlermeldung, nie Frage oder Antwort). Der Node zeigt sie in der Live-Ansicht.",
+        "en": "Report reply errors to the node admin: off, countOnly (counts per error kind) or withText (also the shortened error message, never question or answer). The node shows them in its Live view."
       }
     ],
     "node": [
@@ -912,6 +1053,19 @@
         "en": "Offer downloaded models to devices as a model source."
       },
       {
+        "key": "ModelsDirectory",
+        "type": "string",
+        "default": null,
+        "defaultNote": "angemeldet ~/Library/Application Support/odAI/Models, Hintergrunddienst /Library/Application Support/odAI Node/Models / signed in ~/Library/Application Support/odAI/Models, background service /Library/Application Support/odAI Node/Models",
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": "/Volumes/Modelle/odAI Node",
+        "de": "Speicherort für Modelle von App und Hintergrunddienst (Pfad, auch externe Laufwerke). Gesetzt: Auswahl auf der Seite „Modelle“ gesperrt. Nichts wird automatisch verschoben oder gelöscht. Fehlt der Ordner, sind die Modelle dort nicht verfügbar (Warnung im Menü). Der Dienst läuft als root und braucht auf Wechseldatenträgern ggf. Festplattenvollzugriff (PPPC-Profil für de.odAI.Node).",
+        "en": "Model storage location for the app and the background service (path, external drives allowed). Set: the choice on the Models page is locked. Nothing is moved or deleted automatically. If the folder is missing, models there are unavailable (warning in the menu). The service runs as root and may need Full Disk Access on removable volumes (PPPC profile for de.odAI.Node)."
+      },
+      {
         "key": "RoutingLearning",
         "type": "boolean",
         "default": false,
@@ -1042,6 +1196,24 @@
         "example": true,
         "de": "Cloud-Schlüssel nur aus dem Schlüsselbund (Dienst de.odAI.Node, Account anthropic/openai).",
         "en": "Cloud keys only from the keychain (service de.odAI.Node, account anthropic/openai)."
+      },
+      {
+        "key": "KnowledgeCloudPolicy",
+        "type": "string",
+        "enum": [
+          "localOnly",
+          "redacted",
+          "allowed"
+        ],
+        "default": null,
+        "defaultNote": "je Sammlung im Node-Fenster, sonst allowed / per collection in the node window, otherwise allowed",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "localOnly",
+        "de": "Cloud-Stufe für alle Team-Sammlungen des Nodes: localOnly (Treffer nie an Cloud-Modelle), redacted (nur bereinigt) oder allowed. Überschreibt die Einstellung je Sammlung und sperrt sie im Node-Fenster.",
+        "en": "Cloud tier for all team collections on the node: localOnly (hits never go to cloud models), redacted (only redacted) or allowed. Overrides the per-collection setting and locks it in the node window."
       },
       {
         "key": "ClusterMaxMemoryGB",

@@ -29,6 +29,8 @@
 <false/>
 <key>ShareModelsWithClients</key>
 <true/>
+<key>ModelsDirectory</key>
+<string>/Volumes/Modelle/odAI Node</string>
 <key>RoutingLearning</key>
 <true/>
 <key>RoutingLearningProbePercent</key>
@@ -51,6 +53,8 @@
 <integer>365</integer>
 <key>CloudKeysFromKeychain</key>
 <true/>
+<key>KnowledgeCloudPolicy</key>
+<string>localOnly</string>
 <key>ClusterMaxMemoryGB</key>
 <integer>96</integer>
 <key>ClusterMaxConcurrentRequests</key>
