@@ -170,14 +170,34 @@
 <p>The dots in <b>Routing › Live</b> only move when requests are actually running. The numbers count from midnight. Click a number to see the list behind it, for example which devices had errors today and how often a retry helped. Cluster members now also show <b>Live</b> and <b>Updates</b>.</p>
 
 <h2 id="xcode">Use your node in Xcode</h2>
-<p>With odAI Pro, you make your node available to Xcode. Xcode then asks your node for coding help, with its rules, budgets and cluster.</p>
+<p>Xcode can ask your node for coding help, with its rules, budgets and cluster. The model your node uses for the <b>Code</b> category answers. You choose it under <b>Routing › Categories</b>. There are two ways:</p>
+<div class="scroll"><table>
+<tr><th>Way</th><th>Good for</th><th>What you need</th></tr>
+<tr><td><b>Through odAI Pro</b></td><td>Single Macs, quick to set up</td><td>odAI Pro, connected to the node</td></tr>
+<tr><td><b>Straight to the node</b></td><td>Companies with many developer Macs</td><td>A company certificate for the node, deployed via MDM</td></tr>
+</table></div>
+
+<h3>Through odAI Pro</h3>
 <ol>
-  <li>In odAI Pro, open <b>Settings › Models › Node</b> and turn on <b>Make Available to Xcode</b> in the <b>Xcode</b> section. With several nodes, pick one.</li>
+  <li>In odAI Pro, open <b>Settings › Models › Node</b> and turn on the switch <b>Make Available to Xcode</b> in the <b>Xcode</b> section. With several nodes, pick one.</li>
   <li>Wait until the status shows <b>Ready</b>. The port is <code>11500</code> out of the box.</li>
-  <li>In Xcode, open <b>Settings › Intelligence</b>, add a provider, choose <b>Locally Hosted</b> and enter the port.</li>
-  <li>In Xcode, pick the model <b><span class="nw">odai-code</span></b>.</li>
+  <li>In Xcode, open <b>Settings › Intelligence</b>, click <b>Add a Model Provider…</b>, choose <b>Locally Hosted</b> and enter port <code>11500</code>.</li>
+  <li>In Xcode, turn on the model <b><span class="nw">odai-code</span></b>.</li>
 </ol>
-<p>The model your node uses for the <b>Code</b> category then answers. You choose it under <b>Routing › Categories</b>. The bridge is only reachable on this Mac. While it's on, other programs on this Mac can also use your node through it.</p>
+<p>The bridge is only reachable on this Mac. While it's on, other programs on this Mac can also use your node through it.</p>
+
+<h3 id="xcode-direct">Straight to the node, with a company certificate</h3>
+<p>Xcode only talks to servers whose certificate it trusts. It doesn't accept the certificate the node creates for itself. For the direct way, the node therefore gets a certificate from your company:</p>
+<ol>
+  <li>Issue a certificate for the name the node is reachable under, for example <code>studio.company.com</code>. Export it with its private key as PKCS#12.</li>
+  <li>Deploy it via MDM with a certificate payload to the node Mac and set the key <code>NodeCertificateName</code> there to the certificate's common name. The node then uses it instead of its own.</li>
+  <li>For odAI Pro, iPhone and iPad, also set <code>NodeCertificateFingerprint</code> to the new certificate's fingerprint (see <a href="verteilung.html#node-keys">Keys for the node</a>).</li>
+  <li>Make sure the developer Macs trust your company CA. You can do that via MDM with a certificate payload too.</li>
+  <li>In Xcode, open <b>Settings › Intelligence</b>, click <b>Add a Model Provider…</b> and choose <b>Internet Hosted</b>.</li>
+  <li>Enter <code>https://studio.company.com:52525</code> as the URL, without <code>/v1</code>. Use the person's access code as the API key. Leave <b>API Key Header</b> empty.</li>
+  <li>Turn on the model <b>odAI Code</b>.</li>
+</ol>
+<div class="note"><p>In the current version, only the background service reads the key <code>NodeCertificateName</code>. So the direct way works with the launch mode <b>Always in the Background</b> (see <a href="#launch-mode">Launch mode</a>).</p></div>
 
 <h2 id="cloud-page">Cloud providers on the node</h2>
 <p>Under <b>Resources › Cloud</b>, the providers you've already <b>Set Up</b> are at the top. Below come <b>Data Stays in the EU</b>, <b>More Providers</b> and <b>Own Server</b>. Each provider has its own page with access and privacy. <b>Remove Provider…</b> deletes its key from the keychain. Categories that use one of its models then use their fallback model.</p>

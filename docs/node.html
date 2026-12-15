@@ -170,14 +170,34 @@
 <p>Die Punkte in <b>Routing › Live</b> bewegen sich nur, wenn wirklich Anfragen laufen. Die Zahlen gelten ab 0 Uhr. Ein Klick auf eine Zahl zeigt die Liste dazu, etwa welche Geräte heute Fehler hatten und wie oft Wiederholen geholfen hat. Auch Mitglieder eines Clusters zeigen jetzt <b>Live</b> und <b>Updates</b>.</p>
 
 <h2 id="xcode">Deinen Node in Xcode nutzen</h2>
-<p>Mit odAI Pro stellst du deinen Node für Xcode bereit. Xcode fragt dann für <span class="nw">Code-Vorschläge</span> deinen Node, mit seinen Regeln, Budgets und dem Cluster.</p>
+<p>Xcode kann deinen Node für <span class="nw">Code-Vorschläge</span> fragen, mit seinen Regeln, Budgets und dem Cluster. Es antwortet das Modell, das dein Node für die Kategorie <b>Code</b> vorsieht. Welches das ist, legst du unter <b>Routing › Kategorien</b> fest. Es gibt zwei Wege:</p>
+<div class="scroll"><table>
+<tr><th>Weg</th><th>Gut für</th><th>Was du brauchst</th></tr>
+<tr><td><b>Über odAI Pro</b></td><td>Einzelne Macs, schnell eingerichtet</td><td>odAI Pro, mit dem Node verbunden</td></tr>
+<tr><td><b>Direkt zum Node</b></td><td>Firmen mit vielen <span class="nw">Entwickler-Macs</span></td><td>Ein Firmenzertifikat für den Node, per MDM verteilt</td></tr>
+</table></div>
+
+<h3>Über odAI Pro</h3>
 <ol>
-  <li>Öffne in odAI Pro <b>Einstellungen › Modelle › Node</b> und schalte im Abschnitt <b>Xcode</b> <b>Für Xcode bereitstellen</b> ein. Bei mehreren Nodes wählst du einen aus.</li>
+  <li>Öffne in odAI Pro <b>Einstellungen › Modelle › Node</b> und schalte im Abschnitt <b>Xcode</b> den Schalter <b>Für Xcode bereitstellen</b> ein. Bei mehreren Nodes wählst du einen aus.</li>
   <li>Warte, bis der Status <b>Bereit</b> zeigt. Der Port ist ab Werk <code>11500</code>.</li>
-  <li>Öffne in Xcode <b>Einstellungen › Intelligence</b>, füge einen Anbieter hinzu, wähle <b>Lokal</b> und trag den Port ein.</li>
-  <li>Wähle in Xcode das Modell <b><span class="nw">odai-code</span></b>.</li>
+  <li>Öffne in Xcode <b>Einstellungen › Intelligence</b>, klick auf <b>Add a Model Provider …</b>, wähle <b>Locally Hosted</b> und trag den Port <code>11500</code> ein.</li>
+  <li>Schalte in Xcode das Modell <b><span class="nw">odai-code</span></b> ein.</li>
 </ol>
-<p>Dann antwortet das Modell, das dein Node für die Kategorie <b>Code</b> vorsieht. Welches das ist, legst du unter <b>Routing › Kategorien</b> fest. Die Brücke ist nur auf diesem Mac erreichbar. Solange sie an ist, können auch andere Programme dieses Macs deinen Node darüber nutzen.</p>
+<p>Die Brücke ist nur auf diesem Mac erreichbar. Solange sie an ist, können auch andere Programme dieses Macs deinen Node darüber nutzen.</p>
+
+<h3 id="xcode-direkt">Direkt zum Node, mit Firmenzertifikat</h3>
+<p>Xcode spricht nur mit Servern, deren Zertifikat es vertraut. Das Zertifikat, das der Node selbst erstellt, akzeptiert Xcode nicht. Für den direkten Weg bekommt der Node deshalb ein Zertifikat deiner Firma:</p>
+<ol>
+  <li>Stell ein Zertifikat auf den Namen aus, unter dem der Node erreichbar ist, zum Beispiel <code>studio.firma.de</code>. Exportiere es mit privatem Schlüssel als PKCS#12.</li>
+  <li>Verteile es per MDM mit einer <span class="nw">Zertifikats-Payload</span> auf den <span class="nw">Node-Mac</span> und setz dort den Schlüssel <code>NodeCertificateName</code> auf den Common Name des Zertifikats. Der Node nutzt es dann statt seines eigenen.</li>
+  <li>Setz für odAI Pro, iPhone und iPad zusätzlich <code>NodeCertificateFingerprint</code> auf den Fingerabdruck des neuen Zertifikats (siehe <a href="verteilung.html#node-schluessel">Schlüssel für den Node</a>).</li>
+  <li>Sorg dafür, dass die <span class="nw">Entwickler-Macs</span> eurer <span class="nw">Firmen-CA</span> vertrauen. Das geht ebenfalls per MDM mit einer <span class="nw">Zertifikats-Payload</span>.</li>
+  <li>Öffne in Xcode <b>Einstellungen › Intelligence</b>, klick auf <b>Add a Model Provider …</b> und wähle <b>Internet Hosted</b>.</li>
+  <li>Trag als URL <code>https://studio.firma.de:52525</code> ein, ohne <code>/v1</code>. Als <span class="nw">API-Key</span> nimmst du den Zugangscode der Person. Lass <b>API Key Header</b> leer.</li>
+  <li>Schalte das Modell <b>odAI Code</b> ein.</li>
+</ol>
+<div class="note"><p>In der aktuellen Version liest nur der Hintergrunddienst den Schlüssel <code>NodeCertificateName</code>. Der direkte Weg klappt deshalb mit der Startart <b>Immer im Hintergrund</b> (siehe <a href="#startart">Startart</a>).</p></div>
 
 <h2 id="cloud-seite"><span class="nw">Cloud-Anbieter</span> im Node</h2>
 <p>Unter <b>Ressourcen › Cloud</b> stehen oben die Anbieter, die schon <b>Eingerichtet</b> sind. Darunter folgen <b>Daten bleiben in der EU</b>, <b>Weitere Anbieter</b> und <b>Eigener Server</b>. Jeder Anbieter hat eine eigene Seite mit Zugang und Datenschutz. Mit <b>Anbieter entfernen …</b> löschst du seinen Key aus dem Schlüsselbund. Kategorien, die eines seiner Modelle nutzen, nehmen dann ihr Ersatzmodell.</p>
