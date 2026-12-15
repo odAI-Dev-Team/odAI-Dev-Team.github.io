@@ -48,7 +48,7 @@
 <p>Du kannst festlegen, welche Modelle und Modellprofile ein Team oder eine einzelne Person verwenden darf, etwa nur lokale Modelle für bestimmte Gruppen.</p>
 
 <h2>Cloud</h2>
-<p>Unter <b>Ressourcen › Cloud</b> hinterlegst du die Schlüssel deiner Organisation für Claude und OpenAI. Die Schlüssel bleiben auf dem Node, die Geräte sehen sie nie.</p>
+<p>Unter <b>Ressourcen › Cloud</b> hinterlegst du die Schlüssel deiner Organisation, etwa für Claude, OpenAI, Azure OpenAI, Vertex AI oder Mistral. Die Schlüssel bleiben auf dem Node, die Geräte sehen sie nie.</p>
 
 <h2>Protokoll</h2>
 <p>Unter <b>Routing › Protokoll</b> siehst du, wer wann welches Modell mit wie vielen Tokens genutzt hat, ohne Inhalte von Anfragen oder Antworten.</p>
@@ -127,6 +127,51 @@
 
 <h2 id="speicherort">Speicherort für Modelle</h2>
 <p>Unter <b>Ressourcen › Modelle</b> wählst du mit <b>Ändern …</b>, wo der Node seine Modelle ablegt, auch auf einem externen Laufwerk. Das gilt für die App und den Hintergrunddienst. Läuft der Dienst vor der Anmeldung, braucht er für Wechseldatenträger eventuell den Festplattenvollzugriff (<span class="nw">PPPC-Profil</span> für <code>de.odAI.Node</code>).</p>
+
+<h2 id="nutzer-teams">Nutzer und Teams anlegen</h2>
+<p>Unter <b>Personen › Nutzer</b> und <b>Personen › Teams</b> siehst du links die Liste und rechts die Details der gewählten Person oder des Teams: Budget, erlaubte Modelle, Zugang und den Verbrauch des Monats. <b>Im Protokoll zeigen</b> springt zu ihren Einträgen.</p>
+<p>Mit <b>＋</b> startet ein Assistent, der dich Schritt für Schritt führt:</p>
+<div class="scroll"><table>
+<tr><th></th><th>Neuer Nutzer</th><th>Neues Team</th></tr>
+<tr><td>1</td><td><b>Name</b></td><td><b>Name</b>, zum Beispiel Vertrieb</td></tr>
+<tr><td>2</td><td><b>Team und Budget</b>: leer heißt unbegrenzt, 0 heißt nur lokale Modelle</td><td><b>Budget</b> für das Team und <b>Je neue Person</b></td></tr>
+<tr><td>3</td><td><b>Modelle</b>: „Wie Team“ oder enger</td><td><b>Modelle und Jugendschutz</b></td></tr>
+<tr><td>4</td><td><b>Zugang weitergeben</b>: <span class="nw">QR-Code</span> oder Link</td><td><b>Anmeldung</b>: <b>Selbst anmelden erlauben</b> und das <span class="nw">Firmen-Token</span></td></tr>
+</table></div>
+<p>„Je neue Person“ bekommt jede Person, die sich selbst über das <span class="nw">Firmen-Token</span> anmeldet. Es gilt immer das kleinere Restbudget von Person und Team.</p>
+<div class="try"><h2>Probier es aus</h2><ol>
+  <li>Öffne im Fenster <b>odAI Node</b> den Bereich <b>Personen › Teams</b> und klick auf <b>＋</b>.</li>
+  <li>Gib als Name <i>Vertrieb</i> ein, setz <b>Je neue Person</b> auf <i>50000</i> und klick dich mit <b>Weiter</b> bis <b>Fertig</b>.</li>
+  <li>Leg unter <b>Personen › Nutzer</b> mit <b>＋</b> eine Person im Team Vertrieb an.</li>
+</ol><p class="expect"><b>Das sollte passieren:</b> Das Team erscheint links in der Liste. Die neue Person zeigt im letzten Schritt einen <span class="nw">QR-Code</span>, mit dem sie sich in odAI unter <b>Einstellungen › Nodes</b> verbindet.</p></div>
+
+<h2 id="protokoll-filter">Protokoll filtern und exportieren</h2>
+<p>Unter <b>Routing › Protokoll</b> filterst du nach <b>Zeitraum</b>, <b>Nutzer</b>, <b>Team</b>, <b>Kategorie</b> und <b>Ziel</b>. <b>Filter zurücksetzen</b> zeigt wieder alles. Unten steht, wie viele Einträge passen. Inhalte von Anfragen speichert der Node nie.</p>
+<ul>
+  <li><b>Exportieren …</b> speichert die gefilterten Einträge als <span class="nw">CSV-Datei</span>.</li>
+  <li>Oben wechselst du mit <b>Ansicht</b> zwischen <b>Anfragen</b> und <b><span class="nw">System-Logs</span></b>. Die <span class="nw">System-Logs</span> zeigen Meldungen des Node nach Stufe und Bereich. <b>In Konsole öffnen</b> öffnet sie in der Konsole von macOS, siehe <a href="fehlersuche.html">Fehlersuche</a>.</li>
+</ul>
+
+<h2 id="geraete-cloud">Gerätedaten für <span class="nw">Cloud-Modelle</span></h2>
+<p>Ab Werk nutzt nur ein lokales Modell die Termine, Erinnerungen und Kontakte eines Geräts. Unter <b>Routing › Router</b> kannst du <b>Kalender, Erinnerungen und Kontakte auch an <span class="nw">Cloud-Modelle</span></b> einschalten.</p>
+<ul>
+  <li>Ein <span class="nw">Cloud-Modell</span> darf dann Termine, Erinnerungen und Kontakte vom Gerät abfragen und anlegen. Was es abfragt, geht an den <span class="nw">Cloud-Anbieter</span>.</li>
+  <li>Bei vertraulichen oder bereinigten Anfragen passiert das nie.</li>
+  <li>Ist der Schalter aus, beantwortet solche Fragen ein lokales Modell, auch wenn sonst die Cloud dran wäre.</li>
+</ul>
+
+<h2 id="live-details">Live: Zahlen mit Liste dahinter</h2>
+<p>Die Punkte in <b>Routing › Live</b> bewegen sich nur, wenn wirklich Anfragen laufen. Die Zahlen gelten ab 0 Uhr. Ein Klick auf eine Zahl zeigt die Liste dazu, etwa welche Geräte heute Fehler hatten und wie oft Wiederholen geholfen hat. Auch Mitglieder eines Clusters zeigen jetzt <b>Live</b> und <b>Updates</b>.</p>
+
+<h2 id="xcode">Deinen Node in Xcode nutzen</h2>
+<p>Mit odAI Pro stellst du deinen Node für Xcode bereit. Xcode fragt dann für <span class="nw">Code-Vorschläge</span> deinen Node, mit seinen Regeln, Budgets und dem Cluster.</p>
+<ol>
+  <li>Öffne in odAI Pro <b>Einstellungen › Modelle › Node</b> und schalte im Abschnitt <b>Xcode</b> <b>Für Xcode bereitstellen</b> ein. Bei mehreren Nodes wählst du einen aus.</li>
+  <li>Warte, bis der Status <b>Bereit</b> zeigt. Der Port ist ab Werk <code>11500</code>.</li>
+  <li>Öffne in Xcode <b>Einstellungen › Intelligence</b>, füge einen Anbieter hinzu, wähle <b>Lokal</b> und trag den Port ein.</li>
+  <li>Wähle in Xcode das Modell <b><span class="nw">odai-code</span></b>.</li>
+</ol>
+<p>Dann antwortet das Modell, das dein Node für die Kategorie <b>Code</b> vorsieht. Welches das ist, legst du unter <b>Routing › Kategorien</b> fest. Die Brücke ist nur auf diesem Mac erreichbar. Solange sie an ist, können auch andere Programme dieses Macs deinen Node darüber nutzen.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Installiere odAI Node auf einem zweiten Mac (oder zum Testen auf demselben) und öffne über das <span class="nw">Menüleisten-Symbol</span> <b>Node verwalten …</b>.</li>
 <li>Leg unter <b>Personen › Teams</b> das Team <code>Test</code> an und kopiere sein <span class="nw">Firmen-Token</span>.</li>

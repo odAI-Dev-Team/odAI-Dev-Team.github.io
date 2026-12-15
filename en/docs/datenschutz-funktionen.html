@@ -15,7 +15,7 @@
 <body class="">
 <header class="nav"><div class="wrap">
   <a class="brand" href="../index.html"><img src="../../assets/img/icon.png" alt="">odAI</a>
-  <nav class="links" aria-label="Main navigation"><a href="../index.html#who" class="opt">Who it's for</a><a href="../index.html#platforms" class="opt">Platforms</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page"><span class="lg">Documentation</span><span class="sh">Docs</span></a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases/latest" class="">Download</a><a class="lang" href="../../docs/datenschutz-funktionen.html" hreflang="de" lang="de">Deutsch</a></nav>
+  <nav class="links" aria-label="Main navigation"><a href="../index.html#fuerwen" class="opt">Who it's for</a><a href="../index.html#plattformen" class="opt">Platforms</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page"><span class="lg">Documentation</span><span class="sh">Docs</span></a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases/latest" class="">Download</a><a class="lang" href="../../docs/datenschutz-funktionen.html" hreflang="de" lang="de">Deutsch</a></nav>
 </div></header>
 <main>
 <div class="wrap docs">
@@ -34,6 +34,23 @@
 <h2 id="pseudonymisierung">Pseudonymization</h2>
 <p>In categories with the level <b>cloud cleaned only</b>, the node replaces personal data such as names, addresses or phone numbers with placeholders before the request goes to the cloud. It puts the real data back into the answer. The mapping stays on the node.</p>
 <div class="note"><p>Detection of personal data is automatic and can't reliably catch every detail. For strictly confidential content we recommend the level “local only”.</p></div>
+
+<h2 id="what-gets-replaced">What gets replaced</h2>
+<p>Under <b>Routing › Router</b>, you choose which details the node replaces before a request goes to the cloud. Each chosen kind becomes a placeholder like <code>[PERSON_1]</code>:</p>
+<p><b>Names of People</b>, <b>Places</b>, <b>Companies</b>, <b>Email Addresses</b>, <b>Phone Numbers</b>, <b>IBAN</b>, <b>Card Numbers</b>, <b>Tax ID</b>, <b>Dates</b>, <b>Addresses</b> and <b>Postal Codes</b>.</p>
+<ul>
+  <li>Kinds you don't select go to the cloud in plain text.</li>
+  <li>Names, places and companies are recognized by Apple's language analysis on the Mac, the rest by fixed patterns.</li>
+  <li><b>Redact everything that goes to the cloud</b> applies to every category. Otherwise, choose it per category with the level “Cloud redacted”.</li>
+  <li>The mapping stays in memory only for that one request. With redaction, the node doesn't split tasks into subtasks.</li>
+</ul>
+<h2 id="report">Report</h2>
+<p><b>Redacted Today</b> shows how many requests were redacted and how many details were replaced. <b>Open Report</b> shows this for today, 7 days or longer, by kind. The node only keeps numbers for this, never which values were replaced.</p>
+<div class="try"><h2>Try it</h2><ol>
+  <li>On the node, under <b>Routing › Router</b>, select only <b>Names of People</b> and <b>Email Addresses</b> in <b>What Gets Replaced</b>.</li>
+  <li>Turn on <b>Redact everything that goes to the cloud</b>.</li>
+  <li>In odAI with <b>Automatic</b>, ask: <i>“Write a short email to Maria Schulz (maria.schulz@example.com) saying the meeting has moved.”</i></li>
+</ol><p class="expect"><b>What should happen:</b> The email names Maria Schulz and her address correctly. <b>Redacted Today</b> shows 1 request with 2 replaced details.</p></div>
 <div class="try"><h2>Try it</h2><ol>
 <li><b>Pseudonymization:</b> In the node, set a category to <b>cloud cleaned only</b> with a cloud model. Then ask with <b>Automatic</b>: <code>Write Jana Becker, customer number 48213, a reply to her complaint from May 3.</code></li>
 <li><b>Youth protection:</b> In the node under <b>People › Teams</b>, choose an age rating for the team <code>Test</code>, such as 9+, then ask a question that isn't suitable for children.</li>

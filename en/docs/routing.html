@@ -15,7 +15,7 @@
 <body class="">
 <header class="nav"><div class="wrap">
   <a class="brand" href="../index.html"><img src="../../assets/img/icon.png" alt="">odAI</a>
-  <nav class="links" aria-label="Main navigation"><a href="../index.html#who" class="opt">Who it's for</a><a href="../index.html#platforms" class="opt">Platforms</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page"><span class="lg">Documentation</span><span class="sh">Docs</span></a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases/latest" class="">Download</a><a class="lang" href="../../docs/routing.html" hreflang="de" lang="de">Deutsch</a></nav>
+  <nav class="links" aria-label="Main navigation"><a href="../index.html#fuerwen" class="opt">Who it's for</a><a href="../index.html#plattformen" class="opt">Platforms</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page"><span class="lg">Documentation</span><span class="sh">Docs</span></a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases/latest" class="">Download</a><a class="lang" href="../../docs/routing.html" hreflang="de" lang="de">Deutsch</a></nav>
 </div></header>
 <main>
 <div class="wrap docs">
@@ -55,6 +55,81 @@
 
 <h2>Routing statistics</h2>
 <p>By default, the node stores no request texts for statistics. Storing texts can only be turned on with a company switch, with a deletion period and a notice to users.</p>
+
+<h2 id="classification">Who classifies requests</h2>
+<p>The node assigns every request to a category. Keywords and similarity to examples are usually enough. Whatever stays unclear is classified by a model. You choose which one under <b>Routing › Router</b> in the section <b>Local or Cloud</b> at <b>Classified By</b>:</p>
+<div class="scroll"><table>
+<tr><th>Classified By</th><th>What happens</th></tr>
+<tr><td><b>Apple <span class="nw">On-Device</span></b></td><td>Apple's model on the node Mac classifies. Nothing leaves the Mac. This is the default.</td></tr>
+<tr><td><b>Local Model</b></td><td>A model of your choice on the node Mac classifies. Nothing leaves the Mac.</td></tr>
+<tr><td><b>Cloud Model</b></td><td>Unclear requests go to the cloud for classification, even for “local only” categories. The answer then follows the category's rules again.</td></tr>
+</table></div>
+<p>Via MDM, set this with <code>CloudClassification</code>.</p>
+
+<h2 id="cloud-only">Cloud only</h2>
+<p>If your node Mac has little memory, it can work without any models of its own. Turn off <b>Use Local Models</b> (via MDM: <code>LocalModelsEnabled</code>).</p>
+<ul>
+  <li>The node then answers only with cloud models and doesn't fall back to local ones when the budget runs out.</li>
+  <li>Devices don't see any models on this Mac.</li>
+  <li>“Local only” categories such as <b>Confidential</b> get a clear refusal and never go to the cloud.</li>
+  <li>Parental Controls keep checking with Apple <span class="nw">On-Device</span> on the Mac.</li>
+</ul>
+
+<h2 id="default-model">Default model and Confidential</h2>
+<ul>
+  <li><b>Local default model:</b> If a category doesn't allow the cloud and names no model of its own, the node uses the local model set here. Without a setting, it uses the strongest local model.</li>
+  <li><b>Confidential</b> now also recognizes customer, address and applicant lists. Questions about your own appointments count as <b>General</b>. Existing nodes pick this up when they update.</li>
+</ul>
+
+<h2 id="compute">Share compute</h2>
+<p>A node shares its computing power between people, agents and background work. When it's full, it doesn't turn requests away but puts them in a queue. You set who goes first and how much each team gets under <b>Routing › Compute</b>. All values are a recommendation out of the box. <b>Reset to Recommendation</b> brings them back.</p>
+<figure class="shot"><img src="../../assets/img/b29/leistung-ablauf.en.svg" alt="How a request is handled: tier, team, slot, otherwise wait or fall back." decoding="async"><figcaption>How a request gets its turn.</figcaption></figure>
+<h3>Slots</h3>
+<p>A <b>slot</b> is an answer that is running right now. Out of the box, a Mac has one slot per 8 GB of memory, at least 2. Large models take more slots. One slot per Mac is always kept free for the router, so choosing a model never waits. Cloud requests don't take a slot on the Mac.</p>
+<h3>Tiers</h3>
+<div class="scroll"><table>
+<tr><th>Tier</th><th>What belongs to it</th></tr>
+<tr><td><b>1. Interactive</b></td><td>Chat, voice, CarPlay, Watch and an agent someone is starting by hand right now</td></tr>
+<tr><td><b>2. Agents</b></td><td>Scheduled tasks, workflows and agents running on the node</td></tr>
+<tr><td><b>3. Background</b></td><td>Indexing knowledge, recaps, Model Workshop</td></tr>
+</table></div>
+<ul>
+  <li>The higher tier goes first. Running answers are never cut off.</li>
+  <li><b>Reserve for people:</b> agents and background work never use 20% of the slots.</li>
+  <li><b>Agent cap:</b> agents use 40% together. If nobody is waiting, they may use more. They give their slot back after every step.</li>
+  <li><b>At night</b> (10 pm to 6 am), the cap and reserve don't apply.</li>
+</ul>
+<h3>Teams</h3>
+<figure class="shot"><img src="../../assets/img/b29/leistung-anteile.en.svg" alt="Guarantee, At most and Borrow per team." decoding="async"><figcaption>Guarantee, At most and Borrow per team.</figcaption></figure>
+<ul>
+  <li><b>Guarantee:</b> the team gets this share right away when it needs it.</li>
+  <li><b>At most:</b> the team never gets more.</li>
+  <li><b>Borrow:</b> a team may use other teams' free capacity until the node is 80% busy.</li>
+  <li><b>Everyone Else:</b> people without a team. Out of the box, this is the only group, with 100%.</li>
+  <li>Whoever used a lot in the last few hours moves back in the team's queue. One person has at most 3 answers at once.</li>
+</ul>
+<h3>Waiting and fallback</h3>
+<ul>
+  <li>Anyone waiting longer than 2 seconds sees their place in the queue in the chat.</li>
+  <li><b>People</b> wait at most 20 seconds. Then the node uses a smaller local model and, if the category allows it and there's budget, a cloud model. For <b>Confidential</b> or “local only”, nothing ever goes to the cloud.</li>
+  <li><b>Agents</b> wait at most 30 minutes, then the plan runs next time. <b>Background</b> work waits without a limit.</li>
+</ul>
+<p>Via MDM, you set everything with the key <code>ComputePolicy</code>. Values you set are locked in the window:</p>
+<pre><code>&lt;key&gt;ComputePolicy&lt;/key&gt;
+&lt;dict&gt;
+  &lt;key&gt;AgentCapPercent&lt;/key&gt;&lt;integer&gt;40&lt;/integer&gt;
+  &lt;key&gt;InteractiveReservePercent&lt;/key&gt;&lt;integer&gt;20&lt;/integer&gt;
+  &lt;key&gt;Teams&lt;/key&gt;
+  &lt;array&gt;
+    &lt;dict&gt;
+      &lt;key&gt;Team&lt;/key&gt;&lt;string&gt;Sales&lt;/string&gt;
+      &lt;key&gt;GuaranteePercent&lt;/key&gt;&lt;integer&gt;30&lt;/integer&gt;
+      &lt;key&gt;MaxPercent&lt;/key&gt;&lt;integer&gt;60&lt;/integer&gt;
+      &lt;key&gt;CanBorrow&lt;/key&gt;&lt;true/&gt;
+    &lt;/dict&gt;
+  &lt;/array&gt;
+&lt;/dict&gt;</code></pre>
+<p>Your own programs can tell the node what they are: <code>odai_kind</code> with <code>interactive</code>, <code>agent</code> or <code>background</code> in the request JSON. Without it, a request counts as interactive.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>In the node under <b>Routing › Categories</b>, create the category <code>HR</code> with keywords <code>salary, termination, sick note</code>, a local model and the level <b>local only</b>.</li>
 <li>In odAI, using the model <b>Automatic</b>, ask: <code>What is Max's salary according to the list?</code></li>

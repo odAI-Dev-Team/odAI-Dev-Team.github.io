@@ -25,7 +25,7 @@
 <h1>Cluster</h1>
 <p class="intro">Mehrere Macs arbeiten als ein odAI Node zusammen.</p>
 
-<div class="note soon"><p>Ein Modell auf mehreren Macs ist im Node enthalten, aber noch eine Vorschau. Bisher ist es nur auf einem einzelnen Mac getestet, mit echten <span class="nw">Thunderbolt-5-Verbindungen</span> noch nicht.</p></div>
+<div class="note"><p>Ein Modell auf mehreren Macs ist im Node enthalten und bereit zum Testen. Mit echter <span class="nw">Thunderbolt-5-Hardware</span> ist es noch nicht erprobt. Teste mit und schick uns deine Rückmeldung an <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>.</p></div>
 <h2>Lastverteilung</h2>
 <p>Mehrere Nodes arbeiten zusammen. Jede Anfrage geht an den Mac, der das Modell geladen hat und gerade am wenigsten zu tun hat. Einen weiteren Mac verbindest du mit einem Code aus 4 Ziffern. Fällt ein Mac aus, übernehmen die anderen.</p>
 <h2>Was jeder Mac beisteuert</h2>
@@ -40,7 +40,7 @@
 <p>Prozessorkerne teilst du nicht zu, weil die Modelle auf der Grafikeinheit rechnen. Per MDM lassen sich alle Grenzen vorgeben, siehe <a href="verteilung.html#cluster-schluessel"><span class="nw">Cluster-Schlüssel</span></a>.</p>
 <h2><span class="nw">Live-Ansicht</span></h2>
 <p>Unter <b>Ressourcen › Cluster</b> siehst du, welche Macs verbunden sind. Live verfolgst du sie unter <b>Routing › Live › Cluster</b>, mit Last und Speicher je Mac (siehe <a href="node.html#live"><span class="nw">Live-Ansicht</span></a>).</p>
-<h2 id="ein-modell">Ein Modell auf mehreren Macs (Vorschau)</h2>
+<h2 id="ein-modell">Ein Modell auf mehreren Macs</h2>
 <p>odAI Node kann ein Modell auf mehrere Macs verteilen und startet die Teile selbst. Wie das geschieht, hängt von der Verbindung ab:</p>
 <ul>
   <li><b>Über Ethernet oder WLAN</b> übernimmt jeder Mac ganze Schichten des Modells, im Verhältnis zu seinem Arbeitsspeicher. So laufen Modelle, die auf keinen einzelnen Mac passen. Schneller wird es dadurch nicht.</li>
@@ -58,7 +58,7 @@
 <p>Unter <b>Ressourcen › Cluster</b> siehst du dann für das verteilte Modell die Verbindungsart und die Aufteilung auf die Macs.</p>
 <div class="note"><p>Wie schnell ein verteiltes Modell auf deinen Macs läuft, hängt von Modell, Macs und Verbindung ab. Verlässliche Zahlen veröffentlichen wir erst nach Tests mit echter <span class="nw">Thunderbolt-5-Hardware</span>.</p></div>
 
-<h2 id="aufteilen">Sehr große Modelle aufteilen (Vorschau)</h2>
+<h2 id="aufteilen">Sehr große Modelle aufteilen</h2>
 <p>So verteilst du ein Modell, das auf keinen einzelnen Mac passt:</p>
 <ol>
   <li>Öffne im Fenster <b>odAI Node</b> den Bereich <b>Ressourcen › Cluster</b> und wähle <b>Modell aufteilen …</b>.</li>
@@ -85,6 +85,30 @@
 <figure class="shot"><img src="../assets/img/b26/mitglied.jpg" alt="Ein Mitglied zeigt oben, zu welchem Cluster es gehört." decoding="async"><figcaption>Ein Mitglied zeigt oben, zu welchem Cluster es gehört.</figcaption></figure>
 <h2 id="ausfall">Wenn ein Mac ausfällt</h2>
 <p>Fällt ein Mac aus, bevor die Antwort begonnen hat, schickt der <span class="nw">Haupt-Node</span> die Anfrage einmal an den nächsten passenden Mac. Du merkst davon nichts. War die Antwort schon zu sehen, endet sie mit dem Hinweis, sie noch einmal zu senden. Die <span class="nw">Live-Ansicht</span> zählt, wie oft das heute passiert ist.</p>
+
+<h2 id="verbuende">Verbünde kombinieren</h2>
+<p>Ein <b>Verbund</b> sind Macs, die per Thunderbolt 5 untereinander verbunden sind. Im Fenster <b>Modell aufteilen …</b> wählst du bei <b>Aufteilung</b>:</p>
+<div class="scroll"><table>
+<tr><th>Aufteilung</th><th>Was passiert</th></tr>
+<tr><td><b>Nach Köpfen (Thunderbolt)</b></td><td>Alle Macs rechnen jede Schicht gemeinsam. Die Zahl der Macs muss zum Modell passen, meist 2 oder 4.</td></tr>
+<tr><td><b>Nach Schichten (Netzwerk)</b></td><td>Jeder Mac rechnet so viele Schichten, wie in seinen Speicher passen. Geht mit jeder Zahl von Macs.</td></tr>
+<tr><td><b>Verbünde kombiniert</b></td><td>Im Verbund nach Köpfen, zwischen den Verbünden nach Schichten über das Netzwerk. Du ordnest jeden Mac einem Verbund zu.</td></tr>
+</table></div>
+<ul>
+  <li>Im Verbund braucht jeder Mac ein eigenes <span class="nw">Thunderbolt-5-Kabel</span> zu jedem anderen, bei 4 Macs also 3 Anschlüsse an jedem Mac. Reichen sie nicht, läuft dieser Verbund über das Netzwerk.</li>
+  <li>Die Zahl der Verbünde und Macs ist nicht begrenzt.</li>
+  <li>Geht für dichte Modelle. Bereit zum Testen, mit echter <span class="nw">Thunderbolt-5-Hardware</span> noch nicht erprobt. Mit <b>Testmodus auf diesem Mac</b> prüfst du die Aufteilung ohne zweiten Mac.</li>
+</ul>
+
+<h2 id="update"><span class="nw">Node-Update</span> im Cluster</h2>
+<p>Aktualisiere einen Cluster in dieser Reihenfolge:</p>
+<ol>
+  <li>Halte die aufgeteilten Modelle an.</li>
+  <li>Aktualisiere die Mitglieder nacheinander. Warte jeweils, bis der Mac unter <b>Ressourcen › Cluster</b> wieder grün ist.</li>
+  <li>Aktualisiere zum Schluss den <span class="nw">Haupt-Node</span>.</li>
+  <li>Starte die aufgeteilten Modelle wieder.</li>
+</ol>
+<p>Der Grund: Neuere Mitglieder verstehen einen älteren <span class="nw">Haupt-Node</span>, umgekehrt nicht immer, etwa bei „Verbünde kombiniert“. Normale Anfragen laufen während des Updates weiter.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Installiere odAI Node auf zwei Macs im selben Netz.</li>
 <li>Öffne auf dem zweiten Mac im Fenster „odAI Node“ <b>Ressourcen › Cluster</b> und klick auf <b>Einem Cluster beitreten …</b>. Der Mac zeigt einen Code mit 4 Ziffern.</li>

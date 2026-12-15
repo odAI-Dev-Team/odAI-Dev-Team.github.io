@@ -55,6 +55,81 @@
 
 <h2><span class="nw">Routing-Statistik</span></h2>
 <p>Für die Statistik speichert der Node standardmäßig keine Anfragetexte. Das Speichern von Texten lässt sich nur per <span class="nw">Firmen-Schalter</span> einschalten, mit Löschfrist und Hinweis an die Nutzer.</p>
+
+<h2 id="einordnung">Wer die Anfragen einordnet</h2>
+<p>Der Node ordnet jede Anfrage einer Kategorie zu. Meist reichen Stichwörter und die Ähnlichkeit zu Beispielen. Was so nicht klar wird, ordnet ein Modell ein. Welches, stellst du unter <b>Routing › Router</b> im Abschnitt <b>Lokal oder Cloud</b> bei <b>Einordnung durch</b> ein:</p>
+<div class="scroll"><table>
+<tr><th>Einordnung durch</th><th>Was passiert</th></tr>
+<tr><td><b>Apple <span class="nw">On-Device</span></b></td><td>Apples Modell auf dem <span class="nw">Node-Mac</span> ordnet ein. Nichts verlässt den Mac. Das ist die Vorgabe.</td></tr>
+<tr><td><b>Lokales Modell</b></td><td>Ein Modell deiner Wahl auf dem <span class="nw">Node-Mac</span> ordnet ein. Nichts verlässt den Mac.</td></tr>
+<tr><td><b><span class="nw">Cloud-Modell</span></b></td><td>Unklare Anfragen gehen zur Einordnung in die Cloud, auch bei Kategorien „nur lokal“. Die Antwort folgt danach wieder den Regeln der Kategorie.</td></tr>
+</table></div>
+<p>Per MDM legst du das mit <code>CloudClassification</code> fest.</p>
+
+<h2 id="nur-cloud">Nur Cloud</h2>
+<p>Hat dein <span class="nw">Node-Mac</span> wenig Speicher, kann er ganz ohne eigene Modelle arbeiten. Schalte dazu <b>Lokale Modelle verwenden</b> aus (per MDM: <code>LocalModelsEnabled</code>).</p>
+<ul>
+  <li>Der Node antwortet dann nur mit <span class="nw">Cloud-Modellen</span> und springt bei leerem Budget nicht lokal ein.</li>
+  <li>Geräte sehen keine Modelle dieses Macs.</li>
+  <li>Kategorien „nur lokal“ wie <b>Vertraulich</b> bekommen eine klare Absage und gehen nie in die Cloud.</li>
+  <li>Der Jugendschutz prüft weiter mit Apple <span class="nw">On-Device</span> auf dem Mac.</li>
+</ul>
+
+<h2 id="standardmodell">Standardmodell und Vertraulich</h2>
+<ul>
+  <li><b>Lokales Standardmodell:</b> Erlaubt eine Kategorie keine Cloud und nennt sie kein eigenes Modell, nimmt der Node das hier eingestellte lokale Modell. Ohne Einstellung nimmt er das stärkste lokale Modell.</li>
+  <li><b>Vertraulich</b> erkennt jetzt auch Kunden-, Adress- und Bewerberlisten. Fragen zu deinen eigenen Terminen gelten als <b>Allgemein</b>. Bestehende Nodes übernehmen das beim Update.</li>
+</ul>
+
+<h2 id="leistung">Leistung verteilen</h2>
+<p>Ein Node teilt seine Rechenleistung zwischen Menschen, Agenten und Hintergrundarbeit. Ist er voll, weist er Anfragen nicht ab, sondern stellt sie in eine Schlange. Wer Vorrang hat und wie viel jedes Team bekommt, stellst du unter <b>Routing › Leistung</b> ein. Alle Werte sind eine Empfehlung ab Werk. <b>Auf Empfehlung zurücksetzen</b> holt sie zurück.</p>
+<figure class="shot"><img src="../assets/img/b29/leistung-ablauf.de.svg" alt="Ablauf einer Anfrage: Stufe, Team, Platz, sonst warten oder ausweichen." decoding="async"><figcaption>So kommt eine Anfrage an die Reihe.</figcaption></figure>
+<h3>Plätze</h3>
+<p>Ein <b>Platz</b> ist eine Antwort, die gerade läuft. Ein Mac hat ab Werk einen Platz je 8 GB Arbeitsspeicher, mindestens 2. Große Modelle belegen mehr Plätze. Ein Platz je Mac bleibt immer für den Router frei, damit die Wahl des Modells nie wartet. <span class="nw">Cloud-Anfragen</span> belegen keinen Platz auf dem Mac.</p>
+<h3>Stufen</h3>
+<div class="scroll"><table>
+<tr><th>Stufe</th><th>Was dazugehört</th></tr>
+<tr><td><b>1. Interaktiv</b></td><td>Chat, Sprache, CarPlay, Watch und ein Agent, den jemand gerade selbst startet</td></tr>
+<tr><td><b>2. Agenten</b></td><td>Geplante Aufgaben, Workflows und Agenten, die auf dem Node laufen</td></tr>
+<tr><td><b>3. Hintergrund</b></td><td>Wissen indexieren, Rückblicke, <span class="nw">Modell-Werkstatt</span></td></tr>
+</table></div>
+<ul>
+  <li>Die obere Stufe kommt zuerst dran. Laufende Antworten werden nie abgebrochen.</li>
+  <li><b>Reserve für Menschen:</b> 20 % der Plätze nutzen Agenten und Hintergrund nie.</li>
+  <li><b><span class="nw">Agenten-Deckel</span>:</b> Agenten nutzen zusammen 40 %. Wartet niemand, dürfen sie mehr. Nach jedem Schritt geben sie ihren Platz zurück.</li>
+  <li><b>Nachts</b> (22 bis 6 Uhr) entfallen Deckel und Reserve.</li>
+</ul>
+<h3>Teams</h3>
+<figure class="shot"><img src="../assets/img/b29/leistung-anteile.de.svg" alt="Garantie, Höchstens und Leihen je Team." decoding="async"><figcaption>Garantie, Höchstens und Leihen je Team.</figcaption></figure>
+<ul>
+  <li><b>Garantie:</b> Diesen Anteil bekommt das Team sofort, wenn es ihn braucht.</li>
+  <li><b>Höchstens:</b> Mehr bekommt das Team nie.</li>
+  <li><b>Leihen:</b> Freie Leistung anderer Teams darf ein Team nutzen, bis der Node zu 80 % ausgelastet ist.</li>
+  <li><b>Alle anderen:</b> Personen ohne Team. Ab Werk gibt es nur diese Gruppe, mit 100 %.</li>
+  <li>Wer in den letzten Stunden viel genutzt hat, rückt im Team nach hinten. Eine Person hat höchstens 3 Antworten gleichzeitig.</li>
+</ul>
+<h3>Warten und Rückfall</h3>
+<ul>
+  <li>Wer länger als 2 Sekunden wartet, sieht im Chat seinen Platz in der Schlange.</li>
+  <li><b>Menschen</b> warten höchstens 20 Sekunden. Danach nimmt der Node ein kleineres lokales Modell und, wenn die Kategorie es erlaubt und Budget da ist, ein <span class="nw">Cloud-Modell</span>. Bei <b>Vertraulich</b> oder „nur lokal“ geht nie etwas in die Cloud.</li>
+  <li><b>Agenten</b> warten höchstens 30 Minuten, danach läuft der Plan beim nächsten Mal. <b>Hintergrund</b> wartet ohne Grenze.</li>
+</ul>
+<p>Per MDM legst du alles mit dem Schlüssel <code>ComputePolicy</code> fest. Gesetzte Werte sind im Fenster gesperrt:</p>
+<pre><code>&lt;key&gt;ComputePolicy&lt;/key&gt;
+&lt;dict&gt;
+  &lt;key&gt;AgentCapPercent&lt;/key&gt;&lt;integer&gt;40&lt;/integer&gt;
+  &lt;key&gt;InteractiveReservePercent&lt;/key&gt;&lt;integer&gt;20&lt;/integer&gt;
+  &lt;key&gt;Teams&lt;/key&gt;
+  &lt;array&gt;
+    &lt;dict&gt;
+      &lt;key&gt;Team&lt;/key&gt;&lt;string&gt;Vertrieb&lt;/string&gt;
+      &lt;key&gt;GuaranteePercent&lt;/key&gt;&lt;integer&gt;30&lt;/integer&gt;
+      &lt;key&gt;MaxPercent&lt;/key&gt;&lt;integer&gt;60&lt;/integer&gt;
+      &lt;key&gt;CanBorrow&lt;/key&gt;&lt;true/&gt;
+    &lt;/dict&gt;
+  &lt;/array&gt;
+&lt;/dict&gt;</code></pre>
+<p>Eigene Programme können dem Node sagen, was sie sind: <code>odai_kind</code> mit <code>interactive</code>, <code>agent</code> oder <code>background</code> im <span class="nw">Anfrage-JSON</span>. Ohne Angabe gilt eine Anfrage als interaktiv.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Leg im Node unter <b>Routing › Kategorien</b> die Kategorie <code>Personal</code> an, Stichwörter <code>Gehalt, Kündigung, Krankmeldung</code>, Modell: ein lokales Modell, Stufe <b>nur lokal</b>.</li>
 <li>Frag in odAI mit dem Modell <b>Automatisch</b>: <code>Wie hoch ist das Gehalt von Max laut Liste?</code></li>

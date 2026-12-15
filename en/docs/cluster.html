@@ -15,7 +15,7 @@
 <body class="">
 <header class="nav"><div class="wrap">
   <a class="brand" href="../index.html"><img src="../../assets/img/icon.png" alt="">odAI</a>
-  <nav class="links" aria-label="Main navigation"><a href="../index.html#who" class="opt">Who it's for</a><a href="../index.html#platforms" class="opt">Platforms</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page"><span class="lg">Documentation</span><span class="sh">Docs</span></a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases/latest" class="">Download</a><a class="lang" href="../../docs/cluster.html" hreflang="de" lang="de">Deutsch</a></nav>
+  <nav class="links" aria-label="Main navigation"><a href="../index.html#fuerwen" class="opt">Who it's for</a><a href="../index.html#plattformen" class="opt">Platforms</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page"><span class="lg">Documentation</span><span class="sh">Docs</span></a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases/latest" class="">Download</a><a class="lang" href="../../docs/cluster.html" hreflang="de" lang="de">Deutsch</a></nav>
 </div></header>
 <main>
 <div class="wrap docs">
@@ -25,7 +25,7 @@
 <h1>Cluster</h1>
 <p class="intro">Several Macs work together as one odAI Node.</p>
 
-<div class="note soon"><p>One model across several Macs is included in the node, but still a preview. So far it has only been tested on a single Mac, not yet with real Thunderbolt 5 connections.</p></div>
+<div class="note"><p>One model across several Macs is included in the node and ready to test. It hasn't been tried with real Thunderbolt 5 hardware yet. Test it and send us your feedback at <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>.</p></div>
 <h2>Load balancing</h2>
 <p>Several nodes work together. Each request goes to the Mac that has the model loaded and is least busy at the moment. You connect another Mac with a <span class="nw">4-digit</span> code. If one Mac fails, the others take over.</p>
 <h2>What each Mac contributes</h2>
@@ -40,7 +40,7 @@
 <p>CPU cores aren't assigned, because models run on the GPU. All limits can be set via MDM, see <a href="verteilung.html#cluster-keys">cluster keys</a>.</p>
 <h2>Live view</h2>
 <p>Under <b>Resources › Cluster</b> you see which Macs are connected. You follow them live under <b>Routing › Live › Cluster</b>, with load and memory per Mac (see <a href="node.html#live">Live view</a>).</p>
-<h2 id="one-model">One model across several Macs (preview)</h2>
+<h2 id="one-model">One model across several Macs</h2>
 <p>odAI Node can spread one model across several Macs and starts the parts itself. How depends on the connection:</p>
 <ul>
   <li><b>Over Ethernet or <span class="nw">Wi-Fi</span></b>, each Mac takes whole layers of the model, in proportion to its memory. This runs models that fit on no single Mac. It doesn't make them faster.</li>
@@ -58,7 +58,7 @@
 <p>Under <b>Resources › Cluster</b> you then see the connection type for the distributed model and how it's split across the Macs.</p>
 <div class="note"><p>How fast a distributed model runs on your Macs depends on the model, the Macs and the connection. We'll publish reliable numbers only after testing with real Thunderbolt 5 hardware.</p></div>
 
-<h2 id="split">Split very large models (preview)</h2>
+<h2 id="split">Split very large models</h2>
 <p>Here's how to spread a model that doesn't fit on any single Mac:</p>
 <ol>
   <li>In the <b>odAI Node</b> window, open <b>Resources › Cluster</b> and choose <b>Split Model…</b>.</li>
@@ -85,6 +85,30 @@
 <figure class="shot"><img src="../../assets/img/en/b26/mitglied.jpg" alt="A member shows at the top which cluster it belongs to." decoding="async"><figcaption>A member shows at the top which cluster it belongs to.</figcaption></figure>
 <h2 id="failover">When a Mac goes down</h2>
 <p>If a Mac goes down before the answer has started, the main node sends the request once to the next suitable Mac. You won't notice. If the answer was already visible, it ends with a note to send it again. The live view counts how often that happened today.</p>
+
+<h2 id="groups">Combine Thunderbolt groups</h2>
+<p>A <b>Thunderbolt group</b> is a set of Macs connected to each other with Thunderbolt 5. In the window they are called “Cluster 1”, “Cluster 2” and so on. In the <b>Split Model…</b> window, choose under <b>Split</b>:</p>
+<div class="scroll"><table>
+<tr><th>Split</th><th>What happens</th></tr>
+<tr><td><b>By heads (Thunderbolt)</b></td><td>All Macs compute every layer together. The number of Macs has to fit the model, usually 2 or 4.</td></tr>
+<tr><td><b>By layers (network)</b></td><td>Each Mac computes as many layers as fit in its memory. Works with any number of Macs.</td></tr>
+<tr><td><b>Combined Clusters (Thunderbolt and Network)</b></td><td>By heads within a group, by layers across groups over the network. You assign each Mac to a group.</td></tr>
+</table></div>
+<ul>
+  <li>Within a group, every Mac needs its own Thunderbolt 5 cable to every other Mac, so with 4 Macs, 3 ports on each. If there aren't enough, that group runs over the network.</li>
+  <li>There's no limit on the number of groups and Macs.</li>
+  <li>Works for dense models. Ready to test, not yet tried with real Thunderbolt 5 hardware. With <b>Test mode on this Mac</b>, you can check the split without a second Mac.</li>
+</ul>
+
+<h2 id="update">Updating a node cluster</h2>
+<p>Update a cluster in this order:</p>
+<ol>
+  <li>Stop the split models.</li>
+  <li>Update the members one after another. Each time, wait until the Mac is green again under <b>Resources › Cluster</b>.</li>
+  <li>Update the main node last.</li>
+  <li>Start the split models again.</li>
+</ol>
+<p>The reason: newer members understand an older main node, but not always the other way round, for example with “Combined Clusters”. Normal requests keep running during the update.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on two Macs on the same network.</li>
 <li>On the second Mac, open <b>Resources › Cluster</b> in the “odAI Node” window and click <b>Join a Cluster…</b>. The Mac shows a <span class="nw">4-digit</span> code.</li>

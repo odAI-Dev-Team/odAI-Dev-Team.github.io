@@ -15,7 +15,7 @@
 <body class="">
 <header class="nav"><div class="wrap">
   <a class="brand" href="../index.html"><img src="../../assets/img/icon.png" alt="">odAI</a>
-  <nav class="links" aria-label="Main navigation"><a href="../index.html#who" class="opt">Who it's for</a><a href="../index.html#platforms" class="opt">Platforms</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page"><span class="lg">Documentation</span><span class="sh">Docs</span></a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases/latest" class="">Download</a><a class="lang" href="../../docs/modelle.html" hreflang="de" lang="de">Deutsch</a></nav>
+  <nav class="links" aria-label="Main navigation"><a href="../index.html#fuerwen" class="opt">Who it's for</a><a href="../index.html#plattformen" class="opt">Platforms</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page"><span class="lg">Documentation</span><span class="sh">Docs</span></a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases/latest" class="">Download</a><a class="lang" href="../../docs/modelle.html" hreflang="de" lang="de">Deutsch</a></nav>
 </div></header>
 <main>
 <div class="wrap docs">
@@ -34,7 +34,7 @@
 <p>odAI suggests models that fit your Mac, depending on its memory. Manage downloaded models under <b>Settings › Models › On This Mac</b>. Local models work without internet and cost nothing per request.</p>
 
 <h2>Cloud models with your own key</h2>
-<p>odAI supports Claude (Anthropic) and OpenAI. You bring your own API key (“bring your own key”). The key is stored in the macOS keychain and only sent to that provider. Billing is directly between you and the provider.</p>
+<p>odAI supports Claude (Anthropic), OpenAI, Azure OpenAI, Google Gemini and Vertex AI, Mistral, OpenRouter and your own servers that speak like OpenAI (see <a href="#cloud-providers">More cloud providers</a>). You bring your own API key (“bring your own key”). The key is stored in the macOS keychain and only sent to that provider. Billing is directly between you and the provider.</p>
 <ol>
   <li>Open Settings and choose <b>Models › Cloud Provider</b>.</li>
   <li>Add a provider and enter your key.</li>
@@ -89,6 +89,46 @@
 </ol>
 <p><b>Show in Finder</b> opens the folder, <b>Restore Default</b> goes back to the folder in your Library. If the drive isn't connected, odAI shows a warning and the models there are unavailable until you reconnect it. The location can't be changed while models are downloading.</p>
 <p>On the node it works the same way under <b>Resources › Models</b>. Via MDM you set the location with <code>ModelsDirectory</code>.</p>
+
+<h2 id="cloud-providers">More cloud providers</h2>
+<p>Besides Claude and OpenAI, you can set up these providers under <b>Settings › Models › Cloud</b>. Each one shows where it runs:</p>
+<div class="scroll"><table>
+<tr><th>Provider</th><th>What you need</th><th>Where it runs</th></tr>
+<tr><td><b>Azure OpenAI (Microsoft Foundry)</b></td><td>Your resource address, deployment names, an API key or <b>Entra ID</b> (company <span class="nw">sign-in</span>)</td><td>With data zone <b>EU</b>, only in the EU. Each deployment appears as a model.</td></tr>
+<tr><td><b>Google Gemini API</b></td><td>API key</td><td>Google doesn't commit to a region. Meant for individuals.</td></tr>
+<tr><td><b>Google Vertex AI</b></td><td>Project ID, region, access token</td><td>With <code>europe-west3</code> (Frankfurt) or <code>eu</code>, in the EU.</td></tr>
+<tr><td><b>Mistral</b></td><td>API key, region</td><td>With region <b>EU</b>, in the EU.</td></tr>
+<tr><td><b>OpenRouter</b></td><td>API key</td><td>Changing providers, region unknown. <b>Only providers without data retention</b> uses only providers that neither store requests nor train on them.</td></tr>
+<tr><td><b>OpenAI and compatible providers</b></td><td>Address, a key if needed</td><td>As you set it: <b>EU</b>, outside the EU or unknown.</td></tr>
+</table></div>
+<ul>
+  <li><b>Your own servers on the network:</b> LM Studio, Ollama or vLLM on this device or on your own network, for example <code>http://192.168.1.20:1234/v1</code>, count as local. You don't need to agree to cloud use for them. Other servers only work over <code>https</code>.</li>
+  <li><b>Through a node:</b> If a provider doesn't commit to an EU region, the node only sends redacted requests there (see <a href="datenschutz-funktionen.html#pseudonymisierung">Pseudonymization</a>).</li>
+  <li><b>In your organization:</b> You decide which providers are allowed via MDM with <code>AllowedCloudProviders</code>. A <span class="nw">ready-made</span> example with EU regions only is <a href="../../mdm/odAI-Cloud-EU-Beispiel.mobileconfig"><span class="nw">odAI-Cloud-EU-Beispiel</span>.mobileconfig</a>.</li>
+</ul>
+<div class="try"><h2>Try it</h2><ol>
+  <li>Start LM Studio on your Mac and turn on its server.</li>
+  <li>In odAI, open <b>Settings › Models › Cloud</b> and enter <code>http://localhost:1234/v1</code> under <b>OpenAI and compatible providers</b>.</li>
+  <li>Pick one of the LM Studio models in a chat and ask: <i>“Say hello.”</i></li>
+</ol><p class="expect"><b>What should happen:</b> The answer comes from LM Studio on your Mac. odAI doesn't ask you to agree to cloud use, because the server runs locally.</p></div>
+
+<h2 id="other-apps">Models from other apps</h2>
+<p>If you already have models in LM Studio, Ollama or the Hugging Face cache, odAI uses them without downloading again. You'll find them in odAI Pro under <b>Settings › Models › On This Mac</b> and on the node under <b>Resources › Models</b>, in the section <b>Models from Other Apps</b>.</p>
+<ul>
+  <li><b>Import</b> uses the model where it is. That saves space.</li>
+  <li><b>Copy</b> makes your own copy in the <a href="#storage">model storage location</a>. The copy stays even if you delete the other app.</li>
+  <li>odAI only takes models that MLX can run and changes nothing in the other apps' folders.</li>
+  <li>In your organization, you decide via MDM whether and from where models may be taken (<code>AllowModelImport</code>, <code>ModelImportSources</code>).</li>
+</ul>
+
+<h2 id="company-mirror">Company mirror from S3, Azure or SharePoint</h2>
+<p>A company mirror is where your devices load models from instead of the internet. Besides your own web server, it can now also be storage you already have:</p>
+<ul>
+  <li><b>Amazon S3</b> or compatible storage,</li>
+  <li><b>Azure Blob Storage</b>,</li>
+  <li><b>SharePoint</b> or OneDrive via Microsoft Graph.</li>
+</ul>
+<p>You set the mirror via MDM with <code>ModelMirrorType</code> and the matching target details (all keys under <a href="mdm-einstellungen.html">All MDM settings</a>). odAI then shows the type and target in settings. <b>Check Connection</b> tests whether the mirror is reachable and a model in it is complete.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Open <b>Settings › Models › On This Mac</b> and click <b>Download</b> next to a recommended MLX model.</li>
 <li>When the download is done, pick the model at the top of the chat.</li>

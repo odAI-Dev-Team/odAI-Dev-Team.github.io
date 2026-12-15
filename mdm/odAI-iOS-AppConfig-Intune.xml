@@ -43,15 +43,76 @@
   <string>https://modelle.firma.de</string>
   <key>ModelMirrorToken</key>
   <string>SPIEGEL-TOKEN</string>
+  <key>ModelMirrorType</key>
+  <string>s3</string>
+  <key>ModelMirrorS3Bucket</key>
+  <string>odai-modelle</string>
+  <key>ModelMirrorS3Region</key>
+  <string>eu-central-1</string>
+  <key>ModelMirrorS3Endpoint</key>
+  <string>https://fsn1.your-objectstorage.com</string>
+  <key>ModelMirrorS3Prefix</key>
+  <string>modelle</string>
+  <key>ModelMirrorS3PathStyle</key>
+  <true/>
+  <key>ModelMirrorS3AccessKeyID</key>
+  <string>AKIAIOSFODNN7EXAMPLE</string>
+  <key>ModelMirrorS3SecretAccessKey</key>
+  <string>GEHEIMER-SCHLUESSEL</string>
+  <key>ModelMirrorAzureAccount</key>
+  <string>firmamodelle</string>
+  <key>ModelMirrorAzureContainer</key>
+  <string>modelle</string>
+  <key>ModelMirrorAzurePrefix</key>
+  <string>mlx</string>
+  <key>ModelMirrorAzureSAS</key>
+  <string>sv=2026-04-06&amp;sp=rl&amp;sig=…</string>
+  <key>ModelMirrorAzureUseEntra</key>
+  <true/>
+  <key>ModelMirrorSharePointSite</key>
+  <string>firma.sharepoint.com/sites/KI</string>
+  <key>ModelMirrorSharePointLibrary</key>
+  <string>Modelle</string>
+  <key>ModelMirrorSharePointFolder</key>
+  <string>Spiegel/mlx</string>
   <key>AllowedCloudProviders</key>
   <array>
     <string>pcc</string>
+    <string>vertex</string>
   </array>
   <key>AllowOwnAPIKeys</key>
   <false/>
   <key>CloudConsentGranted</key>
   <array>
     <string>anthropic</string>
+  </array>
+  <key>AzureOpenAIEndpoint</key>
+  <string>https://firma.openai.azure.com/openai/v1/</string>
+  <key>AzureOpenAIDeployments</key>
+  <array>
+    <string>gpt-5-eu</string>
+    <string>gpt-5-mini-eu</string>
+  </array>
+  <key>AzureOpenAIDataZone</key>
+  <string>eu</string>
+  <key>VertexProject</key>
+  <string>firma-ki-eu</string>
+  <key>VertexRegion</key>
+  <string>europe-west3</string>
+  <key>MistralRegion</key>
+  <string>eu</string>
+  <key>OpenRouterZeroDataRetention</key>
+  <true/>
+  <key>CustomEndpointURL</key>
+  <string>https://ki.firma.de/v1</string>
+  <key>CustomEndpointName</key>
+  <string>Firmen-KI</string>
+  <key>CustomEndpointRegion</key>
+  <string>eu</string>
+  <key>CustomEndpointModels</key>
+  <array>
+    <string>llama-4-70b</string>
+    <string>qwen3-32b</string>
   </array>
   <key>AllowICloudSync</key>
   <false/>

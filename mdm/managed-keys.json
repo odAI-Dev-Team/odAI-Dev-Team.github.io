@@ -10,7 +10,6 @@
       ],
       "domain": "de.odAI.AppPro",
       "delivery": "Managed Preferences (Configuration Profile, PayloadType = Domain). Nur erzwungene Werte zählen (CFPreferencesAppValueIsForced).",
-      "codeConstants": "ManagedKey (Packages/odAIKit/Sources/ManagedSettings/ManagedSettings.swift)",
       "keySet": "client"
     },
     {
@@ -23,7 +22,6 @@
       ],
       "domain": "de.odAI.App",
       "delivery": "Managed App Configuration (UserDefaults-Schlüssel com.apple.configuration.managed). App muss vom MDM verwaltet sein (VPP/Apps and Books).",
-      "codeConstants": "ManagedKey (Packages/odAIKit/Sources/ManagedSettings/ManagedSettings.swift)",
       "keySet": "client"
     },
     {
@@ -34,7 +32,6 @@
       ],
       "domain": "de.odAI.Node",
       "delivery": "Managed Preferences (Configuration Profile, PayloadType = Domain). Nur erzwungene Werte zählen.",
-      "codeConstants": "NodeManagedPolicy.Key (Packages/odAIKit/Sources/Node/NodeManagedPolicy.swift) und NodeManagedPolicy.sharedClientKeys",
       "keySet": "node"
     }
   ],
@@ -238,6 +235,51 @@
         "en": "Model storage location (path, ~ for the home folder, external drives allowed). Set: the choice in Settings › Models is locked. Models at the previous location are never moved or deleted automatically; people can bring them over with a button. If the folder is missing, models there are unavailable and odAI does not fall back to downloading into the default folder."
       },
       {
+        "key": "AllowModelImport",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro"
+        ],
+        "group": "models",
+        "example": false,
+        "de": "false: keine Modelle aus anderen Apps (LM Studio, Ollama, Hugging-Face-Cache) übernehmen. Schon übernommene Modelle sind dann nicht verfügbar; ihre Dateien bleiben unberührt. Mit NodeOnly immer aus.",
+        "en": "false: do not use models from other apps (LM Studio, Ollama, Hugging Face cache). Models already added become unavailable; their files stay untouched. Always off with NodeOnly."
+      },
+      {
+        "key": "ModelImportSources",
+        "type": "array<string>",
+        "enum": [
+          "lmstudio",
+          "ollama",
+          "huggingface"
+        ],
+        "default": null,
+        "defaultNote": "alle / all",
+        "apps": [
+          "pro"
+        ],
+        "group": "models",
+        "example": [
+          "lmstudio",
+          "huggingface"
+        ],
+        "de": "Erlaubte Quellen für Modelle anderer Apps: lmstudio, ollama, huggingface (Hugging-Face-Cache). Übernommen werden nur Modelle, die MLX ausführen kann; ModelBlockList, ModelAllowList und MaxModelSizeGB gelten auch hier.",
+        "en": "Allowed sources for models from other apps: lmstudio, ollama, huggingface (Hugging Face cache). Only models MLX can run are added; ModelBlockList, ModelAllowList and MaxModelSizeGB apply here too."
+      },
+      {
+        "key": "AllowModelImportCopy",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro"
+        ],
+        "group": "models",
+        "example": false,
+        "de": "false: Modelle anderer Apps nur als Verweis nutzen (sie bleiben an ihrem Ort), nicht in den Speicherort von odAI kopieren.",
+        "en": "false: use models from other apps only by reference (they stay where they are), never copy them into odAI's model storage."
+      },
+      {
         "key": "ModelMirrorURL",
         "type": "string",
         "default": null,
@@ -265,12 +307,234 @@
         "en": "Access token for the mirror (Authorization: Bearer). odAI stores it in the keychain on launch."
       },
       {
+        "key": "ModelMirrorType",
+        "type": "string",
+        "enum": [
+          "http",
+          "s3",
+          "azureBlob",
+          "sharePoint"
+        ],
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "example": "s3",
+        "de": "Art des Firmen-Spiegels: http (Webserver, auch vorsignierte oder öffentliche S3-/Azure-Adressen über ModelMirrorURL), s3 (Amazon S3 oder S3-kompatibel), azureBlob (Azure Blob Storage), sharePoint (SharePoint/OneDrive über Microsoft Graph). Fehlt der Schlüssel, gilt http bei gesetzter ModelMirrorURL, sonst die Art, deren Ziel gesetzt ist. Unvollständige Angaben: odAI lädt nichts aus dem Internet.",
+        "en": "Kind of company mirror: http (web server, also pre-signed or public S3/Azure URLs via ModelMirrorURL), s3 (Amazon S3 or S3-compatible), azureBlob (Azure Blob Storage), sharePoint (SharePoint/OneDrive via Microsoft Graph). If missing: http when ModelMirrorURL is set, otherwise the kind whose target is set. Incomplete settings: odAI downloads nothing from the internet."
+      },
+      {
+        "key": "ModelMirrorS3Bucket",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "example": "odai-modelle",
+        "de": "S3-Bucket des Spiegels (3–63 Zeichen: Kleinbuchstaben, Ziffern, Punkt, Bindestrich).",
+        "en": "S3 bucket of the mirror (3–63 characters: lowercase letters, digits, dot, hyphen)."
+      },
+      {
+        "key": "ModelMirrorS3Region",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "example": "eu-central-1",
+        "de": "Region des Buckets für die Signatur (SigV4). Standard: us-east-1.",
+        "en": "Bucket region for the signature (SigV4). Default: us-east-1."
+      },
+      {
+        "key": "ModelMirrorS3Endpoint",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "example": "https://fsn1.your-objectstorage.com",
+        "de": "Eigener Endpunkt für S3-kompatible Speicher (MinIO, Wasabi, Hetzner …). Leer: AWS (https://s3.<Region>.amazonaws.com).",
+        "en": "Own endpoint for S3-compatible storage (MinIO, Wasabi, Hetzner …). Empty: AWS (https://s3.<region>.amazonaws.com)."
+      },
+      {
+        "key": "ModelMirrorS3Prefix",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "example": "modelle",
+        "de": "Ordner (Präfix) im Bucket, unter dem <org>/<name>/manifest.json liegt.",
+        "en": "Folder (prefix) in the bucket that holds <org>/<name>/manifest.json."
+      },
+      {
+        "key": "ModelMirrorS3PathStyle",
+        "type": "boolean",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "example": true,
+        "de": "true: path-style (Endpunkt/Bucket/Schlüssel), false: virtual-hosted-style (Bucket.Endpunkt/Schlüssel). Fehlt: AWS virtual-hosted, eigener Endpunkt oder Bucket mit Punkt path-style.",
+        "en": "true: path-style (endpoint/bucket/key), false: virtual-hosted style (bucket.endpoint/key). Missing: AWS virtual-hosted, own endpoint or bucket with a dot path-style."
+      },
+      {
+        "key": "ModelMirrorS3AccessKeyID",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "example": "AKIAIOSFODNN7EXAMPLE",
+        "de": "Zugriffsschlüssel-ID (nur Lesen). Gesetzt: odAI signiert jede Anfrage mit SigV4. Leer: unsignierte Anfragen (öffentlicher Bucket).",
+        "en": "Access key ID (read-only). If set: odAI signs every request with SigV4. Empty: unsigned requests (public bucket)."
+      },
+      {
+        "key": "ModelMirrorS3SecretAccessKey",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "secret": true,
+        "example": "GEHEIMER-SCHLUESSEL",
+        "de": "Geheimer Zugriffsschlüssel zur ID. odAI legt ihn beim Start im Schlüsselbund ab; liegt er dort schon, darf er im Profil fehlen.",
+        "en": "Secret access key for the ID. odAI stores it in the keychain on launch; if it is already there, the profile may omit it."
+      },
+      {
+        "key": "ModelMirrorAzureAccount",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "example": "firmamodelle",
+        "de": "Azure-Speicherkonto (Name; mit Punkt ein vollständiger Blob-Host, z. B. für andere Azure-Clouds).",
+        "en": "Azure storage account (name; with a dot a full blob host, e.g. for other Azure clouds)."
+      },
+      {
+        "key": "ModelMirrorAzureContainer",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "example": "modelle",
+        "de": "Container im Speicherkonto.",
+        "en": "Container in the storage account."
+      },
+      {
+        "key": "ModelMirrorAzurePrefix",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "example": "mlx",
+        "de": "Ordner (Präfix) im Container, unter dem <org>/<name>/manifest.json liegt.",
+        "en": "Folder (prefix) in the container that holds <org>/<name>/manifest.json."
+      },
+      {
+        "key": "ModelMirrorAzureSAS",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "secret": true,
+        "example": "sv=2026-04-06&sp=rl&sig=…",
+        "de": "SAS-Token (nur Lesen und Auflisten) für den Container, ohne führendes ?. odAI legt ihn beim Start im Schlüsselbund ab.",
+        "en": "SAS token (read and list only) for the container, without leading ?. odAI stores it in the keychain on launch."
+      },
+      {
+        "key": "ModelMirrorAzureUseEntra",
+        "type": "boolean",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "example": true,
+        "de": "true: Anmeldung mit Entra ID über die Firmen-Anmeldung (Scope https://storage.azure.com/.default, Rolle „Storage Blob Data Reader“). Nur mit SSO bei Microsoft; nicht auf dem Node.",
+        "en": "true: sign in with Entra ID through company sign-in (scope https://storage.azure.com/.default, role \"Storage Blob Data Reader\"). Microsoft SSO only; not on the node."
+      },
+      {
+        "key": "ModelMirrorSharePointSite",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "example": "firma.sharepoint.com/sites/KI",
+        "de": "SharePoint-Website des Spiegels (Host/Pfad, volle Adresse oder Graph-Site-ID). Zugriff delegiert über die Firmen-Anmeldung mit Microsoft (Files.Read.All, Sites.Read.All); nicht auf dem Node.",
+        "en": "SharePoint site of the mirror (host/path, full URL or Graph site ID). Delegated access through company sign-in with Microsoft (Files.Read.All, Sites.Read.All); not on the node."
+      },
+      {
+        "key": "ModelMirrorSharePointLibrary",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "example": "Modelle",
+        "de": "Dokumentbibliothek der Website (Name). Leer: Standardbibliothek.",
+        "en": "Document library of the site (name). Empty: default library."
+      },
+      {
+        "key": "ModelMirrorSharePointFolder",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "example": "Spiegel/mlx",
+        "de": "Ordner in der Bibliothek, unter dem <org>/<name>/manifest.json liegt.",
+        "en": "Folder in the library that holds <org>/<name>/manifest.json."
+      },
+      {
         "key": "AllowedCloudProviders",
         "type": "array<string>",
         "enum": [
           "anthropic",
           "openai",
-          "pcc"
+          "pcc",
+          "azure",
+          "gemini",
+          "vertex",
+          "mistral",
+          "openrouter",
+          "custom"
         ],
         "default": null,
         "defaultNote": "alle / all",
@@ -280,10 +544,11 @@
         ],
         "group": "cloud",
         "example": [
-          "pcc"
+          "pcc",
+          "vertex"
         ],
-        "de": "Erlaubte Cloud-Anbieter: anthropic, openai, pcc (Private Cloud Compute). Leere Liste: keiner.",
-        "en": "Allowed cloud providers: anthropic, openai, pcc (Private Cloud Compute). Empty list: none."
+        "de": "Erlaubte Cloud-Anbieter: anthropic, openai (nur api.openai.com), pcc (Private Cloud Compute), azure (Azure OpenAI / Microsoft Foundry), gemini (Gemini Developer API), vertex (Vertex AI), mistral, openrouter, custom (eigene OpenAI-kompatible Endpunkte im Internet). Leere Liste: keiner. Server auf dem Gerät und im eigenen Netz zählen nicht als Cloud. Nur Vertex AI in der EU: [\"vertex\"] und VertexRegion = europe-west3 oder eu.",
+        "en": "Allowed cloud providers: anthropic, openai (api.openai.com only), pcc (Private Cloud Compute), azure (Azure OpenAI / Microsoft Foundry), gemini (Gemini Developer API), vertex (Vertex AI), mistral, openrouter, custom (own OpenAI-compatible endpoints on the internet). Empty list: none. Servers on the device and on the local network do not count as cloud. Only Vertex AI in the EU: [\"vertex\"] and VertexRegion = europe-west3 or eu."
       },
       {
         "key": "AllowOwnAPIKeys",
@@ -303,7 +568,13 @@
         "type": "boolean-or-array<string>",
         "enum": [
           "anthropic",
-          "openai"
+          "openai",
+          "azure",
+          "gemini",
+          "vertex",
+          "mistral",
+          "openrouter",
+          "custom"
         ],
         "default": null,
         "defaultNote": "die Person entscheidet / the person decides",
@@ -315,8 +586,177 @@
         "example": [
           "anthropic"
         ],
-        "de": "Zustimmung zur Cloud-Übermittlung vorab erteilt: true für alle oder Liste (anthropic, openai).",
-        "en": "Consent to sending data to cloud providers granted in advance: true for all, or a list (anthropic, openai)."
+        "de": "Zustimmung zur Cloud-Übermittlung vorab erteilt: true für alle oder Liste (anthropic, openai, azure, gemini, vertex, mistral, openrouter, custom).",
+        "en": "Consent to sending data to cloud providers granted in advance: true for all, or a list (anthropic, openai, azure, gemini, vertex, mistral, openrouter, custom)."
+      },
+      {
+        "key": "AzureOpenAIEndpoint",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "example": "https://firma.openai.azure.com/openai/v1/",
+        "de": "Azure OpenAI / Microsoft Foundry: vorgegebene Ressource (OpenAI-v1-Endpunkt, nur https, Host auf .openai.azure.com, .services.ai.azure.com oder .cognitiveservices.azure.com). Gesetzt: in den Einstellungen gesperrt.",
+        "en": "Azure OpenAI / Microsoft Foundry: preset resource (OpenAI v1 endpoint, https only, host ending in .openai.azure.com, .services.ai.azure.com or .cognitiveservices.azure.com). If set: locked in settings."
+      },
+      {
+        "key": "AzureOpenAIDeployments",
+        "type": "array<string>",
+        "default": null,
+        "defaultNote": "die Person trägt sie ein / entered by the person",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "example": [
+          "gpt-5-eu",
+          "gpt-5-mini-eu"
+        ],
+        "de": "Deployments der Azure-Ressource, die als Modelle erscheinen. Gesetzt: in den Einstellungen gesperrt.",
+        "en": "Deployments of the Azure resource that appear as models. If set: locked in settings."
+      },
+      {
+        "key": "AzureOpenAIDataZone",
+        "type": "string",
+        "enum": [
+          "eu",
+          "global"
+        ],
+        "default": null,
+        "defaultNote": "eu, die Person kann wechseln / eu, the person can change it",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "example": "eu",
+        "de": "Data-Zone der Azure-Deployments für Routing-Etikett und Datenschutz-Angabe: eu oder global. Gesetzt: gesperrt.",
+        "en": "Data zone of the Azure deployments for the routing label and privacy information: eu or global. If set: locked."
+      },
+      {
+        "key": "VertexProject",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "example": "firma-ki-eu",
+        "de": "Vertex AI: vorgegebenes Google-Cloud-Projekt (Projekt-ID). Gesetzt: gesperrt.",
+        "en": "Vertex AI: preset Google Cloud project (project ID). If set: locked."
+      },
+      {
+        "key": "VertexRegion",
+        "type": "string",
+        "default": null,
+        "defaultNote": "europe-west3",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "example": "europe-west3",
+        "de": "Vertex AI: vorgegebene Region, z. B. europe-west3 (Frankfurt) oder eu (EU-Multi-Region). Außerhalb der EU (auch global) gehen Anfragen über einen Node nur bereinigt dorthin. Gesetzt: gesperrt.",
+        "en": "Vertex AI: preset region, e.g. europe-west3 (Frankfurt) or eu (EU multi-region). Outside the EU (including global) requests via a node are only sent redacted. If set: locked."
+      },
+      {
+        "key": "MistralRegion",
+        "type": "string",
+        "enum": [
+          "eu",
+          "global"
+        ],
+        "default": null,
+        "defaultNote": "eu, die Person kann wechseln / eu, the person can change it",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "example": "eu",
+        "de": "Mistral: eu (api.eu.mistral.ai, Verarbeitung in der EU) oder global (api.mistral.ai, ohne Zusage zum Ort; Anfragen über einen Node dann nur bereinigt). Gesetzt: in den Einstellungen gesperrt.",
+        "en": "Mistral: eu (api.eu.mistral.ai, processed in the EU) or global (api.mistral.ai, no commitment on location; requests via a node are then only sent redacted). If set: locked in settings."
+      },
+      {
+        "key": "OpenRouterZeroDataRetention",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "example": true,
+        "de": "OpenRouter: nur Anbieter ohne Datenspeicherung (provider.data_collection = deny, provider.zdr = true). Manche Modelle sind dann nicht erreichbar. Gesetzt: in den Einstellungen gesperrt.",
+        "en": "OpenRouter: only providers without data retention (provider.data_collection = deny, provider.zdr = true). Some models are then unavailable. If set: locked in settings."
+      },
+      {
+        "key": "CustomEndpointURL",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "example": "https://ki.firma.de/v1",
+        "de": "Eigener OpenAI-kompatibler Endpunkt (Basis-URL mit /v1). Im Internet nur https; im eigenen Netz (private IP-Adressen, .local, .lan, .internal) auch http, dort gilt er als lokal und nicht als Cloud. Ersetzt den Endpunkt im Abschnitt „OpenAI und kompatible Anbieter“. Gesetzt: in den Einstellungen gesperrt.",
+        "en": "Own OpenAI-compatible endpoint (base URL with /v1). On the internet https only; on the local network (private IP addresses, .local, .lan, .internal) http too, where it counts as local, not cloud. Replaces the endpoint in the section “OpenAI and compatible providers”. If set: locked in settings."
+      },
+      {
+        "key": "CustomEndpointName",
+        "type": "string",
+        "default": null,
+        "defaultNote": "Hostname / host name",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "example": "Firmen-KI",
+        "de": "Name des eigenen Endpunkts für Modellnamen, Routing-Etikett und Zustimmung. Gesetzt: in den Einstellungen gesperrt.",
+        "en": "Name of the own endpoint for model names, routing label and consent. If set: locked in settings."
+      },
+      {
+        "key": "CustomEndpointRegion",
+        "type": "string",
+        "enum": [
+          "eu",
+          "non-eu",
+          "unknown"
+        ],
+        "default": null,
+        "defaultNote": "unknown, die Person kann wechseln / unknown, the person can change it",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "example": "eu",
+        "de": "Wo der eigene Endpunkt rechnet: eu, non-eu oder unknown. Nur mit eu gilt er wie andere EU-Cloud-Anbieter, sonst gehen Anfragen über einen Node nur bereinigt dorthin. Gesetzt: in den Einstellungen gesperrt.",
+        "en": "Where the own endpoint processes requests: eu, non-eu or unknown. Only with eu does it count like other EU cloud providers; otherwise requests via a node are only sent redacted. If set: locked in settings."
+      },
+      {
+        "key": "CustomEndpointModels",
+        "type": "array<string>",
+        "default": null,
+        "defaultNote": "die Person trägt sie ein / entered by the person",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "example": [
+          "llama-4-70b",
+          "qwen3-32b"
+        ],
+        "de": "Modelle des eigenen Endpunkts. Gesetzt: in den Einstellungen gesperrt.",
+        "en": "Models of the own endpoint. If set: locked in settings."
       },
       {
         "key": "AllowICloudSync",
@@ -1066,6 +1506,51 @@
         "en": "Model storage location for the app and the background service (path, external drives allowed). Set: the choice on the Models page is locked. Nothing is moved or deleted automatically. If the folder is missing, models there are unavailable (warning in the menu). The service runs as root and may need Full Disk Access on removable volumes (PPPC profile for de.odAI.Node)."
       },
       {
+        "key": "AllowModelImport",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": false,
+        "de": "false: keine Modelle aus anderen Apps (LM Studio, Ollama, Hugging-Face-Cache) übernehmen. Schon übernommene Modelle sind dann nicht verfügbar; ihre Dateien bleiben unberührt. Mit NodeOnly immer aus.",
+        "en": "false: do not use models from other apps (LM Studio, Ollama, Hugging Face cache). Models already added become unavailable; their files stay untouched. Always off with NodeOnly."
+      },
+      {
+        "key": "ModelImportSources",
+        "type": "array<string>",
+        "enum": [
+          "lmstudio",
+          "ollama",
+          "huggingface"
+        ],
+        "default": null,
+        "defaultNote": "alle / all",
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": [
+          "lmstudio",
+          "huggingface"
+        ],
+        "de": "Erlaubte Quellen für Modelle anderer Apps: lmstudio, ollama, huggingface (Hugging-Face-Cache). Übernommen werden nur Modelle, die MLX ausführen kann; ModelBlockList, ModelAllowList und MaxModelSizeGB gelten auch hier.",
+        "en": "Allowed sources for models from other apps: lmstudio, ollama, huggingface (Hugging Face cache). Only models MLX can run are added; ModelBlockList, ModelAllowList and MaxModelSizeGB apply here too."
+      },
+      {
+        "key": "AllowModelImportCopy",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": false,
+        "de": "false: Modelle anderer Apps nur als Verweis nutzen (sie bleiben an ihrem Ort), nicht in den Speicherort von odAI kopieren.",
+        "en": "false: use models from other apps only by reference (they stay where they are), never copy them into odAI's model storage."
+      },
+      {
         "key": "RoutingLearning",
         "type": "boolean",
         "default": false,
@@ -1194,8 +1679,216 @@
         ],
         "group": "audit",
         "example": true,
-        "de": "Cloud-Schlüssel nur aus dem Schlüsselbund (Dienst de.odAI.Node, Account anthropic/openai).",
-        "en": "Cloud keys only from the keychain (service de.odAI.Node, account anthropic/openai)."
+        "de": "Cloud-Schlüssel nur aus dem Schlüsselbund (Dienst de.odAI.Node, Account anthropic/openai, azure-openai, gemini, vertex, mistral, openrouter).",
+        "en": "Cloud keys only from the keychain (service de.odAI.Node, account anthropic/openai, azure-openai, gemini, vertex, mistral, openrouter)."
+      },
+      {
+        "key": "AllowedCloudProviders",
+        "type": "array<string>",
+        "enum": [
+          "anthropic",
+          "openai",
+          "azure",
+          "gemini",
+          "vertex",
+          "mistral",
+          "openrouter",
+          "custom"
+        ],
+        "default": null,
+        "defaultNote": "alle / all",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": [
+          "anthropic",
+          "vertex"
+        ],
+        "de": "Cloud-Anbieter, die der Node nutzen und an Geräte weitergeben darf: anthropic, openai (nur api.openai.com), azure, gemini (Gemini Developer API), vertex, mistral, openrouter, custom (eigene OpenAI-kompatible Endpunkte im Internet). Leere Liste: keiner. OpenAI-kompatible Server auf dem Mac und im eigenen Netz bleiben erlaubt.",
+        "en": "Cloud providers the node may use and pass on to devices: anthropic, openai (api.openai.com only), azure, gemini (Gemini Developer API), vertex, mistral, openrouter, custom (own OpenAI-compatible endpoints on the internet). Empty list: none. OpenAI-compatible servers on the Mac and on the local network stay allowed."
+      },
+      {
+        "key": "LocalModelsEnabled",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": false,
+        "de": "false: Nur-Cloud-Modus. Der Node antwortet nie mit eigenen Modellen, bietet Geräten keine an und springt bei leerem Cloud-Budget nicht lokal ein. Kategorien „nur lokal“ (z. B. Vertraulich) bekommen eine klare Absage, nie die Cloud. Die Einordnung bleibt bei Apple On-Device, außer ein Cloud-Modell ist dafür gewählt und CloudClassification erlaubt es. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "false: cloud-only mode. The node never answers with its own models, offers none to devices and does not fall back to a local model when the cloud budget is used up. \"Local only\" categories (e.g. Confidential) get a clear refusal, never the cloud. Classification stays on Apple On-Device unless a cloud model is chosen for it and CloudClassification allows it. If set: locked in the node window."
+      },
+      {
+        "key": "CloudClassification",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": true,
+        "de": "true: Ein Cloud-Modell darf Anfragen einordnen und Aufgaben planen, auch wenn es Kategorien „nur lokal“ oder Bereinigung gibt. Was Stichwörter und Ähnlichkeit nicht zuordnen, geht dann ungeprüft zur Einordnung in die Cloud. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "true: a cloud model may classify requests and plan tasks even when there are \"local only\" or redacted categories. Whatever keywords and similarity do not match goes unchecked to the cloud for classification. If set: locked in the node window."
+      },
+      {
+        "key": "AzureOpenAIEndpoint",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "https://firma.openai.azure.com/openai/v1/",
+        "de": "Azure OpenAI / Microsoft Foundry: vorgegebene Ressource (OpenAI-v1-Endpunkt, nur https, Host auf .openai.azure.com, .services.ai.azure.com oder .cognitiveservices.azure.com). Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Azure OpenAI / Microsoft Foundry: preset resource (OpenAI v1 endpoint, https only, host ending in .openai.azure.com, .services.ai.azure.com or .cognitiveservices.azure.com). If set: locked in the node window."
+      },
+      {
+        "key": "AzureOpenAIDeployments",
+        "type": "array<string>",
+        "default": null,
+        "defaultNote": "die Person trägt sie ein / entered by the person",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": [
+          "gpt-5-eu",
+          "gpt-5-mini-eu"
+        ],
+        "de": "Deployments der Azure-Ressource, die als Modelle erscheinen. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Deployments of the Azure resource that appear as models. If set: locked in the node window."
+      },
+      {
+        "key": "AzureOpenAIDataZone",
+        "type": "string",
+        "enum": [
+          "eu",
+          "global"
+        ],
+        "default": null,
+        "defaultNote": "eu, die Person kann wechseln / eu, the person can change it",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "eu",
+        "de": "Data-Zone der Azure-Deployments für Routing-Etikett und Datenschutz-Angabe: eu oder global. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Data zone of the Azure deployments for the routing label and privacy information: eu or global. If set: locked in the node window."
+      },
+      {
+        "key": "VertexProject",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "firma-ki-eu",
+        "de": "Vertex AI: vorgegebenes Google-Cloud-Projekt (Projekt-ID). Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Vertex AI: preset Google Cloud project (project ID). If set: locked in the node window."
+      },
+      {
+        "key": "VertexRegion",
+        "type": "string",
+        "default": null,
+        "defaultNote": "europe-west3",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "europe-west3",
+        "de": "Vertex AI: vorgegebene Region, z. B. europe-west3 (Frankfurt) oder eu (EU-Multi-Region). Außerhalb der EU (auch global) gehen Anfragen nur bereinigt dorthin. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Vertex AI: preset region, e.g. europe-west3 (Frankfurt) or eu (EU multi-region). Outside the EU (including global) requests are only sent redacted. If set: locked in the node window."
+      },
+      {
+        "key": "MistralRegion",
+        "type": "string",
+        "enum": [
+          "eu",
+          "global"
+        ],
+        "default": null,
+        "defaultNote": "eu, die Person kann wechseln / eu, the person can change it",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "eu",
+        "de": "Mistral: eu (api.eu.mistral.ai, Verarbeitung in der EU) oder global (api.mistral.ai, ohne Zusage zum Ort; Anfragen über einen Node dann nur bereinigt). Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Mistral: eu (api.eu.mistral.ai, processed in the EU) or global (api.mistral.ai, no commitment on location; requests via a node are then only sent redacted). If set: locked in the node window."
+      },
+      {
+        "key": "OpenRouterZeroDataRetention",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": true,
+        "de": "OpenRouter: nur Anbieter ohne Datenspeicherung (provider.data_collection = deny, provider.zdr = true). Manche Modelle sind dann nicht erreichbar. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "OpenRouter: only providers without data retention (provider.data_collection = deny, provider.zdr = true). Some models are then unavailable. If set: locked in the node window."
+      },
+      {
+        "key": "CustomEndpointURL",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "https://ki.firma.de/v1",
+        "de": "Eigener OpenAI-kompatibler Endpunkt (Basis-URL mit /v1). Im Internet nur https; im eigenen Netz (private IP-Adressen, .local, .lan, .internal) auch http, dort gilt er als lokal und nicht als Cloud. Ersetzt den Endpunkt im Abschnitt „OpenAI und kompatible Anbieter“. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Own OpenAI-compatible endpoint (base URL with /v1). On the internet https only; on the local network (private IP addresses, .local, .lan, .internal) http too, where it counts as local, not cloud. Replaces the endpoint in the section “OpenAI and compatible providers”. If set: locked in the node window."
+      },
+      {
+        "key": "CustomEndpointName",
+        "type": "string",
+        "default": null,
+        "defaultNote": "Hostname / host name",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "Firmen-KI",
+        "de": "Name des eigenen Endpunkts für Modellnamen, Routing-Etikett und Zustimmung. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Name of the own endpoint for model names, routing label and consent. If set: locked in the node window."
+      },
+      {
+        "key": "CustomEndpointRegion",
+        "type": "string",
+        "enum": [
+          "eu",
+          "non-eu",
+          "unknown"
+        ],
+        "default": null,
+        "defaultNote": "unknown, die Person kann wechseln / unknown, the person can change it",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "eu",
+        "de": "Wo der eigene Endpunkt rechnet: eu, non-eu oder unknown. Nur mit eu gilt er wie andere EU-Cloud-Anbieter, sonst gehen Anfragen über einen Node nur bereinigt dorthin. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Where the own endpoint processes requests: eu, non-eu or unknown. Only with eu does it count like other EU cloud providers; otherwise requests via a node are only sent redacted. If set: locked in the node window."
+      },
+      {
+        "key": "CustomEndpointModels",
+        "type": "array<string>",
+        "default": null,
+        "defaultNote": "die Person trägt sie ein / entered by the person",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": [
+          "llama-4-70b",
+          "qwen3-32b"
+        ],
+        "de": "Modelle des eigenen Endpunkts. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Models of the own endpoint. If set: locked in the node window."
       },
       {
         "key": "KnowledgeCloudPolicy",
@@ -1214,6 +1907,19 @@
         "example": "localOnly",
         "de": "Cloud-Stufe für alle Team-Sammlungen des Nodes: localOnly (Treffer nie an Cloud-Modelle), redacted (nur bereinigt) oder allowed. Überschreibt die Einstellung je Sammlung und sperrt sie im Node-Fenster.",
         "en": "Cloud tier for all team collections on the node: localOnly (hits never go to cloud models), redacted (only redacted) or allowed. Overrides the per-collection setting and locks it in the node window."
+      },
+      {
+        "key": "ComputePolicy",
+        "type": "dict-or-json-string",
+        "default": null,
+        "defaultNote": "Empfehlung ab Werk / factory recommendation",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "{\"AgentCapPercent\": 40, \"InteractiveReservePercent\": 20, \"OffHoursStart\": \"22:00\", \"OffHoursEnd\": \"06:00\", \"Teams\": [{\"Team\": \"Vertrieb\", \"GuaranteePercent\": 30, \"MaxPercent\": 60, \"CanBorrow\": true, \"CloudOverflow\": true}], \"Locked\": false}",
+        "de": "Vorrang und Anteile an der Leistung des Nodes (Router › Leistung), als Dictionary oder JSON-Text. Schlüssel: Enabled, TierOrder (Liste aus Interactive, Agent, Background), RouterReservePerMac, InteractiveReservePercent, AgentCapPercent, AgentCapSoft, OffHoursStart/OffHoursEnd (\"22:00\", leer = kein Fenster), BorrowThresholdPercent, MaxWaitSeconds (Interactive, Agent, Background; 0 = unbegrenzt), BackgroundAgingMinutes, QueueLimit, PausesBackground, PerUserMaxSlots, FairnessHalfLifeMinutes, InteractiveFallback (SmallerThenCloud, Cloud, Wait), CloudOverflowInteractive, CloudOverflowAgents, ManualAgentRunsAreInteractive, Teams (Liste: Team, GuaranteePercent, MaxPercent, CanBorrow, CloudOverflow, PerUserMaxSlots), OthersGuaranteePercent, OthersMaxPercent, AgentLimits (Agent → Plätze), SlotsPerMac (0 = automatisch), CloudMaxConcurrent (0 = ohne Grenze), CloudUsesTeamShares, Locked. Gesetzte Werte gelten und sind im Fenster gesperrt; Locked = true sperrt den ganzen Bereich.",
+        "en": "Priority and shares of the node's compute (Router › Compute), as dictionary or JSON text. Keys: Enabled, TierOrder (list of Interactive, Agent, Background), RouterReservePerMac, InteractiveReservePercent, AgentCapPercent, AgentCapSoft, OffHoursStart/OffHoursEnd (\"22:00\", empty = no window), BorrowThresholdPercent, MaxWaitSeconds (Interactive, Agent, Background; 0 = unlimited), BackgroundAgingMinutes, QueueLimit, PausesBackground, PerUserMaxSlots, FairnessHalfLifeMinutes, InteractiveFallback (SmallerThenCloud, Cloud, Wait), CloudOverflowInteractive, CloudOverflowAgents, ManualAgentRunsAreInteractive, Teams (list: Team, GuaranteePercent, MaxPercent, CanBorrow, CloudOverflow, PerUserMaxSlots), OthersGuaranteePercent, OthersMaxPercent, AgentLimits (agent → slots), SlotsPerMac (0 = automatic), CloudMaxConcurrent (0 = no limit), CloudUsesTeamShares, Locked. Set values apply and are locked in the window; Locked = true locks the whole area."
       },
       {
         "key": "ClusterMaxMemoryGB",
@@ -1437,6 +2143,183 @@
         "example": "GRUPPEN-OBJEKT-ID",
         "de": "Gruppe im Gruppen-Claim (Entra: Objekt-ID oder App-Rolle, Okta/Keycloak: Gruppenname), deren Mitglieder nach der Firmen-Anmeldung Admin des Nodes sind; mehrere als Liste. Gilt je Sitzung und wird bei jeder Anmeldung und stillen Erneuerung neu aus dem ID-Token bestimmt: Nur ganze Einträge im Claim zählen (nie Name oder E-Mail), nur vom eingerichteten Aussteller. Fehlt die Gruppe im Token, ist die nächste Sitzung ohne Admin; Entfernen des Schlüssels oder eine andere Gruppe stuft laufende Admin-Sitzungen sofort herab. Entra mit mehr als 200 Gruppen (Overage) gibt keine Admin-Rechte: Gruppen auf die App beschränken oder App-Rollen mit SSOGroupClaim „groups roles“ nutzen. Google Workspace liefert keine Gruppen im ID-Token.",
         "en": "Group in the group claim (Entra: object ID or app role, Okta/Keycloak: group name) whose members become node admins after company sign-in; several as a list. Applies per session and is re-evaluated from the ID token at every sign-in and silent renewal: only whole claim entries count (never name or email), only from the configured issuer. If the group is missing from the token, the next session has no admin rights; removing the key or changing the group downgrades running admin sessions immediately. Entra with more than 200 groups (overage) grants no admin rights: limit groups to the app or use app roles with SSOGroupClaim \"groups roles\". Google Workspace does not put groups in the ID token."
+      },
+      {
+        "key": "ModelMirrorURL",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": "https://modelle.firma.de",
+        "de": "Firmen-Spiegel für Modelle. Gesetzt heißt: nie Hugging Face, auch nicht als Ersatz.",
+        "en": "Company model mirror. If set, odAI never downloads from Hugging Face, not even as a fallback."
+      },
+      {
+        "key": "ModelMirrorToken",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "secret": true,
+        "example": "SPIEGEL-TOKEN",
+        "de": "Zugangscode für den Spiegel (Authorization: Bearer). odAI legt ihn beim Start im Schlüsselbund ab.",
+        "en": "Access token for the mirror (Authorization: Bearer). odAI stores it in the keychain on launch."
+      },
+      {
+        "key": "ModelMirrorType",
+        "type": "string",
+        "enum": [
+          "http",
+          "s3",
+          "azureBlob",
+          "sharePoint"
+        ],
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": "s3",
+        "de": "Art des Firmen-Spiegels: http (Webserver, auch vorsignierte oder öffentliche S3-/Azure-Adressen über ModelMirrorURL), s3 (Amazon S3 oder S3-kompatibel), azureBlob (Azure Blob Storage), sharePoint (SharePoint/OneDrive über Microsoft Graph). Fehlt der Schlüssel, gilt http bei gesetzter ModelMirrorURL, sonst die Art, deren Ziel gesetzt ist. Unvollständige Angaben: odAI lädt nichts aus dem Internet.",
+        "en": "Kind of company mirror: http (web server, also pre-signed or public S3/Azure URLs via ModelMirrorURL), s3 (Amazon S3 or S3-compatible), azureBlob (Azure Blob Storage), sharePoint (SharePoint/OneDrive via Microsoft Graph). If missing: http when ModelMirrorURL is set, otherwise the kind whose target is set. Incomplete settings: odAI downloads nothing from the internet."
+      },
+      {
+        "key": "ModelMirrorS3Bucket",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": "odai-modelle",
+        "de": "S3-Bucket des Spiegels (3–63 Zeichen: Kleinbuchstaben, Ziffern, Punkt, Bindestrich).",
+        "en": "S3 bucket of the mirror (3–63 characters: lowercase letters, digits, dot, hyphen)."
+      },
+      {
+        "key": "ModelMirrorS3Region",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": "eu-central-1",
+        "de": "Region des Buckets für die Signatur (SigV4). Standard: us-east-1.",
+        "en": "Bucket region for the signature (SigV4). Default: us-east-1."
+      },
+      {
+        "key": "ModelMirrorS3Endpoint",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": "https://fsn1.your-objectstorage.com",
+        "de": "Eigener Endpunkt für S3-kompatible Speicher (MinIO, Wasabi, Hetzner …). Leer: AWS (https://s3.<Region>.amazonaws.com).",
+        "en": "Own endpoint for S3-compatible storage (MinIO, Wasabi, Hetzner …). Empty: AWS (https://s3.<region>.amazonaws.com)."
+      },
+      {
+        "key": "ModelMirrorS3Prefix",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": "modelle",
+        "de": "Ordner (Präfix) im Bucket, unter dem <org>/<name>/manifest.json liegt.",
+        "en": "Folder (prefix) in the bucket that holds <org>/<name>/manifest.json."
+      },
+      {
+        "key": "ModelMirrorS3PathStyle",
+        "type": "boolean",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": true,
+        "de": "true: path-style (Endpunkt/Bucket/Schlüssel), false: virtual-hosted-style (Bucket.Endpunkt/Schlüssel). Fehlt: AWS virtual-hosted, eigener Endpunkt oder Bucket mit Punkt path-style.",
+        "en": "true: path-style (endpoint/bucket/key), false: virtual-hosted style (bucket.endpoint/key). Missing: AWS virtual-hosted, own endpoint or bucket with a dot path-style."
+      },
+      {
+        "key": "ModelMirrorS3AccessKeyID",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": "AKIAIOSFODNN7EXAMPLE",
+        "de": "Zugriffsschlüssel-ID (nur Lesen). Gesetzt: odAI signiert jede Anfrage mit SigV4. Leer: unsignierte Anfragen (öffentlicher Bucket).",
+        "en": "Access key ID (read-only). If set: odAI signs every request with SigV4. Empty: unsigned requests (public bucket)."
+      },
+      {
+        "key": "ModelMirrorS3SecretAccessKey",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "secret": true,
+        "example": "GEHEIMER-SCHLUESSEL",
+        "de": "Geheimer Zugriffsschlüssel zur ID. odAI legt ihn beim Start im Schlüsselbund ab; liegt er dort schon, darf er im Profil fehlen.",
+        "en": "Secret access key for the ID. odAI stores it in the keychain on launch; if it is already there, the profile may omit it."
+      },
+      {
+        "key": "ModelMirrorAzureAccount",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": "firmamodelle",
+        "de": "Azure-Speicherkonto (Name; mit Punkt ein vollständiger Blob-Host, z. B. für andere Azure-Clouds).",
+        "en": "Azure storage account (name; with a dot a full blob host, e.g. for other Azure clouds)."
+      },
+      {
+        "key": "ModelMirrorAzureContainer",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": "modelle",
+        "de": "Container im Speicherkonto.",
+        "en": "Container in the storage account."
+      },
+      {
+        "key": "ModelMirrorAzurePrefix",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": "mlx",
+        "de": "Ordner (Präfix) im Container, unter dem <org>/<name>/manifest.json liegt.",
+        "en": "Folder (prefix) in the container that holds <org>/<name>/manifest.json."
+      },
+      {
+        "key": "ModelMirrorAzureSAS",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "secret": true,
+        "example": "sv=2026-04-06&sp=rl&sig=…",
+        "de": "SAS-Token (nur Lesen und Auflisten) für den Container, ohne führendes ?. odAI legt ihn beim Start im Schlüsselbund ab.",
+        "en": "SAS token (read and list only) for the container, without leading ?. odAI stores it in the keychain on launch."
       },
       {
         "key": "AllowCoreAI",

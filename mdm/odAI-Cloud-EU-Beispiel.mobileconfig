@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Beispielprofil: Cloud nur in der EU. Erlaubt sind Vertex AI in Frankfurt und Azure OpenAI mit Data-Zone EU,
+  die Gemini Developer API und alle übrigen Cloud-Anbieter sind gesperrt.
+  Werte in GROSSBUCHSTABEN bzw. Firmenwerte ersetzen. Gleiche Schlüssel für odAI Pro (de.odAI.AppPro) und odAI Node (de.odAI.Node).
+  Alle Schlüssel und ihre Bedeutung: https://odai-dev-team.github.io/docs/mdm-einstellungen.html
+-->
+<plist version="1.0">
+<dict>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadVersion</key><integer>1</integer>
+  <key>PayloadIdentifier</key><string>de.odAI.cloud-eu</string>
+  <key>PayloadUUID</key><string>CF411332-053E-4211-9701-DBB907BF3529</string>
+  <key>PayloadDisplayName</key><string>odAI Cloud EU</string>
+  <key>PayloadScope</key><string>System</string>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>PayloadType</key><string>de.odAI.AppPro</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>PayloadIdentifier</key><string>de.odAI.cloud-eu.pro</string>
+      <key>PayloadUUID</key><string>885F6B2B-2043-4DF4-A8A9-7824EFD1A4D9</string>
+      <key>AllowedCloudProviders</key>
+      <array>
+        <string>vertex</string>
+        <string>azure</string>
+        <string>mistral</string>
+      </array>
+      <key>AzureOpenAIEndpoint</key><string>https://FIRMA.openai.azure.com/openai/v1/</string>
+      <key>AzureOpenAIDeployments</key>
+      <array>
+        <string>gpt-5-eu</string>
+      </array>
+      <key>AzureOpenAIDataZone</key><string>eu</string>
+      <key>VertexProject</key><string>firma-ki-eu</string>
+      <key>VertexRegion</key><string>europe-west3</string>
+      <key>MistralRegion</key><string>eu</string>
+    </dict>
+    <dict>
+      <key>PayloadType</key><string>de.odAI.Node</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>PayloadIdentifier</key><string>de.odAI.cloud-eu.node</string>
+      <key>PayloadUUID</key><string>EC09AA8D-F737-4594-ACA4-599E2636B7FD</string>
+      <key>AllowedCloudProviders</key>
+      <array>
+        <string>vertex</string>
+        <string>azure</string>
+        <string>mistral</string>
+      </array>
+      <key>AzureOpenAIEndpoint</key><string>https://FIRMA.openai.azure.com/openai/v1/</string>
+      <key>AzureOpenAIDeployments</key>
+      <array>
+        <string>gpt-5-eu</string>
+      </array>
+      <key>AzureOpenAIDataZone</key><string>eu</string>
+      <key>VertexProject</key><string>firma-ki-eu</string>
+      <key>VertexRegion</key><string>europe-west3</string>
+      <key>MistralRegion</key><string>eu</string>
+    </dict>
+  </array>
+</dict>
+</plist>

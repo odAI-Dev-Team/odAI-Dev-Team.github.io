@@ -31,6 +31,15 @@
 <true/>
 <key>ModelsDirectory</key>
 <string>/Volumes/Modelle/odAI Node</string>
+<key>AllowModelImport</key>
+<false/>
+<key>ModelImportSources</key>
+<array>
+  <string>lmstudio</string>
+  <string>huggingface</string>
+</array>
+<key>AllowModelImportCopy</key>
+<false/>
 <key>RoutingLearning</key>
 <true/>
 <key>RoutingLearningProbePercent</key>
@@ -53,8 +62,47 @@
 <integer>365</integer>
 <key>CloudKeysFromKeychain</key>
 <true/>
+<key>AllowedCloudProviders</key>
+<array>
+  <string>anthropic</string>
+  <string>vertex</string>
+</array>
+<key>LocalModelsEnabled</key>
+<false/>
+<key>CloudClassification</key>
+<true/>
+<key>AzureOpenAIEndpoint</key>
+<string>https://firma.openai.azure.com/openai/v1/</string>
+<key>AzureOpenAIDeployments</key>
+<array>
+  <string>gpt-5-eu</string>
+  <string>gpt-5-mini-eu</string>
+</array>
+<key>AzureOpenAIDataZone</key>
+<string>eu</string>
+<key>VertexProject</key>
+<string>firma-ki-eu</string>
+<key>VertexRegion</key>
+<string>europe-west3</string>
+<key>MistralRegion</key>
+<string>eu</string>
+<key>OpenRouterZeroDataRetention</key>
+<true/>
+<key>CustomEndpointURL</key>
+<string>https://ki.firma.de/v1</string>
+<key>CustomEndpointName</key>
+<string>Firmen-KI</string>
+<key>CustomEndpointRegion</key>
+<string>eu</string>
+<key>CustomEndpointModels</key>
+<array>
+  <string>llama-4-70b</string>
+  <string>qwen3-32b</string>
+</array>
 <key>KnowledgeCloudPolicy</key>
 <string>localOnly</string>
+<key>ComputePolicy</key>
+<string>{"AgentCapPercent": 40, "InteractiveReservePercent": 20, "OffHoursStart": "22:00", "OffHoursEnd": "06:00", "Teams": [{"Team": "Vertrieb", "GuaranteePercent": 30, "MaxPercent": 60, "CanBorrow": true, "CloudOverflow": true}], "Locked": false}</string>
 <key>ClusterMaxMemoryGB</key>
 <integer>96</integer>
 <key>ClusterMaxConcurrentRequests</key>
@@ -93,6 +141,34 @@
 <false/>
 <key>SSOAdminGroup</key>
 <string>GRUPPEN-OBJEKT-ID</string>
+<key>ModelMirrorURL</key>
+<string>https://modelle.firma.de</string>
+<key>ModelMirrorToken</key>
+<string>SPIEGEL-TOKEN</string>
+<key>ModelMirrorType</key>
+<string>s3</string>
+<key>ModelMirrorS3Bucket</key>
+<string>odai-modelle</string>
+<key>ModelMirrorS3Region</key>
+<string>eu-central-1</string>
+<key>ModelMirrorS3Endpoint</key>
+<string>https://fsn1.your-objectstorage.com</string>
+<key>ModelMirrorS3Prefix</key>
+<string>modelle</string>
+<key>ModelMirrorS3PathStyle</key>
+<true/>
+<key>ModelMirrorS3AccessKeyID</key>
+<string>AKIAIOSFODNN7EXAMPLE</string>
+<key>ModelMirrorS3SecretAccessKey</key>
+<string>GEHEIMER-SCHLUESSEL</string>
+<key>ModelMirrorAzureAccount</key>
+<string>firmamodelle</string>
+<key>ModelMirrorAzureContainer</key>
+<string>modelle</string>
+<key>ModelMirrorAzurePrefix</key>
+<string>mlx</string>
+<key>ModelMirrorAzureSAS</key>
+<string>sv=2026-04-06&amp;sp=rl&amp;sig=…</string>
 <key>AllowCoreAI</key>
 <false/>
 <key>CoreAIEnabled</key>

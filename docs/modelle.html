@@ -34,7 +34,7 @@
 <p>odAI schlägt Modelle passend zu deinem Mac vor, abhängig vom Arbeitsspeicher. Heruntergeladene Modelle verwaltest du unter <b>Einstellungen › Modelle › Auf diesem Mac</b>. Lokale Modelle funktionieren ohne Internet und verursachen keine Kosten pro Anfrage.</p>
 
 <h2><span class="nw">Cloud-Modelle</span> mit eigenem Schlüssel</h2>
-<p>odAI unterstützt Claude (Anthropic) und OpenAI. Du bringst deinen eigenen <span class="nw">API-Schlüssel</span> mit („Bring Your Own Key“). Der Schlüssel wird im <span class="nw">macOS-Schlüsselbund</span> gespeichert und nur an den jeweiligen Anbieter gesendet. Die Abrechnung läuft direkt zwischen dir und dem Anbieter.</p>
+<p>odAI unterstützt Claude (Anthropic), OpenAI, Azure OpenAI, Google Gemini und Vertex AI, Mistral, OpenRouter und eigene Server, die wie OpenAI sprechen (siehe <a href="#cloud-anbieter">Weitere <span class="nw">Cloud-Anbieter</span></a>). Du bringst deinen eigenen <span class="nw">API-Schlüssel</span> mit („Bring Your Own Key“). Der Schlüssel wird im <span class="nw">macOS-Schlüsselbund</span> gespeichert und nur an den jeweiligen Anbieter gesendet. Die Abrechnung läuft direkt zwischen dir und dem Anbieter.</p>
 <ol>
   <li>Öffne die Einstellungen und wähle <b>Modelle › <span class="nw">Cloud-Anbieter</span></b>.</li>
   <li>Füge einen Anbieter hinzu und trag deinen Schlüssel ein.</li>
@@ -89,6 +89,46 @@
 </ol>
 <p><b>Im Finder zeigen</b> öffnet den Ordner, <b>Standard wiederherstellen</b> nimmt wieder den Ordner in deiner Mediathek. Ist das Laufwerk nicht angeschlossen, zeigt odAI eine Warnung, und die Modelle dort sind nicht verfügbar, bis du es wieder anschließt. Während Modelle geladen werden, lässt sich der Ort nicht ändern.</p>
 <p>Im Node geht das genauso unter <b>Ressourcen › Modelle</b>. Per MDM gibst du den Ort mit <code>ModelsDirectory</code> vor.</p>
+
+<h2 id="cloud-anbieter">Weitere <span class="nw">Cloud-Anbieter</span></h2>
+<p>Neben Claude und OpenAI richtest du unter <b>Einstellungen › Modelle › Cloud</b> diese Anbieter ein. Bei jedem steht, wo er rechnet:</p>
+<div class="scroll"><table>
+<tr><th>Anbieter</th><th>Was du brauchst</th><th>Wo gerechnet wird</th></tr>
+<tr><td><b>Azure OpenAI (Microsoft Foundry)</b></td><td>Adresse deiner Ressource, Namen der Deployments, <span class="nw">API-Key</span> oder <b>Entra ID (<span class="nw">Firmen-Anmeldung</span>)</b></td><td>Mit <span class="nw">Data-Zone</span> <b>EU</b> nur in der EU. Jedes Deployment erscheint als Modell.</td></tr>
+<tr><td><b>Google Gemini API</b></td><td><span class="nw">API-Key</span></td><td>Google sagt keine Region zu. Gedacht für Einzelpersonen.</td></tr>
+<tr><td><b>Google Vertex AI</b></td><td><span class="nw">Projekt-ID</span>, Region, Zugriffstoken</td><td>Mit <code>europe-west3</code> (Frankfurt) oder <code>eu</code> in der EU.</td></tr>
+<tr><td><b>Mistral</b></td><td><span class="nw">API-Key</span>, Region</td><td>Mit Region <b>EU</b> in der EU.</td></tr>
+<tr><td><b>OpenRouter</b></td><td><span class="nw">API-Key</span></td><td>Wechselnde Anbieter, Region unbekannt. <b>Nur Anbieter ohne Datenspeicherung</b> nutzt nur Anbieter, die nichts speichern und nicht damit trainieren.</td></tr>
+<tr><td><b>OpenAI und kompatible Anbieter</b></td><td>Adresse, wenn nötig ein Key</td><td>Wie du es einstellst: <b>EU</b>, <b>Außerhalb der EU</b> oder <b>Unbekannt</b>.</td></tr>
+</table></div>
+<ul>
+  <li><b>Eigene Server im Netz:</b> LM Studio, Ollama oder vLLM auf diesem Gerät oder im eigenen Netz, etwa <code>http://192.168.1.20:1234/v1</code>, gelten als lokal. Dafür brauchst du keine Zustimmung zur Cloud. Andere Server gehen nur mit <code>https</code>.</li>
+  <li><b>Über einen Node:</b> Sagt ein Anbieter keine <span class="nw">EU-Region</span> zu, schickt der Node Anfragen dorthin nur bereinigt (siehe <a href="datenschutz-funktionen.html#pseudonymisierung">Pseudonymisierung</a>).</li>
+  <li><b>Im Unternehmen:</b> Welche Anbieter erlaubt sind, legst du per MDM mit <code>AllowedCloudProviders</code> fest. Ein fertiges Beispiel nur mit <span class="nw">EU-Regionen</span> ist <a href="../mdm/odAI-Cloud-EU-Beispiel.mobileconfig"><span class="nw">odAI-Cloud-EU-Beispiel</span>.mobileconfig</a>.</li>
+</ul>
+<div class="try"><h2>Probier es aus</h2><ol>
+  <li>Starte LM Studio auf deinem Mac und schalte dort den Server ein.</li>
+  <li>Öffne in odAI <b>Einstellungen › Modelle › Cloud</b> und trag unter <b>OpenAI und kompatible Anbieter</b> die Adresse <code>http://localhost:1234/v1</code> ein.</li>
+  <li>Wähle im Chat eines der Modelle aus LM Studio und frag: <i>„Sag Hallo.“</i></li>
+</ol><p class="expect"><b>Das sollte passieren:</b> Die Antwort kommt von LM Studio auf deinem Mac. odAI fragt nicht nach einer Zustimmung zur Cloud, weil der Server lokal läuft.</p></div>
+
+<h2 id="andere-apps">Modelle anderer Apps</h2>
+<p>Hast du schon Modelle in LM Studio, Ollama oder im <span class="nw">Hugging-Face-Cache</span>, nutzt odAI sie ohne neuen Download. Du findest sie in odAI Pro unter <b>Einstellungen › Modelle › Auf diesem Mac</b> und im Node unter <b>Ressourcen › Modelle</b>, jeweils im Abschnitt <b>Modelle anderer Apps</b>.</p>
+<ul>
+  <li><b>Übernehmen</b> nutzt das Modell an seinem Ort. Das spart Platz.</li>
+  <li><b>Kopieren</b> legt eine eigene Kopie im <a href="#speicherort">Speicherort für Modelle</a> an. Die Kopie bleibt, auch wenn du die andere App löschst.</li>
+  <li>odAI übernimmt nur Modelle, die MLX ausführen kann, und ändert in den Ordnern der anderen Apps nichts.</li>
+  <li>Im Unternehmen legst du per MDM fest, ob und woher übernommen werden darf (<code>AllowModelImport</code>, <code>ModelImportSources</code>).</li>
+</ul>
+
+<h2 id="firmen-spiegel"><span class="nw">Firmen-Spiegel</span> aus S3, Azure oder SharePoint</h2>
+<p>Ein <span class="nw">Firmen-Spiegel</span> ist der Ort, von dem eure Geräte Modelle laden, statt aus dem Internet. Neben einem eigenen Webserver kann das jetzt auch ein Speicher sein, den ihr schon habt:</p>
+<ul>
+  <li><b>Amazon S3</b> oder kompatibler Speicher,</li>
+  <li><b>Azure Blob Storage</b>,</li>
+  <li><b>SharePoint</b> oder OneDrive über Microsoft Graph.</li>
+</ul>
+<p>Du legst den Spiegel per MDM mit <code>ModelMirrorType</code> und den passenden Zielangaben fest (alle Schlüssel unter <a href="mdm-einstellungen.html">Alle <span class="nw">MDM-Einstellungen</span></a>). In den Einstellungen zeigt odAI dann Art und Ziel an. Mit <b>Verbindung prüfen</b> testest du, ob der Spiegel erreichbar ist und ein Modell darin vollständig liegt.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Öffne <b>Einstellungen › Modelle › Auf diesem Mac</b> und klick bei einem empfohlenen <span class="nw">MLX-Modell</span> auf <b>Laden</b>.</li>
 <li>Wenn der Download fertig ist, wähle das Modell oben im Chat aus.</li>

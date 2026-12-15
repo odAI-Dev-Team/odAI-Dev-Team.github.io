@@ -15,7 +15,7 @@
 <body class="">
 <header class="nav"><div class="wrap">
   <a class="brand" href="../index.html"><img src="../../assets/img/icon.png" alt="">odAI</a>
-  <nav class="links" aria-label="Main navigation"><a href="../index.html#who" class="opt">Who it's for</a><a href="../index.html#platforms" class="opt">Platforms</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page"><span class="lg">Documentation</span><span class="sh">Docs</span></a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases/latest" class="">Download</a><a class="lang" href="../../docs/node.html" hreflang="de" lang="de">Deutsch</a></nav>
+  <nav class="links" aria-label="Main navigation"><a href="../index.html#fuerwen" class="opt">Who it's for</a><a href="../index.html#plattformen" class="opt">Platforms</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page"><span class="lg">Documentation</span><span class="sh">Docs</span></a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases/latest" class="">Download</a><a class="lang" href="../../docs/node.html" hreflang="de" lang="de">Deutsch</a></nav>
 </div></header>
 <main>
 <div class="wrap docs">
@@ -48,7 +48,7 @@
 <p>You can decide which models and model profiles a team or a single person may use, for example local models only for certain groups.</p>
 
 <h2>Cloud</h2>
-<p>Under <b>Resources › Cloud</b>, add your organization's keys for Claude and OpenAI. The keys stay on the node; devices never see them.</p>
+<p>Under <b>Resources › Cloud</b>, add your organization's keys, for example for Claude, OpenAI, Azure OpenAI, Vertex AI or Mistral. The keys stay on the node; devices never see them.</p>
 
 <h2>Log</h2>
 <p>Under <b>Routing › Log</b> you see who used which model when and with how many tokens, without the content of requests or answers.</p>
@@ -127,6 +127,51 @@
 
 <h2 id="storage">Model storage location</h2>
 <p>Under <b>Resources › Models</b> you choose with <b>Change…</b> where the node keeps its models, including on an external drive. This applies to the app and the background service. If the service runs before <span class="nw">sign-in</span>, it may need Full Disk Access for removable drives (PPPC profile for <code>de.odAI.Node</code>).</p>
+
+<h2 id="users-teams">Add users and teams</h2>
+<p>Under <b>People › Users</b> and <b>People › Teams</b>, you see the list on the left and the details of the selected person or team on the right: budget, allowed models, access and this month's usage. <b>Show in Log</b> jumps to their entries.</p>
+<p><b>＋</b> starts an assistant that guides you step by step:</p>
+<div class="scroll"><table>
+<tr><th></th><th>New User</th><th>New Team</th></tr>
+<tr><td>1</td><td><b>Name</b></td><td><b>Name</b>, for example Sales</td></tr>
+<tr><td>2</td><td><b>Team and Budget</b>: empty means unlimited, 0 means local models only</td><td><b>Budget</b> for the team and <b>Per new person</b></td></tr>
+<tr><td>3</td><td><b>Models</b>: same as the team or narrower</td><td><b>Models and Youth Protection</b></td></tr>
+<tr><td>4</td><td><b>Share Access</b>: QR code or link</td><td><b><span class="nw">Sign-In</span></b>: <b>Allow Self <span class="nw">Sign-Up</span></b> and the company token</td></tr>
+</table></div>
+<p>“Per new person” is what each person gets who signs up through the company token. The smaller remaining budget of person and team always applies.</p>
+<div class="try"><h2>Try it</h2><ol>
+  <li>In the <b>odAI Node</b> window, open <b>People › Teams</b> and click <b>＋</b>.</li>
+  <li>Enter <i>Sales</i> as the name, set <b>Per new person</b> to <i>50000</i> and click <b>Next</b> until <b>Done</b>.</li>
+  <li>Under <b>People › Users</b>, use <b>＋</b> to add a person to the Sales team.</li>
+</ol><p class="expect"><b>What should happen:</b> The team appears in the list on the left. In the last step, the new person gets a QR code to connect in odAI under <b>Settings › Nodes</b>.</p></div>
+
+<h2 id="log-filters">Filter and export the log</h2>
+<p>Under <b>Routing › Log</b>, filter by <b>Period</b>, <b>Users</b>, <b>Team</b>, <b>Category</b> and target. <b>Reset Filters</b> shows everything again. The bottom shows how many entries match. The node never stores the content of requests.</p>
+<ul>
+  <li><b>Export…</b> saves the filtered entries as a CSV file.</li>
+  <li>At the top, <b>View</b> switches between <b>Requests</b> and <b>System Logs</b>. System logs show the node's messages by level and category. <b>Open in Console</b> opens them in the macOS Console app, see <a href="fehlersuche.html">Troubleshooting</a>.</li>
+</ul>
+
+<h2 id="device-cloud">Device data for cloud models</h2>
+<p>Out of the box, only a local model uses a device's calendar, reminders and contacts. Under <b>Routing › Router</b>, you can turn on <b>Calendar, Reminders and Contacts for Cloud Models Too</b>.</p>
+<ul>
+  <li>A cloud model may then look up and create events, reminders and contacts on the device. What it looks up goes to the cloud provider.</li>
+  <li>This never happens for confidential or redacted requests.</li>
+  <li>With the switch off, a local model answers such questions, even when the cloud would otherwise be used.</li>
+</ul>
+
+<h2 id="live-details">Live: numbers with a list behind them</h2>
+<p>The dots in <b>Routing › Live</b> only move when requests are actually running. The numbers count from midnight. Click a number to see the list behind it, for example which devices had errors today and how often a retry helped. Cluster members now also show <b>Live</b> and <b>Updates</b>.</p>
+
+<h2 id="xcode">Use your node in Xcode</h2>
+<p>With odAI Pro, you make your node available to Xcode. Xcode then asks your node for coding help, with its rules, budgets and cluster.</p>
+<ol>
+  <li>In odAI Pro, open <b>Settings › Models › Node</b> and turn on <b>Make Available to Xcode</b> in the <b>Xcode</b> section. With several nodes, pick one.</li>
+  <li>Wait until the status shows <b>Ready</b>. The port is <code>11500</code> out of the box.</li>
+  <li>In Xcode, open <b>Settings › Intelligence</b>, add a provider, choose <b>Locally Hosted</b> and enter the port.</li>
+  <li>In Xcode, pick the model <b><span class="nw">odai-code</span></b>.</li>
+</ol>
+<p>The model your node uses for the <b>Code</b> category then answers. You choose it under <b>Routing › Categories</b>. The bridge is only reachable on this Mac. While it's on, other programs on this Mac can also use your node through it.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on a second Mac (or, for testing, the same one) and choose <b>Manage Node…</b> from the menu bar icon.</li>
 <li>Under <b>People › Teams</b>, create the team <code>Test</code> and copy its company token.</li>
