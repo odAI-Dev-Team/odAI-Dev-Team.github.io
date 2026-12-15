@@ -77,6 +77,7 @@
 <li>Öffne das Projekt <b>Aus ChatGPT</b> und such nach einem Wort aus einem alten Chat.</li></ol><p class="expect"><b>Das sollte passieren:</b> Deine alten Chats stehen mit Datum im Projekt und lassen sich durchsuchen und fortsetzen. Eine falsche Datei lehnt odAI mit „Das sieht nicht nach einem Export von ChatGPT oder Claude aus.“ ab.</p></div>
 <h2 id="parallel">Mehrere Chats gleichzeitig</h2>
 <p>Jeder Chat arbeitet für sich. Du kannst eine Frage stellen, in einen anderen Chat wechseln und dort weiterschreiben, während die erste Antwort noch entsteht. Die Seitenleiste zeigt, was gerade läuft: einen Fortschritt bei Chats, die antworten, eine Uhr bei Chats, die warten, und eine Hand, wenn ein Agent eine Rückfrage hat.</p>
+<figure class="shot"><img src="../assets/img/b26/parallel.jpg" alt="Zwei Chats laufen, eine Nachricht wartet: „Wird nach dieser Antwort gesendet“." decoding="async"><figcaption>Zwei Chats laufen, eine Nachricht wartet: „Wird nach dieser Antwort gesendet“.</figcaption></figure>
 <p><span class="nw">Cloud-Modelle</span> und dein Node beantworten mehrere Chats parallel. Ein Modell auf deinem Gerät rechnet immer nur einen Chat auf einmal. Die anderen zeigen so lange <b>Wartet auf das Modell …</b> und kommen danach automatisch dran.</p>
 
 <h2 id="nachschieben">Nachrichten nachschieben</h2>
@@ -86,13 +87,14 @@
   <li>Halte den <span class="nw">Senden-Knopf</span> gedrückt für <b>Stoppen und sofort senden</b>: Die laufende Antwort endet, deine neue Nachricht geht sofort los.</li>
   <li>Bricht die Antwort ab oder stoppst du sie (am Mac mit <kbd>⌘.</kbd>), bleibt die Nachricht stehen und du sendest sie mit <b>Jetzt senden</b>.</li>
 </ul>
-<div class="try"><p class="try-h">Probier es aus</p><ol>
+<div class="try"><h2>Probier es aus</h2><ol>
   <li>Frag: <i>„Schreib mir eine kurze Einladung zum Teamfrühstück am Freitag.“</i></li>
   <li>Während die Antwort entsteht, schreib: <i>„Bitte mit Uhrzeit 9 Uhr.“</i> und sende.</li>
-</ol><p><b>Erwartet:</b> Die zweite Nachricht steht grau unter der Antwort und wird danach automatisch gesendet. odAI baut die Uhrzeit in eine neue Fassung ein.</p></div>
+</ol><p class="expect"><b>Das sollte passieren:</b> Die zweite Nachricht steht grau unter der Antwort und wird danach automatisch gesendet. odAI baut die Uhrzeit in eine neue Fassung ein.</p></div>
 
 <h2 id="bei-fehlern">Wenn eine Antwort nicht klappt</h2>
 <p>Bricht die Verbindung ab, meldet ein Anbieter ein Limit oder ist ein Modell gerade nicht da, versucht odAI es zuerst still noch einmal. Das geschieht nur, solange noch kein Text zu sehen ist. Klappt es dann immer noch nicht, kann odAI auf ein anderes Modell ausweichen. Die Antwort trägt dann den Hinweis „Ausweichmodell: …“.</p>
+<figure class="shot"><img src="../assets/img/b26/fehler.jpg" alt="Die Fehlerzeile mit „Nochmal senden“ und „Anderes Modell …“." decoding="async"><figcaption>Die Fehlerzeile mit „Nochmal senden“ und „Anderes Modell …“.</figcaption></figure>
 <p>Bleibt ein Fehler, steht unter der Fehlerzeile, was du tun kannst:</p>
 <div class="scroll"><table>
 <tr><th>Knopf</th><th>Was passiert</th></tr>
@@ -104,6 +106,7 @@
 </table></div>
 <h3>Einstellungen</h3>
 <p>Unter <b>Einstellungen › Assistent › Bei Fehlern</b> (Mac, iPhone und iPad) legst du fest:</p>
+<figure class="shot"><img src="../assets/img/b26/bei-fehlern.jpg" alt="Einstellungen › Assistent › Bei Fehlern am Mac." decoding="async"><figcaption>Einstellungen › Assistent › Bei Fehlern am Mac.</figcaption></figure>
 <ul>
   <li><b>Automatisch wiederholen</b>: aus, einmal oder zweimal, mit einer Wartezeit von 1 bis 30 Sekunden.</li>
   <li><b>Auf anderes Modell ausweichen</b>: aus, <b>Nur gleiche Stufe</b> (Standard: lokal nur auf lokal, Cloud nur auf einen anderen <span class="nw">Cloud-Anbieter</span>, dem du zugestimmt hast), <b>Auch auf lokale Modelle</b> oder <b>Auch in die Cloud</b>.</li>

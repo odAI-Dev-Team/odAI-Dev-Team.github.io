@@ -203,3 +203,7 @@ article:has(#pf-vision:checked) :is(.ks, .kg, table.keys tr[class]):not(.p-visio
 article:has(#pf-node:checked) :is(.ks, .kg, table.keys tr[class]):not(.p-node) { display: none; }
 .pl-pr { font-size: 13px; color: #6e6e73; font-weight: 500; }
 .nw { white-space: nowrap; }
+figure.shot { margin: 24px 0; }
+figure.shot img { display: block; width: 100%; height: auto; border-radius: 10px; }
+figure.shot figcaption { margin-top: 10px; font-size: 14px; color: #6e6e73; text-align: center; }
+figure.shot.narrow img { max-width: 440px; margin: 0 auto; }

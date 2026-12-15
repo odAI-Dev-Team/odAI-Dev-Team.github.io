@@ -77,6 +77,7 @@
 <li>Open the project <b>From ChatGPT</b> and search for a word from an old chat.</li></ol><p class="expect"><b>What should happen:</b> Your old chats are in the project with their dates and can be searched and continued. odAI rejects a wrong file with “This doesn’t look like an export from ChatGPT or Claude.”</p></div>
 <h2 id="parallel">Several chats at once</h2>
 <p>Every chat works on its own. You can ask a question, switch to another chat and keep writing there while the first answer is still coming in. The sidebar shows what's running: progress for chats that are answering, a clock for chats that are waiting, and a hand when an agent has a question.</p>
+<figure class="shot"><img src="../../assets/img/en/b26/parallel.jpg" alt="Two chats running, one message waiting: “Will be sent after this answer”." decoding="async"><figcaption>Two chats running, one message waiting: “Will be sent after this answer”.</figcaption></figure>
 <p>Cloud models and your node answer several chats in parallel. A model on your device always works on one chat at a time. The others show <b>Waiting for the model …</b> and continue automatically afterwards.</p>
 
 <h2 id="queue">Sending another message while odAI answers</h2>
@@ -86,13 +87,14 @@
   <li>Press and hold the send button for <b>Stop and Send Now</b>: the current answer ends and your new message goes out right away.</li>
   <li>If the answer fails or you stop it (on the Mac with <kbd>⌘.</kbd>), the message stays and you send it with <b>Send Now</b>.</li>
 </ul>
-<div class="try"><p class="try-h">Try it</p><ol>
+<div class="try"><h2>Try it</h2><ol>
   <li>Ask: <i>“Write me a short invitation to the team breakfast on Friday.”</i></li>
   <li>While the answer is coming in, type <i>“Please add 9 am as the time.”</i> and send.</li>
-</ol><p><b>Expected:</b> The second message sits in grey below the answer and is sent automatically afterwards. odAI writes a new version with the time.</p></div>
+</ol><p class="expect"><b>What should happen:</b> The second message sits in grey below the answer and is sent automatically afterwards. odAI writes a new version with the time.</p></div>
 
 <h2 id="errors">When an answer fails</h2>
 <p>If the connection drops, a provider reports a limit or a model isn't available right now, odAI first quietly tries again. It only does this while no text is visible yet. If it still doesn't work, odAI can fall back to another model. The answer then says “Fallback model: …”.</p>
+<figure class="shot"><img src="../../assets/img/en/b26/fehler.jpg" alt="The error line with “Send Again” and “Other Model…”." decoding="async"><figcaption>The error line with “Send Again” and “Other Model…”.</figcaption></figure>
 <p>If an error remains, the line below it shows what you can do:</p>
 <div class="scroll"><table>
 <tr><th>Button</th><th>What happens</th></tr>
@@ -104,6 +106,7 @@
 </table></div>
 <h3>Settings</h3>
 <p>Under <b>Settings › Assistant › When Errors Occur</b> (Mac, iPhone and iPad) you choose:</p>
+<figure class="shot"><img src="../../assets/img/en/b26/bei-fehlern.jpg" alt="Settings › Assistant › When Errors Occur on the Mac." decoding="async"><figcaption>Settings › Assistant › When Errors Occur on the Mac.</figcaption></figure>
 <ul>
   <li><b>Retry Automatically</b>: off, once or twice, with a delay of 1 to 30 seconds.</li>
   <li><b>Fall Back to Another Model</b>: off, <b>Same Tier Only</b> (default: local only to local, cloud only to another cloud provider you have consented to), <b>Also to Local Models</b> or <b>Also to the Cloud</b>.</li>
