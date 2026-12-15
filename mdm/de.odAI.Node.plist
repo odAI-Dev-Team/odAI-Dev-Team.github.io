@@ -71,6 +71,8 @@
 <false/>
 <key>CloudClassification</key>
 <true/>
+<key>DeviceToolsRouting</key>
+<string>deviceData</string>
 <key>AzureOpenAIEndpoint</key>
 <string>https://firma.openai.azure.com/openai/v1/</string>
 <key>AzureOpenAIDeployments</key>

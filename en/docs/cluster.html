@@ -109,6 +109,10 @@
   <li>Start the split models again.</li>
 </ol>
 <p>The reason: newer members understand an older main node, but not always the other way round, for example with “Combined Clusters”. Normal requests keep running during the update.</p>
+<p>Under <b>Resources › Cluster</b>, each Mac shows its version of odAI Node. If a Mac differs from the main node, it shows <b>Different version</b>. Normal requests still go to it, but split models need the same version on every Mac. Macs with a version before 0.1.0 (30) don't show a version number yet.</p>
+
+<h2 id="autostart">After a restart</h2>
+<p>Split models that were running start again by themselves after a restart, as soon as all Macs involved are reachable. If a Mac is missing, odAI shows which one it's waiting for. If the model fits on the remaining Macs, start it right away with <b>Start Without …</b>. Otherwise it starts once all Macs are back. In a model's context menu, turn off <b>Start Automatically After Restart</b> per model.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on two Macs on the same network.</li>
 <li>On the second Mac, open <b>Resources › Cluster</b> in the “odAI Node” window and click <b>Join a Cluster…</b>. The Mac shows a <span class="nw">4-digit</span> code.</li>

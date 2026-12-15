@@ -1733,6 +1733,23 @@
         "en": "true: a cloud model may classify requests and plan tasks even when there are \"local only\" or redacted categories. Whatever keywords and similarity do not match goes unchecked to the cloud for classification. If set: locked in the node window."
       },
       {
+        "key": "DeviceToolsRouting",
+        "type": "string",
+        "enum": [
+          "deviceData",
+          "alwaysLocal",
+          "category"
+        ],
+        "default": "deviceData",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "deviceData",
+        "de": "Wann „Automatisch“ für Werkzeuge des Geräts (Kalender, Erinnerungen, Kontakte) ein lokales Modell nimmt, solange sie nicht an Cloud-Modelle dürfen. deviceData: nur, wenn die Frage nach Gerätedaten klingt (im Zweifel lokal). alwaysLocal: immer (wie bis Build 29). category: nie, die Kategorie entscheidet; ein Cloud-Modell antwortet dann ohne Werkzeuge. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "When “Automatic” uses a local model for device tools (calendar, reminders, contacts) while they may not go to cloud models. deviceData: only when the question sounds like device data (local when in doubt). alwaysLocal: always (as up to build 29). category: never, the category decides; a cloud model then answers without tools. If set: locked in the node window."
+      },
+      {
         "key": "AzureOpenAIEndpoint",
         "type": "string",
         "default": null,

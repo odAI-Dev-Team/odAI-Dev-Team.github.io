@@ -157,8 +157,14 @@
 <ul>
   <li>A cloud model may then look up and create events, reminders and contacts on the device. What it looks up goes to the cloud provider.</li>
   <li>This never happens for confidential or redacted requests.</li>
-  <li>With the switch off, a local model answers such questions, even when the cloud would otherwise be used.</li>
 </ul>
+<p>With the switch off, choose under <b>Questions from Devices with Tools</b> when “Automatic” uses a local model for them (via MDM: <code>DeviceToolsRouting</code>):</p>
+<div class="scroll"><table>
+<tr><th>Option</th><th>What happens</th></tr>
+<tr><td><b>Local Only for Device Data</b></td><td>If a question sounds like appointments, reminders, contacts or a link, a local model answers. When in doubt, it stays local. Otherwise the category decides. This is the default.</td></tr>
+<tr><td><b>Always Local</b></td><td>Every question from a device that sends tools is answered by a local model, even if the category would use the cloud. odAI Pro always sends tools.</td></tr>
+<tr><td><b>By Category</b></td><td>The category decides. A cloud model then answers without calendar, reminders and contacts and says so if the question would have needed them.</td></tr>
+</table></div>
 
 <h2 id="live-details">Live: numbers with a list behind them</h2>
 <p>The dots in <b>Routing › Live</b> only move when requests are actually running. The numbers count from midnight. Click a number to see the list behind it, for example which devices had errors today and how often a retry helped. Cluster members now also show <b>Live</b> and <b>Updates</b>.</p>
@@ -172,6 +178,20 @@
   <li>In Xcode, pick the model <b><span class="nw">odai-code</span></b>.</li>
 </ol>
 <p>The model your node uses for the <b>Code</b> category then answers. You choose it under <b>Routing › Categories</b>. The bridge is only reachable on this Mac. While it's on, other programs on this Mac can also use your node through it.</p>
+
+<h2 id="cloud-page">Cloud providers on the node</h2>
+<p>Under <b>Resources › Cloud</b>, the providers you've already <b>Set Up</b> are at the top. Below come <b>Data Stays in the EU</b>, <b>More Providers</b> and <b>Own Server</b>. Each provider has its own page with access and privacy. <b>Remove Provider…</b> deletes its key from the keychain. Categories that use one of its models then use their fallback model.</p>
+
+<h2 id="port">Change the port</h2>
+<p>Out of the box, the node is reachable on port <code>52525</code>. Under <b>Node › Access and Security</b>, change it in the <b>Network</b> section with <b>Change…</b>.</p>
+<ul>
+  <li>The node restarts on the new port. Running requests are cut off.</li>
+  <li>Devices and other Macs in the cluster find the node again on the local network by themselves. Addresses entered by hand and firewall rules need the new port.</li>
+  <li>Via MDM, set the port with the key <code>Port</code>. It's then locked in the window.</li>
+</ul>
+
+<h2 id="reopen-setup">Reopen setup</h2>
+<p>As long as a node has no admin yet, setup via iPhone is open for 15 minutes after each start. Three wrong attempts lock it. Under <b>Launch Mode</b>, <b>Reopen Setup</b> gives you another 15 minutes and three attempts without restarting the Mac (see <a href="#setup">Set up a node with your iPhone</a>).</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on a second Mac (or, for testing, the same one) and choose <b>Manage Node…</b> from the menu bar icon.</li>
 <li>Under <b>People › Teams</b>, create the team <code>Test</code> and copy its company token.</li>
