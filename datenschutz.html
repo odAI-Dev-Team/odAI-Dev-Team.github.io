@@ -19,7 +19,7 @@
 </div></header>
 <main>
 <div class="wrap docs" style="grid-template-columns:1fr"><article><h1>Datenschutzerklärung</h1>
-<p>Stand: 13. Dezember 2026</p>
+<p>Stand: 16. Dezember 2026</p>
 <h2 id="verantwortlicher">1. Verantwortlicher</h2>
 <p>Alexander Wolpert, Teisnacher Str. 10, 10318 Berlin, Deutschland,
 <span class="nw">E-Mail</span>: odAIDevTeam@icloud.com. Ein Datenschutzbeauftragter ist nicht
@@ -112,16 +112,26 @@ gewähltes Einordnungsmodell kann einen Auszug der Anfrage vor der
 Pseudonymisierung erhalten.</p>
 <p>5.8 Werkzeuge Dritter (MCP) und Webseiten. Verbindest du <span class="nw">MCP-Server</span>
 oder lässt Webseiten in eine Sammlung laden, ruft odAI diese Dienste
-direkt auf. Bei einer Anmeldung per OAuth sieht der jeweilige Anbieter
-deine Anmeldung. Es gelten dessen Bedingungen.</p>
+direkt auf. Dasselbe gilt für <span class="nw">Online-Dienste</span>, die du als Wissensquelle
+verbindest, etwa Google Drive, Dropbox, Notion, Confluence oder GitHub:
+odAI liest die gewählten Inhalte in deinem Namen und legt sie in der
+Sammlung auf deinem Gerät ab. Bei einer Anmeldung per OAuth sieht der
+jeweilige Anbieter deine Anmeldung. Es gelten dessen Bedingungen.</p>
 <p>5.9 Updates und <span class="nw">Modell-Downloads</span>. odAI Pro und odAI Node fragen
 täglich bei GitHub nach Updates und laden Updates von GitHub; du kannst
 das in den Einstellungen abschalten, Organisationen per MDM. Modelle
 lädt odAI von Hugging Face (Hugging Face, Inc., USA). Beide Anbieter
 erhalten dabei deine <span class="nw">IP-Adresse</span>, Hugging Face auch den Namen des
-Modells. Rechtsgrundlage ist die Bereitstellung der von dir gewünschten
-Funktion (Art. 6 Abs. 1 lit. b DSGVO) und unser berechtigtes Interesse
-an sicherer, aktueller Software (lit. f).</p>
+Modells. Schaltest du oder deine Organisation die Ausweichquelle
+ModelScope ein (ab Werk aus, nie zusammen mit einem <span class="nw">Firmen-Spiegel</span>),
+versucht odAI ein Modell, das nicht von Hugging Face lädt, bei
+ModelScope (modelscope.cn, ein Dienst von Alibaba, China). ModelScope
+erhält dann deine <span class="nw">IP-Adresse</span> und den Namen des Modells. Für China gibt
+es keinen Angemessenheitsbeschluss der <span class="nw">EU-Kommission</span>; schalte diese
+Quelle deshalb nur ein, wenn du damit einverstanden bist.
+Rechtsgrundlage ist die Bereitstellung der von dir gewünschten Funktion
+(Art. 6 Abs. 1 lit. b DSGVO) und unser berechtigtes Interesse an
+sicherer, aktueller Software (lit. f).</p>
 <p>5.10 Absturzberichte. odAI enthält keine eigene Analyse- oder
 <span class="nw">Tracking-Software</span>. Auf Mac, iPhone, iPad und Apple Vision Pro sammelt
 odAI die Absturz- und Leistungsberichte, die Apple dem Gerät
@@ -142,6 +152,37 @@ Ordner in deinem Namen über Microsoft Graph, nur lesend, und legt die
 Inhalte in der Sammlung auf deinem Gerät ab. Für die Verarbeitung bei
 Microsoft gelten die Vereinbarungen deiner Organisation mit
 Microsoft.</p>
+<p>5.12 Microsoft 365 und Work IQ. Ab Werk aus. Schaltest du „In
+Microsoft 365 suchen“ ein, sucht odAI in deinem Namen in SharePoint und
+OneDrive, nur in Inhalten, die du sehen darfst, und gibt die gefundenen
+Stellen an das Modell deines Chats. Schaltest du „Work IQ fragen“ ein,
+geht deine Frage an Microsoft 365 Copilot deiner Organisation, das sie
+mit Mail, Kalender, Teams und Personen beantwortet. Beides braucht die
+<span class="nw">Firmen-Anmeldung</span> aus 5.11. Für die Verarbeitung bei Microsoft gelten die
+Vereinbarungen deiner Organisation mit Microsoft.</p>
+<p>5.13 Websuche und Links. Schaltest du „Im Web suchen“ ein, schickt
+odAI Suchbegriffe an einen Suchdienst und öffnet Treffer. Suchst du über
+den Node, wählt deine Organisation den Suchdienst und ob Suchanfragen
+bereinigt werden. Suchst du über dein Gerät, wählst du selbst: Brave
+Search (Brave Software, Inc., USA), Mojeek (Mojeek Ltd, Vereinigtes
+Königreich) oder einen <span class="nw">SearXNG-Server</span>, den du angibst; dann gelten deine
+Einstellung „Suchanfragen bereinigen“ und die Bedingungen des Dienstes.
+Mit „Links in Fragen lesen“ ruft odAI eine Adresse aus deiner Frage ab,
+bei einer Antwort über den Node ruft der Node sie ab. Die Website erhält
+dabei die <span class="nw">IP-Adresse</span> des Geräts oder Node, aber nicht deine Frage.
+Rechtsgrundlage ist die Bereitstellung der von dir gewünschten Funktion
+(Art. 6 Abs. 1 lit. b DSGVO).</p>
+<p>5.14 Bilder erstellen. Mit Image Playground entsteht ein Bild ganz
+auf deinem Gerät. Über den Node rechnet ein Bildmodell auf dem Mac
+deiner Organisation; der Node speichert die Bilder nicht. Wählst du den
+Weg Cloud mit eigenem Schlüssel, geht deine Bildbeschreibung direkt an
+OpenAI oder Google; mit „Beschreibung bereinigen“ ersetzt odAI vorher
+Namen, Adressen und Nummern. Läuft auf dem Node kein lokaler Generator,
+kann auch der Node die Beschreibung an einen dieser Anbieter schicken.
+Vertrauliche Beschreibungen gehen nie in die Cloud, Bilder für Kinder-
+und Jugendprofile entstehen nur mit Image Playground. Für die
+Verarbeitung beim Anbieter gelten dessen Bedingungen und
+Datenschutzhinweise.</p>
 <h2 id="testflight-beta">6. <span class="nw">TestFlight-Beta</span></h2>
 <p>Nimmst du an der Beta über TestFlight teil, stellt Apple uns Daten zu
 Installation, Gerät, Nutzungsdauer und Abstürzen bereit. Sendest du

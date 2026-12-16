@@ -19,7 +19,7 @@
 </div></header>
 <main>
 <div class="wrap docs" style="grid-template-columns:1fr"><article><h1>Privacy Policy</h1>
-<p>Last updated: 13 December 2026</p>
+<p>Last updated: 16 December 2026</p>
 <h2 id="controller">1. Controller</h2>
 <p>Alexander Wolpert, Teisnacher Str. 10, 10318 Berlin, Germany, email:
 odAIDevTeam@icloud.com. No data protection officer is appointed, as none
@@ -104,15 +104,24 @@ chosen by your organization may receive an excerpt of the request before
 pseudonymization.</p>
 <p>5.8 <span class="nw">Third-party</span> tools (MCP) and websites. If you connect MCP servers
 or import websites into a collection, odAI contacts these services
-directly. When you sign in via OAuth, that provider sees your <span class="nw">sign-in</span>.
-Its terms apply.</p>
+directly. The same applies to online services you connect as a knowledge
+source, such as Google Drive, Dropbox, Notion, Confluence or GitHub:
+odAI reads the chosen content on your behalf and stores it in the
+collection on your device. When you sign in via OAuth, that provider
+sees your <span class="nw">sign-in</span>. Its terms apply.</p>
 <p>5.9 Updates and model downloads. odAI Pro and odAI Node check GitHub
 for updates daily and download updates from GitHub; you can turn this
 off in settings, organizations via MDM. odAI downloads models from
 Hugging Face (Hugging Face, Inc., USA). Both receive your IP address,
-Hugging Face also the model name. The legal basis is providing the
-feature you requested (Art. 6(1)(b) GDPR) and our legitimate interest in
-secure, <span class="nw">up-to-date</span> software (point f).</p>
+Hugging Face also the model name. If you or your organization turn on
+ModelScope as a fallback source (off by default, never together with a
+company mirror), odAI tries a model that does not download from Hugging
+Face at ModelScope (modelscope.cn, a service of Alibaba, China).
+ModelScope then receives your IP address and the model name. There is no
+EU Commission adequacy decision for China, so only turn on this source
+if you agree to that. The legal basis is providing the feature you
+requested (Art. 6(1)(b) GDPR) and our legitimate interest in secure,
+<span class="nw">up-to-date</span> software (point f).</p>
 <p>5.10 Crash reports. odAI contains no analytics or tracking software
 of its own. On Mac, iPhone, iPad and Apple Vision Pro, odAI collects the
 crash and performance reports Apple provides to the device (MetricKit)
@@ -131,6 +140,35 @@ odAI reads the folders you choose on your behalf via Microsoft Graph,
 <span class="nw">read-only</span>, and stores the content in the collection on your device. Your
 organization’s agreements with Microsoft apply to processing by
 Microsoft.</p>
+<p>5.12 Microsoft 365 and Work IQ. Off by default. If you turn on
+searching Microsoft 365, odAI searches SharePoint and OneDrive on your
+behalf, only in content you are allowed to see, and passes the matching
+passages to your chat’s model. If you turn on asking Work IQ, your
+question goes to your organization’s Microsoft 365 Copilot, which
+answers it using mail, calendar, Teams and people. Both require the
+company <span class="nw">sign-in</span> described in 5.11. Your organization’s agreements with
+Microsoft apply to processing at Microsoft.</p>
+<p>5.13 Web search and links. If you turn on web search, odAI sends
+search terms to a search service and opens results. If you search
+through the node, your organization chooses the search service and
+whether queries are cleaned. If you search on your device, you choose:
+Brave Search (Brave Software, Inc., USA), Mojeek (Mojeek Ltd, United
+Kingdom) or a SearXNG server you specify; your setting for cleaning
+search queries and the service’s terms then apply. With reading links in
+questions, odAI fetches an address from your question; if the node
+answers, the node fetches it. The website receives the IP address of the
+device or node, but not your question. The legal basis is providing the
+feature you requested (Art. 6(1)(b) GDPR).</p>
+<p>5.14 Creating images. With Image Playground, an image is created
+entirely on your device. Through the node, an image model runs on your
+organization’s Mac; the node does not store the images. If you choose
+the cloud route with your own key, your image description goes directly
+to OpenAI or Google; with cleaning the description turned on, odAI first
+replaces names, addresses and numbers. If no local generator runs on the
+node, the node can also send the description to one of these providers.
+Confidential descriptions never go to the cloud, and images for child
+and teen profiles are only created with Image Playground. That
+provider’s terms and privacy notices apply.</p>
 <h2 id="testflight-beta">6. TestFlight beta</h2>
 <p>If you join the beta via TestFlight, Apple provides us with data on
 installation, device, usage time and crashes. If you send feedback, we
