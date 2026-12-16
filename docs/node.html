@@ -68,7 +68,7 @@
 <h2 id="einrichten">Node per iPhone einrichten</h2>
 <p>Ein Mac ohne Bildschirm, zum Beispiel ein Mac mini im Schrank, lässt sich komplett vom iPhone aus einrichten. Installiere odAI Node auf dem Mac. Nach jedem Start bleibt die Einrichtung 15 Minuten offen, solange der Node noch keinen Admin hat.</p>
 <ol>
-  <li>Öffne auf dem iPhone odAI und wähle <b>Einstellungen › Modelle › Nodes › Node einrichten</b>.</li>
+  <li>Öffne auf dem iPhone die App <b>odAI Node</b> (für Admins, über TestFlight) und tippe im Tab <b>Nodes</b> auf <b>Node einrichten</b>.</li>
   <li>Halte das iPhone neben den Mac (etwa 20 cm). Es erscheint die Karte <b>Als odAI Node einrichten</b>.</li>
   <li>Scanne die Seriennummer des Macs oder tippe sie ein. Sie steht auf dem Etikett der Verpackung (Barcode „Serial No.“), unter dem Mac oder unter <b><span class="nw">Apple-Menü</span> › Über diesen Mac</b>.</li>
   <li>Folge dem Assistenten: Name, Netz, Modelle, Cloud, Teams und ob der Node <b>Immer im Hintergrund</b> laufen soll.</li>
@@ -80,7 +80,7 @@
   <li><b>Gleicher Apple Account</b>: Nutzen iPhone und Mac denselben privaten Apple Account, geht es ohne Code. Auf verwalteten Geräten ist das aus.</li>
   <li><b>MDM</b>: Im Unternehmen richtet die IT den Node per Profil und Zertifikat ein, Admins melden sich per <span class="nw">Firmen-Anmeldung</span> an. Siehe <a href="verteilung.html#node-einrichtung">Einrichtung und Startart</a>.</li>
 </ul>
-<p>Unter <b>Einstellungen › Modelle › Nodes</b> verwaltest du deine Nodes später auch unterwegs (im eigenen Netz oder per VPN) und startest einen Mac mit <b>Mac neu starten</b> neu. Entfernen kannst du einen Node unter <b>Einstellungen › Modelle › Nodes › Verbindungen</b>.</p>
+<p>In der App <b>odAI Node</b> unter <b>Nodes</b> verwaltest du deine Nodes später auch unterwegs (im eigenen Netz oder per VPN) und startest einen Mac mit <b>Mac neu starten</b> neu. Entfernen kannst du einen Node in der Liste <b>Meine Nodes</b>. In odAI selbst verbindest du dich nur mit Nodes.</p>
 
 <h2 id="startart">Startart</h2>
 <p>Unter <b>Startart und Einrichtung</b> wählst du, wann der Node läuft:</p>
@@ -91,7 +91,7 @@
 <p><b>FileVault</b>: Ist FileVault an, wartet der Mac nach einem Neustart darauf, entsperrt zu werden. Ab macOS 26 geht das auch per SSH. Schalte am Mac <b>Entfernte Anmeldung</b> ein und melde dich vom iPhone mit einer <span class="nw">SSH-App</span> an (<code>ssh name@mac.local</code>, dann das Passwort). odAI zeigt dir den passenden Befehl an.</p>
 <div class="try"><h3>Probier es aus: Mac mini vom iPhone einrichten</h3><ol>
 <li>Installiere odAI Node auf dem Mac und starte ihn neu.</li>
-<li>Öffne auf dem iPhone <b>Einstellungen › Modelle › Nodes › Node einrichten</b> und halte es neben den Mac.</li>
+<li>Öffne auf dem iPhone die App <b>odAI Node</b>, tippe unter <b>Nodes</b> auf <b>Node einrichten</b> und halte das iPhone neben den Mac.</li>
 <li>Tippe auf <b>Als odAI Node einrichten</b> und scanne die Seriennummer von der Verpackung.</li>
 <li>Wähle im Assistenten <b>Immer im Hintergrund</b> und ein Modell.</li>
 <li>Starte den Mac mit <b>Mac neu starten</b> neu und frag danach im Chat mit <b>Automatisch</b>: <code>Bist du da?</code></li></ol><p class="expect"><b>Das sollte passieren:</b> Der Mac erscheint unter Nodes mit dir als Admin. Nach dem Neustart ist der Node wieder erreichbar, ohne dass sich jemand am Mac anmeldet (bei FileVault erst nach dem Entsperren).</p></div>
@@ -307,7 +307,7 @@
   <li>Alarme bestätigen und stummschalten, auch auf der Apple Watch.</li>
   <li>Neue Alarme kommen als Mitteilung. Einstellungen und Kanäle änderst du am <span class="nw">Node-Mac</span>.</li>
 </ul>
-<p>Du verbindest einen Node mit <b>Node verbinden</b>, wie in odAI. Die App gibt es über TestFlight.</p>
+<p>Du verbindest einen Node mit <b>Node verbinden</b>. Im Tab <b>Nodes</b> richtest du neue <span class="nw">Node-Macs</span> ein (<b>Node einrichten</b>, siehe <a href="#einrichten">Node per iPhone einrichten</a>) und verwaltest deine Nodes. Das geht nur noch in dieser App, odAI selbst verbindet sich nur. Die App gibt es über TestFlight.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Installiere odAI Node auf einem zweiten Mac (oder zum Testen auf demselben) und öffne über das <span class="nw">Menüleisten-Symbol</span> <b>Node verwalten …</b>.</li>
 <li>Leg unter <b>Personen › Teams</b> das Team <code>Test</code> an und kopiere sein <span class="nw">Firmen-Token</span>.</li>

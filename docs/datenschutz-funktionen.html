@@ -51,6 +51,23 @@
   <li>Schalte <b>Alles, was in die Cloud geht, bereinigen</b> ein.</li>
   <li>Frag in odAI mit <b>Automatisch</b>: <i>„Schreib eine kurze Mail an Maria Schulz (maria.schulz@example.com), dass das Treffen verschoben ist.“</i></li>
 </ol><p class="expect"><b>Das sollte passieren:</b> Die Mail nennt Maria Schulz und ihre Adresse richtig. Unter <b>Heute bereinigt</b> steht 1 Anfrage mit 2 ersetzten Angaben.</p></div>
+
+<h2 id="jugendschutz-klassen">Jugendschutz je Klasse oder Gruppe</h2>
+<p>Den Jugendschutz stellst du je Team ein, unter <b>Personen › Teams</b> bei <b>Jugendschutz</b>: <b>4+</b>, <b>9+</b>, <b>13+</b>, <b>16+</b> oder <b>Aus</b>.</p>
+<figure class="shot"><img src="../assets/img/b34/jugendschutz-team.jpg" alt="Personen › Teams: Jugendschutz je Team." decoding="async"><figcaption>Personen › Teams: Jugendschutz je Team.</figcaption></figure>
+<p>Schulen geben ihn für jede Klasse oder Gruppe auch per MDM vor, mit dem <span class="nw">Node-Schlüssel</span> <code>YouthProtectionTeams</code>:</p>
+<pre><code>[
+  {"Team": "Klasse 5a", "Rating": "9+"},
+  {"Team": "Klasse 10b", "Rating": "13+", "StoresBlockedText": false},
+  {"Team": "Lehrkräfte", "Rating": "off"}
+]</code></pre>
+<ul>
+  <li><code>Rating</code>: <code>4+</code>, <code>9+</code>, <code>13+</code>, <code>16+</code> oder <code>off</code>. Fehlt das Team, legt der Node es an.</li>
+  <li>Kurz geht es auch so: <code>{"Klasse 5a": "9+", "Klasse 7": "13+"}</code>.</li>
+  <li><code>StoresBlockedText</code> und <code>TextRetentionDays</code> (1 bis 90) legen fest, ob und wie lange der Admin die Texte blockierter Anfragen sieht.</li>
+  <li>In die Klasse kommen Schülerinnen und Schüler über das <span class="nw">Firmen-Token</span> des Teams oder über <span class="nw">SSO-Gruppen</span> (<code>SSOGroupTeams</code>, etwa die Gruppe „5a“ auf das Team „Klasse 5a“).</li>
+  <li>Vorgegebene Teams sind unter <b>Personen › Teams</b> und <b>Personen › Jugendschutz</b> gesperrt. Andere Teams stellst du selbst ein.</li>
+</ul>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li><b>Pseudonymisierung:</b> Stell im Node eine Kategorie auf <b>Cloud nur bereinigt</b> und ein <span class="nw">Cloud-Modell</span> ein. Frag dann mit <b>Automatisch</b>: <code>Schreib Jana Becker, Kundennummer 48213, eine Antwort auf ihre Reklamation vom 3. Mai.</code></li>
 <li><b>Jugendschutz:</b> Wähle im Node unter <b>Personen › Teams</b> für das Team <code>Test</code> eine Altersstufe, etwa 9+, und stell dann eine Frage, die für Kinder ungeeignet ist.</li>

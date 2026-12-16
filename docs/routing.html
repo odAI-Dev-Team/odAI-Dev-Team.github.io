@@ -130,6 +130,16 @@
   &lt;/array&gt;
 &lt;/dict&gt;</code></pre>
 <p>Eigene Programme können dem Node sagen, was sie sind: <code>odai_kind</code> mit <code>interactive</code>, <code>agent</code> oder <code>background</code> im <span class="nw">Anfrage-JSON</span>. Ohne Angabe gilt eine Anfrage als interaktiv.</p>
+
+<h2 id="freier-mac">Auf einen freien Mac warten</h2>
+<p>Im Cluster kannst du einzelne Macs nur für Menschen reservieren: unter <b>Ressourcen › Cluster › Grenzen</b> mit <b>Nur für Menschen</b> (per MDM <code>ClusterInteractiveOnly</code>). So ein Mac rechnet Chats, Sprache, CarPlay und Watch, aber keine Agenten und keine Hintergrundarbeit, auch nachts nicht.</p>
+<figure class="shot"><img src="../assets/img/b34/warten-freier-mac.jpg" alt="Routing › Leistung › Agenten: Auf einen freien Mac warten." decoding="async"><figcaption>Routing › Leistung › Agenten: Auf einen freien Mac warten.</figcaption></figure>
+<p>Hat nur so ein Mac das passende Modell, entscheidet unter <b>Routing › Leistung › Agenten</b> der Schalter <b>Auf einen freien Mac warten, wenn alle „nur für Menschen“ sind</b>:</p>
+<ul>
+  <li><b>An:</b> Agenten und Hintergrundarbeit warten, ohne einen Platz zu belegen, bis ein anderer Mac das Modell anbietet. Geplante Aufgaben gelten dann nicht als fehlgeschlagen, sondern laufen beim nächsten Durchgang wieder.</li>
+  <li><b>Aus:</b> Sie bekommen sofort einen klaren Fehler.</li>
+</ul>
+<p>Auf dem Node zeigen solche Aufgaben „wartet auf freie Leistung“. Per MDM: <code>ComputePolicy</code> mit <code>WaitsForOpenMac</code>.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Leg im Node unter <b>Routing › Kategorien</b> die Kategorie <code>Personal</code> an, Stichwörter <code>Gehalt, Kündigung, Krankmeldung</code>, Modell: ein lokales Modell, Stufe <b>nur lokal</b>.</li>
 <li>Frag in odAI mit dem Modell <b>Automatisch</b>: <code>Wie hoch ist das Gehalt von Max laut Liste?</code></li>

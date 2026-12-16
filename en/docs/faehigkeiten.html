@@ -48,7 +48,7 @@
 
 <h2 id="import">Import and share</h2>
 <ul>
-  <li><b>Import…</b> takes a <code>.zip</code>, a <code>.skill</code> or a folder with <code>SKILL.md</code>, also from Claude. odAI checks format, size and secrets. Scripts are shown but never run.</li>
+  <li><b>Import…</b> takes a <code>.zip</code>, a <code>.skill</code> or a folder with <code>SKILL.md</code>, also from Claude. odAI checks format, size and secrets. Scripts only run if you turn them on, and then isolated, see <a href="#scripts">Scripts in skills</a>.</li>
   <li>odAI only picks imported skills automatically once you allow it.</li>
   <li><b>Export…</b> passes a skill on as a file.</li>
   <li>You can also choose skills in projects and agents.</li>
@@ -70,6 +70,34 @@
 <tr><td><code>SkillsAutoSelect</code></td><td>Automatic choice fixed on or off</td></tr>
 <tr><td><code>SkillsDirectory</code></td><td>Folder with company skills on the Mac</td></tr>
 </table></div>
+
+<h2 id="scripts">Scripts in skills</h2>
+<p>Some skills bring scripts along, such as <code>scripts/evaluate.py</code>. In odAI Pro on the Mac, odAI can run them, always isolated. This is off by default.</p>
+<figure class="shot narrow"><img src="../../assets/img/b34/skripte-faehigkeiten.jpg" alt="Settings › Assistant › Skills: the Scripts section." decoding="async"><figcaption>Settings › Assistant › Skills: the Scripts section.</figcaption></figure>
+<ul>
+  <li>Under <b>Settings › Assistant › Skills</b>, in the <b>Scripts</b> section, turn on <b>Run scripts in an isolated VM</b>.</li>
+  <li>Each script runs in its own lightweight Linux VM with Apple's <a href="https://github.com/apple/container">container</a>. After the run, it's gone.</li>
+  <li>The VM only sees a copy of the skill, no files on your Mac. Without <b>Network in container</b>, the script reaches neither the internet nor your network.</li>
+  <li>You approve every run, as with other tools that do something. After the maximum run time, odAI stops the VM.</li>
+  <li>Python, shell, JavaScript, Ruby, Perl and PHP can run if the image has them. Programs like <code>.exe</code>, <code>.app</code> or AppleScript never do.</li>
+  <li>For now, scripts only run in chats on the Mac, not on the node and not in agents.</li>
+</ul>
+<h3>Requirements</h3>
+<ul>
+  <li>A Mac with Apple silicon.</li>
+  <li>Apple's <code>container</code> is installed (package from GitHub) and started once: <code>container system start</code>.</li>
+  <li>On the first run, odAI downloads the image. This needs the network briefly.</li>
+</ul>
+<h3>With MDM</h3>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>Key</th><th>Default</th></tr>
+<tr><td>Run scripts in an isolated VM</td><td><code>SkillScriptsEnabled</code></td><td>off</td></tr>
+<tr><td>Image</td><td><code>SkillScriptImage</code></td><td>a slim Python image</td></tr>
+<tr><td>Network in container</td><td><code>SkillScriptNetwork</code></td><td>off</td></tr>
+<tr><td>Maximum run time (5 to 1800 seconds)</td><td><code>SkillScriptTimeoutSeconds</code></td><td>60</td></tr>
+<tr><td>Memory (256 to 16384 MB)</td><td><code>SkillScriptMemoryMB</code></td><td>1024</td></tr>
+</table></div>
+<p>Companies can set their own image with approved libraries. <code>AllowSkills = false</code> turns scripts off too.</p>
 
 <div class="pager"><a href="familie.html">← Family and sharing</a><a href="verteilung.html">Deploy with MDM →</a></div>
 </article>

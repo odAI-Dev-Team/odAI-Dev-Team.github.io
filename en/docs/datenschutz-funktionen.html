@@ -51,6 +51,23 @@
   <li>Turn on <b>Redact everything that goes to the cloud</b>.</li>
   <li>In odAI with <b>Automatic</b>, ask: <i>“Write a short email to Maria Schulz (maria.schulz@example.com) saying the meeting has moved.”</i></li>
 </ol><p class="expect"><b>What should happen:</b> The email names Maria Schulz and her address correctly. <b>Redacted Today</b> shows 1 request with 2 replaced details.</p></div>
+
+<h2 id="youth-protection-classes">Youth protection per class or group</h2>
+<p>You set youth protection per team, under <b>People › Teams</b> at <b>Parental Controls</b>: <b>4+</b>, <b>9+</b>, <b>13+</b>, <b>16+</b> or <b>Off</b>.</p>
+<figure class="shot"><img src="../../assets/img/b34/jugendschutz-team.jpg" alt="People › Teams: youth protection per team." decoding="async"><figcaption>People › Teams: youth protection per team.</figcaption></figure>
+<p>Schools can also set it for each class or group through MDM, with the node key <code>YouthProtectionTeams</code>:</p>
+<pre><code>[
+  {"Team": "Class 5a", "Rating": "9+"},
+  {"Team": "Class 10b", "Rating": "13+", "StoresBlockedText": false},
+  {"Team": "Teachers", "Rating": "off"}
+]</code></pre>
+<ul>
+  <li><code>Rating</code>: <code>4+</code>, <code>9+</code>, <code>13+</code>, <code>16+</code> or <code>off</code>. If the team doesn't exist, the node creates it.</li>
+  <li>The short form works too: <code>{"Class 5a": "9+", "Class 7": "13+"}</code>.</li>
+  <li><code>StoresBlockedText</code> and <code>TextRetentionDays</code> (1 to 90) decide whether and how long the admin sees the texts of blocked requests.</li>
+  <li>Students join their class through the team's enrollment token or through SSO groups (<code>SSOGroupTeams</code>, for example the group “5a” to the team “Class 5a”).</li>
+  <li>Teams set this way are locked under <b>People › Teams</b> and <b>People › Parental Controls</b>. You set other teams yourself.</li>
+</ul>
 <div class="try"><h2>Try it</h2><ol>
 <li><b>Pseudonymization:</b> In the node, set a category to <b>cloud cleaned only</b> with a cloud model. Then ask with <b>Automatic</b>: <code>Write Jana Becker, customer number 48213, a reply to her complaint from May 3.</code></li>
 <li><b>Youth protection:</b> In the node under <b>People › Teams</b>, choose an age rating for the team <code>Test</code>, such as 9+, then ask a question that isn't suitable for children.</li>

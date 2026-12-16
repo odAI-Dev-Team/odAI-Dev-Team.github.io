@@ -198,6 +198,26 @@
 </table></div>
 <p>Confidential content never goes to the cloud, even if you choose it. With MDM you set this with <code>ImageGenerationEnabled</code>, <code>ImageGenerationRoute</code> and <code>ImageGenerationCloudProvider</code>.</p>
 
+<h2 id="microsoft-365">Microsoft 365</h2>
+<div class="note"><p>Microsoft 365 is new and ready to test. It hasn't been tried with a real company tenant yet. Send us your feedback at <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>.</p></div>
+<p>If your company works with Microsoft 365, odAI can look things up there for you. You find it under <b>Settings › Assistant › Microsoft 365</b>. Both options are off by default.</p>
+<figure class="shot narrow"><img src="../../assets/img/b34/microsoft-365.jpg" alt="Settings › Microsoft 365: Search Microsoft 365 and Ask Work IQ." decoding="async"><figcaption>Settings › Microsoft 365: Search Microsoft 365 and Ask Work IQ.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Switch</th><th>What happens</th></tr>
+<tr><td><b>Search Microsoft 365</b></td><td>odAI finds matching passages in SharePoint and OneDrive, only what you're allowed to see. The model of your chat writes the answer.</td></tr>
+<tr><td><b>Ask Work IQ</b></td><td>Microsoft 365 Copilot in the EU answers questions about mail, calendar, Teams and people. The question goes to Microsoft for this. Microsoft's web search stays off.</td></tr>
+</table></div>
+<ul>
+  <li>Both need the <b>company <span class="nw">sign-in</span> with Microsoft</b>. Your organization sets up <span class="nw">sign-in</span> with Entra ID through MDM. Then you sign in with your work account under <b>Nodes</b>.</li>
+  <li>Your company needs Microsoft 365 Copilot licenses or Copilot Credits.</li>
+  <li>In a chat you turn both off under <b>“+” › Connections</b>.</li>
+</ul>
+<h3>For admins</h3>
+<ul>
+  <li>The Entra app of the company <span class="nw">sign-in</span> needs the delegated permissions <code>Files.Read.All</code> and <code>Sites.Read.All</code> for search and <code>WorkIQAgent.Ask</code> for Work IQ.</li>
+  <li>With MDM: <code>M365RetrievalEnabled</code> and <code>M365WorkIQEnabled</code>. When set, the switches are locked. The company <span class="nw">sign-in</span> is described under <a href="verteilung.html">Deployment with MDM</a>.</li>
+</ul>
+
 <div class="pager"><a href="agenten.html">← Agents and schedules</a><a href="vorlagen.html">Template gallery →</a></div>
 </article>
 </div>

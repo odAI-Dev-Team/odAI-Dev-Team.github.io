@@ -130,6 +130,16 @@
   &lt;/array&gt;
 &lt;/dict&gt;</code></pre>
 <p>Your own programs can tell the node what they are: <code>odai_kind</code> with <code>interactive</code>, <code>agent</code> or <code>background</code> in the request JSON. Without it, a request counts as interactive.</p>
+
+<h2 id="open-mac">Wait for a free Mac</h2>
+<p>In a cluster you can reserve single Macs for people only: under <b>Resources › Cluster › Limits</b> with <b>People only</b> (with MDM <code>ClusterInteractiveOnly</code>). Such a Mac computes chats, voice, CarPlay and Watch, but no agents and no background work, not even at night.</p>
+<figure class="shot"><img src="../../assets/img/b34/warten-freier-mac.jpg" alt="Routing › Compute › Agents: wait for a free Mac." decoding="async"><figcaption>Routing › Compute › Agents: wait for a free Mac.</figcaption></figure>
+<p>If only such a Mac has the right model, the switch <b>Wait for a free Mac when all are “people only”</b> under <b>Routing › Compute › Agents</b> decides:</p>
+<ul>
+  <li><b>On:</b> Agents and background work wait, without taking a slot, until another Mac offers the model. Scheduled tasks then don't count as failed, they run again in the next round.</li>
+  <li><b>Off:</b> They get a clear error right away.</li>
+</ul>
+<p>On the node, such tasks show “waiting for free compute”. With MDM: <code>ComputePolicy</code> with <code>WaitsForOpenMac</code>.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>In the node under <b>Routing › Categories</b>, create the category <code>HR</code> with keywords <code>salary, termination, sick note</code>, a local model and the level <b>local only</b>.</li>
 <li>In odAI, using the model <b>Automatic</b>, ask: <code>What is Max's salary according to the list?</code></li>

@@ -377,10 +377,48 @@
         }
       ]
     },
+    "M365RetrievalEnabled": {
+      "title": "M365RetrievalEnabled",
+      "description": "“Search Microsoft 365” in chat: permission-trimmed passages from SharePoint and OneDrive via the Copilot Retrieval API. Needs company sign-in with Microsoft (Files.Read.All, Sites.Read.All) and Copilot licenses. If set: switch under Settings › Assistant › Microsoft 365 is locked. Default: false.",
+      "property_order": 100,
+      "options": {
+        "infoText": "Key: M365RetrievalEnabled"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "M365WorkIQEnabled": {
+      "title": "M365WorkIQEnabled",
+      "description": "“Ask Work IQ” in chat: questions about mail, calendar, Teams and people go to Microsoft 365 Copilot (Work IQ API, web search off). Needs the delegated permission WorkIQAgent.Ask in the Entra app and Copilot licenses or credits. If set: switch is locked. Default: false.",
+      "property_order": 105,
+      "options": {
+        "infoText": "Key: M365WorkIQEnabled"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
     "ImageGenerationRoute": {
       "title": "ImageGenerationRoute",
       "description": "Route for images. auto: illustrations with Image Playground, photos through the node, otherwise cloud. device: Image Playground only. node: through the node only. cloud: cloud with own key. Confidential descriptions never go to the cloud. If set: choice is locked. Default: auto.",
-      "property_order": 100,
+      "property_order": 110,
       "options": {
         "infoText": "Key: ImageGenerationRoute"
       },
@@ -405,7 +443,7 @@
     "ImageGenerationCloudProvider": {
       "title": "ImageGenerationCloudProvider",
       "description": "Cloud service for images with own key: openai, gemini or none (no cloud images on the device). If set: choice is locked. Without own keys (AllowOwnAPIKeys = false or NodeOnly) there are no cloud images on the device. Default: –.",
-      "property_order": 105,
+      "property_order": 115,
       "options": {
         "infoText": "Key: ImageGenerationCloudProvider"
       },
@@ -428,7 +466,7 @@
     "ImageGenerationRedact": {
       "title": "ImageGenerationRedact",
       "description": "Clean image descriptions before sending them to the cloud (names, addresses, numbers are replaced). If set: switch is locked. Default: true.",
-      "property_order": 110,
+      "property_order": 120,
       "options": {
         "infoText": "Key: ImageGenerationRedact"
       },
@@ -447,7 +485,7 @@
     "MenuBarIcon": {
       "title": "MenuBarIcon",
       "description": "odAI Pro icon in the menu bar (new question, screen capture, running agents, approvals, recent chats). odAI keeps running when all windows are closed. If set: switch under Settings › General is locked. Default: true.",
-      "property_order": 115,
+      "property_order": 125,
       "options": {
         "infoText": "Key: MenuBarIcon"
       },
@@ -466,7 +504,7 @@
     "QuickWindowEnabled": {
       "title": "QuickWindowEnabled",
       "description": "Quick window with system-wide shortcut (default ⌥ Space, screen capture ⌥⇧ Space). false: no shortcut and no quick window. If set: setting is locked. Default: true.",
-      "property_order": 120,
+      "property_order": 130,
       "options": {
         "infoText": "Key: QuickWindowEnabled"
       },
@@ -485,7 +523,7 @@
     "ModelMirrorURL": {
       "title": "ModelMirrorURL",
       "description": "Company model mirror. If set, odAI never downloads from Hugging Face, not even as a fallback. Default: –.",
-      "property_order": 125,
+      "property_order": 135,
       "options": {
         "infoText": "Key: ModelMirrorURL"
       },
@@ -503,7 +541,7 @@
     "ModelMirrorToken": {
       "title": "ModelMirrorToken",
       "description": "Access token for the mirror (Authorization: Bearer). odAI stores it in the keychain on launch. Default: –. Secret: distribute only via encrypted profiles and keep out of reports.",
-      "property_order": 130,
+      "property_order": 140,
       "options": {
         "infoText": "Key: ModelMirrorToken"
       },
@@ -521,7 +559,7 @@
     "ModelMirrorType": {
       "title": "ModelMirrorType",
       "description": "Kind of company mirror: http (web server, also pre-signed or public S3/Azure URLs via ModelMirrorURL), s3 (Amazon S3 or S3-compatible), azureBlob (Azure Blob Storage), sharePoint (SharePoint/OneDrive via Microsoft Graph). If missing: http when ModelMirrorURL is set, otherwise the kind whose target is set. Incomplete settings: odAI downloads nothing from the internet. Default: –.",
-      "property_order": 135,
+      "property_order": 145,
       "options": {
         "infoText": "Key: ModelMirrorType"
       },
@@ -545,7 +583,7 @@
     "ModelMirrorS3Bucket": {
       "title": "ModelMirrorS3Bucket",
       "description": "S3 bucket of the mirror (3–63 characters: lowercase letters, digits, dot, hyphen). Default: –.",
-      "property_order": 140,
+      "property_order": 150,
       "options": {
         "infoText": "Key: ModelMirrorS3Bucket"
       },
@@ -563,7 +601,7 @@
     "ModelMirrorS3Region": {
       "title": "ModelMirrorS3Region",
       "description": "Bucket region for the signature (SigV4). Default: us-east-1. Default: –.",
-      "property_order": 145,
+      "property_order": 155,
       "options": {
         "infoText": "Key: ModelMirrorS3Region"
       },
@@ -581,7 +619,7 @@
     "ModelMirrorS3Endpoint": {
       "title": "ModelMirrorS3Endpoint",
       "description": "Own endpoint for S3-compatible storage (MinIO, Wasabi, Hetzner …). Empty: AWS (https://s3.<region>.amazonaws.com). Default: –.",
-      "property_order": 150,
+      "property_order": 160,
       "options": {
         "infoText": "Key: ModelMirrorS3Endpoint"
       },
@@ -599,7 +637,7 @@
     "ModelMirrorS3Prefix": {
       "title": "ModelMirrorS3Prefix",
       "description": "Folder (prefix) in the bucket that holds <org>/<name>/manifest.json. Default: –.",
-      "property_order": 155,
+      "property_order": 165,
       "options": {
         "infoText": "Key: ModelMirrorS3Prefix"
       },
@@ -617,7 +655,7 @@
     "ModelMirrorS3PathStyle": {
       "title": "ModelMirrorS3PathStyle",
       "description": "true: path-style (endpoint/bucket/key), false: virtual-hosted style (bucket.endpoint/key). Missing: AWS virtual-hosted, own endpoint or bucket with a dot path-style. Default: –.",
-      "property_order": 160,
+      "property_order": 170,
       "options": {
         "infoText": "Key: ModelMirrorS3PathStyle"
       },
@@ -635,7 +673,7 @@
     "ModelMirrorS3AccessKeyID": {
       "title": "ModelMirrorS3AccessKeyID",
       "description": "Access key ID (read-only). If set: odAI signs every request with SigV4. Empty: unsigned requests (public bucket). Default: –.",
-      "property_order": 165,
+      "property_order": 175,
       "options": {
         "infoText": "Key: ModelMirrorS3AccessKeyID"
       },
@@ -653,7 +691,7 @@
     "ModelMirrorS3SecretAccessKey": {
       "title": "ModelMirrorS3SecretAccessKey",
       "description": "Secret access key for the ID. odAI stores it in the keychain on launch; if it is already there, the profile may omit it. Default: –. Secret: distribute only via encrypted profiles and keep out of reports.",
-      "property_order": 170,
+      "property_order": 180,
       "options": {
         "infoText": "Key: ModelMirrorS3SecretAccessKey"
       },
@@ -671,7 +709,7 @@
     "ModelMirrorAzureAccount": {
       "title": "ModelMirrorAzureAccount",
       "description": "Azure storage account (name; with a dot a full blob host, e.g. for other Azure clouds). Default: –.",
-      "property_order": 175,
+      "property_order": 185,
       "options": {
         "infoText": "Key: ModelMirrorAzureAccount"
       },
@@ -689,7 +727,7 @@
     "ModelMirrorAzureContainer": {
       "title": "ModelMirrorAzureContainer",
       "description": "Container in the storage account. Default: –.",
-      "property_order": 180,
+      "property_order": 190,
       "options": {
         "infoText": "Key: ModelMirrorAzureContainer"
       },
@@ -707,7 +745,7 @@
     "ModelMirrorAzurePrefix": {
       "title": "ModelMirrorAzurePrefix",
       "description": "Folder (prefix) in the container that holds <org>/<name>/manifest.json. Default: –.",
-      "property_order": 185,
+      "property_order": 195,
       "options": {
         "infoText": "Key: ModelMirrorAzurePrefix"
       },
@@ -725,7 +763,7 @@
     "ModelMirrorAzureSAS": {
       "title": "ModelMirrorAzureSAS",
       "description": "SAS token (read and list only) for the container, without leading ?. odAI stores it in the keychain on launch. Default: –. Secret: distribute only via encrypted profiles and keep out of reports.",
-      "property_order": 190,
+      "property_order": 200,
       "options": {
         "infoText": "Key: ModelMirrorAzureSAS"
       },
@@ -743,7 +781,7 @@
     "ModelMirrorAzureUseEntra": {
       "title": "ModelMirrorAzureUseEntra",
       "description": "true: sign in with Entra ID through company sign-in (scope https://storage.azure.com/.default, role \"Storage Blob Data Reader\"). Microsoft SSO only; not on the node. Default: –.",
-      "property_order": 195,
+      "property_order": 205,
       "options": {
         "infoText": "Key: ModelMirrorAzureUseEntra"
       },
@@ -761,7 +799,7 @@
     "ModelMirrorSharePointSite": {
       "title": "ModelMirrorSharePointSite",
       "description": "SharePoint site of the mirror (host/path, full URL or Graph site ID). Delegated access through company sign-in with Microsoft (Files.Read.All, Sites.Read.All); not on the node. Default: –.",
-      "property_order": 200,
+      "property_order": 210,
       "options": {
         "infoText": "Key: ModelMirrorSharePointSite"
       },
@@ -779,7 +817,7 @@
     "ModelMirrorSharePointLibrary": {
       "title": "ModelMirrorSharePointLibrary",
       "description": "Document library of the site (name). Empty: default library. Default: –.",
-      "property_order": 205,
+      "property_order": 215,
       "options": {
         "infoText": "Key: ModelMirrorSharePointLibrary"
       },
@@ -797,7 +835,7 @@
     "ModelMirrorSharePointFolder": {
       "title": "ModelMirrorSharePointFolder",
       "description": "Folder in the library that holds <org>/<name>/manifest.json. Default: –.",
-      "property_order": 210,
+      "property_order": 220,
       "options": {
         "infoText": "Key: ModelMirrorSharePointFolder"
       },
@@ -815,7 +853,7 @@
     "AllowedCloudProviders": {
       "title": "AllowedCloudProviders",
       "description": "Allowed cloud providers: anthropic, openai (api.openai.com only), pcc (Private Cloud Compute), azure (Azure OpenAI / Microsoft Foundry), gemini (Gemini Developer API), vertex (Vertex AI), mistral, openrouter, custom (own OpenAI-compatible endpoints on the internet). Empty list: none. Servers on the device and on the local network do not count as cloud. Only Vertex AI in the EU: [\"vertex\"] and VertexRegion = europe-west3 or eu. Default: all.",
-      "property_order": 215,
+      "property_order": 225,
       "options": {
         "infoText": "Key: AllowedCloudProviders"
       },
@@ -847,7 +885,7 @@
     "AllowOwnAPIKeys": {
       "title": "AllowOwnAPIKeys",
       "description": "false: people may not enter their own API keys. Default: true.",
-      "property_order": 220,
+      "property_order": 230,
       "options": {
         "infoText": "Key: AllowOwnAPIKeys"
       },
@@ -866,7 +904,7 @@
     "CloudConsentGranted": {
       "title": "CloudConsentGranted",
       "description": "Consent to sending data to cloud providers granted in advance: true for all, or a list (anthropic, openai, azure, gemini, vertex, mistral, openrouter, custom). Default: the person decides.",
-      "property_order": 225,
+      "property_order": 235,
       "options": {
         "infoText": "Key: CloudConsentGranted"
       },
@@ -904,7 +942,7 @@
     "AzureOpenAIEndpoint": {
       "title": "AzureOpenAIEndpoint",
       "description": "Azure OpenAI / Microsoft Foundry: preset resource (OpenAI v1 endpoint, https only, host ending in .openai.azure.com, .services.ai.azure.com or .cognitiveservices.azure.com). If set: locked in settings. Default: –.",
-      "property_order": 230,
+      "property_order": 240,
       "options": {
         "infoText": "Key: AzureOpenAIEndpoint"
       },
@@ -922,7 +960,7 @@
     "AzureOpenAIDeployments": {
       "title": "AzureOpenAIDeployments",
       "description": "Deployments of the Azure resource that appear as models. If set: locked in settings. Default: entered by the person.",
-      "property_order": 235,
+      "property_order": 245,
       "options": {
         "infoText": "Key: AzureOpenAIDeployments"
       },
@@ -943,7 +981,7 @@
     "AzureOpenAIDataZone": {
       "title": "AzureOpenAIDataZone",
       "description": "Data zone of the Azure deployments for the routing label and privacy information: eu or global. If set: locked. Default: eu, the person can change it.",
-      "property_order": 240,
+      "property_order": 250,
       "options": {
         "infoText": "Key: AzureOpenAIDataZone"
       },
@@ -965,7 +1003,7 @@
     "VertexProject": {
       "title": "VertexProject",
       "description": "Vertex AI: preset Google Cloud project (project ID). If set: locked. Default: –.",
-      "property_order": 245,
+      "property_order": 255,
       "options": {
         "infoText": "Key: VertexProject"
       },
@@ -983,7 +1021,7 @@
     "VertexRegion": {
       "title": "VertexRegion",
       "description": "Vertex AI: preset region, e.g. europe-west3 (Frankfurt) or eu (EU multi-region). Outside the EU (including global) requests via a node are only sent redacted. If set: locked. Default: europe-west3.",
-      "property_order": 250,
+      "property_order": 260,
       "options": {
         "infoText": "Key: VertexRegion"
       },
@@ -1001,7 +1039,7 @@
     "MistralRegion": {
       "title": "MistralRegion",
       "description": "Mistral: eu (api.eu.mistral.ai, processed in the EU) or global (api.mistral.ai, no commitment on location; requests via a node are then only sent redacted). If set: locked in settings. Default: eu, the person can change it.",
-      "property_order": 255,
+      "property_order": 265,
       "options": {
         "infoText": "Key: MistralRegion"
       },
@@ -1023,7 +1061,7 @@
     "OpenRouterZeroDataRetention": {
       "title": "OpenRouterZeroDataRetention",
       "description": "OpenRouter: only providers without data retention (provider.data_collection = deny, provider.zdr = true). Some models are then unavailable. If set: locked in settings. Default: true.",
-      "property_order": 260,
+      "property_order": 270,
       "options": {
         "infoText": "Key: OpenRouterZeroDataRetention"
       },
@@ -1042,7 +1080,7 @@
     "CustomEndpointURL": {
       "title": "CustomEndpointURL",
       "description": "Own OpenAI-compatible endpoint (base URL with /v1). On the internet https only; on the local network (private IP addresses, .local, .lan, .internal) http too, where it counts as local, not cloud. Replaces the endpoint in the section “OpenAI and compatible providers”. If set: locked in settings. Default: –.",
-      "property_order": 265,
+      "property_order": 275,
       "options": {
         "infoText": "Key: CustomEndpointURL"
       },
@@ -1060,7 +1098,7 @@
     "CustomEndpointName": {
       "title": "CustomEndpointName",
       "description": "Name of the own endpoint for model names, routing label and consent. If set: locked in settings. Default: host name.",
-      "property_order": 270,
+      "property_order": 280,
       "options": {
         "infoText": "Key: CustomEndpointName"
       },
@@ -1078,7 +1116,7 @@
     "CustomEndpointRegion": {
       "title": "CustomEndpointRegion",
       "description": "Where the own endpoint processes requests: eu, non-eu or unknown. Only with eu does it count like other EU cloud providers; otherwise requests via a node are only sent redacted. If set: locked in settings. Default: unknown, the person can change it.",
-      "property_order": 275,
+      "property_order": 285,
       "options": {
         "infoText": "Key: CustomEndpointRegion"
       },
@@ -1101,7 +1139,7 @@
     "CustomEndpointModels": {
       "title": "CustomEndpointModels",
       "description": "Models of the own endpoint. If set: locked in settings. Default: entered by the person.",
-      "property_order": 280,
+      "property_order": 290,
       "options": {
         "infoText": "Key: CustomEndpointModels"
       },
@@ -1122,7 +1160,7 @@
     "AllowICloudSync": {
       "title": "AllowICloudSync",
       "description": "false: iCloud sync and iCloud sharing are blocked. A running odAI Pro restarts (iPhone/iPad: on next launch). Default: true.",
-      "property_order": 285,
+      "property_order": 295,
       "options": {
         "infoText": "Key: AllowICloudSync"
       },
@@ -1141,7 +1179,7 @@
     "AllowKnowledgeFolders": {
       "title": "AllowKnowledgeFolders",
       "description": "false: only single files as knowledge, no folders. Default: true.",
-      "property_order": 290,
+      "property_order": 300,
       "options": {
         "infoText": "Key: AllowKnowledgeFolders"
       },
@@ -1160,7 +1198,7 @@
     "AllowAgents": {
       "title": "AllowAgents",
       "description": "false: agents and project tasks are hidden; running and scheduled runs (also on the node) stop at once, shortcuts refuse. Default: true.",
-      "property_order": 295,
+      "property_order": 305,
       "options": {
         "infoText": "Key: AllowAgents"
       },
@@ -1179,7 +1217,7 @@
     "AllowedMCPServers": {
       "title": "AllowedMCPServers",
       "description": "Allowed MCP servers: host, URL or command; a trailing * allows everything with that prefix. Default: all.",
-      "property_order": 300,
+      "property_order": 310,
       "options": {
         "infoText": "Key: AllowedMCPServers"
       },
@@ -1200,7 +1238,7 @@
     "AllowStdioMCP": {
       "title": "AllowStdioMCP",
       "description": "Mac only. false: no local MCP programs. Default: true.",
-      "property_order": 305,
+      "property_order": 315,
       "options": {
         "infoText": "Key: AllowStdioMCP"
       },
@@ -1219,7 +1257,7 @@
     "RequireApprovalForWrites": {
       "title": "RequireApprovalForWrites",
       "description": "Agents ask before write actions; scheduled agents without a person decline them. Explicitly true: MCP tools that claim to be read-only need approval too. false does not turn approvals off. Default: true.",
-      "property_order": 310,
+      "property_order": 320,
       "options": {
         "infoText": "Key: RequireApprovalForWrites"
       },
@@ -1238,7 +1276,7 @@
     "AllowAutomaticApproval": {
       "title": "AllowAutomaticApproval",
       "description": "Approval per tool: false locks “Always Allow” and “Without Asking”; everything that writes asks. Blocking single tools stays possible. RequireApprovalForWrites explicitly true has the same effect. Default: true.",
-      "property_order": 315,
+      "property_order": 325,
       "options": {
         "infoText": "Key: AllowAutomaticApproval"
       },
@@ -1257,7 +1295,7 @@
     "AllowUnattendedTasks": {
       "title": "AllowUnattendedTasks",
       "description": "Offer the approval level “Without Asking” for tasks (moving to the Trash still asks). Never available in the App Store version. Default: true.",
-      "property_order": 320,
+      "property_order": 330,
       "options": {
         "infoText": "Key: AllowUnattendedTasks"
       },
@@ -1276,7 +1314,7 @@
     "AutomaticUpdates": {
       "title": "AutomaticUpdates",
       "description": "Mac only. false: built-in updater off, updates only via MDM package. Default: true.",
-      "property_order": 325,
+      "property_order": 335,
       "options": {
         "infoText": "Key: AutomaticUpdates"
       },
@@ -1295,7 +1333,7 @@
     "AutoArchiveProjectsAfterDays": {
       "title": "AutoArchiveProjectsAfterDays",
       "description": "Automatically archive projects unchanged for this many days. Default: off.",
-      "property_order": 330,
+      "property_order": 340,
       "options": {
         "infoText": "Key: AutoArchiveProjectsAfterDays"
       },
@@ -1313,7 +1351,7 @@
     "AllowProjectDeletion": {
       "title": "AllowProjectDeletion",
       "description": "false: projects can only be archived, not deleted. Default: true.",
-      "property_order": 335,
+      "property_order": 345,
       "options": {
         "infoText": "Key: AllowProjectDeletion"
       },
@@ -1332,7 +1370,7 @@
     "AllowSkills": {
       "title": "AllowSkills",
       "description": "false: skills are off entirely. No settings page, no “/” list, no preselection in chat, no skills in projects and agents. Default: true.",
-      "property_order": 340,
+      "property_order": 350,
       "options": {
         "infoText": "Key: AllowSkills"
       },
@@ -1351,7 +1389,7 @@
     "AllowSkillImport": {
       "title": "AllowSkillImport",
       "description": "false: no importing skills from files (.zip, .skill, folder with SKILL.md). Own, built-in and company skills keep working. Default: true.",
-      "property_order": 345,
+      "property_order": 355,
       "options": {
         "infoText": "Key: AllowSkillImport"
       },
@@ -1370,7 +1408,7 @@
     "AllowPersonalSkills": {
       "title": "AllowPersonalSkills",
       "description": "false: only company skills (node or SkillsDirectory) and built-in ones. Own skills cannot be created; existing ones stay on the device but are not used. Default: true.",
-      "property_order": 350,
+      "property_order": 360,
       "options": {
         "infoText": "Key: AllowPersonalSkills"
       },
@@ -1389,7 +1427,7 @@
     "SkillsAutoSelect": {
       "title": "SkillsAutoSelect",
       "description": "Forces “Choose skills automatically” (on-device preselection by embedding). If set: switch under Settings › Skills is locked. Default: –.",
-      "property_order": 355,
+      "property_order": 365,
       "options": {
         "infoText": "Key: SkillsAutoSelect"
       },
@@ -1407,7 +1445,7 @@
     "SkillsDirectory": {
       "title": "SkillsDirectory",
       "description": "Folder with company skills on the Mac, e.g. distributed by package: one SKILL.md with its files per subfolder. odAI only reads it and checks every skill like an import. Company skills win over own skills with the same name. Default: –.",
-      "property_order": 360,
+      "property_order": 370,
       "options": {
         "infoText": "Key: SkillsDirectory"
       },
@@ -1422,10 +1460,105 @@
         }
       ]
     },
+    "SkillScriptsEnabled": {
+      "title": "SkillScriptsEnabled",
+      "description": "Run skill scripts in an isolated Linux VM (Apple's “container”, must be installed). Every run needs approval. If set: switch under Settings › Skills › Scripts is locked. Default: false.",
+      "property_order": 375,
+      "options": {
+        "infoText": "Key: SkillScriptsEnabled"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "SkillScriptImage": {
+      "title": "SkillScriptImage",
+      "description": "Container image (OCI) for scripts, e.g. your own with approved libraries. Needs python3, sh and, if required, node, ruby, perl, php. Default: docker.io/library/python:3.13-alpine.",
+      "property_order": 380,
+      "options": {
+        "infoText": "Key: SkillScriptImage"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "string",
+          "default": "docker.io/library/python:3.13-alpine"
+        }
+      ]
+    },
+    "SkillScriptNetwork": {
+      "title": "SkillScriptNetwork",
+      "description": "Network inside the script container. false: no internet and no local network (only starts if the installed version can turn the network off). Default: false.",
+      "property_order": 385,
+      "options": {
+        "infoText": "Key: SkillScriptNetwork"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "SkillScriptTimeoutSeconds": {
+      "title": "SkillScriptTimeoutSeconds",
+      "description": "Maximum run time of a script in seconds (5 to 1800). The VM is stopped afterwards. Default: 60.",
+      "property_order": 390,
+      "options": {
+        "infoText": "Key: SkillScriptTimeoutSeconds"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "integer",
+          "default": 60
+        }
+      ]
+    },
+    "SkillScriptMemoryMB": {
+      "title": "SkillScriptMemoryMB",
+      "description": "Memory of the script VM in MB (256 to 16384). Default: 1024.",
+      "property_order": 395,
+      "options": {
+        "infoText": "Key: SkillScriptMemoryMB"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "integer",
+          "default": 1024
+        }
+      ]
+    },
     "SSOIssuer": {
       "title": "SSOIssuer",
       "description": "OpenID Connect issuer for company sign-in. Default: –.",
-      "property_order": 365,
+      "property_order": 400,
       "options": {
         "infoText": "Key: SSOIssuer"
       },
@@ -1443,7 +1576,7 @@
     "SSOClientID": {
       "title": "SSOClientID",
       "description": "Client ID of the app registration (public client, no secret). Default: –.",
-      "property_order": 370,
+      "property_order": 405,
       "options": {
         "infoText": "Key: SSOClientID"
       },
@@ -1461,7 +1594,7 @@
     "SSOGroupClaim": {
       "title": "SSOGroupClaim",
       "description": "Claim that holds the groups. Default: groups.",
-      "property_order": 375,
+      "property_order": 410,
       "options": {
         "infoText": "Key: SSOGroupClaim"
       },
@@ -1480,7 +1613,7 @@
     "SSOScopes": {
       "title": "SSOScopes",
       "description": "Additional scopes. Default for Entra: Files.Read.All and Sites.Read.All. Default: –.",
-      "property_order": 380,
+      "property_order": 415,
       "options": {
         "infoText": "Key: SSOScopes"
       },
@@ -1501,7 +1634,7 @@
     "AllowSharePoint": {
       "title": "AllowSharePoint",
       "description": "false: no SharePoint/OneDrive sources and no Graph permissions; existing sources stop being searchable at once. Default: true.",
-      "property_order": 385,
+      "property_order": 420,
       "options": {
         "infoText": "Key: AllowSharePoint"
       },
@@ -1520,7 +1653,7 @@
     "BlockedKnowledgeSources": {
       "title": "BlockedKnowledgeSources",
       "description": "Knowledge source kinds that are turned off. Existing sources of these kinds are removed from the index. Default: none.",
-      "property_order": 390,
+      "property_order": 425,
       "options": {
         "infoText": "Key: BlockedKnowledgeSources"
       },
@@ -1557,7 +1690,7 @@
     "TeamKnowledgeCloudPolicy": {
       "title": "TeamKnowledgeCloudPolicy",
       "description": "Minimum cloud tier for team collections from the node: localOnly (hits never go to cloud models), redacted (only redacted) or allowed. Can only tighten; the stricter of node and profile applies. Default: the node's tier.",
-      "property_order": 395,
+      "property_order": 430,
       "options": {
         "infoText": "Key: TeamKnowledgeCloudPolicy"
       },
@@ -1580,7 +1713,7 @@
     "GoogleDriveClientID": {
       "title": "GoogleDriveClientID",
       "description": "Client ID of the Google Drive app registration for OAuth sign-in. Locks the field in odAI. Default: –.",
-      "property_order": 400,
+      "property_order": 435,
       "options": {
         "infoText": "Key: GoogleDriveClientID"
       },
@@ -1598,7 +1731,7 @@
     "DropboxClientID": {
       "title": "DropboxClientID",
       "description": "Client ID of the Dropbox (App key) app registration for OAuth sign-in. Locks the field in odAI. Default: –.",
-      "property_order": 405,
+      "property_order": 440,
       "options": {
         "infoText": "Key: DropboxClientID"
       },
@@ -1616,7 +1749,7 @@
     "NotionClientID": {
       "title": "NotionClientID",
       "description": "Client ID of the Notion app registration for OAuth sign-in. Locks the field in odAI. Default: –.",
-      "property_order": 410,
+      "property_order": 445,
       "options": {
         "infoText": "Key: NotionClientID"
       },
@@ -1634,7 +1767,7 @@
     "NotionClientSecret": {
       "title": "NotionClientSecret",
       "description": "Client secret of the Notion app registration. odAI keeps it in the keychain. Default: –. Secret: distribute only via encrypted profiles and keep out of reports.",
-      "property_order": 415,
+      "property_order": 450,
       "options": {
         "infoText": "Key: NotionClientSecret"
       },
@@ -1652,7 +1785,7 @@
     "ConfluenceClientID": {
       "title": "ConfluenceClientID",
       "description": "Client ID of the Atlassian (Confluence) app registration for OAuth sign-in. Locks the field in odAI. Default: –.",
-      "property_order": 420,
+      "property_order": 455,
       "options": {
         "infoText": "Key: ConfluenceClientID"
       },
@@ -1670,7 +1803,7 @@
     "ConfluenceClientSecret": {
       "title": "ConfluenceClientSecret",
       "description": "Client secret of the Atlassian (Confluence) app registration. odAI keeps it in the keychain. Default: –. Secret: distribute only via encrypted profiles and keep out of reports.",
-      "property_order": 425,
+      "property_order": 460,
       "options": {
         "infoText": "Key: ConfluenceClientSecret"
       },
@@ -1688,7 +1821,7 @@
     "GitHubClientID": {
       "title": "GitHubClientID",
       "description": "Client ID of the GitHub app registration for OAuth sign-in. Locks the field in odAI. Default: –.",
-      "property_order": 430,
+      "property_order": 465,
       "options": {
         "infoText": "Key: GitHubClientID"
       },
@@ -1706,7 +1839,7 @@
     "GitHubClientSecret": {
       "title": "GitHubClientSecret",
       "description": "Client secret of the GitHub app registration. odAI keeps it in the keychain. Default: –. Secret: distribute only via encrypted profiles and keep out of reports.",
-      "property_order": 435,
+      "property_order": 470,
       "options": {
         "infoText": "Key: GitHubClientSecret"
       },
@@ -1724,7 +1857,7 @@
     "AllowSameAccountPairing": {
       "title": "AllowSameAccountPairing",
       "description": "false: no code-free pairing with a node, even if device and node use the same private Apple Account. Always off on managed devices. Default: true.",
-      "property_order": 440,
+      "property_order": 475,
       "options": {
         "infoText": "Key: AllowSameAccountPairing"
       },
@@ -1743,7 +1876,7 @@
     "AllowCoreAI": {
       "title": "AllowCoreAI",
       "description": "false: Core AI (Preview) stays off and cannot be turned on; Core AI models do not appear in the model picker and cannot be added. Default: people may turn it on themselves. Default: true.",
-      "property_order": 445,
+      "property_order": 480,
       "options": {
         "infoText": "Key: AllowCoreAI"
       },
@@ -1762,7 +1895,7 @@
     "CoreAIEnabled": {
       "title": "CoreAIEnabled",
       "description": "Forces Core AI (Preview) on (true) or off (false); the switch is then locked. AllowCoreAI = false and NodeOnly take precedence. Applies immediately, without a restart. Without a suitable system (27.2) or enough memory, Core AI stays off anyway. Default: off, people decide.",
-      "property_order": 450,
+      "property_order": 485,
       "options": {
         "infoText": "Key: CoreAIEnabled"
       },
@@ -1780,7 +1913,7 @@
     "CoreAIModels": {
       "title": "CoreAIModels",
       "description": "Only add and use these Core AI models (catalog IDs: qwen3.5-2b, qwen3.5-4b, gemma-4-e2b, qwen3-embedding-0.6b). Empty list: none. Models already added but not allowed disappear from the model picker immediately. Default: all.",
-      "property_order": 455,
+      "property_order": 490,
       "options": {
         "infoText": "Key: CoreAIModels"
       },
@@ -1801,7 +1934,7 @@
     "AllowCoreAICommunityBundles": {
       "title": "AllowCoreAICommunityBundles",
       "description": "false: no ready-made community Core AI bundles from Hugging Face (not from Apple). Then only own exports (folders) and bundles the node builds with Apple's recipes and distributes. Otherwise only a fixed, reviewed commit is downloaded; ModelAllowList, ModelBlockList, CoreAIModels and the company mirror apply here too. Default: true.",
-      "property_order": 460,
+      "property_order": 495,
       "options": {
         "infoText": "Key: AllowCoreAICommunityBundles"
       },
@@ -1820,7 +1953,7 @@
     "DebugLoggingEnabled": {
       "title": "DebugLoggingEnabled",
       "description": "Verbose logging (debug/info) to the console. odAI always logs errors and warnings. When set, the \"Verbose Logging\" switch under \"Diagnostics & Support\" is locked. Content, codes and keys are never logged. Default: false.",
-      "property_order": 465,
+      "property_order": 500,
       "options": {
         "infoText": "Key: DebugLoggingEnabled"
       },
@@ -1839,7 +1972,7 @@
     "AllowDiagnosticsExport": {
       "title": "AllowDiagnosticsExport",
       "description": "false: \"Export Diagnostic Data…\" is hidden. The export is redacted (no content, codes or emails) and only goes to someone if the person shares it. Default: true.",
-      "property_order": 470,
+      "property_order": 505,
       "options": {
         "infoText": "Key: AllowDiagnosticsExport"
       },
@@ -1858,7 +1991,7 @@
     "ReplyAutoRetry": {
       "title": "ReplyAutoRetry",
       "description": "Reply errors: how often odAI silently retries after a network or server error (including rate limit 429) before any text is shown: 0 (off), 1 or 2. When set, the setting is locked. Default: 1.",
-      "property_order": 475,
+      "property_order": 510,
       "options": {
         "infoText": "Key: ReplyAutoRetry"
       },
@@ -1877,7 +2010,7 @@
     "ReplyRetryDelaySeconds": {
       "title": "ReplyRetryDelaySeconds",
       "description": "Delay before a silent retry in seconds (1 to 30). If the provider asks for longer via Retry-After, that value applies (up to 60 s). Default: 2.",
-      "property_order": 480,
+      "property_order": 515,
       "options": {
         "infoText": "Key: ReplyRetryDelaySeconds"
       },
@@ -1896,7 +2029,7 @@
     "ReplyFallback": {
       "title": "ReplyFallback",
       "description": "Fall back to another model: off, sameTier (local only to local, cloud only to cloud), localAllowed (also cloud to local), cloudAllowed (also local to cloud). Never local to cloud when routing tier, Focus, team collection, missing consent or MDM forbid it. Default: sameTier.",
-      "property_order": 485,
+      "property_order": 520,
       "options": {
         "infoText": "Key: ReplyFallback"
       },
@@ -1921,7 +2054,7 @@
     "ReplyFallbackOrder": {
       "title": "ReplyFallbackOrder",
       "description": "Preferred fallback models in this order (provider IDs, node models such as auto, or display names). Others follow. Default: automatic.",
-      "property_order": 490,
+      "property_order": 525,
       "options": {
         "infoText": "Key: ReplyFallbackOrder"
       },
@@ -1942,7 +2075,7 @@
     "ReplyShowResendButton": {
       "title": "ReplyShowResendButton",
       "description": "Show the “Send again” button below the error line. Default: true.",
-      "property_order": 495,
+      "property_order": 530,
       "options": {
         "infoText": "Key: ReplyShowResendButton"
       },
@@ -1961,7 +2094,7 @@
     "ReplyKeepPartialAnswer": {
       "title": "ReplyKeepPartialAnswer",
       "description": "If a reply stops midway, the text so far stays. false: the partial reply is removed. Default: true.",
-      "property_order": 500,
+      "property_order": 535,
       "options": {
         "infoText": "Key: ReplyKeepPartialAnswer"
       },
@@ -1980,7 +2113,7 @@
     "ReplyFailureReporting": {
       "title": "ReplyFailureReporting",
       "description": "Report reply errors to the node admin: off, countOnly (counts per error kind) or withText (also the shortened error message, never question or answer). The node shows them in its Live view. Default: countOnly.",
-      "property_order": 505,
+      "property_order": 540,
       "options": {
         "infoText": "Key: ReplyFailureReporting"
       },

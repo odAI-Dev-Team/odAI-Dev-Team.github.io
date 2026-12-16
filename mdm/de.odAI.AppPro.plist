@@ -46,6 +46,10 @@
 <false/>
 <key>ImageGenerationEnabled</key>
 <true/>
+<key>M365RetrievalEnabled</key>
+<true/>
+<key>M365WorkIQEnabled</key>
+<false/>
 <key>ImageGenerationRoute</key>
 <string>auto</string>
 <key>ImageGenerationCloudProvider</key>
@@ -166,6 +170,16 @@
 <true/>
 <key>SkillsDirectory</key>
 <string>/Library/Application Support/odAI/Skills</string>
+<key>SkillScriptsEnabled</key>
+<false/>
+<key>SkillScriptImage</key>
+<string>registry.example.com/odai/scripts:1.0</string>
+<key>SkillScriptNetwork</key>
+<false/>
+<key>SkillScriptTimeoutSeconds</key>
+<integer>120</integer>
+<key>SkillScriptMemoryMB</key>
+<integer>2048</integer>
 <key>SSOIssuer</key>
 <string>https://login.microsoftonline.com/TENANT-ID/v2.0</string>
 <key>SSOClientID</key>

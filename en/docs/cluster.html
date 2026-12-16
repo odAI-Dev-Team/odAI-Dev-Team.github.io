@@ -113,6 +113,17 @@
 
 <h2 id="autostart">After a restart</h2>
 <p>Split models that were running start again by themselves after a restart, as soon as all Macs involved are reachable. If a Mac is missing, odAI shows which one it's waiting for. If the model fits on the remaining Macs, start it right away with <b>Start Without …</b>. Otherwise it starts once all Macs are back. In a model's context menu, turn off <b>Start Automatically After Restart</b> per model.</p>
+
+<h2 id="standby-node">Standby node</h2>
+<p>If the main node itself fails, another Mac in the cluster can step in. Choose it under <b>Resources › Cluster › Failover</b> as the <b>standby node</b>.</p>
+<ul>
+  <li>The main node regularly sends the standby its rules and the devices' access, over the secured cluster connection. Cloud keys stay on the main node.</li>
+  <li>If the main node doesn't respond for 30 seconds, the standby takes over. Devices sign in with their usual code, you don't have to do anything.</li>
+  <li>The standby only computes with its own local models.</li>
+  <li>Devices only trust the standby because the main node told them its fingerprint beforehand. A Mac that merely claims to be the node on the network isn't enough.</li>
+  <li>When the main node is back, the standby hands over immediately. Whatever was waiting during the outage, the devices send again.</li>
+</ul>
+<p>The standby node is ready to test but hasn't been tried with two real Macs yet. Send us your feedback at <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on two Macs on the same network.</li>
 <li>On the second Mac, open <b>Resources › Cluster</b> in the “odAI Node” window and click <b>Join a Cluster…</b>. The Mac shows a <span class="nw">4-digit</span> code.</li>

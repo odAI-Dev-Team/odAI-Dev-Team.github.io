@@ -198,6 +198,26 @@
 </table></div>
 <p>Vertrauliches geht nie in die Cloud, auch wenn du sie wählst. Per MDM legst du das mit <code>ImageGenerationEnabled</code>, <code>ImageGenerationRoute</code> und <code>ImageGenerationCloudProvider</code> fest.</p>
 
+<h2 id="microsoft-365">Microsoft 365</h2>
+<div class="note"><p>Microsoft 365 ist neu und bereit zum Testen. Mit einem echten <span class="nw">Firmen-Mandanten</span> ist es noch nicht erprobt. Schick uns deine Rückmeldung an <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>.</p></div>
+<p>Arbeitet deine Firma mit Microsoft 365, kann odAI dort für dich nachsehen. Du findest es unter <b>Einstellungen › Assistent › Microsoft 365</b>. Ab Werk ist beides aus.</p>
+<figure class="shot narrow"><img src="../assets/img/b34/microsoft-365.jpg" alt="Einstellungen › Microsoft 365: In Microsoft 365 suchen und Work IQ fragen." decoding="async"><figcaption>Einstellungen › Microsoft 365: In Microsoft 365 suchen und Work IQ fragen.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Schalter</th><th>Was passiert</th></tr>
+<tr><td><b>In Microsoft 365 suchen</b></td><td>odAI findet passende Stellen in SharePoint und OneDrive, nur was du sehen darfst. Die Antwort schreibt das Modell deines Chats.</td></tr>
+<tr><td><b>Work IQ fragen</b></td><td>Fragen zu Mail, Kalender, Teams und Personen beantwortet Microsoft 365 Copilot in der EU. Die Frage geht dafür an Microsoft. Die Websuche von Microsoft bleibt aus.</td></tr>
+</table></div>
+<ul>
+  <li>Beides braucht die <b><span class="nw">Firmen-Anmeldung</span> mit Microsoft</b>. Deine Organisation richtet die Anmeldung mit Entra ID per MDM ein. Danach meldest du dich unter <b>Nodes</b> mit deinem Firmenkonto an.</li>
+  <li>Deine Firma braucht Lizenzen für Microsoft 365 Copilot oder Copilot Credits.</li>
+  <li>Im Chat schaltest du beides unter <b>„+“ › Anbindungen</b> ab.</li>
+</ul>
+<h3>Für Admins</h3>
+<ul>
+  <li>Die <span class="nw">Entra-App</span> der <span class="nw">Firmen-Anmeldung</span> braucht die delegierten Berechtigungen <code>Files.Read.All</code> und <code>Sites.Read.All</code> für die Suche und <code>WorkIQAgent.Ask</code> für Work IQ.</li>
+  <li>Per MDM: <code>M365RetrievalEnabled</code> und <code>M365WorkIQEnabled</code>. Gesetzt sind die Schalter gesperrt. Die <span class="nw">Firmen-Anmeldung</span> steht unter <a href="verteilung.html">Verteilung per MDM</a>.</li>
+</ul>
+
 <div class="pager"><a href="agenten.html">← Agenten und Zeitplan</a><a href="vorlagen.html"><span class="nw">Vorlagen-Galerie</span> →</a></div>
 </article>
 </div>

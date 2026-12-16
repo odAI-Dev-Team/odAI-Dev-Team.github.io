@@ -305,6 +305,32 @@
         "en": "“Create image” in chat (plus menu and tool for the model). If set: switch under Settings › Assistant › Images is locked."
       },
       {
+        "key": "M365RetrievalEnabled",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": true,
+        "de": "„In Microsoft 365 suchen“ im Chat: rechtegeprüfte Textstellen aus SharePoint und OneDrive über die Copilot Retrieval API. Braucht die Firmen-Anmeldung mit Microsoft (Files.Read.All, Sites.Read.All) und Copilot-Lizenzen. Gesetzt: Schalter unter Einstellungen › Assistent › Microsoft 365 gesperrt.",
+        "en": "“Search Microsoft 365” in chat: permission-trimmed passages from SharePoint and OneDrive via the Copilot Retrieval API. Needs company sign-in with Microsoft (Files.Read.All, Sites.Read.All) and Copilot licenses. If set: switch under Settings › Assistant › Microsoft 365 is locked."
+      },
+      {
+        "key": "M365WorkIQEnabled",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": false,
+        "de": "„Work IQ fragen“ im Chat: Fragen zu Mail, Kalender, Teams und Personen an Microsoft 365 Copilot (Work IQ API, Websuche aus). Braucht die delegierte Berechtigung WorkIQAgent.Ask in der Entra-App und Copilot-Lizenzen oder Credits. Gesetzt: Schalter gesperrt.",
+        "en": "“Ask Work IQ” in chat: questions about mail, calendar, Teams and people go to Microsoft 365 Copilot (Work IQ API, web search off). Needs the delegated permission WorkIQAgent.Ask in the Entra app and Copilot licenses or credits. If set: switch is locked."
+      },
+      {
         "key": "ImageGenerationRoute",
         "type": "string",
         "enum": [
@@ -1108,6 +1134,66 @@
         "en": "Folder with company skills on the Mac, e.g. distributed by package: one SKILL.md with its files per subfolder. odAI only reads it and checks every skill like an import. Company skills win over own skills with the same name."
       },
       {
+        "key": "SkillScriptsEnabled",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "example": false,
+        "de": "Skripte von Fähigkeiten in einer abgeschotteten Linux-VM ausführen (Apples „container“, muss installiert sein). Jeder Lauf braucht eine Freigabe. Gesetzt: Schalter unter Einstellungen › Fähigkeiten › Skripte gesperrt.",
+        "en": "Run skill scripts in an isolated Linux VM (Apple's “container”, must be installed). Every run needs approval. If set: switch under Settings › Skills › Scripts is locked."
+      },
+      {
+        "key": "SkillScriptImage",
+        "type": "string",
+        "default": "docker.io/library/python:3.13-alpine",
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "example": "registry.example.com/odai/scripts:1.0",
+        "de": "Container-Image (OCI) für Skripte, etwa ein eigenes mit freigegebenen Bibliotheken. Braucht python3, sh und bei Bedarf node, ruby, perl, php.",
+        "en": "Container image (OCI) for scripts, e.g. your own with approved libraries. Needs python3, sh and, if required, node, ruby, perl, php."
+      },
+      {
+        "key": "SkillScriptNetwork",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "example": false,
+        "de": "Netz im Container für Skripte. false: kein Internet und kein eigenes Netz (startet nur, wenn die installierte Version das Netz abschalten kann).",
+        "en": "Network inside the script container. false: no internet and no local network (only starts if the installed version can turn the network off)."
+      },
+      {
+        "key": "SkillScriptTimeoutSeconds",
+        "type": "integer",
+        "default": 60,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "example": 120,
+        "de": "Höchstlaufzeit eines Skripts in Sekunden (5 bis 1800). Danach wird die VM beendet.",
+        "en": "Maximum run time of a script in seconds (5 to 1800). The VM is stopped afterwards."
+      },
+      {
+        "key": "SkillScriptMemoryMB",
+        "type": "integer",
+        "default": 1024,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "example": 2048,
+        "de": "Arbeitsspeicher der Skript-VM in MB (256 bis 16384).",
+        "en": "Memory of the script VM in MB (256 to 16384)."
+      },
+      {
         "key": "SSOIssuer",
         "type": "string",
         "default": null,
@@ -1666,6 +1752,63 @@
         ],
         "de": "Firmen-Tokens je Team; fehlende Teams legt der Node an.",
         "en": "Enrollment tokens per team; missing teams are created by the node."
+      },
+      {
+        "key": "YouthProtectionTeams",
+        "type": "array<object>",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "itemProperties": {
+          "Team": {
+            "type": "string",
+            "required": true,
+            "de": "Teamname, etwa die Klasse oder Gruppe (wie bei SSOGroupTeams)",
+            "en": "Team name, e.g. the class or group (as in SSOGroupTeams)"
+          },
+          "Rating": {
+            "type": "string",
+            "required": true,
+            "enum": [
+              "4+",
+              "9+",
+              "13+",
+              "16+",
+              "off"
+            ],
+            "de": "Altersstufe oder off (aus)",
+            "en": "Age rating or off"
+          },
+          "StoresBlockedText": {
+            "type": "boolean",
+            "de": "Texte blockierter Anfragen für den Admin speichern",
+            "en": "Store texts of blocked requests for the admin"
+          },
+          "TextRetentionDays": {
+            "type": "integer",
+            "de": "Löschfrist dieser Texte in Tagen (1 bis 90)",
+            "en": "Deletion period of these texts in days (1 to 90)"
+          }
+        },
+        "example": [
+          {
+            "Team": "Klasse 5a",
+            "Rating": "9+"
+          },
+          {
+            "Team": "Klasse 10b",
+            "Rating": "13+",
+            "StoresBlockedText": false
+          },
+          {
+            "Team": "Lehrkräfte",
+            "Rating": "off"
+          }
+        ],
+        "de": "Jugendschutz je Klasse oder Gruppe. Fehlende Teams legt der Node an; Personen kommen über Firmen-Tokens oder SSO-Gruppen (SSOGroupTeams) ins Team. Gesetzte Teams sind unter Personen › Teams gesperrt. Andere Teams stellt der Admin selbst ein.",
+        "en": "Youth protection per class or group. Missing teams are created by the node; people join a team via enrollment tokens or SSO groups (SSOGroupTeams). Teams set here are locked under People › Teams. The admin sets other teams."
       },
       {
         "key": "AllowManualUsers",
@@ -2317,8 +2460,8 @@
         ],
         "group": "router",
         "example": "{\"AgentCapPercent\": 40, \"InteractiveReservePercent\": 20, \"OffHoursStart\": \"22:00\", \"OffHoursEnd\": \"06:00\", \"Teams\": [{\"Team\": \"Vertrieb\", \"GuaranteePercent\": 30, \"MaxPercent\": 60, \"CanBorrow\": true, \"CloudOverflow\": true}], \"Locked\": false}",
-        "de": "Vorrang und Anteile an der Leistung des Nodes (Router › Leistung), als Dictionary oder JSON-Text. Schlüssel: Enabled, TierOrder (Liste aus Interactive, Agent, Background), RouterReservePerMac, InteractiveReservePercent, AgentCapPercent, AgentCapSoft, OffHoursStart/OffHoursEnd (\"22:00\", leer = kein Fenster), BorrowThresholdPercent, MaxWaitSeconds (Interactive, Agent, Background; 0 = unbegrenzt), BackgroundAgingMinutes, QueueLimit, PausesBackground, PerUserMaxSlots, FairnessHalfLifeMinutes, InteractiveFallback (SmallerThenCloud, Cloud, Wait), CloudOverflowInteractive, CloudOverflowAgents, ManualAgentRunsAreInteractive, Teams (Liste: Team, GuaranteePercent, MaxPercent, CanBorrow, CloudOverflow, PerUserMaxSlots), OthersGuaranteePercent, OthersMaxPercent, AgentLimits (Agent → Plätze), SlotsPerMac (0 = automatisch), CloudMaxConcurrent (0 = ohne Grenze), CloudUsesTeamShares, Locked. Gesetzte Werte gelten und sind im Fenster gesperrt; Locked = true sperrt den ganzen Bereich.",
-        "en": "Priority and shares of the node's compute (Router › Compute), as dictionary or JSON text. Keys: Enabled, TierOrder (list of Interactive, Agent, Background), RouterReservePerMac, InteractiveReservePercent, AgentCapPercent, AgentCapSoft, OffHoursStart/OffHoursEnd (\"22:00\", empty = no window), BorrowThresholdPercent, MaxWaitSeconds (Interactive, Agent, Background; 0 = unlimited), BackgroundAgingMinutes, QueueLimit, PausesBackground, PerUserMaxSlots, FairnessHalfLifeMinutes, InteractiveFallback (SmallerThenCloud, Cloud, Wait), CloudOverflowInteractive, CloudOverflowAgents, ManualAgentRunsAreInteractive, Teams (list: Team, GuaranteePercent, MaxPercent, CanBorrow, CloudOverflow, PerUserMaxSlots), OthersGuaranteePercent, OthersMaxPercent, AgentLimits (agent → slots), SlotsPerMac (0 = automatic), CloudMaxConcurrent (0 = no limit), CloudUsesTeamShares, Locked. Set values apply and are locked in the window; Locked = true locks the whole area."
+        "de": "Vorrang und Anteile an der Leistung des Nodes (Router › Leistung), als Dictionary oder JSON-Text. Schlüssel: Enabled, TierOrder (Liste aus Interactive, Agent, Background), RouterReservePerMac, InteractiveReservePercent, AgentCapPercent, AgentCapSoft, OffHoursStart/OffHoursEnd (\"22:00\", leer = kein Fenster), BorrowThresholdPercent, MaxWaitSeconds (Interactive, Agent, Background; 0 = unbegrenzt), BackgroundAgingMinutes, QueueLimit, PausesBackground, PerUserMaxSlots, FairnessHalfLifeMinutes, InteractiveFallback (SmallerThenCloud, Cloud, Wait), CloudOverflowInteractive, CloudOverflowAgents, ManualAgentRunsAreInteractive, WaitsForOpenMac (Agenten warten auf einen Mac, der nicht „nur Interaktiv“ ist, statt abzubrechen), Teams (Liste: Team, GuaranteePercent, MaxPercent, CanBorrow, CloudOverflow, PerUserMaxSlots), OthersGuaranteePercent, OthersMaxPercent, AgentLimits (Agent → Plätze), SlotsPerMac (0 = automatisch), CloudMaxConcurrent (0 = ohne Grenze), CloudUsesTeamShares, Locked. Gesetzte Werte gelten und sind im Fenster gesperrt; Locked = true sperrt den ganzen Bereich.",
+        "en": "Priority and shares of the node's compute (Router › Compute), as dictionary or JSON text. Keys: Enabled, TierOrder (list of Interactive, Agent, Background), RouterReservePerMac, InteractiveReservePercent, AgentCapPercent, AgentCapSoft, OffHoursStart/OffHoursEnd (\"22:00\", empty = no window), BorrowThresholdPercent, MaxWaitSeconds (Interactive, Agent, Background; 0 = unlimited), BackgroundAgingMinutes, QueueLimit, PausesBackground, PerUserMaxSlots, FairnessHalfLifeMinutes, InteractiveFallback (SmallerThenCloud, Cloud, Wait), CloudOverflowInteractive, CloudOverflowAgents, ManualAgentRunsAreInteractive, WaitsForOpenMac (agents wait for a Mac that is not interactive-only instead of failing), Teams (list: Team, GuaranteePercent, MaxPercent, CanBorrow, CloudOverflow, PerUserMaxSlots), OthersGuaranteePercent, OthersMaxPercent, AgentLimits (agent → slots), SlotsPerMac (0 = automatic), CloudMaxConcurrent (0 = no limit), CloudUsesTeamShares, Locked. Set values apply and are locked in the window; Locked = true locks the whole area."
       },
       {
         "key": "ClusterMaxMemoryGB",
@@ -2410,6 +2553,18 @@
         "example": false,
         "de": "false: nicht einsetzen, wenn der Mac nur per WLAN erreichbar ist.",
         "en": "false: not used when the Mac is reachable over Wi-Fi only."
+      },
+      {
+        "key": "ClusterInteractiveOnly",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "node"
+        ],
+        "group": "cluster",
+        "example": true,
+        "de": "true: Dieser Mac rechnet im Cluster nur für Menschen (Chat, Sprache, CarPlay, Watch), keine Agenten und keine Hintergrundarbeit. Seine Plätze zählen zur Reserve für Interaktives.",
+        "en": "true: in the cluster this Mac only computes for people (chat, voice, CarPlay, Watch), no agents and no background work. Its slots count toward the interactive reserve."
       },
       {
         "key": "SSOIssuer",

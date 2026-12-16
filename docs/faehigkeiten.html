@@ -48,7 +48,7 @@
 
 <h2 id="import">Importieren und teilen</h2>
 <ul>
-  <li><b>Importieren …</b> nimmt eine <code>.zip</code>, eine <code>.skill</code> oder einen Ordner mit <code>SKILL.md</code>, auch aus Claude. odAI prüft Format, Größe und Geheimnisse. Skripte werden angezeigt, aber nie ausgeführt.</li>
+  <li><b>Importieren …</b> nimmt eine <code>.zip</code>, eine <code>.skill</code> oder einen Ordner mit <code>SKILL.md</code>, auch aus Claude. odAI prüft Format, Größe und Geheimnisse. Skripte laufen nur, wenn du sie einschaltest, und dann abgeschottet, siehe <a href="#skripte">Skripte in Fähigkeiten</a>.</li>
   <li>Importierte Fähigkeiten wählt odAI erst automatisch, wenn du es erlaubst.</li>
   <li><b>Exportieren</b> gibt eine Fähigkeit als Datei weiter.</li>
   <li>Fähigkeiten lassen sich auch in Projekten und Agenten auswählen.</li>
@@ -70,6 +70,34 @@
 <tr><td><code>SkillsAutoSelect</code></td><td>Automatische Wahl fest an oder aus</td></tr>
 <tr><td><code>SkillsDirectory</code></td><td>Ordner mit <span class="nw">Firmen-Fähigkeiten</span> auf dem Mac</td></tr>
 </table></div>
+
+<h2 id="skripte">Skripte in Fähigkeiten</h2>
+<p>Manche Fähigkeiten bringen Skripte mit, etwa <code>scripts/auswerten.py</code>. In odAI Pro am Mac kann odAI sie ausführen, immer abgeschottet. Ab Werk ist das aus.</p>
+<figure class="shot narrow"><img src="../assets/img/b34/skripte-faehigkeiten.jpg" alt="Einstellungen › Assistent › Fähigkeiten: der Bereich Skripte." decoding="async"><figcaption>Einstellungen › Assistent › Fähigkeiten: der Bereich Skripte.</figcaption></figure>
+<ul>
+  <li>Schalte unter <b>Einstellungen › Assistent › Fähigkeiten</b> im Bereich <b>Skripte</b> den Schalter <b>Skripte in abgeschotteter VM ausführen</b> ein.</li>
+  <li>Jedes Skript läuft in einer eigenen, leichten <span class="nw">Linux-VM</span> mit Apples <a href="https://github.com/apple/container">container</a>. Nach dem Lauf ist sie weg.</li>
+  <li>Die VM sieht nur eine Kopie der Fähigkeit, keine Dateien deines Macs. Ohne <b>Netz im Container</b> erreicht das Skript weder das Internet noch dein Netz.</li>
+  <li>Du gibst jeden Lauf frei, wie bei anderen Werkzeugen, die etwas tun. Nach der Höchstlaufzeit beendet odAI die VM.</li>
+  <li>Laufen können Python, Shell, JavaScript, Ruby, Perl und PHP, wenn das Image sie hat. Programme wie <code>.exe</code>, <code>.app</code> oder AppleScript nie.</li>
+  <li>Skripte laufen bisher nur im Chat am Mac, nicht auf dem Node und nicht in Agenten.</li>
+</ul>
+<h3>Voraussetzungen</h3>
+<ul>
+  <li>Ein Mac mit <span class="nw">Apple-Chip</span>.</li>
+  <li>Apples <code>container</code> ist installiert (Paket von GitHub) und einmal gestartet: <code>container system start</code>.</li>
+  <li>Beim ersten Lauf lädt odAI das Image. Dafür braucht es kurz Netz.</li>
+</ul>
+<h3>Per MDM</h3>
+<div class="scroll"><table>
+<tr><th>Einstellung</th><th>Schlüssel</th><th>Ab Werk</th></tr>
+<tr><td>Skripte in abgeschotteter VM ausführen</td><td><code>SkillScriptsEnabled</code></td><td>aus</td></tr>
+<tr><td>Image</td><td><code>SkillScriptImage</code></td><td>ein schlankes <span class="nw">Python-Image</span></td></tr>
+<tr><td>Netz im Container</td><td><code>SkillScriptNetwork</code></td><td>aus</td></tr>
+<tr><td>Höchstlaufzeit (5 bis 1800 Sekunden)</td><td><code>SkillScriptTimeoutSeconds</code></td><td>60</td></tr>
+<tr><td>Arbeitsspeicher (256 bis 16384 MB)</td><td><code>SkillScriptMemoryMB</code></td><td>1024</td></tr>
+</table></div>
+<p>Firmen können ein eigenes Image mit freigegebenen Bibliotheken vorgeben. <code>AllowSkills = false</code> schaltet auch die Skripte aus.</p>
 
 <div class="pager"><a href="familie.html">← Familie und Teilen</a><a href="verteilung.html">Verteilung per MDM →</a></div>
 </article>

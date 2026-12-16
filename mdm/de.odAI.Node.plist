@@ -25,6 +25,29 @@
     <integer>50000</integer>
   </dict>
 </array>
+<key>YouthProtectionTeams</key>
+<array>
+  <dict>
+    <key>Team</key>
+    <string>Klasse 5a</string>
+    <key>Rating</key>
+    <string>9+</string>
+  </dict>
+  <dict>
+    <key>Team</key>
+    <string>Klasse 10b</string>
+    <key>Rating</key>
+    <string>13+</string>
+    <key>StoresBlockedText</key>
+    <false/>
+  </dict>
+  <dict>
+    <key>Team</key>
+    <string>Lehrkräfte</string>
+    <key>Rating</key>
+    <string>off</string>
+  </dict>
+</array>
 <key>AllowManualUsers</key>
 <false/>
 <key>ShareModelsWithClients</key>
@@ -149,6 +172,8 @@
 <true/>
 <key>ClusterAllowWiFi</key>
 <false/>
+<key>ClusterInteractiveOnly</key>
+<true/>
 <key>SSOIssuer</key>
 <string>https://login.microsoftonline.com/TENANT-ID/v2.0</string>
 <key>SSOClientID</key>
