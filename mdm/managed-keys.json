@@ -1064,6 +1064,75 @@
         "en": "Offer the approval level “Without Asking” for tasks (moving to the Trash still asks). Never available in the App Store version."
       },
       {
+        "key": "AllowDataExport",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": true,
+        "de": "Einstellungen › Deine Daten: „Alle Daten exportieren“ (ZIP mit allen Chats, Projekten und Dateien). false: Knopf gesperrt, etwa wenn Daten das Gerät nicht verlassen sollen.",
+        "en": "Settings › Your Data: “Export All Data” (ZIP with all chats, projects and files). false: button locked, for example when data must not leave the device."
+      },
+      {
+        "key": "AllowDataDeletion",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": true,
+        "de": "Einstellungen › Deine Daten: „Alle Daten löschen“ (auf diesem Gerät, auf Wunsch auch in iCloud). false: Knopf gesperrt, etwa bei Aufbewahrungspflichten.",
+        "en": "Settings › Your Data: “Delete All Data” (on this device and, if chosen, in iCloud). false: button locked, for example under retention rules."
+      },
+      {
+        "key": "SchoolMode",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "school",
+        "example": true,
+        "de": "Schulgerät. Auf Schülergeräten (SchoolRole student) gesetzt und gesperrt: NodeOnly, AllowICloudSync false, ImageGenerationEnabled false, ReplyFailureReporting off, AllowAgents, AllowSkills, AllowStdioMCP und AllowDiagnosticsExport false, keine MCP-Server, keine Cloud. Websuche, Links und Bilder nur über den Node und nur, solange die Lehrkraft sie für die Klasse freigeschaltet hat (eine Stunde). Beim ersten Start ein KI-Hinweis. Gilt vor anders gesetzten Schlüsseln. Bewusst nur per MDM.",
+        "en": "School device. On student devices (SchoolRole student) sets and locks: NodeOnly, AllowICloudSync false, ImageGenerationEnabled false, ReplyFailureReporting off, AllowAgents, AllowSkills, AllowStdioMCP and AllowDiagnosticsExport false, no MCP servers, no cloud. Web search, links and images only through the node and only while the teacher has unlocked them for the class (one hour). Shows an AI notice at first launch. Overrides other keys. MDM only by design."
+      },
+      {
+        "key": "SchoolRole",
+        "type": "string",
+        "default": "student",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "school",
+        "enum": [
+          "student",
+          "teacher"
+        ],
+        "example": "student",
+        "de": "Rolle im Schulmodus: student (Sperren aktiv) oder teacher (keine Sperren; Freischalten und Agenten-Anfragen über den Node, siehe SchoolTeachers). Ohne Wert gilt student.",
+        "en": "Role in school mode: student (locks active) or teacher (no locks; unlocks and agent requests through the node, see SchoolTeachers). Defaults to student."
+      },
+      {
+        "key": "SchoolName",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "school",
+        "example": "Gesamtschule Musterstadt",
+        "de": "Name der Schule für den KI-Hinweis beim ersten Start.",
+        "en": "School name for the AI notice at first launch."
+      },
+      {
         "key": "AutomaticUpdates",
         "type": "boolean",
         "default": true,
@@ -1883,6 +1952,64 @@
         ],
         "de": "Jugendschutz je Klasse oder Gruppe. Fehlende Teams legt der Node an; Personen kommen über Firmen-Tokens oder SSO-Gruppen (SSOGroupTeams) ins Team. Gesetzte Teams sind unter Personen › Teams gesperrt. Andere Teams stellt der Admin selbst ein.",
         "en": "Parental controls per class or group. Missing teams are created by the node; people join a team via enrollment tokens or SSO groups (SSOGroupTeams). Teams set here are locked under People › Teams. The admin sets other teams."
+      },
+      {
+        "key": "SchoolMode",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "node"
+        ],
+        "group": "school",
+        "example": true,
+        "de": "Schulmodus des Nodes. Klassen sind Teams (mit YouthProtectionTeams oder als Klasse markiert). Für Schüler/innen: keine Routing-Statistik und keine Vektoren, im Protokoll und in Jugendschutz-Ereignissen nur eine pseudonyme Kennung, nie Texte blockierter Anfragen, ohne Klasse die strengste Altersstufe. Lehrkräfte (SchoolTeachers) schalten Websuche und Bilder für ihre Klassen eine Stunde frei und entscheiden über Agenten-Anfragen; sie sehen weder Protokoll noch Ereignisse noch Chats. Freischaltungen und Anfragen liegen nur im Speicher. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "School mode of the node. Classes are teams (with YouthProtectionTeams or marked as a class). For students: no routing statistics and no vectors, only a pseudonymous ID in the log and in youth protection events, never texts of blocked requests, the strictest age rating without a class. Teachers (SchoolTeachers) unlock web search and images for their classes for one hour and decide on agent requests; they see neither the log nor events nor chats. Unlocks and requests are kept in memory only. If set: locked in the node window."
+      },
+      {
+        "key": "SchoolName",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "school",
+        "example": "Gesamtschule Musterstadt",
+        "de": "Name der Schule, den die Geräte anzeigen.",
+        "en": "School name shown on devices."
+      },
+      {
+        "key": "SchoolTeachers",
+        "type": "array<object>",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "school",
+        "itemProperties": {
+          "Email": {
+            "type": "string",
+            "required": true,
+            "de": "E-Mail der Lehrkraft (wie bei der Anmeldung)",
+            "en": "Teacher email (as used for enrollment)"
+          },
+          "Classes": {
+            "type": "array<string>",
+            "required": true,
+            "de": "Klassen (Teamnamen), für die sie freischalten und entscheidet",
+            "en": "Classes (team names) the teacher unlocks and decides for"
+          }
+        },
+        "example": [
+          {
+            "Email": "lehrkraft@schule.de",
+            "Classes": [
+              "7a",
+              "7b"
+            ]
+          }
+        ],
+        "de": "Lehrkräfte und ihre Klassen. Passende Personen bekommen die Rolle Lehrkraft (kein Admin). Gesetzt: Zuordnung im Node-Fenster gesperrt.",
+        "en": "Teachers and their classes. Matching people get the teacher role (not admin). If set: the assignment is locked in the node window."
       },
       {
         "key": "AllowManualUsers",

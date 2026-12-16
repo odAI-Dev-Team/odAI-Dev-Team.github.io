@@ -200,7 +200,7 @@
 <h3>Cloud</h3>
 <div class="scroll"><table><tr><th>Key</th><th>Type</th><th>Default</th><th>What it does</th></tr><tr><td><code>AllowedCloudProviders</code></td><td>Array</td><td>all</td><td>Which cloud providers the app may use directly: <code>anthropic</code>, <code>openai</code>, <code>pcc</code> (Apple Private Cloud Compute). Empty list: no cloud from the device.</td></tr><tr><td><code>AllowOwnAPIKeys</code></td><td>Bool</td><td>on</td><td><code>false</code>: People can't enter their own API keys. Cloud is then only available through the node.</td></tr><tr><td><code>CloudConsentGranted</code></td><td>Bool or Array</td><td>the person decides</td><td>Before the first request to a cloud provider, odAI asks the person for permission. With <code>true</code>, your organization grants this permission in advance for all providers; with a list such as <code>anthropic</code>, <code>openai</code>, only for those. The person can't revoke permission granted this way. Let your people know, for example in your privacy notice.</td></tr><tr><td><code>CloudRedactionEnabled</code></td><td>Bool</td><td>on</td><td>Before sending to a cloud model, odAI replaces names, email addresses, phone numbers, IBANs and similar on the device with placeholders and puts them back into the reply. Also applies in a direct chat without a node. When set, the switch under Privacy › Replace before cloud is locked.</td></tr><tr><td><code>CloudRedactionKinds</code></td><td>Array</td><td>all except <code>DATUM</code></td><td>Which details are replaced: <code>PERSON</code>, <code>ORT</code>, <code>FIRMA</code>, <code>EMAIL</code>, <code>TELEFON</code>, <code>IBAN</code>, <code>KARTE</code>, <code>STEUER_ID</code>, <code>DATUM</code>, <code>ADRESSE</code>, <code>PLZ</code>. Dates are excluded by default, otherwise questions about deadlines and appointments can't be answered. When set, the selection is locked.</td></tr><tr><td><code>CloudPreviewRequired</code></td><td>Bool</td><td>off</td><td><code>true</code>: Before every send to a cloud model, odAI shows what was replaced and sends only after confirmation. When set, the switch is locked.</td></tr></table></div>
 <h3>Data</h3>
-<div class="scroll"><table><tr><th>Key</th><th>Type</th><th>Default</th><th>What it does</th></tr><tr><td><code>AllowICloudSync</code></td><td>Bool</td><td>on</td><td><code>false</code>: No iCloud sync and no iCloud sharing. The switch in the app is locked. A running odAI Pro restarts; on iPhone and iPad it applies the next time the app opens.</td></tr><tr><td><code>AllowKnowledgeFolders</code></td><td>Bool</td><td>on</td><td><code>false</code>: Only single files are allowed as knowledge, no whole folders (applies to picking, dragging and templates).</td></tr></table></div>
+<div class="scroll"><table><tr><th>Key</th><th>Type</th><th>Default</th><th>What it does</th></tr><tr><td><code>AllowICloudSync</code></td><td>Bool</td><td>on</td><td><code>false</code>: No iCloud sync and no iCloud sharing. The switch in the app is locked. A running odAI Pro restarts; on iPhone and iPad it applies the next time the app opens.</td></tr><tr><td><code>AllowKnowledgeFolders</code></td><td>Bool</td><td>on</td><td><code>false</code>: Only single files are allowed as knowledge, no whole folders (applies to picking, dragging and templates).</td></tr><tr><td><code>AllowDataExport</code></td><td>Bool</td><td>on</td><td><code>false</code>: The <b>Export All Data…</b> button under Your Data is locked, for example when data must not leave the device.</td></tr><tr><td><code>AllowDataDeletion</code></td><td>Bool</td><td>on</td><td><code>false</code>: The <b>Delete All Data…</b> button under Your Data is locked, for example under retention rules.</td></tr></table></div>
 <h3>Agents and tools</h3>
 <div class="scroll"><table><tr><th>Key</th><th>Type</th><th>Default</th><th>What it does</th></tr><tr><td><code>AllowAgents</code></td><td>Bool</td><td>on</td><td><code>false</code>: Agents and project tasks are hidden. Running and scheduled runs stop at once, also on the node. Shortcuts refuse. This also turns off agent questions, which have no key of their own.</td></tr><tr><td><code>AllowedMCPServers</code></td><td>Array</td><td>all</td><td>Allowed MCP servers: a host (<code>mcp.atlassian.com</code>), an address (<code>https://intranet.company.com/mcp</code>) or a command (<code>uvx</code>). A trailing <code>*</code> allows anything starting with it. odAI won't connect to other servers.</td></tr><tr><td><code>AllowStdioMCP</code></td><td>Bool</td><td>on</td><td><code>false</code>: Local MCP programs are hidden and never started. odAI Pro only.</td></tr><tr><td><code>RequireApprovalForWrites</code></td><td>Bool</td><td>on</td><td>Steps that change something need approval. Scheduled agents where nobody can approve decline them. Set explicitly to <code>true</code>, MCP tools that claim to be <span class="nw">read-only</span> need approval too. <code>false</code> does not turn approvals off.</td></tr></table></div>
 <h3>Projects</h3>
@@ -316,6 +316,51 @@
 
 <h3 id="mirror">Model mirror</h3>
 <p>With <code>ModelMirrorURL</code>, devices download models from your own web server instead of Hugging Face. The mirror holds a <code>manifest.json</code> per model with the size and <span class="nw">SHA-256</span> of every file, next to the files themselves. odAI doesn't load files without a matching checksum. The server should support range requests (HTTP Range).</p>
+
+<h2 id="schulmodus">School mode</h2>
+<p>With school mode, odAI works in schools the way it should for children and teens. It applies to odAI on iPhone and iPad, odAI Pro on the Mac and odAI Node. You turn it on only through MDM; there's no switch in the app. Give every student their own device; shared iPads aren't supported.</p>
+<h3>On student devices</h3>
+<ul>
+  <li>Everything runs only through the school's node. No cloud, no iCloud sync, no skills, no MCP servers and no diagnostics export. Agents run only when a teacher approves the request.</li>
+  <li>Web search, links and images are available only while a teacher has unlocked them for the class, for one hour.</li>
+  <li>At first launch, a notice explains that odAI is an AI, answers can be wrong, questions stay on the school network and the teacher can't see the chats.</li>
+  <li>Locked settings show “Managed by your school”.</li>
+</ul>
+<figure class="shot narrow"><img src="../../assets/img/en/b38/schueler-ki-hinweis.jpg" alt="Notice at first launch on a student device." decoding="async"><figcaption>Notice at first launch on a student device.</figcaption></figure>
+<h3>For teachers: My Classes</h3>
+<p>Teachers find their classes under <b>Settings › School › My Classes</b> (on the Mac <b>Settings › People › My Classes</b>). <b>Unlock for One Hour</b> turns on web search and images, <b>End Now</b> turns them off early. Under <b>Agent Requests</b>, they approve or decline requests from their students.</p>
+<figure class="shot narrow"><img src="../../assets/img/en/b38/meine-klassen.jpg" alt="Settings › School › My Classes." decoding="async"><figcaption>Settings › School › My Classes.</figcaption></figure>
+<ul>
+  <li>Teachers see their classes, the state of unlocks and open requests with the student's name.</li>
+  <li>They don't see chats, the log, parental controls events, usage data or node settings. Teacher isn't an admin role.</li>
+  <li>The node keeps unlocks and requests only until it next restarts.</li>
+</ul>
+<h3>On the node</h3>
+<ul>
+  <li>Classes are teams, for example with Parental Controls per class from <code>YouthProtectionTeams</code>.</li>
+  <li>For students, the node stores no routing statistics and no vectors. The log and parental controls events only show a pseudonymous ID, never the text of a blocked request. Without a class, the strictest age rating applies.</li>
+</ul>
+<h3>MDM keys</h3>
+<div class="scroll"><table>
+<tr><th>Key</th><th>Where</th><th>Type</th><th>What it does</th></tr>
+<tr><td><code>SchoolMode</code></td><td>Device and node</td><td>Bool, off by default</td><td>Turns on school mode. On student devices it overrides keys set otherwise.</td></tr>
+<tr><td><code>SchoolRole</code></td><td>Device</td><td>String</td><td><code>student</code> (default, with locks) or <code>teacher</code> (no locks, My Classes).</td></tr>
+<tr><td><code>SchoolName</code></td><td>Device and node</td><td>String</td><td>Name of the school, for example for the notice at first launch.</td></tr>
+<tr><td><code>SchoolTeachers</code></td><td>Node</td><td>Array of dictionaries</td><td>Teachers and their classes: per entry <code>Email</code> (as used for enrollment) and <code>Classes</code> (team names).</td></tr>
+</table></div>
+<pre><code>&lt;key&gt;SchoolTeachers&lt;/key&gt;
+&lt;array&gt;
+  &lt;dict&gt;
+    &lt;key&gt;Email&lt;/key&gt;&lt;string&gt;teacher@school.example&lt;/string&gt;
+    &lt;key&gt;Classes&lt;/key&gt;&lt;array&gt;&lt;string&gt;7a&lt;/string&gt;&lt;string&gt;7b&lt;/string&gt;&lt;/array&gt;
+  &lt;/dict&gt;
+&lt;/array&gt;</code></pre>
+<p>Templates to adapt (replace the values in capitals; comments are in German):</p>
+<ul>
+  <li><a href="../../mdm/schule/odAI-Node-Schule-Beispiel.mobileconfig"><span class="nw">odAI-Node-Schule-Beispiel</span>.mobileconfig</a> for the school's node Mac</li>
+  <li><a href="../../mdm/schule/odAI-Schule-Schueler-iPad-AppConfig.xml"><span class="nw">odAI-Schule-Schueler-iPad-AppConfig</span>.xml</a> for student iPads (Jamf Pro or Intune)</li>
+  <li><a href="../../mdm/schule/odAI-Schule-Lehrkraft-iPad-AppConfig.xml"><span class="nw">odAI-Schule-Lehrkraft-iPad-AppConfig</span>.xml</a> for teacher iPads</li>
+</ul>
 
 <div class="pager"><a href="faehigkeiten.html">← Skills</a><a href="mdm-einstellungen.html">All MDM settings →</a></div>
 </article>

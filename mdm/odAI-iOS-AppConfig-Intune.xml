@@ -159,6 +159,16 @@
   <true/>
   <key>AllowAutomaticApproval</key>
   <false/>
+  <key>AllowDataExport</key>
+  <true/>
+  <key>AllowDataDeletion</key>
+  <true/>
+  <key>SchoolMode</key>
+  <true/>
+  <key>SchoolRole</key>
+  <string>student</string>
+  <key>SchoolName</key>
+  <string>Gesamtschule Musterstadt</string>
   <key>KeychainReadableWhenLocked</key>
   <false/>
   <key>MemorySpaceStyle</key>

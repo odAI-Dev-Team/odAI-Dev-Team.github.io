@@ -88,6 +88,22 @@
 
 <h2 id="eingeschleuste-anweisungen">Schutz vor eingeschleusten Anweisungen</h2>
 <p>Mails, Webseiten und Anhänge können Text enthalten, der wie eine Anweisung an das Modell aussieht. Hat odAI in einem Chat solche fremden Inhalte gelesen, fragt es nach, bevor etwas nach außen geht, etwa eine Mail, ein Upload oder ein Aufruf an einen fremden Dienst, und sagt dir, warum es fragt.</p>
+
+<h2 id="deine-daten">Deine Daten exportieren und löschen</h2>
+<p>Unter <b>Einstellungen › Wissen und Daten › Deine Daten</b> (am Mac <b>Einstellungen › odAI Pro › Deine Daten</b>) siehst du, wie viel Platz odAI auf diesem Gerät belegt, getrennt nach Chats und Projekten, Meetings, weiteren Dateien und heruntergeladenen Modellen. Darunter steht, ob deine Daten nur auf diesem Gerät liegen oder auch in deiner iCloud.</p>
+<figure class="shot narrow"><img src="../assets/img/b38/deine-daten.jpg" alt="Einstellungen › Deine Daten: Speicher, Export und Löschen." decoding="async"><figcaption>Einstellungen › Deine Daten: Speicher, Export und Löschen.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Knopf</th><th>Was passiert</th></tr>
+<tr><td><b>Alle Daten exportieren …</b></td><td>Eine <span class="nw">ZIP-Datei</span> mit jedem Chat als Text, allen Chats, Projekten, Vorlagen und Agenten als JSON und deinen übrigen Dateien. Modelle sind nicht dabei.</td></tr>
+<tr><td><b>Alle Daten löschen …</b></td><td>Löscht Chats, Projekte und <span class="nw">Projekt-Erinnerungen</span>, Wissenssammlungen, Vorlagen, Agenten und ihre Läufe, <span class="nw">MCP-Server</span>, Meetings, Entwürfe, <span class="nw">Widget-Daten</span>, eigene <span class="nw">API-Keys</span>, Anmeldungen bei Anbindungen und der Firma sowie gekoppelte Nodes. Deine Einstellungen bleiben.</td></tr>
+</table></div>
+<ul>
+  <li>Mit <b>Heruntergeladene Modelle behalten</b> (ab Werk an) bleiben deine Modelle beim Löschen erhalten.</li>
+  <li>Vor dem Löschen fragt odAI nach: <b>Auf diesem Gerät löschen</b> oder <b>Hier und in iCloud löschen</b>. Ist der <span class="nw">iCloud-Abgleich</span> an, gibt es nur „Hier und in iCloud löschen“, weil die Daten sonst von deinen anderen Geräten zurückkämen. Das lässt sich nicht widerrufen, exportiere vorher, was du behalten willst.</li>
+  <li>Danach startest du odAI neu, damit auch Zwischenspeicher leer sind.</li>
+</ul>
+<figure class="shot narrow"><img src="../assets/img/b38/deine-daten-loeschen.jpg" alt="Rückfrage vor dem Löschen." decoding="async"><figcaption>Rückfrage vor dem Löschen.</figcaption></figure>
+<p>Per MDM sperren <code>AllowDataExport</code> und <code>AllowDataDeletion</code> die beiden Knöpfe, etwa bei Aufbewahrungspflichten. Dann steht dort „Von deiner Organisation verwaltet.“</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li><b>Pseudonymisierung:</b> Stell im Node eine Kategorie auf <b>Cloud nur bereinigt</b> und ein <span class="nw">Cloud-Modell</span> ein. Frag dann mit <b>Automatisch</b>: <code>Schreib Jana Becker, Kundennummer 48213, eine Antwort auf ihre Reklamation vom 3. Mai.</code></li>
 <li><b>Jugendschutz:</b> Wähle im Node unter <b>Personen › Teams</b> für das Team <code>Test</code> eine Altersstufe, etwa 9+, und stell dann eine Frage, die für Kinder ungeeignet ist.</li>

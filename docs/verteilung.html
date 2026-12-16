@@ -200,7 +200,7 @@
 <h3>Cloud</h3>
 <div class="scroll"><table><tr><th>Schlüssel</th><th>Typ</th><th>Standard</th><th>Was passiert</th></tr><tr><td><code>AllowedCloudProviders</code></td><td>Array</td><td>alle</td><td>Welche <span class="nw">Cloud-Anbieter</span> die App direkt nutzen darf: <code>anthropic</code>, <code>openai</code>, <code>pcc</code> (Apple Private Cloud Compute). Leere Liste: keine Cloud vom Gerät aus.</td></tr><tr><td><code>AllowOwnAPIKeys</code></td><td>Bool</td><td>an</td><td><code>false</code>: Personen können keine eigenen <span class="nw">API-Schlüssel</span> eintragen. Cloud gibt es dann nur über den Node.</td></tr><tr><td><code>CloudConsentGranted</code></td><td>Bool oder Array</td><td>die Person entscheidet</td><td>Vor der ersten Anfrage an einen <span class="nw">Cloud-Anbieter</span> fragt odAI die Person um Erlaubnis. Mit <code>true</code> erteilt deine Organisation diese Erlaubnis für alle Anbieter vorab, mit einer Liste wie <code>anthropic</code>, <code>openai</code> nur für diese. Eine so erteilte Erlaubnis kann die Person nicht widerrufen. Informiere deine Leute darüber, zum Beispiel in euren Datenschutzhinweisen.</td></tr><tr><td><code>CloudRedactionEnabled</code></td><td>Bool</td><td>an</td><td>Vor dem Senden an ein <span class="nw">Cloud-Modell</span> ersetzt odAI auf dem Gerät Namen, <span class="nw">E-Mail-Adressen</span>, Telefonnummern, IBAN und Ähnliches durch Platzhalter und setzt sie in der Antwort wieder ein. Gilt auch im direkten Chat ohne Node. Gesetzt ist der Schalter unter „Datenschutz › Ersetzen vor der Cloud“ gesperrt.</td></tr><tr><td><code>CloudRedactionKinds</code></td><td>Array</td><td>alle außer <code>DATUM</code></td><td>Welche Angaben ersetzt werden: <code>PERSON</code>, <code>ORT</code>, <code>FIRMA</code>, <code>EMAIL</code>, <code>TELEFON</code>, <code>IBAN</code>, <code>KARTE</code>, <code>STEUER_ID</code>, <code>DATUM</code>, <code>ADRESSE</code>, <code>PLZ</code>. Datumsangaben sind ab Werk ausgenommen, sonst lassen sich Fragen zu Fristen und Terminen nicht beantworten. Gesetzt ist die Auswahl gesperrt.</td></tr><tr><td><code>CloudPreviewRequired</code></td><td>Bool</td><td>aus</td><td><code>true</code>: Vor jedem Senden an ein <span class="nw">Cloud-Modell</span> zeigt odAI, was ersetzt wurde, und sendet erst nach Bestätigung. Gesetzt ist der Schalter gesperrt.</td></tr></table></div>
 <h3>Daten</h3>
-<div class="scroll"><table><tr><th>Schlüssel</th><th>Typ</th><th>Standard</th><th>Was passiert</th></tr><tr><td><code>AllowICloudSync</code></td><td>Bool</td><td>an</td><td><code>false</code>: Kein Abgleich und kein Teilen über iCloud. Der Schalter in der App ist gesperrt. Läuft odAI Pro gerade, startet es neu, auf iPhone und iPad gilt es beim nächsten Öffnen.</td></tr><tr><td><code>AllowKnowledgeFolders</code></td><td>Bool</td><td>an</td><td><code>false</code>: Als Wissen sind nur einzelne Dateien erlaubt, keine ganzen Ordner (gilt für Auswahl, Ziehen und Vorlagen).</td></tr></table></div>
+<div class="scroll"><table><tr><th>Schlüssel</th><th>Typ</th><th>Standard</th><th>Was passiert</th></tr><tr><td><code>AllowICloudSync</code></td><td>Bool</td><td>an</td><td><code>false</code>: Kein Abgleich und kein Teilen über iCloud. Der Schalter in der App ist gesperrt. Läuft odAI Pro gerade, startet es neu, auf iPhone und iPad gilt es beim nächsten Öffnen.</td></tr><tr><td><code>AllowKnowledgeFolders</code></td><td>Bool</td><td>an</td><td><code>false</code>: Als Wissen sind nur einzelne Dateien erlaubt, keine ganzen Ordner (gilt für Auswahl, Ziehen und Vorlagen).</td></tr><tr><td><code>AllowDataExport</code></td><td>Bool</td><td>an</td><td><code>false</code>: Der Knopf <b>Alle Daten exportieren …</b> unter „Deine Daten“ ist gesperrt, etwa wenn Daten das Gerät nicht verlassen sollen.</td></tr><tr><td><code>AllowDataDeletion</code></td><td>Bool</td><td>an</td><td><code>false</code>: Der Knopf <b>Alle Daten löschen …</b> unter „Deine Daten“ ist gesperrt, etwa bei Aufbewahrungspflichten.</td></tr></table></div>
 <h3>Agenten und Werkzeuge</h3>
 <div class="scroll"><table><tr><th>Schlüssel</th><th>Typ</th><th>Standard</th><th>Was passiert</th></tr><tr><td><code>AllowAgents</code></td><td>Bool</td><td>an</td><td><code>false</code>: Agenten und <span class="nw">Projekt-Aufgaben</span> sind ausgeblendet. Laufende und geplante Läufe stoppen sofort, auch auf dem Node. Kurzbefehle lehnen ab. Rückfragen von Agenten fallen damit auch weg, sie haben keinen eigenen Schlüssel.</td></tr><tr><td><code>AllowedMCPServers</code></td><td>Array</td><td>alle</td><td>Erlaubte <span class="nw">MCP-Server</span>: ein Host (<code>mcp.atlassian.com</code>), eine Adresse (<code>https://intern.firma.de/mcp</code>) oder ein Befehl (<code>uvx</code>). Ein <code>*</code> am Ende erlaubt alles mit diesem Anfang. Andere Server verbindet odAI nicht.</td></tr><tr><td><code>AllowStdioMCP</code></td><td>Bool</td><td>an</td><td><code>false</code>: Lokale <span class="nw">MCP-Programme</span> sind ausgeblendet und werden nicht gestartet. Nur odAI Pro.</td></tr><tr><td><code>RequireApprovalForWrites</code></td><td>Bool</td><td>an</td><td>Schreibende Schritte brauchen eine Freigabe. Geplante Agenten, bei denen niemand freigeben kann, lehnen sie ab. Ausdrücklich auf <code>true</code> gesetzt, brauchen auch <span class="nw">MCP-Werkzeuge</span> eine Freigabe, die sich als „nur lesend“ ausgeben. <code>false</code> schaltet Freigaben nicht ab.</td></tr></table></div>
 <h3>Projekte</h3>
@@ -316,6 +316,51 @@
 
 <h3 id="spiegel"><span class="nw">Modell-Spiegel</span></h3>
 <p>Mit <code>ModelMirrorURL</code> laden die Geräte Modelle von deinem eigenen Webserver statt von Hugging Face. Der Spiegel legt je Modell eine <code>manifest.json</code> mit Größe und <span class="nw">SHA-256</span> jeder Datei ab, daneben die Dateien selbst. Dateien ohne passende Prüfsumme lädt odAI nicht. Der Server sollte Teilabrufe (<span class="nw">HTTP-Range</span>) unterstützen.</p>
+
+<h2 id="schulmodus">Schulmodus</h2>
+<p>Mit dem Schulmodus arbeitet odAI an Schulen so, wie es für Kinder und Jugendliche passt. Er gilt für odAI auf iPhone und iPad, für odAI Pro auf dem Mac und für odAI Node. Du schaltest ihn nur per MDM ein, in der App gibt es keinen Schalter. Gib jeder Schülerin und jedem Schüler ein eigenes Gerät, geteilte iPads sind nicht vorgesehen.</p>
+<h3>Auf Schülergeräten</h3>
+<ul>
+  <li>Alles läuft nur über den Node der Schule. Keine Cloud, kein <span class="nw">iCloud-Abgleich</span>, keine Fähigkeiten, keine <span class="nw">MCP-Server</span> und kein <span class="nw">Diagnose-Export</span>. Agenten laufen nur, wenn eine Lehrkraft die Anfrage annimmt.</li>
+  <li>Websuche, Links und Bilder gibt es nur, solange eine Lehrkraft sie für die Klasse freigeschaltet hat, für eine Stunde.</li>
+  <li>Beim ersten Start erklärt ein Hinweis, dass odAI eine KI ist, Antworten falsch sein können, die Fragen im Netz der Schule bleiben und die Lehrkraft die Chats nicht sieht.</li>
+  <li>Gesperrte Einstellungen tragen den Hinweis „Von deiner Schule verwaltet“.</li>
+</ul>
+<figure class="shot narrow"><img src="../assets/img/b38/schueler-ki-hinweis.jpg" alt="Hinweis beim ersten Start auf einem Schülergerät." decoding="async"><figcaption>Hinweis beim ersten Start auf einem Schülergerät.</figcaption></figure>
+<h3>Für Lehrkräfte: Meine Klassen</h3>
+<p>Lehrkräfte finden unter <b>Einstellungen › Schule › Meine Klassen</b> (am Mac <b>Einstellungen › Personen › Meine Klassen</b>) ihre Klassen. Mit <b>Für eine Stunde freischalten</b> geben sie Websuche und Bilder frei, mit <b>Jetzt beenden</b> schalten sie früher ab. Unter <b>Anfragen für Agenten</b> nehmen sie Anfragen ihrer Schülerinnen und Schüler an oder lehnen sie ab.</p>
+<figure class="shot narrow"><img src="../assets/img/b38/meine-klassen.jpg" alt="Einstellungen › Schule › Meine Klassen." decoding="async"><figcaption>Einstellungen › Schule › Meine Klassen.</figcaption></figure>
+<ul>
+  <li>Lehrkräfte sehen ihre Klassen, den Stand der Freischaltungen und offene Anfragen mit dem Namen der Schülerin oder des Schülers.</li>
+  <li>Sie sehen keine Chats, kein Protokoll, keine <span class="nw">Jugendschutz-Ereignisse</span>, keine Nutzungsdaten und keine Einstellungen des Nodes. Lehrkraft ist keine <span class="nw">Admin-Rolle</span>.</li>
+  <li>Freischaltungen und Anfragen hält der Node nur bis zu seinem nächsten Neustart.</li>
+</ul>
+<h3>Auf dem Node</h3>
+<ul>
+  <li>Klassen sind Teams, etwa mit dem Jugendschutz je Klasse aus <code>YouthProtectionTeams</code>.</li>
+  <li>Über Schülerinnen und Schüler speichert der Node keine <span class="nw">Routing-Statistik</span> und keine Vektoren. Im Protokoll und bei <span class="nw">Jugendschutz-Ereignissen</span> steht nur eine pseudonyme Kennung, nie der Text einer blockierten Anfrage. Ohne Klasse gilt die strengste Altersstufe.</li>
+</ul>
+<h3><span class="nw">MDM-Schlüssel</span></h3>
+<div class="scroll"><table>
+<tr><th>Schlüssel</th><th>Wo</th><th>Typ</th><th>Was passiert</th></tr>
+<tr><td><code>SchoolMode</code></td><td>Gerät und Node</td><td>Bool, ab Werk aus</td><td>Schaltet den Schulmodus ein. Auf Schülergeräten gilt er vor anders gesetzten Schlüsseln.</td></tr>
+<tr><td><code>SchoolRole</code></td><td>Gerät</td><td>String</td><td><code>student</code> (Standard, mit Sperren) oder <code>teacher</code> (keine Sperren, „Meine Klassen“).</td></tr>
+<tr><td><code>SchoolName</code></td><td>Gerät und Node</td><td>String</td><td>Name der Schule, etwa für den Hinweis beim ersten Start.</td></tr>
+<tr><td><code>SchoolTeachers</code></td><td>Node</td><td>Array mit Dictionaries</td><td>Lehrkräfte und ihre Klassen: je Eintrag <code>Email</code> (wie bei der Anmeldung) und <code>Classes</code> (Teamnamen).</td></tr>
+</table></div>
+<pre><code>&lt;key&gt;SchoolTeachers&lt;/key&gt;
+&lt;array&gt;
+  &lt;dict&gt;
+    &lt;key&gt;Email&lt;/key&gt;&lt;string&gt;lehrkraft@schule.de&lt;/string&gt;
+    &lt;key&gt;Classes&lt;/key&gt;&lt;array&gt;&lt;string&gt;7a&lt;/string&gt;&lt;string&gt;7b&lt;/string&gt;&lt;/array&gt;
+  &lt;/dict&gt;
+&lt;/array&gt;</code></pre>
+<p>Vorlagen zum Anpassen (Werte in Großbuchstaben ersetzen):</p>
+<ul>
+  <li><a href="../mdm/schule/odAI-Node-Schule-Beispiel.mobileconfig"><span class="nw">odAI-Node-Schule-Beispiel</span>.mobileconfig</a> für den <span class="nw">Node-Mac</span> der Schule</li>
+  <li><a href="../mdm/schule/odAI-Schule-Schueler-iPad-AppConfig.xml"><span class="nw">odAI-Schule-Schueler-iPad-AppConfig</span>.xml</a> für <span class="nw">Schüler-iPads</span> (Jamf Pro oder Intune)</li>
+  <li><a href="../mdm/schule/odAI-Schule-Lehrkraft-iPad-AppConfig.xml"><span class="nw">odAI-Schule-Lehrkraft-iPad-AppConfig</span>.xml</a> für <span class="nw">Lehrkraft-iPads</span></li>
+</ul>
 
 <div class="pager"><a href="faehigkeiten.html">← Fähigkeiten</a><a href="mdm-einstellungen.html">Alle <span class="nw">MDM-Einstellungen</span> →</a></div>
 </article>

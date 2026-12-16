@@ -135,6 +135,15 @@
 <li>Öffne <b>Diagnose und Support</b> und schalte <b>Ausführliche Protokolle</b> ein.</li>
 <li>Gib im Terminal ein: <code>log stream --predicate 'subsystem == "de.odAI.AppPro"' --level debug</code></li>
 <li>Stell in odAI eine Frage.</li></ol><p class="expect"><b>Das sollte passieren:</b> Im Terminal laufen Zeilen der Kategorien <code>app</code> und <code>routing</code> mit, ohne den Text deiner Frage. Mit <kbd>Ctrl</kbd>+<kbd>C</kbd> beendest du das Mitlesen. Schalte die ausführlichen Protokolle danach wieder aus.</p></div>
+<h2 id="speicher-hinweis">Hinweis „Speichern“ in der Chatliste</h2>
+<p>Klappt das Speichern nicht, zeigt odAI oben in der Chatliste einen Hinweis, auf iPhone, iPad und Mac. Mit <b>Details</b> siehst du die genaue Fehlermeldung.</p>
+<div class="scroll"><table>
+<tr><th>Hinweis</th><th>Was das heißt</th><th>Was du tust</th></tr>
+<tr><td>„Einige Änderungen ließen sich nicht speichern.“ (orange)</td><td>Mindestens zwei Änderungen gingen nicht in die Datenbank.</td><td>Sieh unter <b>Details</b> nach. Mit <b>Ausblenden</b> verschwindet der Hinweis.</td></tr>
+<tr><td>„odAI speichert gerade nichts. …“ (rot)</td><td>Die Datenbank läuft nur vorübergehend im Arbeitsspeicher.</td><td>Starte odAI neu, sonst gehen neue Chats beim Beenden verloren. Hilft das nicht, schick uns die Details.</td></tr>
+<tr><td>„<span class="nw">iCloud-Sync</span> läuft gerade nicht. …“ (orange)</td><td>Der Abgleich startet nicht, deine Daten bleiben auf dem Gerät gespeichert.</td><td>Prüfe, ob du bei iCloud angemeldet bist und genug <span class="nw">iCloud-Speicher</span> hast.</td></tr>
+</table></div>
+
 <div class="pager"><a href="beta.html">← Beta testen</a><a href="modelle.html">Modelle →</a></div>
 </article>
 </div>

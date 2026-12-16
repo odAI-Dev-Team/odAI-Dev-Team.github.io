@@ -1,0 +1,26 @@
+<!--
+  Profilvorlage „Schule“ (Schülergeräte): Managed App Configuration für odAI auf iPad (Bundle-ID de.odAI.App).
+  Jamf Pro: Geräte › Mobilgeräte-Apps › odAI › App Configuration. Intune: App-Konfigurationsrichtlinie (verwaltete Geräte, XML).
+  Werte in GROSSBUCHSTABEN ersetzen. SchoolMode sperrt auf Schülergeräten Cloud, Sync, Web, Bilder, Agenten,
+  Fähigkeiten, MCP und Diagnose (siehe https://odai-dev-team.github.io/docs/verteilung.html#schulmodus). Ein Gerät je Schüler/in, keine geteilten iPads.
+-->
+<dict>
+  <key>SchoolMode</key>
+  <true/>
+  <key>SchoolRole</key>
+  <string>student</string>
+  <key>SchoolName</key>
+  <string>NAME DER SCHULE</string>
+  <key>NodeAddress</key>
+  <string>NODE-ADRESSE.schule.local</string>
+  <key>NodeCertificateFingerprint</key>
+  <string>FINGERABDRUCK-AUS-DEN-NODE-EINSTELLUNGEN</string>
+  <key>NodeEnrollmentToken</key>
+  <string>TEAM-KLASSE-XXXX-XXXX</string>
+  <key>UserEmail</key>
+  <string>$EMAIL</string>
+  <key>UserTeam</key>
+  <string>KLASSE</string>
+  <key>DefaultModel</key>
+  <string>auto</string>
+</dict>

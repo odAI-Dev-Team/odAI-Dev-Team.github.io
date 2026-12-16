@@ -135,6 +135,15 @@
 <li>Open <b>Diagnostics &amp; Support</b> and turn on <b>Verbose Logging</b>.</li>
 <li>In Terminal, type: <code>log stream --predicate 'subsystem == "de.odAI.AppPro"' --level debug</code></li>
 <li>Ask odAI a question.</li></ol><p class="expect"><b>What should happen:</b> Lines from the <code>app</code> and <code>routing</code> categories scroll by in Terminal, without the text of your question. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop. Turn verbose logging off again afterwards.</p></div>
+<h2 id="storage-notice">“Saving” notice in the chat list</h2>
+<p>If saving fails, odAI shows a notice at the top of the chat list, on iPhone, iPad and Mac. <b>Details</b> shows the exact error message.</p>
+<div class="scroll"><table>
+<tr><th>Notice</th><th>What it means</th><th>What you do</th></tr>
+<tr><td>“Some changes couldn't be saved.” (orange)</td><td>At least two changes didn't make it into the database.</td><td>Check <b>Details</b>. <b>Hide</b> removes the notice.</td></tr>
+<tr><td>“odAI isn't saving right now. …” (red)</td><td>The database is only running temporarily in memory.</td><td>Restart odAI, or new chats will be lost when you quit. If that doesn't help, send us the details.</td></tr>
+<tr><td>“iCloud sync isn't running right now. …” (orange)</td><td>Sync doesn't start; your data stays saved on the device.</td><td>Check that you're signed in to iCloud and have enough iCloud storage.</td></tr>
+</table></div>
+
 <div class="pager"><a href="beta.html">← Beta testing</a><a href="modelle.html">Models →</a></div>
 </article>
 </div>

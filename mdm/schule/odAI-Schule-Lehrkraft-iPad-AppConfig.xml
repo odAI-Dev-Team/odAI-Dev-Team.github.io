@@ -1,0 +1,25 @@
+<!--
+  Profilvorlage „Schule“ (Lehrkräfte): Managed App Configuration für odAI auf iPad (Bundle-ID de.odAI.App).
+  Keine Sperren des Schulmodus; Freischalten und Agenten-Anfragen über den Node (Node-Schlüssel SchoolTeachers).
+  Werte in GROSSBUCHSTABEN ersetzen.
+-->
+<dict>
+  <key>SchoolMode</key>
+  <true/>
+  <key>SchoolRole</key>
+  <string>teacher</string>
+  <key>SchoolName</key>
+  <string>NAME DER SCHULE</string>
+  <key>NodeAddress</key>
+  <string>NODE-ADRESSE.schule.local</string>
+  <key>NodeCertificateFingerprint</key>
+  <string>FINGERABDRUCK-AUS-DEN-NODE-EINSTELLUNGEN</string>
+  <key>NodeEnrollmentToken</key>
+  <string>TEAM-LEHRKRAEFTE-XXXX-XXXX</string>
+  <key>UserEmail</key>
+  <string>$EMAIL</string>
+  <key>NodeOnly</key>
+  <true/>
+  <key>AllowICloudSync</key>
+  <false/>
+</dict>

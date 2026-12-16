@@ -87,6 +87,21 @@
 <li>Pick a cloud model in a chat and ask: <code>Tell Jana Becker, phone 030 1234567, that her appointment has moved.</code></li></ol><p class="expect"><b>What should happen:</b> Before sending, odAI shows that the name and phone number are replaced with placeholders. The answer contains the real name again.</p></div>
 <h2 id="injected-instructions">Protection against injected instructions</h2>
 <p>Mails, web pages and attachments can contain text that looks like an instruction to the model. If odAI has read such outside content in a chat, it asks before anything goes out, such as a mail, an upload or a call to an outside service, and tells you why it's asking.</p>
+
+<h2 id="your-data">Export and delete your data</h2>
+<p>Under <b>Settings › Knowledge and Data › Your Data</b> (on the Mac <b>Settings › odAI Pro › Your Data</b>) you see how much space odAI uses on this device, split into chats and projects, meetings, other files and downloaded models. Below it says whether your data is stored only on this device or also in your iCloud.</p>
+<figure class="shot narrow"><img src="../../assets/img/en/b38/deine-daten.jpg" alt="Settings › Your Data: storage, export and delete." decoding="async"><figcaption>Settings › Your Data: storage, export and delete.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Button</th><th>What happens</th></tr>
+<tr><td><b>Export All Data…</b></td><td>A ZIP file with every chat as text, all chats, projects, templates and agents as JSON, and your other files. Models are not included.</td></tr>
+<tr><td><b>Delete All Data…</b></td><td>Deletes chats, projects and project memories, knowledge collections, templates, agents and their runs, MCP servers, meetings, drafts, widget data, your own API keys, <span class="nw">sign-ins</span> to connections and your company, and paired nodes. Your settings stay.</td></tr>
+</table></div>
+<ul>
+  <li>With <b>Keep Downloaded Models</b> (on by default), your models stay when you delete.</li>
+  <li>Before deleting, odAI asks: <b>Delete on This Device</b> or <b>Delete Here and in iCloud</b>. With iCloud sync on, there's only “Delete Here and in iCloud”, because the data would otherwise come back from your other devices. This can't be undone, so export first what you want to keep.</li>
+  <li>Afterwards, restart odAI so that caches are empty too.</li>
+</ul>
+<p>With MDM, <code>AllowDataExport</code> and <code>AllowDataDeletion</code> lock the two buttons, for example under retention rules. They then show “Managed by your organization.”</p>
 <div class="try"><h2>Try it</h2><ol>
 <li><b>Pseudonymization:</b> In the node, set a category to <b>cloud cleaned only</b> with a cloud model. Then ask with <b>Automatic</b>: <code>Write Jana Becker, customer number 48213, a reply to her complaint from May 3.</code></li>
 <li><b>Youth protection:</b> In the node under <b>People › Teams</b>, choose an age rating for the team <code>Test</code>, such as 9+, then ask a question that isn't suitable for children.</li>

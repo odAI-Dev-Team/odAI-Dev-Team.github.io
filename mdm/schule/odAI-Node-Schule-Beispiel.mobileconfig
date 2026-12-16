@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Profilvorlage „Schule“ für odAI Node auf dem Server-Mac der Schule.
+  Werte in GROSSBUCHSTABEN ersetzen. Klassen sind Teams: Jugendschutz je Klasse, Anmeldung per Firmen-Token,
+  Lehrkräfte per E-Mail. Erklärung: https://odai-dev-team.github.io/docs/verteilung.html#schulmodus
+-->
+<plist version="1.0">
+<dict>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadVersion</key><integer>1</integer>
+  <key>PayloadIdentifier</key><string>de.odAI.Node.schule</string>
+  <key>PayloadUUID</key><string>5B0E2C7A-3F41-4C8E-9A61-2D7E4B9C1F05</string>
+  <key>PayloadDisplayName</key><string>odAI Node (Schule)</string>
+  <key>PayloadScope</key><string>System</string>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>PayloadType</key><string>de.odAI.Node</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>PayloadIdentifier</key><string>de.odAI.Node.schule.settings</string>
+      <key>PayloadUUID</key><string>A4C19E62-7B3D-4F0A-8E25-6C1D9F3B7A48</string>
+      <key>NodeName</key><string>KI-Server der Schule</string>
+      <key>ServeOnLaunch</key><true/>
+      <key>AlwaysOn</key><true/>
+      <key>SchoolMode</key><true/>
+      <key>SchoolName</key><string>NAME DER SCHULE</string>
+      <key>AllowManualUsers</key><false/>
+      <key>LogRetentionDays</key><integer>30</integer>
+      <key>LocalModelsEnabled</key><true/>
+      <key>WebSearchEnabled</key><true/>
+      <key>ReadLinksInChat</key><true/>
+      <key>ImageGenerationEnabled</key><true/>
+      <key>ImageGenerationLocal</key><string>mflux</string>
+      <key>ImageGenerationCloudProvider</key><string>none</string>
+      <key>YouthProtectionTeams</key>
+      <array>
+        <dict>
+          <key>Team</key><string>7a</string>
+          <key>Rating</key><string>13+</string>
+        </dict>
+        <dict>
+          <key>Team</key><string>5b</string>
+          <key>Rating</key><string>9+</string>
+        </dict>
+      </array>
+      <key>EnrollmentTokens</key>
+      <array>
+        <dict>
+          <key>Token</key><string>TEAM-KLASSE7A-XXXX-XXXX</string>
+          <key>Team</key><string>7a</string>
+          <key>MemberBudget</key><integer>0</integer>
+        </dict>
+        <dict>
+          <key>Token</key><string>TEAM-KLASSE5B-XXXX-XXXX</string>
+          <key>Team</key><string>5b</string>
+          <key>MemberBudget</key><integer>0</integer>
+        </dict>
+        <dict>
+          <key>Token</key><string>TEAM-LEHRKRAEFTE-XXXX-XXXX</string>
+          <key>Team</key><string>Lehrkräfte</string>
+        </dict>
+      </array>
+      <key>SchoolTeachers</key>
+      <array>
+        <dict>
+          <key>Email</key><string>lehrkraft@schule.de</string>
+          <key>Classes</key>
+          <array>
+            <string>7a</string>
+            <string>5b</string>
+          </array>
+        </dict>
+      </array>
+    </dict>
+  </array>
+</dict>
+</plist>

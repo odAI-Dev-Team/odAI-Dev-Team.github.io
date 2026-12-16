@@ -170,6 +170,16 @@
 <false/>
 <key>AllowUnattendedTasks</key>
 <false/>
+<key>AllowDataExport</key>
+<true/>
+<key>AllowDataDeletion</key>
+<true/>
+<key>SchoolMode</key>
+<true/>
+<key>SchoolRole</key>
+<string>student</string>
+<key>SchoolName</key>
+<string>Gesamtschule Musterstadt</string>
 <key>AutomaticUpdates</key>
 <false/>
 <key>AutoArchiveProjectsAfterDays</key>
