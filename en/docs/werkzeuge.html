@@ -212,11 +212,27 @@
   <li>Your company needs Microsoft 365 Copilot licenses or Copilot Credits.</li>
   <li>In a chat you turn both off under <b>“+” › Connections</b>.</li>
 </ul>
-<h3>For admins</h3>
+<h3>For admins: set up the Entra app</h3>
+<p>Both run only on behalf of the <span class="nw">signed-in</span> person (delegated). Microsoft doesn't support <span class="nw">app-only</span> permissions here. You need the company <span class="nw">sign-in</span> with Entra ID (<code>SSOIssuer</code>, <code>SSOClientID</code>), as for SharePoint as a knowledge source, see <a href="verteilung.html">Deployment with MDM</a>.</p>
+<ol>
+  <li>In the Entra admin center, under <b>App registrations</b>, open the odAI app.</li>
+  <li><b>API permissions</b> › <b>Add a permission</b> › <b>Microsoft Graph</b> › <b>Delegated</b>: <code>Files.Read.All</code> and <code>Sites.Read.All</code> for Search Microsoft 365.</li>
+  <li>For Work IQ, the Work IQ service principal must exist in the tenant. Then <b>Add a permission</b> › <b>APIs my organization uses</b> › <b>Work IQ</b> › <b>Delegated</b>: <code>WorkIQAgent.Ask</code>.</li>
+  <li>Click <b>Grant admin consent</b>.</li>
+  <li>Optional: add <code>Files.Read.All Sites.Read.All</code> to the MDM key <code>SSOScopes</code> so odAI asks for them at <span class="nw">sign-in</span>.</li>
+</ol>
 <ul>
-  <li>The Entra app of the company <span class="nw">sign-in</span> needs the delegated permissions <code>Files.Read.All</code> and <code>Sites.Read.All</code> for search and <code>WorkIQAgent.Ask</code> for Work IQ.</li>
-  <li>With MDM: <code>M365RetrievalEnabled</code> and <code>M365WorkIQEnabled</code>. When set, the switches are locked. The company <span class="nw">sign-in</span> is described under <a href="verteilung.html">Deployment with MDM</a>.</li>
+  <li>Licenses: search needs a Microsoft 365 Copilot license per person. Without one, only the <span class="nw">pay-as-you-go</span> option for SharePoint works, which Microsoft offers as a preview. Microsoft bills Work IQ through Copilot Credits.</li>
+  <li>With MDM: <code>M365RetrievalEnabled</code> and <code>M365WorkIQEnabled</code>. When set, the switches are locked.</li>
+  <li>Connections go to <code>graph.microsoft.com</code> (search) and <code>workiq.svc.cloud.microsoft</code> (Work IQ).</li>
 </ul>
+<p>Under <b>Settings › Assistant › Microsoft 365</b>, <b>Check Connection</b> tests both with a harmless request.</p>
+<div class="scroll"><table>
+<tr><th>Message</th><th>Cause</th></tr>
+<tr><td>“Please sign in with your company account first”</td><td>No Microsoft company <span class="nw">sign-in</span> set up, or you're signed out.</td></tr>
+<tr><td>“Microsoft 365 refuses access” (403)</td><td>Copilot license or admin consent missing.</td></tr>
+<tr><td>“<span class="nw">Sign-in</span> expired” (401)</td><td>Sign in again.</td></tr>
+</table></div>
 
 <div class="pager"><a href="agenten.html">← Agents and schedules</a><a href="vorlagen.html">Template gallery →</a></div>
 </article>

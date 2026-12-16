@@ -212,11 +212,27 @@
   <li>Deine Firma braucht Lizenzen für Microsoft 365 Copilot oder Copilot Credits.</li>
   <li>Im Chat schaltest du beides unter <b>„+“ › Anbindungen</b> ab.</li>
 </ul>
-<h3>Für Admins</h3>
+<h3>Für Admins: <span class="nw">Entra-App</span> einrichten</h3>
+<p>Beides läuft nur im Namen der angemeldeten Person (delegiert). <span class="nw">App-Berechtigungen</span> ohne Nutzer unterstützt Microsoft hier nicht. Voraussetzung ist die <span class="nw">Firmen-Anmeldung</span> mit Entra ID (<code>SSOIssuer</code>, <code>SSOClientID</code>), wie für SharePoint als Wissensquelle, siehe <a href="verteilung.html">Verteilung per MDM</a>.</p>
+<ol>
+  <li>Öffne im Entra Admin Center unter <b><span class="nw">App-Registrierungen</span></b> die App von odAI.</li>
+  <li><b><span class="nw">API-Berechtigungen</span></b> › <b>Berechtigung hinzufügen</b> › <b>Microsoft Graph</b> › <b>Delegiert</b>: <code>Files.Read.All</code> und <code>Sites.Read.All</code> für „In Microsoft 365 suchen“.</li>
+  <li>Für Work IQ muss der Dienstprinzipal von Work IQ im Mandanten vorhanden sein. Dann <b>Berechtigung hinzufügen</b> › <b>Von meiner Organisation verwendete APIs</b> › <b>Work IQ</b> › <b>Delegiert</b>: <code>WorkIQAgent.Ask</code>.</li>
+  <li>Klick auf <b>Administratorzustimmung erteilen</b>.</li>
+  <li>Optional: Ergänze per MDM <code>SSOScopes</code> um <code>Files.Read.All Sites.Read.All</code>, damit odAI die Rechte gleich bei der Anmeldung anfragt.</li>
+</ol>
 <ul>
-  <li>Die <span class="nw">Entra-App</span> der <span class="nw">Firmen-Anmeldung</span> braucht die delegierten Berechtigungen <code>Files.Read.All</code> und <code>Sites.Read.All</code> für die Suche und <code>WorkIQAgent.Ask</code> für Work IQ.</li>
-  <li>Per MDM: <code>M365RetrievalEnabled</code> und <code>M365WorkIQEnabled</code>. Gesetzt sind die Schalter gesperrt. Die <span class="nw">Firmen-Anmeldung</span> steht unter <a href="verteilung.html">Verteilung per MDM</a>.</li>
+  <li>Lizenzen: Die Suche braucht je Person eine Lizenz für Microsoft 365 Copilot. Ohne Lizenz geht nur die nutzungsbasierte Abrechnung für SharePoint, die Microsoft als Vorschau anbietet. Work IQ rechnet Microsoft über Copilot Credits ab.</li>
+  <li>Per MDM: <code>M365RetrievalEnabled</code> und <code>M365WorkIQEnabled</code>. Gesetzt sind die Schalter gesperrt.</li>
+  <li>Verbindungen gehen an <code>graph.microsoft.com</code> (Suche) und <code>workiq.svc.cloud.microsoft</code> (Work IQ).</li>
 </ul>
+<p>Unter <b>Einstellungen › Assistent › Microsoft 365</b> prüft <b>Verbindung prüfen</b> beide Wege mit einer harmlosen Testanfrage.</p>
+<div class="scroll"><table>
+<tr><th>Meldung</th><th>Ursache</th></tr>
+<tr><td>„Bitte zuerst mit dem Firmenkonto anmelden“</td><td>Keine <span class="nw">Firmen-Anmeldung</span> mit Microsoft eingerichtet, oder du bist abgemeldet.</td></tr>
+<tr><td>„Microsoft 365 lehnt den Zugriff ab“ (403)</td><td><span class="nw">Copilot-Lizenz</span> oder Administratorzustimmung fehlt.</td></tr>
+<tr><td>„Anmeldung abgelaufen“ (401)</td><td>Melde dich neu an.</td></tr>
+</table></div>
 
 <div class="pager"><a href="agenten.html">← Agenten und Zeitplan</a><a href="vorlagen.html"><span class="nw">Vorlagen-Galerie</span> →</a></div>
 </article>
