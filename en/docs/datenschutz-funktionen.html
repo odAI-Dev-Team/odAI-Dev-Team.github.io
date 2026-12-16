@@ -68,6 +68,25 @@
   <li>Students join their class through the team's enrollment token or through SSO groups (<code>SSOGroupTeams</code>, for example the group “5a” to the team “Class 5a”).</li>
   <li>Teams set this way are locked under <b>People › Teams</b> and <b>People › Parental Controls</b>. You set other teams yourself.</li>
 </ul>
+
+<h2 id="replace-before-cloud">Replace before cloud, even without a node</h2>
+<p>On Mac, iPhone and iPad, odAI replaces personal details on your device before a question goes to a cloud model, even in a direct chat with a cloud provider without a node. odAI puts the real details back into the answer. This is on by default.</p>
+<div class="scroll"><table>
+<tr><th>You write</th><th>The cloud sees</th></tr>
+<tr><td>Write to Jana Becker (jana.becker@example.com) about the invoice.</td><td>Write to ⟨Person 1⟩ (⟨Email 1⟩) about the invoice.</td></tr>
+</table></div>
+<ul>
+  <li>You find it under <b>Settings › Privacy › Replace before cloud</b>. There you turn it on or off and choose which details are replaced: people, places, companies, email addresses, phone numbers, IBANs, card numbers, tax IDs, addresses, postal codes and dates.</li>
+  <li>Dates are excluded by default, otherwise the model can't answer questions about deadlines and appointments.</li>
+  <li>With the preview before sending, you see what was replaced before every question and send it only after you confirm.</li>
+  <li>Detection doesn't catch everything. Truly confidential content belongs in a local model or, in a team, in a category with the level <b>local only</b>.</li>
+  <li>With odAI Node, the <a href="#pseudonymisierung">pseudonymization on the node</a> per category applies in addition.</li>
+</ul>
+<p>With MDM: <code>CloudRedactionEnabled</code>, <code>CloudRedactionKinds</code> and <code>CloudPreviewRequired</code>, see <a href="mdm-einstellungen.html">All MDM settings</a>.</p>
+<div class="try"><h2>Try it</h2><ol><li>Under <b>Settings › Privacy › Replace before cloud</b>, turn on the preview before sending.</li>
+<li>Pick a cloud model in a chat and ask: <code>Tell Jana Becker, phone 030 1234567, that her appointment has moved.</code></li></ol><p class="expect"><b>What should happen:</b> Before sending, odAI shows that the name and phone number are replaced with placeholders. The answer contains the real name again.</p></div>
+<h2 id="injected-instructions">Protection against injected instructions</h2>
+<p>Mails, web pages and attachments can contain text that looks like an instruction to the model. If odAI has read such outside content in a chat, it asks before anything goes out, such as a mail, an upload or a call to an outside service, and tells you why it's asking.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li><b>Pseudonymization:</b> In the node, set a category to <b>cloud cleaned only</b> with a cloud model. Then ask with <b>Automatic</b>: <code>Write Jana Becker, customer number 48213, a reply to her complaint from May 3.</code></li>
 <li><b>Youth protection:</b> In the node under <b>People › Teams</b>, choose an age rating for the team <code>Test</code>, such as 9+, then ask a question that isn't suitable for children.</li>

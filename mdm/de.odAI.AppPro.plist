@@ -33,6 +33,8 @@
 </array>
 <key>MaxModelSizeGB</key>
 <real>20</real>
+<key>ModelDownloadsOverCellular</key>
+<false/>
 <key>ModelsDirectory</key>
 <string>/Volumes/Modelle/odAI</string>
 <key>AllowModelImport</key>
@@ -101,6 +103,20 @@
   <string>pcc</string>
   <string>vertex</string>
 </array>
+<key>CloudRedactionEnabled</key>
+<true/>
+<key>CloudRedactionKinds</key>
+<array>
+  <string>PERSON</string>
+  <string>EMAIL</string>
+  <string>TELEFON</string>
+  <string>IBAN</string>
+  <string>KARTE</string>
+  <string>STEUER_ID</string>
+  <string>ADRESSE</string>
+</array>
+<key>CloudPreviewRequired</key>
+<true/>
 <key>AllowOwnAPIKeys</key>
 <false/>
 <key>CloudConsentGranted</key>

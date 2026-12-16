@@ -186,7 +186,7 @@
     },
     "YouthProtectionTeams": {
       "title": "YouthProtectionTeams",
-      "description": "Youth protection per class or group. Missing teams are created by the node; people join a team via enrollment tokens or SSO groups (SSOGroupTeams). Teams set here are locked under People › Teams. The admin sets other teams. Default: –.",
+      "description": "Parental controls per class or group. Missing teams are created by the node; people join a team via enrollment tokens or SSO groups (SSOGroupTeams). Teams set here are locked under People › Teams. The admin sets other teams. Default: –.",
       "property_order": 45,
       "options": {
         "infoText": "Key: YouthProtectionTeams"

@@ -135,6 +135,9 @@
   <li><b>ModelScope as Fallback Source:</b> If a model doesn't download from Hugging Face, odAI tries ModelScope (modelscope.cn, a service by Alibaba). odAI checks every file against its checksum before using it. Off by default. Never together with a company mirror. With MDM: <code>ModelScopeFallback</code>.</li>
   <li><b>Core AI from the community:</b> For some models there are <span class="nw">ready-made</span> Core AI bundles from the community on Hugging Face (<b>Download <span class="nw">Ready-Made</span> Bundle (Community)…</b>). They don't come from Apple. odAI only downloads one fixed, checked version, and your allow and block lists apply. With MDM: <code>AllowCoreAICommunityBundles</code>.</li>
 </ul>
+
+<h2 id="downloads-on-the-go">Downloading models on iPhone, iPad and Vision Pro</h2>
+<p>Model downloads keep running in the background, even when you leave the app, and resume after an interruption. By default, odAI downloads only over <span class="nw">Wi-Fi</span> or Ethernet. Over cellular, a personal hotspot or in Low Data Mode, it downloads only after you allow cellular downloads under <b>Settings › Models</b>. If you swipe odAI away in the app switcher, running downloads stop; finished parts are kept. With MDM: <code>ModelDownloadsOverCellular</code>.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Open <b>Settings › Models › On This Mac</b> and click <b>Download</b> next to a recommended MLX model.</li>
 <li>When the download is done, pick the model at the top of the chat.</li>

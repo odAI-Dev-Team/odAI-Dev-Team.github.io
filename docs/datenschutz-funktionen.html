@@ -68,6 +68,26 @@
   <li>In die Klasse kommen Schülerinnen und Schüler über das <span class="nw">Firmen-Token</span> des Teams oder über <span class="nw">SSO-Gruppen</span> (<code>SSOGroupTeams</code>, etwa die Gruppe „5a“ auf das Team „Klasse 5a“).</li>
   <li>Vorgegebene Teams sind unter <b>Personen › Teams</b> und <b>Personen › Jugendschutz</b> gesperrt. Andere Teams stellst du selbst ein.</li>
 </ul>
+
+<h2 id="ersetzen-vor-der-cloud">Ersetzen vor der Cloud, auch ohne Node</h2>
+<p>Auf Mac, iPhone und iPad ersetzt odAI persönliche Angaben schon auf deinem Gerät, bevor eine Frage an ein <span class="nw">Cloud-Modell</span> geht, auch im direkten Chat mit einem <span class="nw">Cloud-Anbieter</span> ohne Node. In der Antwort setzt odAI die echten Angaben wieder ein. Ab Werk ist das an.</p>
+<div class="scroll"><table>
+<tr><th>Du schreibst</th><th>Die Cloud sieht</th></tr>
+<tr><td>Schreib Jana Becker (jana.becker@example.com) wegen der Rechnung an.</td><td>Schreib ⟨Person 1⟩ (⟨<span class="nw">E-Mail</span> 1⟩) wegen der Rechnung an.</td></tr>
+</table></div>
+<ul>
+  <li>Du findest es unter <b>Einstellungen › Datenschutz › Ersetzen vor der Cloud</b>. Dort schaltest du es an oder aus und wählst, welche Angaben ersetzt werden: Personen, Orte, Firmen, <span class="nw">E-Mail-Adressen</span>, Telefonnummern, IBAN, Kartennummern, <span class="nw">Steuer-IDs</span>, Adressen, Postleitzahlen und Datumsangaben.</li>
+  <li>Datumsangaben sind ab Werk ausgenommen, sonst kann das Modell Fragen zu Fristen und Terminen nicht beantworten.</li>
+  <li>Mit der <b>Vorschau vor dem Senden</b> siehst du vor jeder Frage, was ersetzt wurde, und schickst sie erst ab, wenn du bestätigst.</li>
+  <li>Die Erkennung findet nicht alles. Wirklich Vertrauliches gehört in ein lokales Modell oder, im Team, in eine Kategorie mit der Stufe <b>nur lokal</b>.</li>
+  <li>Mit odAI Node gilt zusätzlich die <a href="#pseudonymisierung">Pseudonymisierung im Node</a> je Kategorie.</li>
+</ul>
+<p>Per MDM: <code>CloudRedactionEnabled</code>, <code>CloudRedactionKinds</code> und <code>CloudPreviewRequired</code>, siehe <a href="mdm-einstellungen.html">Alle <span class="nw">MDM-Einstellungen</span></a>.</p>
+<div class="try"><h2>Probier es aus</h2><ol><li>Schalte unter <b>Einstellungen › Datenschutz › Ersetzen vor der Cloud</b> die Vorschau vor dem Senden ein.</li>
+<li>Wähle im Chat ein <span class="nw">Cloud-Modell</span> und frag: <code>Schreib Jana Becker, Telefon 030 1234567, dass ihr Termin verschoben ist.</code></li></ol><p class="expect"><b>Das sollte passieren:</b> odAI zeigt vor dem Senden, dass Name und Telefonnummer durch Platzhalter ersetzt werden. Die Antwort enthält wieder den echten Namen.</p></div>
+
+<h2 id="eingeschleuste-anweisungen">Schutz vor eingeschleusten Anweisungen</h2>
+<p>Mails, Webseiten und Anhänge können Text enthalten, der wie eine Anweisung an das Modell aussieht. Hat odAI in einem Chat solche fremden Inhalte gelesen, fragt es nach, bevor etwas nach außen geht, etwa eine Mail, ein Upload oder ein Aufruf an einen fremden Dienst, und sagt dir, warum es fragt.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li><b>Pseudonymisierung:</b> Stell im Node eine Kategorie auf <b>Cloud nur bereinigt</b> und ein <span class="nw">Cloud-Modell</span> ein. Frag dann mit <b>Automatisch</b>: <code>Schreib Jana Becker, Kundennummer 48213, eine Antwort auf ihre Reklamation vom 3. Mai.</code></li>
 <li><b>Jugendschutz:</b> Wähle im Node unter <b>Personen › Teams</b> für das Team <code>Test</code> eine Altersstufe, etwa 9+, und stell dann eine Frage, die für Kinder ungeeignet ist.</li>

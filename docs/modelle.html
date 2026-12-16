@@ -135,6 +135,9 @@
   <li><b>ModelScope als Ausweichquelle:</b> Lädt ein Modell nicht von Hugging Face, versucht odAI es bei ModelScope (modelscope.cn, ein Dienst von Alibaba). odAI prüft jede Datei mit ihrer Prüfsumme, bevor es sie nutzt. Ab Werk aus. Nie zusammen mit einem <span class="nw">Firmen-Spiegel</span>. Per MDM: <code>ModelScopeFallback</code>.</li>
   <li><b>Core AI aus der Community:</b> Für manche Modelle gibt es fertige <span class="nw">Core-AI-Bündel</span> aus der Community auf Hugging Face. Sie stammen nicht von Apple. odAI lädt nur einen fest geprüften Stand, und es gelten deine Erlaubt- und Sperrlisten. Per MDM: <code>AllowCoreAICommunityBundles</code>.</li>
 </ul>
+
+<h2 id="downloads-unterwegs">Modelle laden auf iPhone, iPad und Vision Pro</h2>
+<p><span class="nw">Modell-Downloads</span> laufen im Hintergrund weiter, auch wenn du die App verlässt, und setzen nach einem Abbruch fort. Ab Werk lädt odAI nur im WLAN oder per Kabel. Über Mobilfunk, einen persönlichen Hotspot oder im Datensparmodus lädt es erst, wenn du unter <b>Einstellungen › Modelle</b> <b>Auch über Mobilfunk laden</b> einschaltest. Schiebst du odAI im <span class="nw">App-Umschalter</span> weg, bricht das laufende Downloads ab; fertige Teile bleiben erhalten. Per MDM: <code>ModelDownloadsOverCellular</code>.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Öffne <b>Einstellungen › Modelle › Auf diesem Mac</b> und klick bei einem empfohlenen <span class="nw">MLX-Modell</span> auf <b>Laden</b>.</li>
 <li>Wenn der Download fertig ist, wähle das Modell oben im Chat aus.</li>

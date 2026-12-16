@@ -234,6 +234,19 @@
         "en": "Largest allowed model size in GB."
       },
       {
+        "key": "ModelDownloadsOverCellular",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "example": false,
+        "de": "Modelle auch über Mobilfunk, persönlichen Hotspot oder im Datensparmodus laden. Ab Werk aus: Downloads warten auf WLAN oder Kabel. Gesetzt: Schalter unter Einstellungen › Modelle gesperrt.",
+        "en": "Also download models over cellular, a personal hotspot or in Low Data Mode. Off by default: downloads wait for Wi-Fi or Ethernet. If set: switch under Settings › Models is locked."
+      },
+      {
         "key": "ModelsDirectory",
         "type": "string",
         "default": null,
@@ -674,6 +687,67 @@
         ],
         "de": "Erlaubte Cloud-Anbieter: anthropic, openai (nur api.openai.com), pcc (Private Cloud Compute), azure (Azure OpenAI / Microsoft Foundry), gemini (Gemini Developer API), vertex (Vertex AI), mistral, openrouter, custom (eigene OpenAI-kompatible Endpunkte im Internet). Leere Liste: keiner. Server auf dem Gerät und im eigenen Netz zählen nicht als Cloud. Nur Vertex AI in der EU: [\"vertex\"] und VertexRegion = europe-west3 oder eu.",
         "en": "Allowed cloud providers: anthropic, openai (api.openai.com only), pcc (Private Cloud Compute), azure (Azure OpenAI / Microsoft Foundry), gemini (Gemini Developer API), vertex (Vertex AI), mistral, openrouter, custom (own OpenAI-compatible endpoints on the internet). Empty list: none. Servers on the device and on the local network do not count as cloud. Only Vertex AI in the EU: [\"vertex\"] and VertexRegion = europe-west3 or eu."
+      },
+      {
+        "key": "CloudRedactionEnabled",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "example": true,
+        "de": "Vor dem Senden an ein Cloud-Modell Namen, E-Mail-Adressen, Telefonnummern, IBAN und Ähnliches durch Platzhalter ersetzen und in der Antwort wieder einsetzen. Gesetzt: Schalter unter Einstellungen › Datenschutz › Ersetzen vor der Cloud gesperrt.",
+        "en": "Before sending to a cloud model, replace names, email addresses, phone numbers, IBANs and similar with placeholders and put them back into the reply. If set: switch under Settings › Privacy › Replace before cloud is locked."
+      },
+      {
+        "key": "CloudRedactionKinds",
+        "type": "array<string>",
+        "enum": [
+          "PERSON",
+          "ORT",
+          "FIRMA",
+          "EMAIL",
+          "TELEFON",
+          "IBAN",
+          "KARTE",
+          "STEUER_ID",
+          "DATUM",
+          "ADRESSE",
+          "PLZ"
+        ],
+        "default": null,
+        "defaultNote": "alle außer DATUM / all except DATUM",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "example": [
+          "PERSON",
+          "EMAIL",
+          "TELEFON",
+          "IBAN",
+          "KARTE",
+          "STEUER_ID",
+          "ADRESSE"
+        ],
+        "de": "Welche Angaben vor der Cloud ersetzt werden: PERSON, ORT, FIRMA, EMAIL, TELEFON, IBAN, KARTE, STEUER_ID, DATUM, ADRESSE, PLZ. Datumsangaben sind ab Werk ausgenommen, sonst lassen sich Fragen zu Fristen und Terminen nicht beantworten. Gesetzt: Auswahl in der App gesperrt.",
+        "en": "Which details are replaced before the cloud: PERSON, ORT (place), FIRMA (company), EMAIL, TELEFON (phone), IBAN, KARTE (card), STEUER_ID (tax ID), DATUM (date), ADRESSE (address), PLZ (postal code). Dates are excluded by default, otherwise questions about deadlines and appointments cannot be answered. If set: selection in the app is locked."
+      },
+      {
+        "key": "CloudPreviewRequired",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "example": true,
+        "de": "Vor jedem Senden an ein Cloud-Modell zeigen, was ersetzt wurde, und erst nach Bestätigung senden. Ab Werk aus. Gesetzt: Schalter in der App gesperrt.",
+        "en": "Before every send to a cloud model, show what was replaced and send only after confirmation. Off by default. If set: switch in the app is locked."
       },
       {
         "key": "AllowOwnAPIKeys",
@@ -1808,7 +1882,7 @@
           }
         ],
         "de": "Jugendschutz je Klasse oder Gruppe. Fehlende Teams legt der Node an; Personen kommen über Firmen-Tokens oder SSO-Gruppen (SSOGroupTeams) ins Team. Gesetzte Teams sind unter Personen › Teams gesperrt. Andere Teams stellt der Admin selbst ein.",
-        "en": "Youth protection per class or group. Missing teams are created by the node; people join a team via enrollment tokens or SSO groups (SSOGroupTeams). Teams set here are locked under People › Teams. The admin sets other teams."
+        "en": "Parental controls per class or group. Missing teams are created by the node; people join a team via enrollment tokens or SSO groups (SSOGroupTeams). Teams set here are locked under People › Teams. The admin sets other teams."
       },
       {
         "key": "AllowManualUsers",
