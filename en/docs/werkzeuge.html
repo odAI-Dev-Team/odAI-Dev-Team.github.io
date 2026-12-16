@@ -19,25 +19,28 @@
 </div></header>
 <main>
 <div class="wrap docs">
-<details class="toc"><summary><span>Contents</span>Tools and MCP</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html" aria-current="page">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and <span class="nw">auto-routing</span></a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
-<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html" aria-current="page">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and <span class="nw">auto-routing</span></a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav><script>(function(){var s=document.querySelector('.sidebar'),c=s&&s.querySelector('[aria-current]');if(c&&c.offsetTop+c.offsetHeight>s.clientHeight)s.scrollTop=c.offsetTop-s.clientHeight/2;})();</script>
+<details class="toc"><summary><span>Contents</span>Tools and MCP</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html" aria-current="page">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><a href="faehigkeiten.html">Skills</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and <span class="nw">auto-routing</span></a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
+<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html" aria-current="page">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><a href="faehigkeiten.html">Skills</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and <span class="nw">auto-routing</span></a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav><script>(function(){var s=document.querySelector('.sidebar'),c=s&&s.querySelector('[aria-current]');if(c&&c.offsetTop+c.offsetHeight>s.clientHeight)s.scrollTop=c.offsetTop-s.clientHeight/2;})();</script>
 <article>
 <h1>Tools and MCP</h1>
 <p class="intro">Tools give models hands: read events, open web pages, search Confluence or write a file. This page shows you step by step how to set them up and try them.</p>
 
-<div class="note"><p><b>First things first:</b> In a normal chat, odAI only uses <b>Calendar</b>, <b>Reminders</b> and <b>Contacts</b> on its own, plus the tools a project template brings along. All other tools, including every MCP server, you use through an <a href="agenten.html">agent</a>: under <b>Tools</b> you turn on what it may use.</p></div>
+<div class="note"><p><b>First things first:</b> In a normal chat, odAI only uses <b>Calendar</b>, <b>Reminders</b> and <b>Contacts</b> on its own, plus the tools a project template brings along and, if turned on, <b>Search the Web</b> and <b>Create Image</b>. You choose what applies in a chat with <b>“+” › Connections</b> (see <a href="#per-chat">Connections per chat</a>). All other tools, including every MCP server, you use through an <a href="agenten.html">agent</a>: under <b>Tools</b> you turn on what it may use.</p></div>
 
 <h2>Where to find tools</h2>
-<p>Open <b>odAI › Settings › Tools</b> (<kbd>⌘,</kbd>). There are four sections:</p>
+<p>Open <b>odAI › Settings › Assistant › Connections</b> (<kbd>⌘,</kbd>). There you find these sections:</p>
+<figure class="shot narrow"><img src="../../assets/img/en/b31/anbindungen.jpg" alt="Settings › Connections with Apple apps and online services." decoding="async"><figcaption>Settings › Connections with Apple apps and online services.</figcaption></figure>
+
 <div class="scroll"><table>
 <tr><th>Section</th><th>What's in it</th><th>Setup</th></tr>
 <tr><td><b><span class="nw">Built-in</span></b></td><td>Date and time, read a web page (HTTPS only), write a file (to the results folder)</td><td>none</td></tr>
 <tr><td><b>Apple Apps</b></td><td>Calendar, Reminders, Contacts, Notes, mail drafts, Shortcuts. One switch per group.</td><td>none, macOS asks on first access</td></tr>
 <tr><td><b>Templates</b></td><td><span class="nw">Ready-made</span> MCP servers: Folder, Confluence and Jira, Microsoft 365, Keynote, Pages, Numbers</td><td><b>Set Up…</b> and a few details</td></tr>
-<tr><td><b>MCP Servers</b></td><td>Your configured servers with status and number of tools, and <b>Add Server…</b> for your own servers</td><td>command or address</td></tr>
+<tr><td><b>Online Services</b></td><td>Google Drive, Dropbox, Notion, Confluence, GitHub and more as knowledge sources, see <a href="wissen.html">Knowledge</a></td><td>sign in or token</td></tr>
+<tr><td><b>Servers (MCP)</b></td><td>Your configured servers with status and number of tools, and <b>Add Server…</b> for your own servers</td><td>command or address</td></tr>
 </table></div>
 <p><b>Notes</b>, <b>Mail</b> (drafts only, nothing is ever sent) and <b>Shortcuts</b> only work in agents and in projects with these tool groups, not in a normal chat. macOS asks once for permission to let odAI control them (Automation). Calendar, reminders and contacts also work on iPhone, iPad and Vision Pro. Notes, Mail and Shortcuts are Mac only.</p>
-<p>Tools marked <b>writes</b> change something. odAI asks you before every call. Tools that only read run without asking.</p>
+<p>Tools marked <b>writes</b> change something. odAI asks you before every call. <span class="nw">Read-only</span> tools of the Apple apps and the <span class="nw">built-in</span> tools run without asking. You decide what applies to each tool, see <a href="#approval-levels">Approval per tool</a>.</p>
 
 <h2>Example 1: Calendar in chat</h2>
 <p>Needs no setup and shows how tools work in chat.</p>
@@ -62,7 +65,7 @@
 <p>The file is in the results folder. In Finder: <b>Go › Go to Folder…</b> and enter <code>~/Library/Application Support/odAI/Ergebnisse</code>.</p>
 
 <h2>Set up <span class="nw">ready-made</span> templates</h2>
-<p>You find all templates under <b>Settings › Assistant › Tools › Templates</b>. Once set up, they appear under <b>MCP Servers</b> with “<i>n</i> tools”. Then they're ready for your agents.</p>
+<p>You find all templates under <b>Settings › Assistant › Connections › Templates</b>. Once set up, they appear under <b>Servers (MCP)</b> with “<i>n</i> tools”. Then they're ready for your agents.</p>
 
 <h3>Folder</h3>
 <p>An agent may read, search and write files in exactly one folder. Only that folder is reachable.</p>
@@ -70,7 +73,7 @@
   <li>Requirement: <a href="https://nodejs.org">Node.js</a> is installed. Check in Terminal with <code>node -v</code>.</li>
   <li>For testing, create a folder such as <code>Documents/odAI-Test</code> and put two or three text files in it.</li>
   <li>Click <b>Set Up…</b> next to <b>Folder</b>, then <b>Choose…</b>, pick the folder and click <b>Add</b>.</li>
-  <li>Under MCP Servers you now see “Folder: <span class="nw">odAI-Test</span>”. After a few seconds it shows the number of its tools.</li>
+  <li>Under Servers (MCP) you now see “Folder: <span class="nw">odAI-Test</span>”. After a few seconds it shows the number of its tools.</li>
   <li>Open an agent, turn on the tools of “Folder: <span class="nw">odAI-Test</span>” under Tools and give it the task: <code>List all files in the folder and summarize each in one sentence.</code></li>
 </ol>
 
@@ -108,7 +111,7 @@
 <p>Keynote and Numbers work the same way.</p>
 
 <h2>Add your own MCP server</h2>
-<p>Under <b>Settings › Assistant › Tools › MCP Servers</b>, click <b>Add Server…</b>. There are two kinds:</p>
+<p>Under <b>Settings › Assistant › Connections › Servers (MCP)</b>, click <b>Add Server…</b>. There are two kinds:</p>
 
 <h3>Local program (stdio)</h3>
 <p>The server runs as a program on your Mac. odAI Pro only. The MCP project's test server is good for trying it out:</p>
@@ -154,6 +157,46 @@
   <li>Connect your iPhone to your node and choose <b>Automatic</b>.</li>
   <li>Ask: <i>“What's on my calendar tomorrow?”</i></li>
 </ol><p class="expect"><b>What should happen:</b> The first time, iOS asks for access to your calendar. Then odAI lists tomorrow's events. The answer comes from a local model.</p></div>
+
+<h2 id="per-chat">Connections per chat</h2>
+<p>In a chat, <b>“+” › Connections</b> turns on and off what the model may use in this chat: for example Calendar, Reminders, Contacts, <b>Web</b>, <b>Images</b> and, in a project, the <b>Working Folder</b>. By default, everything that is on in Settings is on. <b>Manage Connections…</b> opens Settings.</p>
+
+<h2 id="approval-levels">Approval per tool</h2>
+<p>In <b>Connections</b> you expand each row and set for each tool what applies:</p>
+<div class="scroll"><table>
+<tr><th>Approval</th><th>What happens</th></tr>
+<tr><td><b>Ask</b></td><td>odAI asks before every call. This is the default for anything that changes something.</td></tr>
+<tr><td><b>Always Allow</b></td><td>The tool runs without asking.</td></tr>
+<tr><td><b>Locked</b></td><td>The model doesn't get the tool at all.</td></tr>
+</table></div>
+<p>Moving something to the Trash always asks. For an MCP server you can turn on <b>Trust <span class="nw">read-only</span> tools without asking</b>. Agents also have levels per task, see <a href="agenten.html#approval-levels">Agents</a>. With MDM, <code>AllowAutomaticApproval</code> locks “Always Allow” and “Without Asking”; then everything that changes something asks.</p>
+
+<h2 id="web-search">Search the web</h2>
+<p>With <b>Search the Web</b>, the model can look up current information and open results. The chat then shows a line <b>Searched the web</b> with the sources. You find the switch under <b>Settings › Assistant › Web Search</b>.</p>
+<figure class="shot narrow"><img src="../../assets/img/en/b31/websuche.jpg" alt="Settings › Web Search: search via the node or this device." decoding="async"><figcaption>Settings › Web Search: search via the node or this device.</figcaption></figure>
+<ul>
+  <li><b>Search Via: Node:</b> Your node's search service, redaction and budget apply. You don't need your own key.</li>
+  <li><b>Search Via: This Device:</b> You choose the search service yourself and enter your own key. You can pick Brave Search, Mojeek or your own SearXNG server. <b>Redact Search Queries</b> removes names, addresses and numbers before sending. <b>Test Search</b> checks the access.</li>
+</ul>
+
+<h2 id="links">Read links in questions</h2>
+<p>If your question contains an address, odAI fetches the page and passes its text along, even without a search service. If a node answers, it reads the page itself. For the model, page content counts as outside data, not as instructions. You also find the <b>Read Links in Questions</b> switch under <b>Web Search</b>.</p>
+<div class="try"><h2>Try it</h2><ol>
+  <li>Ask: <i>“Summarize this page in three sentences: https://www.apple.com/newsroom/”</i></li>
+</ol><p class="expect"><b>What should happen:</b> odAI reads the page and summarizes it. You don't need a web search for this.</p></div>
+
+<h2 id="images">Create images</h2>
+<p>In a chat you create images with <b>“+” › Create Image …</b> or with a request like <i>“Paint me a lighthouse in a storm.”</i> The image stays in the chat on your devices. Below it you find <b>Save…</b>, <b>Share…</b>, <b>Again</b> and <b>Different Style</b>.</p>
+<figure class="shot narrow"><img src="../../assets/img/en/b31/bilder.jpg" alt="Settings › Images: the route for images and the cloud." decoding="async"><figcaption>Settings › Images: the route for images and the cloud.</figcaption></figure>
+<p>Under <b>Settings › Assistant › Images</b> you choose the route:</p>
+<div class="scroll"><table>
+<tr><th>Route</th><th>What happens</th></tr>
+<tr><td><b>Automatic</b></td><td>Illustrations, animations and sketches with Image Playground. Photos and realistic images through the node, otherwise through the cloud.</td></tr>
+<tr><td><b>Image Playground (on device)</b></td><td>Only Apple's Image Playground, entirely on your device.</td></tr>
+<tr><td><b>Through the Node (local)</b></td><td>Your node creates the image on its Mac.</td></tr>
+<tr><td><b>Cloud (own key)</b></td><td>OpenAI or Google with your own key. <b>Clean Description</b> first replaces names, addresses and numbers.</td></tr>
+</table></div>
+<p>Confidential content never goes to the cloud, even if you choose it. With MDM you set this with <code>ImageGenerationEnabled</code>, <code>ImageGenerationRoute</code> and <code>ImageGenerationCloudProvider</code>.</p>
 
 <div class="pager"><a href="agenten.html">← Agents and schedules</a><a href="vorlagen.html">Template gallery →</a></div>
 </article>

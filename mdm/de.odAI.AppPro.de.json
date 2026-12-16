@@ -174,7 +174,7 @@
     },
     "AllowedModelSources": {
       "title": "AllowedModelSources",
-      "description": "Erlaubte Modellquellen: huggingface, node, mirror. Standard: alle.",
+      "description": "Erlaubte Modellquellen: huggingface, node, mirror, modelscope. Standard: alle.",
       "property_order": 50,
       "options": {
         "infoText": "Key: AllowedModelSources"
@@ -198,10 +198,28 @@
         }
       ]
     },
+    "ModelScopeFallback": {
+      "title": "ModelScopeFallback",
+      "description": "ModelScope (modelscope.cn, Alibaba) als Ausweichquelle, wenn ein MLX-Modell von Hugging Face nicht lädt. Ab Werk aus. Nie mit Firmen-Spiegel oder NodeOnly; AllowedModelSources muss modelscope enthalten, wenn die Liste gesetzt ist. odAI prüft jede Datei mit ihrer SHA-256 von ModelScope. Gesetzt: Schalter gesperrt. Standard: –.",
+      "property_order": 55,
+      "options": {
+        "infoText": "Key: ModelScopeFallback"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean"
+        }
+      ]
+    },
     "ModelAllowList": {
       "title": "ModelAllowList",
       "description": "Nur diese Modell-Repos laden. * am Ende erlaubt alles mit diesem Anfang. Standard: –.",
-      "property_order": 55,
+      "property_order": 60,
       "options": {
         "infoText": "Key: ModelAllowList"
       },
@@ -222,7 +240,7 @@
     "ModelBlockList": {
       "title": "ModelBlockList",
       "description": "Diese Modell-Repos nie laden (gilt vor der Erlaubnisliste). Standard: –.",
-      "property_order": 60,
+      "property_order": 65,
       "options": {
         "infoText": "Key: ModelBlockList"
       },
@@ -243,7 +261,7 @@
     "MaxModelSizeGB": {
       "title": "MaxModelSizeGB",
       "description": "Größte erlaubte Modellgröße in GB. Standard: ohne Grenze.",
-      "property_order": 65,
+      "property_order": 70,
       "options": {
         "infoText": "Key: MaxModelSizeGB"
       },
@@ -261,7 +279,7 @@
     "ModelsDirectory": {
       "title": "ModelsDirectory",
       "description": "Speicherort für Modelle (Pfad, ~ für den Benutzerordner, auch externe Laufwerke). Gesetzt: Auswahl in Einstellungen › Modelle gesperrt. Modelle am bisherigen Ort werden nicht automatisch verschoben oder gelöscht; die Person kann sie per Knopf übernehmen. Fehlt der Ordner, sind die Modelle dort nicht verfügbar und odAI lädt nicht ersatzweise in den Standardordner. Standard: ~/Library/Application Support/odAI/Models.",
-      "property_order": 70,
+      "property_order": 75,
       "options": {
         "infoText": "Key: ModelsDirectory"
       },
@@ -279,7 +297,7 @@
     "AllowModelImport": {
       "title": "AllowModelImport",
       "description": "false: keine Modelle aus anderen Apps (LM Studio, Ollama, Hugging-Face-Cache) übernehmen. Schon übernommene Modelle sind dann nicht verfügbar; ihre Dateien bleiben unberührt. Mit NodeOnly immer aus. Standard: true.",
-      "property_order": 75,
+      "property_order": 80,
       "options": {
         "infoText": "Key: AllowModelImport"
       },
@@ -298,7 +316,7 @@
     "ModelImportSources": {
       "title": "ModelImportSources",
       "description": "Erlaubte Quellen für Modelle anderer Apps: lmstudio, ollama, huggingface (Hugging-Face-Cache). Übernommen werden nur Modelle, die MLX ausführen kann; ModelBlockList, ModelAllowList und MaxModelSizeGB gelten auch hier. Standard: alle.",
-      "property_order": 80,
+      "property_order": 85,
       "options": {
         "infoText": "Key: ModelImportSources"
       },
@@ -324,9 +342,133 @@
     "AllowModelImportCopy": {
       "title": "AllowModelImportCopy",
       "description": "false: Modelle anderer Apps nur als Verweis nutzen (sie bleiben an ihrem Ort), nicht in den Speicherort von odAI kopieren. Standard: true.",
-      "property_order": 85,
+      "property_order": 90,
       "options": {
         "infoText": "Key: AllowModelImportCopy"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "ImageGenerationEnabled": {
+      "title": "ImageGenerationEnabled",
+      "description": "„Bild erstellen“ im Chat (Plus-Menü und Werkzeug für das Modell). Gesetzt: Schalter unter Einstellungen › Assistent › Bilder gesperrt. Standard: true.",
+      "property_order": 95,
+      "options": {
+        "infoText": "Key: ImageGenerationEnabled"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "ImageGenerationRoute": {
+      "title": "ImageGenerationRoute",
+      "description": "Weg für Bilder. auto: Illustrationen mit Image Playground, Fotos über den Node, sonst Cloud. device: nur Image Playground. node: nur über den Node. cloud: Cloud mit eigenem Key. Vertrauliches geht nie in die Cloud. Gesetzt: Auswahl gesperrt. Standard: auto.",
+      "property_order": 100,
+      "options": {
+        "infoText": "Key: ImageGenerationRoute"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string",
+          "enum": [
+            "auto",
+            "device",
+            "node",
+            "cloud"
+          ],
+          "default": "auto"
+        }
+      ]
+    },
+    "ImageGenerationCloudProvider": {
+      "title": "ImageGenerationCloudProvider",
+      "description": "Cloud-Dienst für Bilder mit eigenem Key: openai, gemini oder none (keine Bilder aus der Cloud auf dem Gerät). Gesetzt: Auswahl gesperrt. Ohne eigene Keys (AllowOwnAPIKeys = false oder NodeOnly) gibt es keine Cloud-Bilder auf dem Gerät. Standard: –.",
+      "property_order": 105,
+      "options": {
+        "infoText": "Key: ImageGenerationCloudProvider"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string",
+          "enum": [
+            "openai",
+            "gemini",
+            "none"
+          ]
+        }
+      ]
+    },
+    "ImageGenerationRedact": {
+      "title": "ImageGenerationRedact",
+      "description": "Bildbeschreibungen vor dem Senden an die Cloud bereinigen (Namen, Adressen, Nummern werden ersetzt). Gesetzt: Schalter gesperrt. Standard: true.",
+      "property_order": 110,
+      "options": {
+        "infoText": "Key: ImageGenerationRedact"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "MenuBarIcon": {
+      "title": "MenuBarIcon",
+      "description": "Symbol von odAI Pro in der Menüleiste (neue Frage, Bildschirmausschnitt, laufende Agenten, Freigaben, letzte Chats). odAI läuft dann weiter, wenn alle Fenster zu sind. Gesetzt: Schalter unter Einstellungen › Allgemein gesperrt. Standard: true.",
+      "property_order": 115,
+      "options": {
+        "infoText": "Key: MenuBarIcon"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "QuickWindowEnabled": {
+      "title": "QuickWindowEnabled",
+      "description": "Schnellfenster mit systemweitem Kürzel (Standard ⌥ Leertaste, Bildschirmausschnitt ⌥⇧ Leertaste). false: kein Kürzel und kein Schnellfenster. Gesetzt: Einstellung gesperrt. Standard: true.",
+      "property_order": 120,
+      "options": {
+        "infoText": "Key: QuickWindowEnabled"
       },
       "anyOf": [
         {
@@ -343,7 +485,7 @@
     "ModelMirrorURL": {
       "title": "ModelMirrorURL",
       "description": "Firmen-Spiegel für Modelle. Gesetzt heißt: nie Hugging Face, auch nicht als Ersatz. Standard: –.",
-      "property_order": 90,
+      "property_order": 125,
       "options": {
         "infoText": "Key: ModelMirrorURL"
       },
@@ -361,7 +503,7 @@
     "ModelMirrorToken": {
       "title": "ModelMirrorToken",
       "description": "Zugangscode für den Spiegel (Authorization: Bearer). odAI legt ihn beim Start im Schlüsselbund ab. Standard: –. Geheim: nur über verschlüsselte Profile verteilen und nicht in Berichte kopieren.",
-      "property_order": 95,
+      "property_order": 130,
       "options": {
         "infoText": "Key: ModelMirrorToken"
       },
@@ -379,7 +521,7 @@
     "ModelMirrorType": {
       "title": "ModelMirrorType",
       "description": "Art des Firmen-Spiegels: http (Webserver, auch vorsignierte oder öffentliche S3-/Azure-Adressen über ModelMirrorURL), s3 (Amazon S3 oder S3-kompatibel), azureBlob (Azure Blob Storage), sharePoint (SharePoint/OneDrive über Microsoft Graph). Fehlt der Schlüssel, gilt http bei gesetzter ModelMirrorURL, sonst die Art, deren Ziel gesetzt ist. Unvollständige Angaben: odAI lädt nichts aus dem Internet. Standard: –.",
-      "property_order": 100,
+      "property_order": 135,
       "options": {
         "infoText": "Key: ModelMirrorType"
       },
@@ -403,7 +545,7 @@
     "ModelMirrorS3Bucket": {
       "title": "ModelMirrorS3Bucket",
       "description": "S3-Bucket des Spiegels (3–63 Zeichen: Kleinbuchstaben, Ziffern, Punkt, Bindestrich). Standard: –.",
-      "property_order": 105,
+      "property_order": 140,
       "options": {
         "infoText": "Key: ModelMirrorS3Bucket"
       },
@@ -421,7 +563,7 @@
     "ModelMirrorS3Region": {
       "title": "ModelMirrorS3Region",
       "description": "Region des Buckets für die Signatur (SigV4). Standard: us-east-1. Standard: –.",
-      "property_order": 110,
+      "property_order": 145,
       "options": {
         "infoText": "Key: ModelMirrorS3Region"
       },
@@ -439,7 +581,7 @@
     "ModelMirrorS3Endpoint": {
       "title": "ModelMirrorS3Endpoint",
       "description": "Eigener Endpunkt für S3-kompatible Speicher (MinIO, Wasabi, Hetzner …). Leer: AWS (https://s3.<Region>.amazonaws.com). Standard: –.",
-      "property_order": 115,
+      "property_order": 150,
       "options": {
         "infoText": "Key: ModelMirrorS3Endpoint"
       },
@@ -457,7 +599,7 @@
     "ModelMirrorS3Prefix": {
       "title": "ModelMirrorS3Prefix",
       "description": "Ordner (Präfix) im Bucket, unter dem <org>/<name>/manifest.json liegt. Standard: –.",
-      "property_order": 120,
+      "property_order": 155,
       "options": {
         "infoText": "Key: ModelMirrorS3Prefix"
       },
@@ -475,7 +617,7 @@
     "ModelMirrorS3PathStyle": {
       "title": "ModelMirrorS3PathStyle",
       "description": "true: path-style (Endpunkt/Bucket/Schlüssel), false: virtual-hosted-style (Bucket.Endpunkt/Schlüssel). Fehlt: AWS virtual-hosted, eigener Endpunkt oder Bucket mit Punkt path-style. Standard: –.",
-      "property_order": 125,
+      "property_order": 160,
       "options": {
         "infoText": "Key: ModelMirrorS3PathStyle"
       },
@@ -493,7 +635,7 @@
     "ModelMirrorS3AccessKeyID": {
       "title": "ModelMirrorS3AccessKeyID",
       "description": "Zugriffsschlüssel-ID (nur Lesen). Gesetzt: odAI signiert jede Anfrage mit SigV4. Leer: unsignierte Anfragen (öffentlicher Bucket). Standard: –.",
-      "property_order": 130,
+      "property_order": 165,
       "options": {
         "infoText": "Key: ModelMirrorS3AccessKeyID"
       },
@@ -511,7 +653,7 @@
     "ModelMirrorS3SecretAccessKey": {
       "title": "ModelMirrorS3SecretAccessKey",
       "description": "Geheimer Zugriffsschlüssel zur ID. odAI legt ihn beim Start im Schlüsselbund ab; liegt er dort schon, darf er im Profil fehlen. Standard: –. Geheim: nur über verschlüsselte Profile verteilen und nicht in Berichte kopieren.",
-      "property_order": 135,
+      "property_order": 170,
       "options": {
         "infoText": "Key: ModelMirrorS3SecretAccessKey"
       },
@@ -529,7 +671,7 @@
     "ModelMirrorAzureAccount": {
       "title": "ModelMirrorAzureAccount",
       "description": "Azure-Speicherkonto (Name; mit Punkt ein vollständiger Blob-Host, z. B. für andere Azure-Clouds). Standard: –.",
-      "property_order": 140,
+      "property_order": 175,
       "options": {
         "infoText": "Key: ModelMirrorAzureAccount"
       },
@@ -547,7 +689,7 @@
     "ModelMirrorAzureContainer": {
       "title": "ModelMirrorAzureContainer",
       "description": "Container im Speicherkonto. Standard: –.",
-      "property_order": 145,
+      "property_order": 180,
       "options": {
         "infoText": "Key: ModelMirrorAzureContainer"
       },
@@ -565,7 +707,7 @@
     "ModelMirrorAzurePrefix": {
       "title": "ModelMirrorAzurePrefix",
       "description": "Ordner (Präfix) im Container, unter dem <org>/<name>/manifest.json liegt. Standard: –.",
-      "property_order": 150,
+      "property_order": 185,
       "options": {
         "infoText": "Key: ModelMirrorAzurePrefix"
       },
@@ -583,7 +725,7 @@
     "ModelMirrorAzureSAS": {
       "title": "ModelMirrorAzureSAS",
       "description": "SAS-Token (nur Lesen und Auflisten) für den Container, ohne führendes ?. odAI legt ihn beim Start im Schlüsselbund ab. Standard: –. Geheim: nur über verschlüsselte Profile verteilen und nicht in Berichte kopieren.",
-      "property_order": 155,
+      "property_order": 190,
       "options": {
         "infoText": "Key: ModelMirrorAzureSAS"
       },
@@ -601,7 +743,7 @@
     "ModelMirrorAzureUseEntra": {
       "title": "ModelMirrorAzureUseEntra",
       "description": "true: Anmeldung mit Entra ID über die Firmen-Anmeldung (Scope https://storage.azure.com/.default, Rolle „Storage Blob Data Reader“). Nur mit SSO bei Microsoft; nicht auf dem Node. Standard: –.",
-      "property_order": 160,
+      "property_order": 195,
       "options": {
         "infoText": "Key: ModelMirrorAzureUseEntra"
       },
@@ -619,7 +761,7 @@
     "ModelMirrorSharePointSite": {
       "title": "ModelMirrorSharePointSite",
       "description": "SharePoint-Website des Spiegels (Host/Pfad, volle Adresse oder Graph-Site-ID). Zugriff delegiert über die Firmen-Anmeldung mit Microsoft (Files.Read.All, Sites.Read.All); nicht auf dem Node. Standard: –.",
-      "property_order": 165,
+      "property_order": 200,
       "options": {
         "infoText": "Key: ModelMirrorSharePointSite"
       },
@@ -637,7 +779,7 @@
     "ModelMirrorSharePointLibrary": {
       "title": "ModelMirrorSharePointLibrary",
       "description": "Dokumentbibliothek der Website (Name). Leer: Standardbibliothek. Standard: –.",
-      "property_order": 170,
+      "property_order": 205,
       "options": {
         "infoText": "Key: ModelMirrorSharePointLibrary"
       },
@@ -655,7 +797,7 @@
     "ModelMirrorSharePointFolder": {
       "title": "ModelMirrorSharePointFolder",
       "description": "Ordner in der Bibliothek, unter dem <org>/<name>/manifest.json liegt. Standard: –.",
-      "property_order": 175,
+      "property_order": 210,
       "options": {
         "infoText": "Key: ModelMirrorSharePointFolder"
       },
@@ -673,7 +815,7 @@
     "AllowedCloudProviders": {
       "title": "AllowedCloudProviders",
       "description": "Erlaubte Cloud-Anbieter: anthropic, openai (nur api.openai.com), pcc (Private Cloud Compute), azure (Azure OpenAI / Microsoft Foundry), gemini (Gemini Developer API), vertex (Vertex AI), mistral, openrouter, custom (eigene OpenAI-kompatible Endpunkte im Internet). Leere Liste: keiner. Server auf dem Gerät und im eigenen Netz zählen nicht als Cloud. Nur Vertex AI in der EU: [\"vertex\"] und VertexRegion = europe-west3 oder eu. Standard: alle.",
-      "property_order": 180,
+      "property_order": 215,
       "options": {
         "infoText": "Key: AllowedCloudProviders"
       },
@@ -705,7 +847,7 @@
     "AllowOwnAPIKeys": {
       "title": "AllowOwnAPIKeys",
       "description": "false: Personen dürfen keine eigenen API-Schlüssel eintragen. Standard: true.",
-      "property_order": 185,
+      "property_order": 220,
       "options": {
         "infoText": "Key: AllowOwnAPIKeys"
       },
@@ -724,7 +866,7 @@
     "CloudConsentGranted": {
       "title": "CloudConsentGranted",
       "description": "Zustimmung zur Cloud-Übermittlung vorab erteilt: true für alle oder Liste (anthropic, openai, azure, gemini, vertex, mistral, openrouter, custom). Standard: die Person entscheidet.",
-      "property_order": 190,
+      "property_order": 225,
       "options": {
         "infoText": "Key: CloudConsentGranted"
       },
@@ -762,7 +904,7 @@
     "AzureOpenAIEndpoint": {
       "title": "AzureOpenAIEndpoint",
       "description": "Azure OpenAI / Microsoft Foundry: vorgegebene Ressource (OpenAI-v1-Endpunkt, nur https, Host auf .openai.azure.com, .services.ai.azure.com oder .cognitiveservices.azure.com). Gesetzt: in den Einstellungen gesperrt. Standard: –.",
-      "property_order": 195,
+      "property_order": 230,
       "options": {
         "infoText": "Key: AzureOpenAIEndpoint"
       },
@@ -780,7 +922,7 @@
     "AzureOpenAIDeployments": {
       "title": "AzureOpenAIDeployments",
       "description": "Deployments der Azure-Ressource, die als Modelle erscheinen. Gesetzt: in den Einstellungen gesperrt. Standard: die Person trägt sie ein.",
-      "property_order": 200,
+      "property_order": 235,
       "options": {
         "infoText": "Key: AzureOpenAIDeployments"
       },
@@ -801,7 +943,7 @@
     "AzureOpenAIDataZone": {
       "title": "AzureOpenAIDataZone",
       "description": "Data-Zone der Azure-Deployments für Routing-Etikett und Datenschutz-Angabe: eu oder global. Gesetzt: gesperrt. Standard: eu, die Person kann wechseln.",
-      "property_order": 205,
+      "property_order": 240,
       "options": {
         "infoText": "Key: AzureOpenAIDataZone"
       },
@@ -823,7 +965,7 @@
     "VertexProject": {
       "title": "VertexProject",
       "description": "Vertex AI: vorgegebenes Google-Cloud-Projekt (Projekt-ID). Gesetzt: gesperrt. Standard: –.",
-      "property_order": 210,
+      "property_order": 245,
       "options": {
         "infoText": "Key: VertexProject"
       },
@@ -841,7 +983,7 @@
     "VertexRegion": {
       "title": "VertexRegion",
       "description": "Vertex AI: vorgegebene Region, z. B. europe-west3 (Frankfurt) oder eu (EU-Multi-Region). Außerhalb der EU (auch global) gehen Anfragen über einen Node nur bereinigt dorthin. Gesetzt: gesperrt. Standard: europe-west3.",
-      "property_order": 215,
+      "property_order": 250,
       "options": {
         "infoText": "Key: VertexRegion"
       },
@@ -859,7 +1001,7 @@
     "MistralRegion": {
       "title": "MistralRegion",
       "description": "Mistral: eu (api.eu.mistral.ai, Verarbeitung in der EU) oder global (api.mistral.ai, ohne Zusage zum Ort; Anfragen über einen Node dann nur bereinigt). Gesetzt: in den Einstellungen gesperrt. Standard: eu, die Person kann wechseln.",
-      "property_order": 220,
+      "property_order": 255,
       "options": {
         "infoText": "Key: MistralRegion"
       },
@@ -881,7 +1023,7 @@
     "OpenRouterZeroDataRetention": {
       "title": "OpenRouterZeroDataRetention",
       "description": "OpenRouter: nur Anbieter ohne Datenspeicherung (provider.data_collection = deny, provider.zdr = true). Manche Modelle sind dann nicht erreichbar. Gesetzt: in den Einstellungen gesperrt. Standard: true.",
-      "property_order": 225,
+      "property_order": 260,
       "options": {
         "infoText": "Key: OpenRouterZeroDataRetention"
       },
@@ -900,7 +1042,7 @@
     "CustomEndpointURL": {
       "title": "CustomEndpointURL",
       "description": "Eigener OpenAI-kompatibler Endpunkt (Basis-URL mit /v1). Im Internet nur https; im eigenen Netz (private IP-Adressen, .local, .lan, .internal) auch http, dort gilt er als lokal und nicht als Cloud. Ersetzt den Endpunkt im Abschnitt „OpenAI und kompatible Anbieter“. Gesetzt: in den Einstellungen gesperrt. Standard: –.",
-      "property_order": 230,
+      "property_order": 265,
       "options": {
         "infoText": "Key: CustomEndpointURL"
       },
@@ -918,7 +1060,7 @@
     "CustomEndpointName": {
       "title": "CustomEndpointName",
       "description": "Name des eigenen Endpunkts für Modellnamen, Routing-Etikett und Zustimmung. Gesetzt: in den Einstellungen gesperrt. Standard: Hostname.",
-      "property_order": 235,
+      "property_order": 270,
       "options": {
         "infoText": "Key: CustomEndpointName"
       },
@@ -936,7 +1078,7 @@
     "CustomEndpointRegion": {
       "title": "CustomEndpointRegion",
       "description": "Wo der eigene Endpunkt rechnet: eu, non-eu oder unknown. Nur mit eu gilt er wie andere EU-Cloud-Anbieter, sonst gehen Anfragen über einen Node nur bereinigt dorthin. Gesetzt: in den Einstellungen gesperrt. Standard: unknown, die Person kann wechseln.",
-      "property_order": 240,
+      "property_order": 275,
       "options": {
         "infoText": "Key: CustomEndpointRegion"
       },
@@ -959,7 +1101,7 @@
     "CustomEndpointModels": {
       "title": "CustomEndpointModels",
       "description": "Modelle des eigenen Endpunkts. Gesetzt: in den Einstellungen gesperrt. Standard: die Person trägt sie ein.",
-      "property_order": 245,
+      "property_order": 280,
       "options": {
         "infoText": "Key: CustomEndpointModels"
       },
@@ -980,7 +1122,7 @@
     "AllowICloudSync": {
       "title": "AllowICloudSync",
       "description": "false: iCloud-Synchronisierung und Teilen über iCloud gesperrt. Bei laufender App startet odAI Pro neu (iPhone/iPad: beim nächsten Öffnen). Standard: true.",
-      "property_order": 250,
+      "property_order": 285,
       "options": {
         "infoText": "Key: AllowICloudSync"
       },
@@ -999,7 +1141,7 @@
     "AllowKnowledgeFolders": {
       "title": "AllowKnowledgeFolders",
       "description": "false: nur einzelne Dateien als Wissen, keine Ordner. Standard: true.",
-      "property_order": 255,
+      "property_order": 290,
       "options": {
         "infoText": "Key: AllowKnowledgeFolders"
       },
@@ -1018,7 +1160,7 @@
     "AllowAgents": {
       "title": "AllowAgents",
       "description": "false: Agenten und Projekt-Aufgaben ausgeblendet; laufende und geplante Läufe (auch auf dem Node) stoppen sofort, Kurzbefehle lehnen ab. Standard: true.",
-      "property_order": 260,
+      "property_order": 295,
       "options": {
         "infoText": "Key: AllowAgents"
       },
@@ -1037,7 +1179,7 @@
     "AllowedMCPServers": {
       "title": "AllowedMCPServers",
       "description": "Erlaubte MCP-Server: Host, Adresse oder Befehl; * am Ende erlaubt alles mit diesem Anfang. Standard: alle.",
-      "property_order": 265,
+      "property_order": 300,
       "options": {
         "infoText": "Key: AllowedMCPServers"
       },
@@ -1058,7 +1200,7 @@
     "AllowStdioMCP": {
       "title": "AllowStdioMCP",
       "description": "Nur Mac. false: keine lokalen MCP-Programme. Standard: true.",
-      "property_order": 270,
+      "property_order": 305,
       "options": {
         "infoText": "Key: AllowStdioMCP"
       },
@@ -1077,9 +1219,47 @@
     "RequireApprovalForWrites": {
       "title": "RequireApprovalForWrites",
       "description": "Agenten fragen vor schreibenden Aktionen; geplante Agenten ohne Person lehnen sie ab. Ausdrücklich true: auch MCP-Werkzeuge, die sich als „nur lesend“ ausgeben, brauchen eine Freigabe. false schaltet Freigaben nicht ab. Standard: true.",
-      "property_order": 275,
+      "property_order": 310,
       "options": {
         "infoText": "Key: RequireApprovalForWrites"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "AllowAutomaticApproval": {
+      "title": "AllowAutomaticApproval",
+      "description": "Freigaben je Werkzeug: false sperrt „Immer erlauben“ und „Ohne Rückfrage“, alles Schreibende fragt. Sperren einzelner Werkzeuge bleibt möglich. RequireApprovalForWrites ausdrücklich true wirkt genauso. Standard: true.",
+      "property_order": 315,
+      "options": {
+        "infoText": "Key: AllowAutomaticApproval"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "AllowUnattendedTasks": {
+      "title": "AllowUnattendedTasks",
+      "description": "Freigabe-Stufe „Ohne Rückfrage“ für Aufgaben anbieten (Papierkorb fragt trotzdem). Gibt es in der App-Store-Variante nie. Standard: true.",
+      "property_order": 320,
+      "options": {
+        "infoText": "Key: AllowUnattendedTasks"
       },
       "anyOf": [
         {
@@ -1096,7 +1276,7 @@
     "AutomaticUpdates": {
       "title": "AutomaticUpdates",
       "description": "Nur Mac. false: eingebauter Updater aus, Updates nur per MDM-Paket. Standard: true.",
-      "property_order": 280,
+      "property_order": 325,
       "options": {
         "infoText": "Key: AutomaticUpdates"
       },
@@ -1115,7 +1295,7 @@
     "AutoArchiveProjectsAfterDays": {
       "title": "AutoArchiveProjectsAfterDays",
       "description": "Projekte ohne Änderung seit so vielen Tagen automatisch archivieren. Standard: aus.",
-      "property_order": 285,
+      "property_order": 330,
       "options": {
         "infoText": "Key: AutoArchiveProjectsAfterDays"
       },
@@ -1133,7 +1313,7 @@
     "AllowProjectDeletion": {
       "title": "AllowProjectDeletion",
       "description": "false: Projekte lassen sich nur archivieren, nicht löschen. Standard: true.",
-      "property_order": 290,
+      "property_order": 335,
       "options": {
         "infoText": "Key: AllowProjectDeletion"
       },
@@ -1149,10 +1329,103 @@
         }
       ]
     },
+    "AllowSkills": {
+      "title": "AllowSkills",
+      "description": "false: Fähigkeiten ganz aus. Keine Einstellungsseite, keine „/“-Liste, keine Vorauswahl im Chat, keine Fähigkeiten in Projekten und Agenten. Standard: true.",
+      "property_order": 340,
+      "options": {
+        "infoText": "Key: AllowSkills"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "AllowSkillImport": {
+      "title": "AllowSkillImport",
+      "description": "false: keine Fähigkeiten aus Dateien importieren (.zip, .skill, Ordner mit SKILL.md). Selbst angelegte, eingebaute und Firmen-Fähigkeiten gehen weiter. Standard: true.",
+      "property_order": 345,
+      "options": {
+        "infoText": "Key: AllowSkillImport"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "AllowPersonalSkills": {
+      "title": "AllowPersonalSkills",
+      "description": "false: nur Fähigkeiten der Firma (Node oder SkillsDirectory) und eingebaute. Eigene lassen sich nicht anlegen; vorhandene bleiben auf dem Gerät, werden aber nicht genutzt. Standard: true.",
+      "property_order": 350,
+      "options": {
+        "infoText": "Key: AllowPersonalSkills"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "SkillsAutoSelect": {
+      "title": "SkillsAutoSelect",
+      "description": "Erzwingt „Fähigkeiten automatisch wählen“ (Vorauswahl auf dem Gerät per Embedding). Gesetzt: Schalter unter Einstellungen › Fähigkeiten gesperrt. Standard: –.",
+      "property_order": 355,
+      "options": {
+        "infoText": "Key: SkillsAutoSelect"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean"
+        }
+      ]
+    },
+    "SkillsDirectory": {
+      "title": "SkillsDirectory",
+      "description": "Ordner mit Firmen-Fähigkeiten auf dem Mac, etwa per Paket verteilt: je Unterordner eine SKILL.md mit Dateien. odAI liest ihn nur und prüft jede Fähigkeit wie beim Import. Firmen-Fähigkeiten gehen vor eigenen mit gleichem Namen. Standard: –.",
+      "property_order": 360,
+      "options": {
+        "infoText": "Key: SkillsDirectory"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string"
+        }
+      ]
+    },
     "SSOIssuer": {
       "title": "SSOIssuer",
       "description": "OpenID-Connect-Aussteller für die Firmen-Anmeldung. Standard: –.",
-      "property_order": 295,
+      "property_order": 365,
       "options": {
         "infoText": "Key: SSOIssuer"
       },
@@ -1170,7 +1443,7 @@
     "SSOClientID": {
       "title": "SSOClientID",
       "description": "Client-ID der App-Registrierung (öffentlicher Client, ohne Geheimnis). Standard: –.",
-      "property_order": 300,
+      "property_order": 370,
       "options": {
         "infoText": "Key: SSOClientID"
       },
@@ -1188,7 +1461,7 @@
     "SSOGroupClaim": {
       "title": "SSOGroupClaim",
       "description": "Claim mit den Gruppen. Standard: groups.",
-      "property_order": 305,
+      "property_order": 375,
       "options": {
         "infoText": "Key: SSOGroupClaim"
       },
@@ -1207,7 +1480,7 @@
     "SSOScopes": {
       "title": "SSOScopes",
       "description": "Zusätzliche Berechtigungen. Ohne Angabe bei Entra: Files.Read.All und Sites.Read.All. Standard: –.",
-      "property_order": 310,
+      "property_order": 380,
       "options": {
         "infoText": "Key: SSOScopes"
       },
@@ -1228,7 +1501,7 @@
     "AllowSharePoint": {
       "title": "AllowSharePoint",
       "description": "false: keine SharePoint/OneDrive-Quellen und keine Graph-Berechtigungen; vorhandene Quellen sind sofort nicht mehr durchsuchbar. Standard: true.",
-      "property_order": 315,
+      "property_order": 385,
       "options": {
         "infoText": "Key: AllowSharePoint"
       },
@@ -1247,7 +1520,7 @@
     "BlockedKnowledgeSources": {
       "title": "BlockedKnowledgeSources",
       "description": "Quellarten für Wissenssammlungen, die abgeschaltet sind. Vorhandene Quellen dieser Art fallen aus dem Index. Standard: keine.",
-      "property_order": 320,
+      "property_order": 390,
       "options": {
         "infoText": "Key: BlockedKnowledgeSources"
       },
@@ -1284,7 +1557,7 @@
     "TeamKnowledgeCloudPolicy": {
       "title": "TeamKnowledgeCloudPolicy",
       "description": "Mindest-Cloud-Stufe für Team-Sammlungen vom Node: localOnly (Treffer nie an Cloud-Modelle), redacted (nur bereinigt) oder allowed. Verschärft nur; gilt die strengere Stufe aus Node und Profil. Standard: Stufe des Nodes.",
-      "property_order": 325,
+      "property_order": 395,
       "options": {
         "infoText": "Key: TeamKnowledgeCloudPolicy"
       },
@@ -1307,7 +1580,7 @@
     "GoogleDriveClientID": {
       "title": "GoogleDriveClientID",
       "description": "Client-ID der App-Registrierung bei Google Drive für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
-      "property_order": 330,
+      "property_order": 400,
       "options": {
         "infoText": "Key: GoogleDriveClientID"
       },
@@ -1325,7 +1598,7 @@
     "DropboxClientID": {
       "title": "DropboxClientID",
       "description": "Client-ID der App-Registrierung bei Dropbox (App key) für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
-      "property_order": 335,
+      "property_order": 405,
       "options": {
         "infoText": "Key: DropboxClientID"
       },
@@ -1343,7 +1616,7 @@
     "NotionClientID": {
       "title": "NotionClientID",
       "description": "Client-ID der App-Registrierung bei Notion für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
-      "property_order": 340,
+      "property_order": 410,
       "options": {
         "infoText": "Key: NotionClientID"
       },
@@ -1361,7 +1634,7 @@
     "NotionClientSecret": {
       "title": "NotionClientSecret",
       "description": "Client-Secret der App-Registrierung bei Notion. odAI legt es im Schlüsselbund ab. Standard: –. Geheim: nur über verschlüsselte Profile verteilen und nicht in Berichte kopieren.",
-      "property_order": 345,
+      "property_order": 415,
       "options": {
         "infoText": "Key: NotionClientSecret"
       },
@@ -1379,7 +1652,7 @@
     "ConfluenceClientID": {
       "title": "ConfluenceClientID",
       "description": "Client-ID der App-Registrierung bei Atlassian (Confluence) für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
-      "property_order": 350,
+      "property_order": 420,
       "options": {
         "infoText": "Key: ConfluenceClientID"
       },
@@ -1397,7 +1670,7 @@
     "ConfluenceClientSecret": {
       "title": "ConfluenceClientSecret",
       "description": "Client-Secret der App-Registrierung bei Atlassian (Confluence). odAI legt es im Schlüsselbund ab. Standard: –. Geheim: nur über verschlüsselte Profile verteilen und nicht in Berichte kopieren.",
-      "property_order": 355,
+      "property_order": 425,
       "options": {
         "infoText": "Key: ConfluenceClientSecret"
       },
@@ -1415,7 +1688,7 @@
     "GitHubClientID": {
       "title": "GitHubClientID",
       "description": "Client-ID der App-Registrierung bei GitHub für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
-      "property_order": 360,
+      "property_order": 430,
       "options": {
         "infoText": "Key: GitHubClientID"
       },
@@ -1433,7 +1706,7 @@
     "GitHubClientSecret": {
       "title": "GitHubClientSecret",
       "description": "Client-Secret der App-Registrierung bei GitHub. odAI legt es im Schlüsselbund ab. Standard: –. Geheim: nur über verschlüsselte Profile verteilen und nicht in Berichte kopieren.",
-      "property_order": 365,
+      "property_order": 435,
       "options": {
         "infoText": "Key: GitHubClientSecret"
       },
@@ -1451,7 +1724,7 @@
     "AllowSameAccountPairing": {
       "title": "AllowSameAccountPairing",
       "description": "false: keine Kopplung mit einem Node ohne Code, auch wenn Gerät und Node denselben privaten Apple Account nutzen. Auf verwalteten Geräten ohnehin aus. Standard: true.",
-      "property_order": 370,
+      "property_order": 440,
       "options": {
         "infoText": "Key: AllowSameAccountPairing"
       },
@@ -1470,7 +1743,7 @@
     "AllowCoreAI": {
       "title": "AllowCoreAI",
       "description": "false: Core AI (Vorschau) bleibt aus und lässt sich nicht einschalten; Core-AI-Modelle erscheinen nicht in der Modellauswahl und lassen sich nicht übernehmen. Standard: Die Person darf es selbst einschalten. Standard: true.",
-      "property_order": 375,
+      "property_order": 445,
       "options": {
         "infoText": "Key: AllowCoreAI"
       },
@@ -1489,7 +1762,7 @@
     "CoreAIEnabled": {
       "title": "CoreAIEnabled",
       "description": "Erzwingt Core AI (Vorschau) an (true) oder aus (false); der Schalter ist dann gesperrt. AllowCoreAI = false und NodeOnly gehen vor. Wirkt sofort, ohne Neustart. Ohne passendes System (27.2) oder genug Arbeitsspeicher bleibt Core AI trotzdem aus. Standard: aus, die Person entscheidet.",
-      "property_order": 380,
+      "property_order": 450,
       "options": {
         "infoText": "Key: CoreAIEnabled"
       },
@@ -1507,7 +1780,7 @@
     "CoreAIModels": {
       "title": "CoreAIModels",
       "description": "Nur diese Core-AI-Modelle übernehmen und nutzen (Katalog-IDs: qwen3.5-2b, qwen3.5-4b, gemma-4-e2b, qwen3-embedding-0.6b). Leere Liste: keines. Schon übernommene, nicht erlaubte Modelle verschwinden sofort aus der Modellauswahl. Standard: alle.",
-      "property_order": 385,
+      "property_order": 455,
       "options": {
         "infoText": "Key: CoreAIModels"
       },
@@ -1525,10 +1798,29 @@
         }
       ]
     },
+    "AllowCoreAICommunityBundles": {
+      "title": "AllowCoreAICommunityBundles",
+      "description": "false: keine fertigen Core-AI-Bündel der Community von Hugging Face (nicht von Apple). Dann nur eigene Exporte (Ordner) und Bündel, die der Node mit Apples Rezepten baut und verteilt. Geladen wird sonst nur ein fest geprüfter Commit; ModelAllowList, ModelBlockList, CoreAIModels und der Firmen-Spiegel gelten auch hier. Standard: true.",
+      "property_order": 460,
+      "options": {
+        "infoText": "Key: AllowCoreAICommunityBundles"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
     "DebugLoggingEnabled": {
       "title": "DebugLoggingEnabled",
       "description": "Ausführliche Protokolle (Debug/Info) in der Konsole. Fehler und Warnungen protokolliert odAI immer. Gesetzt: Schalter „Ausführliche Protokolle“ unter „Diagnose und Support“ gesperrt. Inhalte, Codes und Schlüssel stehen nie im Protokoll. Standard: false.",
-      "property_order": 390,
+      "property_order": 465,
       "options": {
         "infoText": "Key: DebugLoggingEnabled"
       },
@@ -1547,7 +1839,7 @@
     "AllowDiagnosticsExport": {
       "title": "AllowDiagnosticsExport",
       "description": "false: „Diagnosedaten exportieren …“ ist ausgeblendet. Der Export ist geschwärzt (keine Inhalte, Codes, E-Mails) und geht nur an jemanden, wenn die Person ihn selbst teilt. Standard: true.",
-      "property_order": 395,
+      "property_order": 470,
       "options": {
         "infoText": "Key: AllowDiagnosticsExport"
       },
@@ -1566,7 +1858,7 @@
     "ReplyAutoRetry": {
       "title": "ReplyAutoRetry",
       "description": "Fehler bei Antworten: Wie oft odAI nach einem Netz- oder Serverfehler (auch Limit 429) still wiederholt, bevor Text zu sehen ist: 0 (aus), 1 oder 2. Gesetzt: in den Einstellungen gesperrt. Standard: 1.",
-      "property_order": 400,
+      "property_order": 475,
       "options": {
         "infoText": "Key: ReplyAutoRetry"
       },
@@ -1585,7 +1877,7 @@
     "ReplyRetryDelaySeconds": {
       "title": "ReplyRetryDelaySeconds",
       "description": "Wartezeit vor dem stillen Wiederholen in Sekunden (1 bis 30). Verlangt der Anbieter mit Retry-After länger, gilt dessen Wert (bis 60 s). Standard: 2.",
-      "property_order": 405,
+      "property_order": 480,
       "options": {
         "infoText": "Key: ReplyRetryDelaySeconds"
       },
@@ -1604,7 +1896,7 @@
     "ReplyFallback": {
       "title": "ReplyFallback",
       "description": "Rückfall auf ein anderes Modell: off (aus), sameTier (lokal nur auf lokal, Cloud nur auf Cloud), localAllowed (zusätzlich Cloud auf lokal), cloudAllowed (auch lokal auf Cloud). Lokal auf Cloud nie, wenn Routing-Stufe, Fokus, Team-Sammlung, fehlende Zustimmung oder MDM das verbieten. Standard: sameTier.",
-      "property_order": 410,
+      "property_order": 485,
       "options": {
         "infoText": "Key: ReplyFallback"
       },
@@ -1629,7 +1921,7 @@
     "ReplyFallbackOrder": {
       "title": "ReplyFallbackOrder",
       "description": "Bevorzugte Ausweichmodelle in dieser Reihenfolge (Anbieter-IDs, Node-Modelle wie auto oder Anzeigenamen). Nicht genannte folgen danach. Standard: automatisch.",
-      "property_order": 415,
+      "property_order": 490,
       "options": {
         "infoText": "Key: ReplyFallbackOrder"
       },
@@ -1650,7 +1942,7 @@
     "ReplyShowResendButton": {
       "title": "ReplyShowResendButton",
       "description": "Knopf „Nochmal senden“ unter der Fehlerzeile zeigen. Standard: true.",
-      "property_order": 420,
+      "property_order": 495,
       "options": {
         "infoText": "Key: ReplyShowResendButton"
       },
@@ -1669,7 +1961,7 @@
     "ReplyKeepPartialAnswer": {
       "title": "ReplyKeepPartialAnswer",
       "description": "Bricht eine Antwort mittendrin ab, bleibt der bisherige Text stehen. false: Die Teilantwort wird entfernt. Standard: true.",
-      "property_order": 425,
+      "property_order": 500,
       "options": {
         "infoText": "Key: ReplyKeepPartialAnswer"
       },
@@ -1688,7 +1980,7 @@
     "ReplyFailureReporting": {
       "title": "ReplyFailureReporting",
       "description": "Fehler an den Admin des Nodes melden: off, countOnly (nur Zähler je Fehlerart) oder withText (zusätzlich die gekürzte Fehlermeldung, nie Frage oder Antwort). Der Node zeigt sie in der Live-Ansicht. Standard: countOnly.",
-      "property_order": 430,
+      "property_order": 505,
       "options": {
         "infoText": "Key: ReplyFailureReporting"
       },

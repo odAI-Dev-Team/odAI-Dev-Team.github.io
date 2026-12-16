@@ -73,6 +73,34 @@
 <true/>
 <key>DeviceToolsRouting</key>
 <string>deviceData</string>
+<key>WebSearchEnabled</key>
+<true/>
+<key>WebSearchService</key>
+<string>brave</string>
+<key>WebSearchAddress</key>
+<string>https://search.example.com</string>
+<key>WebSearchRedact</key>
+<true/>
+<key>WebSearchConfidential</key>
+<false/>
+<key>WebSearchMonthlyLimit</key>
+<integer>200</integer>
+<key>ReadLinksInChat</key>
+<true/>
+<key>ImageGenerationEnabled</key>
+<true/>
+<key>ImageGenerationLocal</key>
+<string>mflux</string>
+<key>ImageGenerationCloudProvider</key>
+<string>none</string>
+<key>ImageGenerationRedact</key>
+<true/>
+<key>ImageGenerationMonthlyLimit</key>
+<integer>50</integer>
+<key>XcodeLocalAccess</key>
+<false/>
+<key>XcodeNetworkAccess</key>
+<false/>
 <key>AzureOpenAIEndpoint</key>
 <string>https://firma.openai.azure.com/openai/v1/</string>
 <key>AzureOpenAIDeployments</key>
@@ -183,4 +211,51 @@
 <key>DebugLoggingEnabled</key>
 <true/>
 <key>AllowDiagnosticsExport</key>
+<false/>
+<key>AlertsEnabled</key>
+<true/>
+<key>AlertChannels</key>
+<array>
+  <dict>
+    <key>Type</key>
+    <string>email</string>
+    <key>Name</key>
+    <string>IT-Bereitschaft</string>
+    <key>Target</key>
+    <string>it@firma.de</string>
+    <key>MinimumLevel</key>
+    <string>warning</string>
+  </dict>
+  <dict>
+    <key>Type</key>
+    <string>webhook</string>
+    <key>Name</key>
+    <string>Teams</string>
+    <key>Target</key>
+    <string>https://firma.webhook.office.com/…</string>
+    <key>Template</key>
+    <string>teams</string>
+    <key>MinimumLevel</key>
+    <string>critical</string>
+    <key>SecondStage</key>
+    <false/>
+  </dict>
+</array>
+<key>AlertSMTPServer</key>
+<string>smtp.firma.de</string>
+<key>AlertSMTPPort</key>
+<integer>587</integer>
+<key>AlertSMTPSender</key>
+<string>odai-node@firma.de</string>
+<key>AlertDelaySeconds</key>
+<integer>60</integer>
+<key>AlertRepeatMinutes</key>
+<integer>30</integer>
+<key>AlertEscalationMinutes</key>
+<integer>15</integer>
+<key>AlertQuietHours</key>
+<string>{"Start": 22, "End": 7}</string>
+<key>AlertEventOverrides</key>
+<string>{"budget": "warning", "hardware.thermal": "off"}</string>
+<key>AlertExternalNames</key>
 <false/>

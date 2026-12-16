@@ -174,8 +174,20 @@
           "node",
           "mirror"
         ],
-        "de": "Erlaubte Modellquellen: huggingface, node, mirror.",
-        "en": "Allowed model sources: huggingface, node, mirror."
+        "de": "Erlaubte Modellquellen: huggingface, node, mirror, modelscope.",
+        "en": "Allowed model sources: huggingface, node, mirror, modelscope."
+      },
+      {
+        "key": "ModelScopeFallback",
+        "type": "boolean",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "example": false,
+        "de": "ModelScope (modelscope.cn, Alibaba) als Ausweichquelle, wenn ein MLX-Modell von Hugging Face nicht lädt. Ab Werk aus. Nie mit Firmen-Spiegel oder NodeOnly; AllowedModelSources muss modelscope enthalten, wenn die Liste gesetzt ist. odAI prüft jede Datei mit ihrer SHA-256 von ModelScope. Gesetzt: Schalter gesperrt.",
+        "en": "ModelScope (modelscope.cn, Alibaba) as a fallback when an MLX model does not download from Hugging Face. Off by default. Never with a company mirror or NodeOnly; AllowedModelSources must contain modelscope if the list is set. odAI checks every file against its SHA-256 from ModelScope. If set: switch is locked."
       },
       {
         "key": "ModelAllowList",
@@ -278,6 +290,93 @@
         "example": false,
         "de": "false: Modelle anderer Apps nur als Verweis nutzen (sie bleiben an ihrem Ort), nicht in den Speicherort von odAI kopieren.",
         "en": "false: use models from other apps only by reference (they stay where they are), never copy them into odAI's model storage."
+      },
+      {
+        "key": "ImageGenerationEnabled",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": true,
+        "de": "„Bild erstellen“ im Chat (Plus-Menü und Werkzeug für das Modell). Gesetzt: Schalter unter Einstellungen › Assistent › Bilder gesperrt.",
+        "en": "“Create image” in chat (plus menu and tool for the model). If set: switch under Settings › Assistant › Images is locked."
+      },
+      {
+        "key": "ImageGenerationRoute",
+        "type": "string",
+        "enum": [
+          "auto",
+          "device",
+          "node",
+          "cloud"
+        ],
+        "default": "auto",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": "auto",
+        "de": "Weg für Bilder. auto: Illustrationen mit Image Playground, Fotos über den Node, sonst Cloud. device: nur Image Playground. node: nur über den Node. cloud: Cloud mit eigenem Key. Vertrauliches geht nie in die Cloud. Gesetzt: Auswahl gesperrt.",
+        "en": "Route for images. auto: illustrations with Image Playground, photos through the node, otherwise cloud. device: Image Playground only. node: through the node only. cloud: cloud with own key. Confidential descriptions never go to the cloud. If set: choice is locked."
+      },
+      {
+        "key": "ImageGenerationCloudProvider",
+        "type": "string",
+        "enum": [
+          "openai",
+          "gemini",
+          "none"
+        ],
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": "none",
+        "de": "Cloud-Dienst für Bilder mit eigenem Key: openai, gemini oder none (keine Bilder aus der Cloud auf dem Gerät). Gesetzt: Auswahl gesperrt. Ohne eigene Keys (AllowOwnAPIKeys = false oder NodeOnly) gibt es keine Cloud-Bilder auf dem Gerät.",
+        "en": "Cloud service for images with own key: openai, gemini or none (no cloud images on the device). If set: choice is locked. Without own keys (AllowOwnAPIKeys = false or NodeOnly) there are no cloud images on the device."
+      },
+      {
+        "key": "ImageGenerationRedact",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": true,
+        "de": "Bildbeschreibungen vor dem Senden an die Cloud bereinigen (Namen, Adressen, Nummern werden ersetzt). Gesetzt: Schalter gesperrt.",
+        "en": "Clean image descriptions before sending them to the cloud (names, addresses, numbers are replaced). If set: switch is locked."
+      },
+      {
+        "key": "MenuBarIcon",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "example": true,
+        "de": "Symbol von odAI Pro in der Menüleiste (neue Frage, Bildschirmausschnitt, laufende Agenten, Freigaben, letzte Chats). odAI läuft dann weiter, wenn alle Fenster zu sind. Gesetzt: Schalter unter Einstellungen › Allgemein gesperrt.",
+        "en": "odAI Pro icon in the menu bar (new question, screen capture, running agents, approvals, recent chats). odAI keeps running when all windows are closed. If set: switch under Settings › General is locked."
+      },
+      {
+        "key": "QuickWindowEnabled",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "example": true,
+        "de": "Schnellfenster mit systemweitem Kürzel (Standard ⌥ Leertaste, Bildschirmausschnitt ⌥⇧ Leertaste). false: kein Kürzel und kein Schnellfenster. Gesetzt: Einstellung gesperrt.",
+        "en": "Quick window with system-wide shortcut (default ⌥ Space, screen capture ⌥⇧ Space). false: no shortcut and no quick window. If set: setting is locked."
       },
       {
         "key": "ModelMirrorURL",
@@ -840,6 +939,31 @@
         "en": "Agents ask before write actions; scheduled agents without a person decline them. Explicitly true: MCP tools that claim to be read-only need approval too. false does not turn approvals off."
       },
       {
+        "key": "AllowAutomaticApproval",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": false,
+        "de": "Freigaben je Werkzeug: false sperrt „Immer erlauben“ und „Ohne Rückfrage“, alles Schreibende fragt. Sperren einzelner Werkzeuge bleibt möglich. RequireApprovalForWrites ausdrücklich true wirkt genauso.",
+        "en": "Approval per tool: false locks “Always Allow” and “Without Asking”; everything that writes asks. Blocking single tools stays possible. RequireApprovalForWrites explicitly true has the same effect."
+      },
+      {
+        "key": "AllowUnattendedTasks",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "example": false,
+        "de": "Freigabe-Stufe „Ohne Rückfrage“ für Aufgaben anbieten (Papierkorb fragt trotzdem). Gibt es in der App-Store-Variante nie.",
+        "en": "Offer the approval level “Without Asking” for tasks (moving to the Trash still asks). Never available in the App Store version."
+      },
+      {
         "key": "AutomaticUpdates",
         "type": "boolean",
         "default": true,
@@ -920,6 +1044,68 @@
         "example": false,
         "de": "false: Projekte lassen sich nur archivieren, nicht löschen.",
         "en": "false: projects can only be archived, not deleted."
+      },
+      {
+        "key": "AllowSkills",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": true,
+        "de": "false: Fähigkeiten ganz aus. Keine Einstellungsseite, keine „/“-Liste, keine Vorauswahl im Chat, keine Fähigkeiten in Projekten und Agenten.",
+        "en": "false: skills are off entirely. No settings page, no “/” list, no preselection in chat, no skills in projects and agents."
+      },
+      {
+        "key": "AllowSkillImport",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": true,
+        "de": "false: keine Fähigkeiten aus Dateien importieren (.zip, .skill, Ordner mit SKILL.md). Selbst angelegte, eingebaute und Firmen-Fähigkeiten gehen weiter.",
+        "en": "false: no importing skills from files (.zip, .skill, folder with SKILL.md). Own, built-in and company skills keep working."
+      },
+      {
+        "key": "AllowPersonalSkills",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": true,
+        "de": "false: nur Fähigkeiten der Firma (Node oder SkillsDirectory) und eingebaute. Eigene lassen sich nicht anlegen; vorhandene bleiben auf dem Gerät, werden aber nicht genutzt.",
+        "en": "false: only company skills (node or SkillsDirectory) and built-in ones. Own skills cannot be created; existing ones stay on the device but are not used."
+      },
+      {
+        "key": "SkillsAutoSelect",
+        "type": "boolean",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": true,
+        "de": "Erzwingt „Fähigkeiten automatisch wählen“ (Vorauswahl auf dem Gerät per Embedding). Gesetzt: Schalter unter Einstellungen › Fähigkeiten gesperrt.",
+        "en": "Forces “Choose skills automatically” (on-device preselection by embedding). If set: switch under Settings › Skills is locked."
+      },
+      {
+        "key": "SkillsDirectory",
+        "type": "string",
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "example": "/Library/Application Support/odAI/Skills",
+        "de": "Ordner mit Firmen-Fähigkeiten auf dem Mac, etwa per Paket verteilt: je Unterordner eine SKILL.md mit Dateien. odAI liest ihn nur und prüft jede Fähigkeit wie beim Import. Firmen-Fähigkeiten gehen vor eigenen mit gleichem Namen.",
+        "en": "Folder with company skills on the Mac, e.g. distributed by package: one SKILL.md with its files per subfolder. odAI only reads it and checks every skill like an import. Company skills win over own skills with the same name."
       },
       {
         "key": "SSOIssuer",
@@ -1204,6 +1390,19 @@
         ],
         "de": "Nur diese Core-AI-Modelle übernehmen und nutzen (Katalog-IDs: qwen3.5-2b, qwen3.5-4b, gemma-4-e2b, qwen3-embedding-0.6b). Leere Liste: keines. Schon übernommene, nicht erlaubte Modelle verschwinden sofort aus der Modellauswahl.",
         "en": "Only add and use these Core AI models (catalog IDs: qwen3.5-2b, qwen3.5-4b, gemma-4-e2b, qwen3-embedding-0.6b). Empty list: none. Models already added but not allowed disappear from the model picker immediately."
+      },
+      {
+        "key": "AllowCoreAICommunityBundles",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "example": false,
+        "de": "false: keine fertigen Core-AI-Bündel der Community von Hugging Face (nicht von Apple). Dann nur eigene Exporte (Ordner) und Bündel, die der Node mit Apples Rezepten baut und verteilt. Geladen wird sonst nur ein fest geprüfter Commit; ModelAllowList, ModelBlockList, CoreAIModels und der Firmen-Spiegel gelten auch hier.",
+        "en": "false: no ready-made community Core AI bundles from Hugging Face (not from Apple). Then only own exports (folders) and bundles the node builds with Apple's recipes and distributes. Otherwise only a fixed, reviewed commit is downloaded; ModelAllowList, ModelBlockList, CoreAIModels and the company mirror apply here too."
       },
       {
         "key": "DebugLoggingEnabled",
@@ -1748,6 +1947,189 @@
         "example": "deviceData",
         "de": "Wann „Automatisch“ für Werkzeuge des Geräts (Kalender, Erinnerungen, Kontakte) ein lokales Modell nimmt, solange sie nicht an Cloud-Modelle dürfen. deviceData: nur, wenn die Frage nach Gerätedaten klingt (im Zweifel lokal). alwaysLocal: immer (wie bis Build 29). category: nie, die Kategorie entscheidet; ein Cloud-Modell antwortet dann ohne Werkzeuge. Gesetzt: im Node-Fenster gesperrt.",
         "en": "When “Automatic” uses a local model for device tools (calendar, reminders, contacts) while they may not go to cloud models. deviceData: only when the question sounds like device data (local when in doubt). alwaysLocal: always (as up to build 29). category: never, the category decides; a cloud model then answers without tools. If set: locked in the node window."
+      },
+      {
+        "key": "WebSearchEnabled",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": true,
+        "de": "Werkzeug „Im Web suchen“ für Chats über den Node, Agenten und Geräte ohne eigenen Key. Braucht WebSearchService und einen Key im Schlüsselbund (Dienst de.odAI.Node, Account websearch-brave oder websearch-mojeek) bzw. bei SearXNG WebSearchAddress. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Tool “Search the web” for chats through the node, agents and devices without their own key. Needs WebSearchService and a key in the keychain (service de.odAI.Node, account websearch-brave or websearch-mojeek), or WebSearchAddress for SearXNG. If set: locked in the node window."
+      },
+      {
+        "key": "WebSearchService",
+        "type": "string",
+        "enum": [
+          "brave",
+          "mojeek",
+          "searxng"
+        ],
+        "default": "brave",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "brave",
+        "de": "Suchdienst für die Websuche: brave (Brave Search, USA), mojeek (Mojeek, Großbritannien) oder searxng (eigener Server).",
+        "en": "Search service for web search: brave (Brave Search, USA), mojeek (Mojeek, UK) or searxng (own server)."
+      },
+      {
+        "key": "WebSearchAddress",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "https://search.example.com",
+        "de": "Adresse der SearXNG-Instanz (https, oder http nur im eigenen Netz).",
+        "en": "Address of the SearXNG instance (https, or http only on the local network)."
+      },
+      {
+        "key": "WebSearchRedact",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": true,
+        "de": "Suchanfragen vor dem Senden bereinigen (Namen, Adressen, Nummern werden entfernt). Vertrauliche Anfragen werden immer bereinigt.",
+        "en": "Clean search queries before sending (names, addresses, numbers are removed). Confidential requests are always cleaned."
+      },
+      {
+        "key": "WebSearchConfidential",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": false,
+        "de": "Auch bei vertraulichen Anfragen (nur lokal) im Web suchen, dann immer bereinigt. Standard: bei vertraulichen Anfragen nicht suchen.",
+        "en": "Also search the web for confidential (local-only) requests, then always cleaned. Default: no search for confidential requests."
+      },
+      {
+        "key": "WebSearchMonthlyLimit",
+        "type": "integer",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": 200,
+        "de": "Websuchen je Person und Monat. Leer: unbegrenzt.",
+        "en": "Web searches per person and month. Empty: unlimited."
+      },
+      {
+        "key": "ReadLinksInChat",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": true,
+        "de": "Links in Fragen abrufen und den Text der Seite mitgeben (nur öffentliche Adressen, ohne Suchdienst).",
+        "en": "Fetch links in questions and pass the page text along (public addresses only, no search service needed)."
+      },
+      {
+        "key": "ImageGenerationEnabled",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": true,
+        "de": "Werkzeug „Bild erstellen“ für Geräte über den Node (/v1/images/generate). Braucht einen lokalen Generator (ImageGenerationLocal) oder einen Cloud-Dienst mit Key im Schlüsselbund (Dienst de.odAI.Node, Account imagegen-openai oder imagegen-gemini). Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Tool “Create image” for devices through the node (/v1/images/generate). Needs a local generator (ImageGenerationLocal) or a cloud service with a key in the keychain (service de.odAI.Node, account imagegen-openai or imagegen-gemini). If set: locked in the node window."
+      },
+      {
+        "key": "ImageGenerationLocal",
+        "type": "string",
+        "enum": [
+          "mflux",
+          "drawThings",
+          "none"
+        ],
+        "default": "mflux",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "mflux",
+        "de": "Lokaler Bildgenerator auf dem Node-Mac: mflux (FLUX.1 schnell mit MLX, Befehl mflux-generate), drawThings (Bild-App mit lokaler Schnittstelle) oder none.",
+        "en": "Local image generator on the node Mac: mflux (FLUX.1 schnell with MLX, command mflux-generate), drawThings (image app with local interface) or none."
+      },
+      {
+        "key": "ImageGenerationCloudProvider",
+        "type": "string",
+        "enum": [
+          "openai",
+          "gemini",
+          "none"
+        ],
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "none",
+        "de": "Cloud als Rückfall für Bilder: openai, gemini oder none. Nie bei vertraulichen Beschreibungen und nie für Kinder- und Jugendprofile.",
+        "en": "Cloud fallback for images: openai, gemini or none. Never for confidential descriptions and never for child and youth profiles."
+      },
+      {
+        "key": "ImageGenerationRedact",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": true,
+        "de": "Bildbeschreibungen vor dem Senden an die Cloud bereinigen (Namen, Adressen, Nummern werden ersetzt).",
+        "en": "Clean image descriptions before sending them to the cloud (names, addresses, numbers are replaced)."
+      },
+      {
+        "key": "ImageGenerationMonthlyLimit",
+        "type": "integer",
+        "default": 50,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": 50,
+        "de": "Bilder je Person und Monat. Leer: unbegrenzt.",
+        "en": "Images per person and month. Empty: unlimited."
+      },
+      {
+        "key": "XcodeLocalAccess",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "node"
+        ],
+        "group": "setup",
+        "example": false,
+        "de": "„Für Xcode auf diesem Mac“: Xcode (Locally Hosted, Port 11500) spricht ohne Zugangscode über localhost mit dem Node. Andere Programme dieses Macs könnten das auch. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "“For Xcode on this Mac”: Xcode (Locally Hosted, port 11500) talks to the node over localhost without an access code. Other apps on this Mac could too. If set: locked in the node window."
+      },
+      {
+        "key": "XcodeNetworkAccess",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "node"
+        ],
+        "group": "setup",
+        "example": false,
+        "de": "„Für Xcode im Netzwerk“: eigener Port 52526 mit einem Zertifikat der eigenen CA des Nodes (nur .local und private Adressen); Entwickler-Macs installieren dafür ein Profil. Zugangscode bleibt Pflicht. Mit eigenem Firmenzertifikat (NodeCertificateName) nicht nötig. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "“For Xcode on the network”: separate port 52526 with a certificate from the node’s own CA (.local and private addresses only); developer Macs install a profile for it. Access code still required. Not needed with your own company certificate (NodeCertificateName). If set: locked in the node window."
       },
       {
         "key": "AzureOpenAIEndpoint",
@@ -2401,6 +2783,188 @@
         "example": false,
         "de": "false: „Diagnosedaten exportieren …“ ist in „Über odAI Node“ › „Diagnose und Support“ ausgeblendet.",
         "en": "false: \"Export Diagnostic Data…\" is hidden in \"About odAI Node\" › \"Diagnostics & Support\"."
+      },
+      {
+        "key": "AlertsEnabled",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": true,
+        "de": "Node-Alarme an oder aus. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Node alerts on or off. If set: locked in the node window."
+      },
+      {
+        "key": "AlertChannels",
+        "type": "array<object>",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "itemProperties": {
+          "Type": {
+            "type": "string",
+            "required": true,
+            "de": "email oder webhook",
+            "en": "email or webhook"
+          },
+          "Name": {
+            "type": "string",
+            "de": "Anzeigename",
+            "en": "Display name"
+          },
+          "Target": {
+            "type": "string",
+            "required": true,
+            "de": "E-Mail-Adressen oder https-Adresse",
+            "en": "Email addresses or https address"
+          },
+          "Template": {
+            "type": "string",
+            "de": "json, teams, slack, mattermost, ntfy, pagerDuty, jiraServiceManagement",
+            "en": "json, teams, slack, mattermost, ntfy, pagerDuty, jiraServiceManagement"
+          },
+          "MinimumLevel": {
+            "type": "string",
+            "de": "notice, warning oder critical",
+            "en": "notice, warning or critical"
+          },
+          "SecondStage": {
+            "type": "boolean",
+            "de": "Nur Eskalationen",
+            "en": "Escalations only"
+          }
+        },
+        "example": [
+          {
+            "Type": "email",
+            "Name": "IT-Bereitschaft",
+            "Target": "it@firma.de",
+            "MinimumLevel": "warning"
+          },
+          {
+            "Type": "webhook",
+            "Name": "Teams",
+            "Target": "https://firma.webhook.office.com/…",
+            "Template": "teams",
+            "MinimumLevel": "critical",
+            "SecondStage": false
+          }
+        ],
+        "de": "Kanäle für Alarme: Liste mit Type (email oder webhook), Name, Target (E-Mail-Adressen oder https-Adresse), Template (json, teams, slack, mattermost, ntfy, pagerDuty, jiraServiceManagement), MinimumLevel (notice, warning, critical), SecondStage (nur Eskalationen). Geheimnisse (Webhook-Schlüssel, PagerDuty Routing Key) einmalig im Node-Fenster, nie im Profil. Ersetzt die verwalteten Kanäle; eigene bleiben.",
+        "en": "Alert channels: list with Type (email or webhook), Name, Target (email addresses or https address), Template (json, teams, slack, mattermost, ntfy, pagerDuty, jiraServiceManagement), MinimumLevel (notice, warning, critical), SecondStage (escalations only). Secrets (webhook key, PagerDuty routing key) are entered once in the node window, never in the profile. Replaces managed channels; own channels stay."
+      },
+      {
+        "key": "AlertSMTPServer",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": "smtp.firma.de",
+        "de": "Mailserver der Firma für Alarm-Mails (nur mit TLS oder STARTTLS). Anmeldung einmalig im Node-Fenster (Schlüsselbund).",
+        "en": "Company mail server for alert emails (TLS or STARTTLS only). Sign-in once in the node window (keychain)."
+      },
+      {
+        "key": "AlertSMTPPort",
+        "type": "integer",
+        "default": 587,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": 587,
+        "de": "Port des Mailservers (465 = TLS, 587 = STARTTLS).",
+        "en": "Mail server port (465 = TLS, 587 = STARTTLS)."
+      },
+      {
+        "key": "AlertSMTPSender",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": "odai-node@firma.de",
+        "de": "Absender der Alarm-Mails.",
+        "en": "Sender address of alert emails."
+      },
+      {
+        "key": "AlertDelaySeconds",
+        "type": "integer",
+        "default": 60,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": 60,
+        "de": "Wartezeit, bevor ein Mac im Cluster als ausgefallen gemeldet wird (0 bis 3600).",
+        "en": "Delay before a cluster Mac is reported as down (0 to 3600)."
+      },
+      {
+        "key": "AlertRepeatMinutes",
+        "type": "integer",
+        "default": 30,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": 30,
+        "de": "Kritische Alarme so oft wiederholen, bis jemand bestätigt (0 = nie).",
+        "en": "Repeat critical alerts this often until acknowledged (0 = never)."
+      },
+      {
+        "key": "AlertEscalationMinutes",
+        "type": "integer",
+        "default": 15,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": 15,
+        "de": "Kritisch und so lange unbestätigt: an Kanäle mit SecondStage (0 = nie).",
+        "en": "Critical and unacknowledged this long: send to SecondStage channels (0 = never)."
+      },
+      {
+        "key": "AlertQuietHours",
+        "type": "dict-or-json-string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": "{\"Start\": 22, \"End\": 7}",
+        "defaultNote": "22–7 Uhr / 10 pm–7 am",
+        "de": "Ruhezeit (Stunden Start und End). Hinweise und Warnungen kommen am Ende gesammelt, Kritisches sofort.",
+        "en": "Quiet hours (Start and End hour). Notices and warnings arrive as a digest at the end, critical immediately."
+      },
+      {
+        "key": "AlertEventOverrides",
+        "type": "dict-or-json-string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": "{\"budget\": \"warning\", \"hardware.thermal\": \"off\"}",
+        "de": "Stufe je Ereignis ändern (notice, warning, critical) oder abschalten (off). Ereignisse: cluster.memberDown, storage.disk, security.certificate, budget, hardware.thermal, service.crashRestart, service.restartLoop.",
+        "en": "Change the level per event (notice, warning, critical) or turn it off (off). Events: cluster.memberDown, storage.disk, security.certificate, budget, hardware.thermal, service.crashRestart, service.restartLoop."
+      },
+      {
+        "key": "AlertExternalNames",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": false,
+        "de": "Namen von Personen auch in E-Mail und Webhooks zeigen (sonst „Nutzer 1“).",
+        "en": "Show people's names in emails and webhooks too (otherwise “User 1”)."
       }
     ]
   }

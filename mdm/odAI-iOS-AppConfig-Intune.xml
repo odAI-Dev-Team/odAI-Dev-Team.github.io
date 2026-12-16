@@ -29,6 +29,8 @@
     <string>node</string>
     <string>mirror</string>
   </array>
+  <key>ModelScopeFallback</key>
+  <false/>
   <key>ModelAllowList</key>
   <array>
     <string>mlx-community/*</string>
@@ -39,6 +41,14 @@
   </array>
   <key>MaxModelSizeGB</key>
   <real>20</real>
+  <key>ImageGenerationEnabled</key>
+  <true/>
+  <key>ImageGenerationRoute</key>
+  <string>auto</string>
+  <key>ImageGenerationCloudProvider</key>
+  <string>none</string>
+  <key>ImageGenerationRedact</key>
+  <true/>
   <key>ModelMirrorURL</key>
   <string>https://modelle.firma.de</string>
   <key>ModelMirrorToken</key>
@@ -127,6 +137,8 @@
   </array>
   <key>RequireApprovalForWrites</key>
   <true/>
+  <key>AllowAutomaticApproval</key>
+  <false/>
   <key>KeychainReadableWhenLocked</key>
   <false/>
   <key>MemorySpaceStyle</key>
@@ -137,6 +149,14 @@
   <integer>180</integer>
   <key>AllowProjectDeletion</key>
   <false/>
+  <key>AllowSkills</key>
+  <true/>
+  <key>AllowSkillImport</key>
+  <true/>
+  <key>AllowPersonalSkills</key>
+  <true/>
+  <key>SkillsAutoSelect</key>
+  <true/>
   <key>SSOIssuer</key>
   <string>https://login.microsoftonline.com/TENANT-ID/v2.0</string>
   <key>SSOClientID</key>
@@ -184,6 +204,8 @@
     <string>qwen3.5-2b</string>
     <string>qwen3.5-4b</string>
   </array>
+  <key>AllowCoreAICommunityBundles</key>
+  <false/>
   <key>DebugLoggingEnabled</key>
   <true/>
   <key>AllowDiagnosticsExport</key>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills – odAI Documentation</title>
+<link rel="alternate" hreflang="de" href="../../docs/faehigkeiten.html">
+<meta name="description" content="Skills teach odAI how you want certain tasks done.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="../../assets/img/icon.png">
+<link rel="apple-touch-icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+
+</head>
+<body class="">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../../assets/img/icon.png" alt="">odAI</a>
+  <nav class="links" aria-label="Main navigation"><a href="../index.html#fuerwen" class="opt">Who it's for</a><a href="../index.html#plattformen" class="opt">Platforms</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page"><span class="lg">Documentation</span><span class="sh">Docs</span></a><a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases/latest" class="">Download</a><a class="lang" href="../../docs/faehigkeiten.html" hreflang="de" lang="de">Deutsch</a></nav>
+</div></header>
+<main>
+<div class="wrap docs">
+<details class="toc"><summary><span>Contents</span>Skills</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><a href="faehigkeiten.html" aria-current="page">Skills</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and <span class="nw">auto-routing</span></a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
+<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><a href="faehigkeiten.html" aria-current="page">Skills</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and <span class="nw">auto-routing</span></a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav><script>(function(){var s=document.querySelector('.sidebar'),c=s&&s.querySelector('[aria-current]');if(c&&c.offsetTop+c.offsetHeight>s.clientHeight)s.scrollTop=c.offsetTop-s.clientHeight/2;})();</script>
+<article>
+<h1>Skills</h1>
+<p class="intro">Skills teach odAI how you want certain tasks done.</p>
+
+<p>A <b>skill</b> is an instruction with examples and files, such as “Review an offer” or “Write minutes”. odAI offers it to the model when a question fits. Skills use the same format as Claude's skills (a <code>SKILL.md</code> with files), so you can bring them over from there. Skills are available in odAI Pro and on iPhone and iPad.</p>
+<figure class="shot narrow"><img src="../../assets/img/en/b31/faehigkeiten.jpg" alt="Settings › Skills with the built-in skills." decoding="async"><figcaption>Settings › Skills with the <span class="nw">built-in</span> skills.</figcaption></figure>
+
+<h2 id="automatic">Automatic or when chosen</h2>
+<ul>
+  <li><b>Choose Skills Automatically:</b> odAI compares each question with your skills on your device and offers the model at most three that fit. The answer shows which one was used.</li>
+  <li><b>When chosen:</b> Type <kbd>/</kbd> in the input field or choose <b>Use Skill…</b> (<kbd>⇧⌘P</kbd>). Skills set to <b>Only When Chosen</b> are only used this way.</li>
+  <li>If a skill doesn't fit, choose <b>Doesn’t Fit</b> below the answer. odAI then no longer picks it for similar questions. <b>Again Without This Skill</b> answers anew.</li>
+</ul>
+<p>odAI comes with <span class="nw">built-in</span> skills, such as “Compare Documents”, “Explain This to Me” or “Homework Help”. Your earlier prompts are there as skills too.</p>
+
+<h2 id="create">Create a skill</h2>
+<ol>
+  <li>Open <b>Settings › Assistant › Skills</b> and choose <b>New Skill</b>.</li>
+  <li>Enter a <b>Name</b> and describe under <b>When to Use</b> what the skill does and which questions it fits. odAI picks by this.</li>
+  <li>Add a few questions under <b>Example requests</b>, the way people would ask them. This especially helps small models.</li>
+  <li>Write the <b>Instructions</b> in Markdown. Under <b>Files</b> you add reference material and templates.</li>
+  <li>Use <b>Test</b> with an example question to check whether odAI would offer the skill.</li>
+</ol>
+<p>Under <b>Preferences</b> you can name tools, a model or category and a knowledge collection. These are only preferences: a skill never gets rights of its own, your approvals apply. If you liked an answer, <b>Make a Skill from This…</b> turns the chat into a draft.</p>
+
+<h2 id="import">Import and share</h2>
+<ul>
+  <li><b>Import…</b> takes a <code>.zip</code>, a <code>.skill</code> or a folder with <code>SKILL.md</code>, also from Claude. odAI checks format, size and secrets. Scripts are shown but never run.</li>
+  <li>odAI only picks imported skills automatically once you allow it.</li>
+  <li><b>Export…</b> passes a skill on as a file.</li>
+  <li>You can also choose skills in projects and agents.</li>
+</ul>
+<div class="try"><h2>Try it</h2><ol>
+  <li>Open <b>Settings › Assistant › Skills</b> and choose <b>New Skill</b>.</li>
+  <li>Name: <i>Short and friendly</i>. When to Use: <i>When I need a short, friendly reply to a customer email.</i></li>
+  <li>Instructions: <i>Reply in at most four sentences, friendly and informal.</i></li>
+  <li>Under <b>Test</b>, enter: <i>Write a reply to this customer email.</i></li>
+</ol><p class="expect"><b>What should happen:</b> odAI shows that it would offer the skill for this question. In the chat, the answer shows that the skill “Short and friendly” was used.</p></div>
+
+<h2 id="company">Company skills</h2>
+<p>Companies distribute skills through the node, also just for single teams, or with MDM through a folder on the Mac (<code>SkillsDirectory</code>). Company skills take precedence over your own with the same name and can't be changed, only copied as a personal skill (<b>Copy as Personal Skill</b>).</p>
+<div class="scroll"><table>
+<tr><th>Key</th><th>Effect</th></tr>
+<tr><td><code>AllowSkills</code></td><td><code>false</code>: skills off entirely</td></tr>
+<tr><td><code>AllowSkillImport</code></td><td><code>false</code>: no importing skills from files</td></tr>
+<tr><td><code>AllowPersonalSkills</code></td><td><code>false</code>: only company and <span class="nw">built-in</span> skills</td></tr>
+<tr><td><code>SkillsAutoSelect</code></td><td>Automatic choice fixed on or off</td></tr>
+<tr><td><code>SkillsDirectory</code></td><td>Folder with company skills on the Mac</td></tr>
+</table></div>
+
+<div class="pager"><a href="familie.html">← Family and sharing</a><a href="verteilung.html">Deploy with MDM →</a></div>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud and Mac Studio are trademarks of Apple Inc. Claude is a trademark of Anthropic, OpenAI a trademark of OpenAI. Images show <span class="nw">pre-release</span> versions.</div>
+  <nav><a href="../impressum.html">Imprint</a><a href="../datenschutz.html">Privacy</a><a href="../lizenz.html">License</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev">GitHub</a></nav>
+</div></footer>
+</body>
+</html>
