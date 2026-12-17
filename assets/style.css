@@ -207,3 +207,7 @@ figure.shot { margin: 24px 0; }
 figure.shot img { display: block; width: 100%; height: auto; border-radius: 10px; }
 figure.shot figcaption { margin-top: 10px; font-size: 14px; color: #6e6e73; text-align: center; }
 figure.shot.narrow img { max-width: 440px; margin: 0 auto; }
+.vgl th:nth-child(2), .vgl td:nth-child(2) { background: rgba(0,122,255,.06); }
+.vgl td { vertical-align: top; }
+.vy { color: #34C759; font-weight: 700; }
+.vn { color: #8e8e93; }
