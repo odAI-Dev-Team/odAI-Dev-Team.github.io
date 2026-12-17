@@ -140,6 +140,18 @@
   <li><b>Aus:</b> Sie bekommen sofort einen klaren Fehler.</li>
 </ul>
 <p>Auf dem Node zeigen solche Aufgaben „wartet auf freie Leistung“. Per MDM: <code>ComputePolicy</code> mit <code>WaitsForOpenMac</code>.</p>
+
+<h2 id="kalibrierung">Kalibrierung</h2>
+<p>Jedes Einbettungsmodell verteilt seine Ähnlichkeitswerte anders. 60 % Ähnlichkeit kann bei einem Modell sicher sein und bei einem anderen nur geraten. Deshalb kann der Node die Schwellen selbst finden. Du schaltest das in odAI Node unter <b>Routing › Automatik</b> im Abschnitt <b>Kalibrierung</b> mit <b>Schwellen aus der Statistik anpassen</b> ein.</p>
+<ul>
+  <li>Ab 40 ausgewerteten Anfragen sucht der Node je Einbettungsmodell die Schwellen für Ähnlichkeit und Abstand, bei denen höchstens 10 % der Zuordnungen falsch sind.</li>
+  <li>Gelingt das nicht, steht dort <b>Nicht verlässlich, Einordnungsmodell entscheidet</b>. Für dieses Einbettungsmodell ordnet dann das Einordnungsmodell ein.</li>
+  <li>Der Bericht zeigt je Modell den Stand, etwa <b>Zu wenige Anfragen</b>, <b>Kalibriert</b> mit den gefundenen Schwellen und wie viele Anfragen falsch zugeordnet waren.</li>
+</ul>
+<p>Im Abschnitt <b>Ähnlichkeit</b> legst du außerdem fest, was passiert, <b>Wenn die Ähnlichkeit unsicher ist</b>: <b>Einordnungsmodell fragen</b> oder <b>Gleich das Standardmodell nehmen</b>. Das zweite ist schneller, das erste trifft öfter die richtige Kategorie.</p>
+<figure class="shot"><img src="../assets/img/b39/kalibrierung.jpg" alt="odAI Node › Routing › Automatik: Ähnlichkeit und Kalibrierung." decoding="async"><figcaption>odAI Node › Routing › Automatik: Ähnlichkeit und Kalibrierung.</figcaption></figure>
+
+<p>Per MDM legst du beides im <span class="nw">Node-Schlüssel</span> <code>RouterConfig</code> unter <code>autoRouting</code> fest: <code>usesCalibration</code> (<code>true</code> oder <code>false</code>) und <code>uncertainRoute</code> (<code>classifier</code> oder <code>standard</code>).</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Leg im Node unter <b>Routing › Kategorien</b> die Kategorie <code>Personal</code> an, Stichwörter <code>Gehalt, Kündigung, Krankmeldung</code>, Modell: ein lokales Modell, Stufe <b>nur lokal</b>.</li>
 <li>Frag in odAI mit dem Modell <b>Automatisch</b>: <code>Wie hoch ist das Gehalt von Max laut Liste?</code></li>

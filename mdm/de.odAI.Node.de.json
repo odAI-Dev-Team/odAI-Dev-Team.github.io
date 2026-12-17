@@ -103,7 +103,7 @@
     },
     "RouterConfig": {
       "title": "RouterConfig",
-      "description": "Router-Konfiguration wie im Export des Routers, als Dictionary oder JSON-Text. Standard: –.",
+      "description": "Router-Konfiguration wie im Export des Routers, als Dictionary oder JSON-Text. Unter autoRouting u. a.: minSimilarity, minMargin, usesCalibration (Schwellen je Einbettungsmodell aus der Statistik, Standard true), uncertainRoute (classifier oder standard: bei unsicherer Ähnlichkeit Einordnungsmodell oder gleich die Standardroute). Standard: –.",
       "property_order": 30,
       "options": {
         "infoText": "Key: RouterConfig"

@@ -55,7 +55,7 @@
 <ul>
   <li>In the agent's settings, <b>Questions › Wait for Answer</b> sets how long it waits: 5 to 120 minutes, 30 by default.</li>
   <li>If nobody answers, the agent decides on its own and notes what it assumed.</li>
-  <li>If <b>Content on Lock Screen</b> is off on the iPhone (the default, under <b>Settings › On the Go › Live Activities</b>), an approval notification only says “An agent needs approval” and has no buttons. You then approve in the app.</li>
+  <li>If <b>Content on Lock Screen</b> is off on the iPhone (the default, under <b>Settings › Notifications</b>), an approval notification only says “An agent needs approval” and has no buttons. You then approve in the app.</li>
   <li>If agents are turned off via MDM (<code>AllowAgents</code>), there are no questions either.</li>
 </ul>
 
@@ -68,6 +68,15 @@
 <tr><td><b>Without Asking</b></td><td>Everything except the Trash and locked tools runs without asking. Only in odAI Pro.</td></tr>
 </table></div>
 <p>With MDM, <code>AllowUnattendedTasks</code> locks the “Without Asking” level. With <code>RequireApprovalForWrites</code> your organization requires an approval for every step that changes something.</p>
+
+<h2 id="review-results">Review and parallel runs</h2>
+<p>odAI has an agent's results reviewed in a fresh session. The reviewing model only sees the task, the result and the tool results, not the run's history. That way it judges the result with fresh eyes.</p>
+<ul>
+  <li>Choose which model reviews in the agent list, in the <b>Review Results</b> menu: <b>The same model as the run</b> or another model.</li>
+  <li>odAI doesn't use a review model that would send data further out than the run's model, such as the cloud instead of your device or node.</li>
+  <li>If your organization sets the model (MDM key <code>AgentReviewModel</code>), you see <b>Set by your organization</b>.</li>
+</ul>
+<p>Several agents run at the same time. The agent list shows them under <b>Running Now</b>, and a number next to <b>Agents</b> in the sidebar tells you how many.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Open <b>Agents</b> (<kbd>⌥⌘A</kbd>) and click <b>New Agent</b>, name <code>Daily briefing</code>.</li>
 <li>Goal: <code>Summarize my day: events and open reminders, short and friendly.</code></li>

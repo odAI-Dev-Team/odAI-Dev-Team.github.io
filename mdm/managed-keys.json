@@ -243,8 +243,8 @@
         ],
         "group": "models",
         "example": false,
-        "de": "Modelle auch über Mobilfunk, persönlichen Hotspot oder im Datensparmodus laden. Ab Werk aus: Downloads warten auf WLAN oder Kabel. Gesetzt: Schalter unter Einstellungen › Modelle gesperrt.",
-        "en": "Also download models over cellular, a personal hotspot or in Low Data Mode. Off by default: downloads wait for Wi-Fi or Ethernet. If set: switch under Settings › Models is locked."
+        "de": "Modelle auch über Mobilfunk, persönlichen Hotspot oder im Datensparmodus laden. Ab Werk aus: Downloads warten auf WLAN oder Kabel. Gesetzt: Schalter unter Einstellungen › Modelle auf diesem Gerät gesperrt.",
+        "en": "Also download models over cellular, a personal hotspot or in Low Data Mode. Off by default: downloads wait for Wi-Fi or Ethernet. If set: switch under Settings › Models on this device is locked."
       },
       {
         "key": "ModelsDirectory",
@@ -256,8 +256,8 @@
         ],
         "group": "models",
         "example": "/Volumes/Modelle/odAI",
-        "de": "Speicherort für Modelle (Pfad, ~ für den Benutzerordner, auch externe Laufwerke). Gesetzt: Auswahl in Einstellungen › Modelle gesperrt. Modelle am bisherigen Ort werden nicht automatisch verschoben oder gelöscht; die Person kann sie per Knopf übernehmen. Fehlt der Ordner, sind die Modelle dort nicht verfügbar und odAI lädt nicht ersatzweise in den Standardordner.",
-        "en": "Model storage location (path, ~ for the home folder, external drives allowed). Set: the choice in Settings › Models is locked. Models at the previous location are never moved or deleted automatically; people can bring them over with a button. If the folder is missing, models there are unavailable and odAI does not fall back to downloading into the default folder."
+        "de": "Speicherort für Modelle (Pfad, ~ für den Benutzerordner, auch externe Laufwerke). Gesetzt: Auswahl in Einstellungen › Modelle auf diesem Gerät gesperrt. Modelle am bisherigen Ort werden nicht automatisch verschoben oder gelöscht; die Person kann sie per Knopf übernehmen. Fehlt der Ordner, sind die Modelle dort nicht verfügbar und odAI lädt nicht ersatzweise in den Standardordner.",
+        "en": "Model storage location (path, ~ for the home folder, external drives allowed). Set: the choice in Settings › Models on this device is locked. Models at the previous location are never moved or deleted automatically; people can bring them over with a button. If the folder is missing, models there are unavailable and odAI does not fall back to downloading into the default folder."
       },
       {
         "key": "AllowModelImport",
@@ -314,8 +314,8 @@
         ],
         "group": "features",
         "example": true,
-        "de": "„Bild erstellen“ im Chat (Plus-Menü und Werkzeug für das Modell). Gesetzt: Schalter unter Einstellungen › Assistent › Bilder gesperrt.",
-        "en": "“Create image” in chat (plus menu and tool for the model). If set: switch under Settings › Assistant › Images is locked."
+        "de": "„Bild erstellen“ im Chat (Plus-Menü und Werkzeug für das Modell). Gesetzt: Schalter unter Einstellungen › Bilder gesperrt.",
+        "en": "“Create image” in chat (plus menu and tool for the model). If set: switch under Settings › Images is locked."
       },
       {
         "key": "M365RetrievalEnabled",
@@ -327,8 +327,8 @@
         ],
         "group": "features",
         "example": true,
-        "de": "„In Microsoft 365 suchen“ im Chat: rechtegeprüfte Textstellen aus SharePoint und OneDrive über die Copilot Retrieval API. Braucht die Firmen-Anmeldung mit Microsoft (Files.Read.All, Sites.Read.All) und Copilot-Lizenzen. Gesetzt: Schalter unter Einstellungen › Assistent › Microsoft 365 gesperrt.",
-        "en": "“Search Microsoft 365” in chat: permission-trimmed passages from SharePoint and OneDrive via the Copilot Retrieval API. Needs company sign-in with Microsoft (Files.Read.All, Sites.Read.All) and Copilot licenses. If set: switch under Settings › Assistant › Microsoft 365 is locked."
+        "de": "„In Microsoft 365 suchen“ im Chat: rechtegeprüfte Textstellen aus SharePoint und OneDrive über die Copilot Retrieval API. Braucht die Firmen-Anmeldung mit Microsoft (Files.Read.All, Sites.Read.All) und Copilot-Lizenzen. Gesetzt: Schalter unter Einstellungen › Microsoft 365 gesperrt.",
+        "en": "“Search Microsoft 365” in chat: permission-trimmed passages from SharePoint and OneDrive via the Copilot Retrieval API. Needs company sign-in with Microsoft (Files.Read.All, Sites.Read.All) and Copilot licenses. If set: switch under Settings › Microsoft 365 is locked."
       },
       {
         "key": "M365WorkIQEnabled",
@@ -997,6 +997,20 @@
         "en": "false: agents and project tasks are hidden; running and scheduled runs (also on the node) stop at once, shortcuts refuse."
       },
       {
+        "key": "AgentReviewModel",
+        "type": "string",
+        "default": null,
+        "defaultNote": "Modell des Laufs / model of the run",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": "node:auto",
+        "de": "Modell, das Agentenläufe in einer neuen Sitzung prüft (sieht nur Auftrag, Ergebnis und Werkzeugergebnisse). Leer oder same: das Modell des Laufs. Ein Prüfmodell, das Daten weiter nach außen gäbe als das Modell des Laufs (Cloud statt Gerät oder Node), wird nicht benutzt.",
+        "en": "Model that reviews agent runs in a fresh session (sees only the task, the result and tool results). Empty or same: the run's model. A review model that would send data further out than the run's model (cloud instead of device or node) is not used."
+      },
+      {
         "key": "AllowedMCPServers",
         "type": "array<string>",
         "default": null,
@@ -1073,8 +1087,8 @@
         ],
         "group": "features",
         "example": true,
-        "de": "Einstellungen › Deine Daten: „Alle Daten exportieren“ (ZIP mit allen Chats, Projekten und Dateien). false: Knopf gesperrt, etwa wenn Daten das Gerät nicht verlassen sollen.",
-        "en": "Settings › Your Data: “Export All Data” (ZIP with all chats, projects and files). false: button locked, for example when data must not leave the device."
+        "de": "Einstellungen › Meine Daten: „Alle Daten exportieren“ (ZIP mit allen Chats, Projekten und Dateien). false: Knopf gesperrt, etwa wenn Daten das Gerät nicht verlassen sollen.",
+        "en": "Settings › My Data: “Export All Data” (ZIP with all chats, projects and files). false: button locked, for example when data must not leave the device."
       },
       {
         "key": "AllowDataDeletion",
@@ -1086,8 +1100,8 @@
         ],
         "group": "features",
         "example": true,
-        "de": "Einstellungen › Deine Daten: „Alle Daten löschen“ (auf diesem Gerät, auf Wunsch auch in iCloud). false: Knopf gesperrt, etwa bei Aufbewahrungspflichten.",
-        "en": "Settings › Your Data: “Delete All Data” (on this device and, if chosen, in iCloud). false: button locked, for example under retention rules."
+        "de": "Einstellungen › Meine Daten: „Alle Daten löschen“ (auf diesem Gerät, auf Wunsch auch in iCloud). false: Knopf gesperrt, etwa bei Aufbewahrungspflichten.",
+        "en": "Settings › My Data: “Delete All Data” (on this device and, if chosen, in iCloud). false: button locked, for example under retention rules."
       },
       {
         "key": "SchoolMode",
@@ -1837,8 +1851,8 @@
         ],
         "group": "router",
         "example": "{\"categories\":[]}",
-        "de": "Router-Konfiguration wie im Export des Routers, als Dictionary oder JSON-Text.",
-        "en": "Router configuration as exported by the router, as dictionary or JSON text."
+        "de": "Router-Konfiguration wie im Export des Routers, als Dictionary oder JSON-Text. Unter autoRouting u. a.: minSimilarity, minMargin, usesCalibration (Schwellen je Einbettungsmodell aus der Statistik, Standard true), uncertainRoute (classifier oder standard: bei unsicherer Ähnlichkeit Einordnungsmodell oder gleich die Standardroute).",
+        "en": "Router configuration as exported by the router, as dictionary or JSON text. Under autoRouting, among others: minSimilarity, minMargin, usesCalibration (thresholds per embedding model from the statistics, default true), uncertainRoute (classifier or standard: on uncertain similarity ask the classifier model or use the default route right away)."
       },
       {
         "key": "RouterConfigURL",

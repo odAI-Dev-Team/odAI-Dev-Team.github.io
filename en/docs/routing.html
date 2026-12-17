@@ -140,6 +140,18 @@
   <li><b>Off:</b> They get a clear error right away.</li>
 </ul>
 <p>On the node, such tasks show “waiting for free compute”. With MDM: <code>ComputePolicy</code> with <code>WaitsForOpenMac</code>.</p>
+
+<h2 id="calibration">Calibration</h2>
+<p>Each embedding model spreads its similarity scores differently. 60 % similarity can be a safe match with one model and a guess with another. So the node can find the thresholds itself. In odAI Node, turn on <b>Adjust thresholds from statistics</b> under <b>Routing › Automatic</b> in the <b>Calibration</b> section.</p>
+<ul>
+  <li>From 40 evaluated requests on, the node looks for the similarity and margin thresholds per embedding model at which at most 10 % of assignments are wrong.</li>
+  <li>If that fails, it says <b>Not reliable, classifier model decides</b>. For that embedding model, the classifier model then does the routing.</li>
+  <li>The report shows the state per model, such as <b>Too few requests</b>, or <b>Calibrated</b> with the thresholds found and how many requests were misrouted.</li>
+</ul>
+<p>In the <b>Similarity</b> section, you also set what happens <b>When similarity is uncertain</b>: <b>Ask the classifier model</b> or <b>Use the default model right away</b>. The second is faster, the first picks the right category more often.</p>
+<figure class="shot"><img src="../../assets/img/en/b39/kalibrierung.jpg" alt="odAI Node › Routing › Automatic: Similarity and Calibration." decoding="async"><figcaption>odAI Node › Routing › Automatic: Similarity and Calibration.</figcaption></figure>
+
+<p>With MDM, set both in the node key <code>RouterConfig</code> under <code>autoRouting</code>: <code>usesCalibration</code> (<code>true</code> or <code>false</code>) and <code>uncertainRoute</code> (<code>classifier</code> or <code>standard</code>).</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>In the node under <b>Routing › Categories</b>, create the category <code>HR</code> with keywords <code>salary, termination, sick note</code>, a local model and the level <b>local only</b>.</li>
 <li>In odAI, using the model <b>Automatic</b>, ask: <code>What is Max's salary according to the list?</code></li>

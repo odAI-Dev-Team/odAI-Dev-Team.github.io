@@ -100,7 +100,7 @@
 <ol>
   <li>Schalte unter <b>Node › Allgemein</b> <b>Modelle für Geräte bereitstellen</b> ein.</li>
   <li>Öffne <b>Ressourcen › Modelle</b>, Abschnitt <b><span class="nw">Core-AI-Modelle</span> für Geräte</b>, und wähle <b><span class="nw">Core-AI-Modell</span> hinzufügen …</b>. Wähle den Ordner des Modells und bestätige Modell und Plattform. Der Node prüft das Modell, legt eine eigene Kopie an und berechnet für jede Datei eine Prüfsumme.</li>
-  <li>Auf den Geräten wählen Personen unter <b>Einstellungen › Modelle › Modelle auf diesem Gerät</b> <b>Vom Node laden</b>. Jedes Gerät sieht nur Modelle seiner Plattform. Bricht ein Download ab, macht der nächste Versuch dort weiter.</li>
+  <li>Auf den Geräten wählen Personen unter <b>Einstellungen › Modelle auf diesem Gerät</b> <b>Vom Node laden</b>. Jedes Gerät sieht nur Modelle seiner Plattform. Bricht ein Download ab, macht der nächste Versuch dort weiter.</li>
 </ol>
 <p>Gibt es für ein Team <span class="nw">Modell-Freigaben</span>, brauchen <span class="nw">Core-AI-Modelle</span> dort einen eigenen Eintrag. Per MDM legst du fest, ob der Node Core AI überhaupt annimmt und welche Modelle, siehe <a href="verteilung.html#node-schluessel">Schlüssel für den Node</a>.</p>
 <p>Läuft der Node <b>Immer im Hintergrund</b>, zeigt das Fenster die Modelle nur an. Neue Modelle übergibst du dem Dienst dann über einen Eingangsordner, der Dienst übernimmt sie innerhalb einer Minute.</p>
@@ -143,7 +143,7 @@
   <li>Öffne im Fenster <b>odAI Node</b> den Bereich <b>Personen › Teams</b> und klick auf <b>＋</b>.</li>
   <li>Gib als Name <i>Vertrieb</i> ein, setz <b>Je neue Person</b> auf <i>50000</i> und klick dich mit <b>Weiter</b> bis <b>Fertig</b>.</li>
   <li>Leg unter <b>Personen › Nutzer</b> mit <b>＋</b> eine Person im Team Vertrieb an.</li>
-</ol><p class="expect"><b>Das sollte passieren:</b> Das Team erscheint links in der Liste. Die neue Person zeigt im letzten Schritt einen <span class="nw">QR-Code</span>, mit dem sie sich in odAI unter <b>Einstellungen › Nodes</b> verbindet.</p></div>
+</ol><p class="expect"><b>Das sollte passieren:</b> Das Team erscheint links in der Liste. Die neue Person zeigt im letzten Schritt einen <span class="nw">QR-Code</span>, mit dem sie sich in odAI unter <b>Einstellungen › Node</b> verbindet.</p></div>
 
 <h2 id="protokoll-filter">Protokoll filtern und exportieren</h2>
 <p>Unter <b>Routing › Protokoll</b> filterst du nach <b>Zeitraum</b>, <b>Nutzer</b>, <b>Team</b>, <b>Kategorie</b> und <b>Ziel</b>. <b>Filter zurücksetzen</b> zeigt wieder alles. Unten steht, wie viele Einträge passen. Inhalte von Anfragen speichert der Node nie.</p>
@@ -190,7 +190,7 @@
 
 <h3>1. Brücke in odAI Pro</h3>
 <ol>
-  <li>Öffne in odAI Pro <b>Einstellungen › Modelle › Node</b> und schalte im Abschnitt <b>Xcode</b> den Schalter <b>Für Xcode bereitstellen</b> ein. Bei mehreren Nodes wählst du einen aus.</li>
+  <li>Öffne in odAI Pro <b>Einstellungen › Node</b> und schalte im Abschnitt <b>Xcode</b> den Schalter <b>Für Xcode bereitstellen</b> ein. Bei mehreren Nodes wählst du einen aus.</li>
   <li>Öffne in Xcode <b>Einstellungen › Intelligence</b>, klick auf <b>Add a Model Provider …</b>, wähle <b>Locally Hosted</b> und trag den Port <code>11500</code> ein.</li>
   <li>Schalte das Modell <b>odAI Code</b> ein.</li>
 </ol>
@@ -308,10 +308,19 @@
   <li>Neue Alarme kommen als Mitteilung. Einstellungen und Kanäle änderst du am <span class="nw">Node-Mac</span>.</li>
 </ul>
 <p>Du verbindest einen Node mit <b>Node verbinden</b>. Im Tab <b>Nodes</b> richtest du neue <span class="nw">Node-Macs</span> ein (<b>Node einrichten</b>, siehe <a href="#einrichten">Node per iPhone einrichten</a>) und verwaltest deine Nodes. Das geht nur noch in dieser App, odAI selbst verbindet sich nur. Die App gibt es über TestFlight.</p>
+
+<h2 id="node-name">Name des Node</h2>
+<p>Überall, wo du dich mit einem Node verbindest, steht sein Name: in <b>Einstellungen › Node</b>, bei der Einrichtung, auf dem Apple TV und in der App <b>odAI Node</b>. Tippst du auf den Namen, zeigt odAI die <span class="nw">IP-Adresse</span>, ein zweites Tippen wieder den Namen.</p>
+<p>Auch Meldungen nennen den Node beim Namen, etwa „Gefunden: …“, „Verbinde mit … “ oder „… antwortet nicht. Ist „Im Netzwerk anbieten“ an?“. Beim ersten Verbinden vergleichst du den Fingerabdruck mit dem Menü von odAI Node auf diesem Mac (<b>Zertifikat</b>). Erst dann bekommt der Mac den Code.</p>
+<figure class="shot narrow"><img src="../assets/img/b39/node-name.jpg" alt="Einstellungen › Node: der gefundene Node mit seinem Namen." decoding="async"><figcaption>Einstellungen › Node: der gefundene Node mit seinem Namen.</figcaption></figure>
+
+<h2 id="beispiel-ansehen">Beispiel ansehen</h2>
+<p>Auf dem Apple TV und in der App <b>odAI Node</b> zeigt <b>Beispiel ansehen</b>, wie es mit einem Node aussieht, mit erfundenen Werten. Ein Hinweis oben sagt, dass kein echter Mac verbunden ist. Mit <b>Beispiel beenden</b> gehst du zurück, auf dem Apple TV verbindest du dich von dort direkt mit <b>Mit Node verbinden</b>.</p>
+<p>Die App odAI Node fragt erst nach Mitteilungen, wenn ein Node verbunden ist.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Installiere odAI Node auf einem zweiten Mac (oder zum Testen auf demselben) und öffne über das <span class="nw">Menüleisten-Symbol</span> <b>Node verwalten …</b>.</li>
 <li>Leg unter <b>Personen › Teams</b> das Team <code>Test</code> an und kopiere sein <span class="nw">Firmen-Token</span>.</li>
-<li>Trag in odAI Pro unter <b>Einstellungen › Modelle › Node</b> das Token ins Feld für den Zugangscode ein.</li>
+<li>Trag in odAI Pro unter <b>Einstellungen › Node</b> das Token ins Feld für den Zugangscode ein.</li>
 <li>Wähle im Chat das Modell <b>Automatisch</b> und frag etwas.</li>
 <li>Sieh im Node unter <b>Personen › Nutzer</b> und <b>Routing › Protokoll</b> nach.</li></ol><p class="expect"><b>Das sollte passieren:</b> Unter Nutzer erscheint dein Gerät, im Protokoll die Anfrage mit Modell und Tokens, aber ohne Inhalt.</p></div>
 <div class="pager"><a href="mdm-einstellungen.html">← Alle <span class="nw">MDM-Einstellungen</span></a><a href="routing.html">Router und <span class="nw">Auto-Routing</span> →</a></div>

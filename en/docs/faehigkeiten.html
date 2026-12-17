@@ -38,7 +38,7 @@
 
 <h2 id="create">Create a skill</h2>
 <ol>
-  <li>Open <b>Settings › Assistant › Skills</b> and choose <b>New Skill</b>.</li>
+  <li>Open <b>Settings › Skills</b> and choose <b>New Skill</b>.</li>
   <li>Enter a <b>Name</b> and describe under <b>When to Use</b> what the skill does and which questions it fits. odAI picks by this.</li>
   <li>Add a few questions under <b>Example requests</b>, the way people would ask them. This especially helps small models.</li>
   <li>Write the <b>Instructions</b> in Markdown. Under <b>Files</b> you add reference material and templates.</li>
@@ -54,7 +54,7 @@
   <li>You can also choose skills in projects and agents.</li>
 </ul>
 <div class="try"><h2>Try it</h2><ol>
-  <li>Open <b>Settings › Assistant › Skills</b> and choose <b>New Skill</b>.</li>
+  <li>Open <b>Settings › Skills</b> and choose <b>New Skill</b>.</li>
   <li>Name: <i>Short and friendly</i>. When to Use: <i>When I need a short, friendly reply to a customer email.</i></li>
   <li>Instructions: <i>Reply in at most four sentences, friendly and informal.</i></li>
   <li>Under <b>Test</b>, enter: <i>Write a reply to this customer email.</i></li>
@@ -73,9 +73,9 @@
 
 <h2 id="scripts">Scripts in skills</h2>
 <p>Some skills bring scripts along, such as <code>scripts/evaluate.py</code>. In odAI Pro on the Mac, odAI can run them, always isolated. This is off by default.</p>
-<figure class="shot narrow"><img src="../../assets/img/b34/skripte-faehigkeiten.jpg" alt="Settings › Assistant › Skills: the Scripts section." decoding="async"><figcaption>Settings › Assistant › Skills: the Scripts section.</figcaption></figure>
+<figure class="shot narrow"><img src="../../assets/img/b34/skripte-faehigkeiten.jpg" alt="Settings › Skills: the Scripts section." decoding="async"><figcaption>Settings › Skills: the Scripts section.</figcaption></figure>
 <ul>
-  <li>Under <b>Settings › Assistant › Skills</b>, in the <b>Scripts</b> section, turn on <b>Run scripts in an isolated VM</b>.</li>
+  <li>Under <b>Settings › Skills</b>, in the <b>Scripts</b> section, turn on <b>Run scripts in an isolated VM</b>.</li>
   <li>Each script runs in its own lightweight Linux VM with Apple's <a href="https://github.com/apple/container">container</a>. After the run, it's gone.</li>
   <li>The VM only sees a copy of the skill, no files on your Mac. Without <b>Network in container</b>, the script reaches neither the internet nor your network.</li>
   <li>You approve every run, as with other tools that do something. After the maximum run time, odAI stops the VM.</li>

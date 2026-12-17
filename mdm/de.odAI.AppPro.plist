@@ -157,6 +157,8 @@
 <false/>
 <key>AllowAgents</key>
 <true/>
+<key>AgentReviewModel</key>
+<string>node:auto</string>
 <key>AllowedMCPServers</key>
 <array>
   <string>mcp.atlassian.com</string>

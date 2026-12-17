@@ -44,16 +44,25 @@
 </ul>
 
 <h2>Auf iPhone und iPad weiterarbeiten</h2>
-<p>Mit dem <span class="nw">iCloud-Abgleich</span> erscheinen Chats und Projekte auf allen Geräten mit demselben Apple Account. Ab Werk ist er aus, du schaltest ihn unter <b>Einstellungen › iCloud und Familie</b> ein, am Mac unter <b>Einstellungen › <span class="nw">iCloud-Sync</span></b>. Im Unternehmen verbinden sich die Geräte stattdessen oder zusätzlich mit deinem odAI Node.</p>
+<p>Mit dem <span class="nw">iCloud-Abgleich</span> erscheinen Chats und Projekte auf allen Geräten mit demselben Apple Account. Ab Werk ist er aus, du schaltest ihn unter <b>Einstellungen › Meine Daten › <span class="nw">iCloud-Sync</span></b> ein, auf dem iPhone und am Mac. Mit Build 39 gleicht odAI darüber auch sein Gedächtnis ab. Im Unternehmen verbinden sich die Geräte stattdessen oder zusätzlich mit deinem odAI Node.</p>
 
 <h2>Mit dem <span class="nw">Firmen-Node</span> verbinden</h2>
 <p>Hat deine IT odAI vorkonfiguriert, verbindet sich die App automatisch. Andernfalls trägst du in den Einstellungen die Adresse des Node und dein <span class="nw">Firmen-Token</span> ein, das du von deiner IT bekommst. Danach steht das Modell <b>Automatisch</b> zur Verfügung.</p>
 
-<h2 id="ersteinrichtung">Ersteinrichtung</h2>
-<p>Beim ersten Start ordnet odAI dein Gerät ein und empfiehlt ein lokales Modell. Danach kannst du mit einer Vorlage loslegen oder direkt chatten. Ein neuer Chat begrüßt dich mit vier Vorschlägen, die du antippen kannst.</p>
+
+<h2 id="ersteinrichtung">Einstieg in drei Schritten</h2>
+<p>Beim ersten Start führt dich odAI in drei Schritten zum ersten Chat. Mit <b>Überspringen</b> kommst du jederzeit direkt in die App. Am Mac erscheinen dieselben Schritte in einem Fenster.</p>
+<ol>
+  <li><b>Wofür willst du odAI nutzen?</b> Wähle <b>Für mich</b>, <b>Für die Familie</b>, <b>Für Team oder Firma</b> oder <b>Für die Schule</b>. Deine Wahl legt nur fest, womit odAI startet. Du kannst alles später ändern.</li>
+  <li><b>Du kannst sofort loslegen.</b> Das <span class="nw">Apple-Modell</span> ist schon auf deinem Gerät. Für längere Texte und schwierigere Fragen lädst du mit <b>Laden</b> zusätzlich ein größeres Modell. Es lädt im Hintergrund weiter, auch wenn du die App schließt, und du kannst odAI währenddessen schon benutzen. <span class="nw">Cloud-Anbieter</span> mit eigenem Schlüssel richtest du später in den Einstellungen ein.</li>
+  <li><b>Probier es aus.</b> Tipp eine der Beispielfragen an, wähle <b>Mit einer Vorlage beginnen</b> oder frag etwas Eigenes. Die Antwort entsteht auf deinem Gerät, auch im Flugmodus.</li>
+</ol>
+<figure class="shot"><img src="../assets/img/b39/einstieg.jpg" alt="Die drei Schritte auf dem iPhone." decoding="async"><figcaption>Die drei Schritte auf dem iPhone.</figcaption></figure>
+
+<p>Hat dein Gerät kein Apple Intelligence, heißt der zweite Schritt <b>Wähle, wer antwortet</b>: Du lädst ein Modell, verbindest einen odAI Node oder hinterlegst später einen <span class="nw">Cloud-Schlüssel</span>.</p>
 
 <h2 id="modell-berater">Welches Modell passt?</h2>
-<p>Unter <b>Einstellungen › Modelle › Modelle auf diesem Gerät</b> (am Mac <b>Modelle › Auf diesem Mac</b>) schlägt odAI dir bis zu drei lokale Modelle vor, passend zu Chip und Arbeitsspeicher deines Geräts:</p>
+<p>Unter <b>Einstellungen › Modelle auf diesem Gerät</b> (am Mac <b>Modelle auf diesem Mac</b>) schlägt odAI dir bis zu drei lokale Modelle vor, passend zu Chip und Arbeitsspeicher deines Geräts:</p>
 <ul>
   <li><b>Schnell</b>: antwortet zügig, gut für kurze Aufgaben.</li>
   <li><b>Ausgewogen</b>: der Mittelweg für den Alltag.</li>
@@ -63,14 +72,14 @@
 <h2 id="umzug">Chats aus ChatGPT oder Claude übernehmen</h2>
 <ol>
   <li>Exportiere deine Daten beim alten Dienst. Bei ChatGPT unter <b>Einstellungen › Datenkontrollen › Daten exportieren</b>. Du bekommst per Mail einen Link zu einer <span class="nw">ZIP-Datei</span>. Bei Claude unter <b>Einstellungen › Datenschutz › Daten exportieren</b>.</li>
-  <li>Wähle in odAI <b>Einstellungen › Wissen und Daten</b> und dort <b>Chats aus ChatGPT oder Claude übernehmen …</b> (am Mac <b>Einstellungen › Wissen › Chats übernehmen</b>) und dann die <span class="nw">ZIP-Datei</span>.</li>
+  <li>Wähle in odAI <b>Einstellungen › Meine Daten</b> und dort <b>Chats aus ChatGPT oder Claude übernehmen …</b> und dann die <span class="nw">ZIP-Datei</span>.</li>
   <li>Auf Wunsch schaltest du <b><span class="nw">Gedächtnis-Vorschläge</span> erstellen</b> ein.</li>
 </ol>
 <p>Die Chats landen im Projekt „Aus ChatGPT“ bzw. „Aus Claude“. <span class="nw">Gedächtnis-Vorschläge</span> findest du im Projekt unter <b>Gedächtnis</b>. Sie gelten erst, wenn du sie bestätigst. Ein zweiter Import legt keine Chats doppelt an.</p>
 
 <h2 id="ueber">Über odAI und Absturzberichte</h2>
 <p>Unter <b>Über odAI</b> findest du Version, Lizenzvereinbarung, Datenschutz, <span class="nw">Open-Source-Lizenzen</span> und einen Link zu dieser Doku. Am Mac steht es im Menü <b>odAI</b>, in odAI Node unter <b>Über odAI Node</b>, auf iPhone, iPad, Vision Pro und Apple TV unter <b>Einstellungen › Über odAI</b>, auf der Watch als letzter Eintrag.</p>
-<p>Abstürze zeichnet odAI nur auf dem Gerät auf (über Apples MetricKit) und schickt nichts von selbst. Du siehst sie unter <b>Diagnose und Support</b>: am Mac in <b>Einstellungen › odAI Pro › Diagnose</b>, auf iPhone und iPad unter <b>Einstellungen › Über odAI</b>, in odAI Node unter <b>Über odAI Node</b>. Dort kannst du sie ansehen und löschen. Hast du ein Problem, schick uns den Bericht gern per Mail.</p>
+<p>Abstürze zeichnet odAI nur auf dem Gerät auf (über Apples MetricKit) und schickt nichts von selbst. Du siehst sie unter <b>Diagnose und Support</b>: am Mac in <b>Einstellungen › Diagnose</b>, auf iPhone und iPad unter <b>Einstellungen › Über odAI</b>, in odAI Node unter <b>Über odAI Node</b>. Dort kannst du sie ansehen und löschen. Hast du ein Problem, schick uns den Bericht gern per Mail.</p>
 <div class="try"><h3>Probier es aus: Umzug von ChatGPT</h3><ol>
 <li>Fordere bei ChatGPT den Datenexport an und lade die <span class="nw">ZIP-Datei</span> herunter.</li>
 <li>Wähle in odAI <b>Chats aus ChatGPT oder Claude übernehmen …</b> und die <span class="nw">ZIP-Datei</span>.</li>
@@ -105,8 +114,8 @@
 <tr><td><b>Modell mit Bildverständnis wählen</b></td><td>Wenn das gewählte Modell keine Bilder lesen kann.</td></tr>
 </table></div>
 <h3>Einstellungen</h3>
-<p>Unter <b>Einstellungen › Assistent › Bei Fehlern</b> (Mac, iPhone und iPad) legst du fest:</p>
-<figure class="shot"><img src="../assets/img/b26/bei-fehlern.jpg" alt="Einstellungen › Assistent › Bei Fehlern am Mac." decoding="async"><figcaption>Einstellungen › Assistent › Bei Fehlern am Mac.</figcaption></figure>
+<p>Unter <b>Einstellungen › Bei Fehlern</b> (am Mac) bzw. <b>Einstellungen › Für Fortgeschrittene › Bei Fehlern</b> (iPhone und iPad) legst du fest:</p>
+<figure class="shot"><img src="../assets/img/b26/bei-fehlern.jpg" alt="Einstellungen › Bei Fehlern am Mac." decoding="async"><figcaption>Einstellungen › Bei Fehlern am Mac.</figcaption></figure>
 <ul>
   <li><b>Automatisch wiederholen</b>: aus, einmal oder zweimal, mit einer Wartezeit von 1 bis 30 Sekunden.</li>
   <li><b>Auf anderes Modell ausweichen</b>: aus, <b>Nur gleiche Stufe</b> (Standard: lokal nur auf lokal, Cloud nur auf einen anderen <span class="nw">Cloud-Anbieter</span>, dem du zugestimmt hast), <b>Auch auf lokale Modelle</b> oder <b>Auch in die Cloud</b>.</li>
@@ -118,15 +127,27 @@
 <h2 id="node-status">Verbindung zum Node</h2>
 <p>Ist dein Gerät mit einem Node verbunden, zeigt odAI den Zustand unter dem <span class="nw">Chat-Titel</span>, im Modellmenü und am Mac in der Symbolleiste: verbunden, <b>Verbindet …</b> oder <b>Nicht verbunden</b>. So siehst du sofort, warum <span class="nw">Node-Modelle</span> gerade fehlen.</p>
 
-<h2 id="einstellungen-mac">Einstellungen am Mac</h2>
-<p>Die Einstellungen von odAI Pro (<kbd>⌘,</kbd>) sind wie das Fenster von odAI Node aufgebaut, mit einer Seitenleiste in Gruppen:</p>
+<h2 id="einstellungen-mac">Einstellungen im Überblick</h2>
+<p>Seit Build 39 sind die Einstellungen auf iPhone, iPad, Vision Pro und Mac gleich gegliedert. Am Mac öffnest du sie mit <kbd>⌘,</kbd> und wählst links in der Seitenleiste, auf iPhone und iPad tippst du dich durch die Liste.</p>
 <div class="scroll"><table>
 <tr><th>Gruppe</th><th>Seiten</th></tr>
-<tr><td><b>Modelle</b></td><td>Auf diesem Mac, Node, Cloud, Vergleich</td></tr>
-<tr><td><b>Wissen</b></td><td>Sammlungen, Chats übernehmen</td></tr>
-<tr><td><b>Assistent</b></td><td>Fähigkeiten, Anbindungen, Wochenrückblick, Fokus, Bei Fehlern, Websuche, Bilder, AirPods und Siri</td></tr>
-<tr><td><b>Personen</b></td><td>Familie und Teilen</td></tr>
-<tr><td><b>odAI Pro</b></td><td>Allgemein, <span class="nw">iCloud-Sync</span>, Diagnose, Entwickler, Über odAI Pro</td></tr>
+<tr><td><b>Grundlagen</b></td><td>Modelle auf diesem Gerät (am Mac: Modelle auf diesem Mac), Node, <span class="nw">Cloud-Anbieter</span>, Datenschutz, Sprache und Diktat, Mitteilungen, Meine Daten, Familie und Teilen. Am Mac zuerst <b>Allgemein</b>. Lehrkräfte im Schulmodus sehen zusätzlich <b>Meine Klassen</b>.</td></tr>
+<tr><td><b>Inhalte</b></td><td>Wissen, Fähigkeiten, Anbindungen, Microsoft 365, Wochenrückblick, Websuche, Bilder. Auf der Vision Pro auch <b>Erinnerungen von odAI</b>.</td></tr>
+<tr><td><b>Für Fortgeschrittene</b></td><td>Bei Fehlern und Entwickler. Am Mac auch Modellvergleich und Diagnose.</td></tr>
+<tr><td><b>Über odAI</b></td><td>Version, Lizenzen und auf iPhone und iPad <b>Diagnose und Support</b>.</td></tr>
+</table></div>
+<figure class="shot"><img src="../assets/img/b39/einstellungen-iphone.jpg" alt="iPhone: Grundlagen, Inhalte und die Seite Für Fortgeschrittene." decoding="async"><figcaption>iPhone: Grundlagen, Inhalte und die Seite Für Fortgeschrittene.</figcaption></figure>
+<figure class="shot"><img src="../assets/img/b39/einstellungen-mac.jpg" alt="Mac: die Seitenleiste mit Grundlagen, Inhalte und Für Fortgeschrittene." decoding="async"><figcaption>Mac: die Seitenleiste mit Grundlagen, Inhalte und Für Fortgeschrittene.</figcaption></figure>
+
+<p>Was bis Build 38 wo lag:</p>
+<div class="scroll"><table>
+<tr><th>Bis Build 38</th><th>Ab Build 39</th></tr>
+<tr><td>Assistent › Anbindungen, Websuche, Bilder, Fähigkeiten, Microsoft 365, Wochenrückblick</td><td>Inhalte › gleiche Namen</td></tr>
+<tr><td>Assistent › Fokus</td><td>iPhone und iPad: Datenschutz › Fokus. Mac: Allgemein, Abschnitt Fokus</td></tr>
+<tr><td>Assistent › AirPods und Siri</td><td>Sprache und Diktat</td></tr>
+<tr><td>Unterwegs › <span class="nw">Live-Aktivitäten</span></td><td>Mitteilungen</td></tr>
+<tr><td>Wissen und Daten bzw. iCloud und Familie (Mac: odAI Pro › <span class="nw">iCloud-Sync</span>, Deine Daten)</td><td>Meine Daten sowie Familie und Teilen</td></tr>
+<tr><td>Assistent › Bei Fehlern</td><td>Für Fortgeschrittene › Bei Fehlern</td></tr>
 </table></div>
 
 <h2 id="zum-ende">Lange Antworten in Ruhe lesen</h2>
@@ -157,7 +178,22 @@
   <li>Kann odAI etwas nicht speichern, meldet es das, statt still zu scheitern.</li>
   <li>Auf dem iPad gibt es einen Knopf <b>Neuer Chat</b>, wenn kein Chat gewählt ist.</li>
 </ul>
+
+<h2 id="seitenleiste">Seitenleiste und Menü „Neu“</h2>
+<p>Am Mac, auf dem iPad und auf der Vision Pro stehen oben in der Seitenleiste <b>Chats</b>, <b>Wissen</b> und <b>Agenten</b>. Darunter folgen deine <b>Projekte</b> und die letzten Chats, nach Tagen geordnet.</p>
+<figure class="shot"><img src="../assets/img/b39/seitenleiste-mac.jpg" alt="Die Seitenleiste am Mac mit Chats, Wissen, Agenten und Projekten." decoding="async"><figcaption>Die Seitenleiste am Mac mit Chats, Wissen, Agenten und Projekten.</figcaption></figure>
+
+<ul>
+  <li><b>Neu</b>: Der Knopf oben in der Seitenleiste legt einen neuen Chat an (<kbd>⌘N</kbd>). Über den Pfeil daneben wählst du <b>Neues Projekt</b> oder <b>Projekt aus Vorlage …</b>.</li>
+  <li><b>Alle Chats</b>: Mit diesem Menü über der Liste legst du fest, welche Chats die Seitenleiste zeigt, alle oder nur die <b>Ohne Projekt</b>.</li>
+  <li><b>Wissen</b> (<kbd>⇧⌘K</kbd>) öffnet deine Wissenssammlungen, <b>Agenten</b> (<kbd>⌥⌘A</kbd>) deine Agenten. Neben Agenten steht, wie viele gerade laufen.</li>
+  <li>Mit <b>In neuem Fenster öffnen</b> holst du einen Chat oder ein Projekt in ein eigenes Fenster.</li>
+</ul>
+<p>Auf dem iPhone steht oben auf der Startseite das Eingabefeld <b>Frag odAI …</b>, darunter <b>Zuletzt</b> mit deinen letzten Chats. Projekte haben einen eigenen Tab <b>Projekte</b> mit <b>Neues Projekt</b>, <b>Projekt aus Vorlage</b>, <b>Ohne Projekt</b> und <b>Archiv</b>.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
+<li>Klick am Mac oben in der Seitenleiste auf den Pfeil neben <b>Neu</b> und wähle <b>Projekt aus Vorlage …</b>.</li>
+<li>Wähle eine Vorlage und leg das Projekt an.</li>
+<li>Stell im Menü <b>Alle Chats</b> auf <b>Ohne Projekt</b>.</li></ol><p class="expect"><b>Das sollte passieren:</b> Das neue Projekt steht unter Projekte. Mit „Ohne Projekt“ zeigt die Seitenleiste nur Chats, die zu keinem Projekt gehören.</p></div><div class="try"><h2>Probier es aus</h2><ol>
 <li>Neuer Chat mit <kbd>⌘N</kbd>, Modell <b>Apple <span class="nw">On-Device</span></b>.</li>
 <li>Tippe: <code>Erkläre mir in drei Sätzen, was ein Bausparvertrag ist.</code></li>
 <li>Zieh danach ein PDF ins Eingabefeld und frag: <code>Fasse dieses Dokument in fünf Stichpunkten zusammen.</code></li>

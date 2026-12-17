@@ -38,7 +38,7 @@
 
 <h2 id="anlegen">Eine Fähigkeit anlegen</h2>
 <ol>
-  <li>Öffne <b>Einstellungen › Assistent › Fähigkeiten</b> und wähle <b>Neue Fähigkeit</b>.</li>
+  <li>Öffne <b>Einstellungen › Fähigkeiten</b> und wähle <b>Neue Fähigkeit</b>.</li>
   <li>Gib einen <b>Namen</b> ein und beschreib unter <b>Wann nutzen</b>, was die Fähigkeit tut und bei welchen Fragen sie passt. Daran wählt odAI aus.</li>
   <li>Trag unter <b>Beispielanfragen</b> ein paar Fragen ein, so wie man sie stellen würde. Das hilft besonders kleinen Modellen.</li>
   <li>Schreib die <b>Anleitung</b> in Markdown. Unter <b>Dateien</b> legst du Nachschlagewerke und Vorlagen dazu.</li>
@@ -54,7 +54,7 @@
   <li>Fähigkeiten lassen sich auch in Projekten und Agenten auswählen.</li>
 </ul>
 <div class="try"><h2>Probier es aus</h2><ol>
-  <li>Öffne <b>Einstellungen › Assistent › Fähigkeiten</b> und wähle <b>Neue Fähigkeit</b>.</li>
+  <li>Öffne <b>Einstellungen › Fähigkeiten</b> und wähle <b>Neue Fähigkeit</b>.</li>
   <li>Name: <i>Kurz und freundlich</i>. Wann nutzen: <i>Wenn ich eine kurze, freundliche Antwort auf eine Kundenmail brauche.</i></li>
   <li>Anleitung: <i>Antworte in höchstens vier Sätzen, freundlich, mit Du.</i></li>
   <li>Gib unter <b>Testen</b> ein: <i>Schreib eine Antwort auf diese Kundenmail.</i></li>
@@ -73,9 +73,9 @@
 
 <h2 id="skripte">Skripte in Fähigkeiten</h2>
 <p>Manche Fähigkeiten bringen Skripte mit, etwa <code>scripts/auswerten.py</code>. In odAI Pro am Mac kann odAI sie ausführen, immer abgeschottet. Ab Werk ist das aus.</p>
-<figure class="shot narrow"><img src="../assets/img/b34/skripte-faehigkeiten.jpg" alt="Einstellungen › Assistent › Fähigkeiten: der Bereich Skripte." decoding="async"><figcaption>Einstellungen › Assistent › Fähigkeiten: der Bereich Skripte.</figcaption></figure>
+<figure class="shot narrow"><img src="../assets/img/b34/skripte-faehigkeiten.jpg" alt="Einstellungen › Fähigkeiten: der Bereich Skripte." decoding="async"><figcaption>Einstellungen › Fähigkeiten: der Bereich Skripte.</figcaption></figure>
 <ul>
-  <li>Schalte unter <b>Einstellungen › Assistent › Fähigkeiten</b> im Bereich <b>Skripte</b> den Schalter <b>Skripte in abgeschotteter VM ausführen</b> ein.</li>
+  <li>Schalte unter <b>Einstellungen › Fähigkeiten</b> im Bereich <b>Skripte</b> den Schalter <b>Skripte in abgeschotteter VM ausführen</b> ein.</li>
   <li>Jedes Skript läuft in einer eigenen, leichten <span class="nw">Linux-VM</span> mit Apples <a href="https://github.com/apple/container">container</a>. Nach dem Lauf ist sie weg.</li>
   <li>Die VM sieht nur eine Kopie der Fähigkeit, keine Dateien deines Macs. Ohne <b>Netz im Container</b> erreicht das Skript weder das Internet noch dein Netz.</li>
   <li>Du gibst jeden Lauf frei, wie bei anderen Werkzeugen, die etwas tun. Nach der Höchstlaufzeit beendet odAI die VM.</li>

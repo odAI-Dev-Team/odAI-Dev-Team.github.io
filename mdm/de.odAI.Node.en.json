@@ -103,7 +103,7 @@
     },
     "RouterConfig": {
       "title": "RouterConfig",
-      "description": "Router configuration as exported by the router, as dictionary or JSON text. Default: –.",
+      "description": "Router configuration as exported by the router, as dictionary or JSON text. Under autoRouting, among others: minSimilarity, minMargin, usesCalibration (thresholds per embedding model from the statistics, default true), uncertainRoute (classifier or standard: on uncertain similarity ask the classifier model or use the default route right away). Default: –.",
       "property_order": 30,
       "options": {
         "infoText": "Key: RouterConfig"

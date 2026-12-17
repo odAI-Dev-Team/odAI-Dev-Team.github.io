@@ -55,7 +55,7 @@
 <ul>
   <li>In den Einstellungen des Agenten legst du unter <b>Rückfragen › Auf Antwort warten</b> fest, wie lange er wartet: 5 bis 120 Minuten, Standard 30.</li>
   <li>Antwortet niemand, entscheidet der Agent selbst und schreibt dazu, wovon er ausgegangen ist.</li>
-  <li>Ist am iPhone <b>Inhalte auf dem Sperrbildschirm</b> aus (Standard, unter <b>Einstellungen › Unterwegs › <span class="nw">Live-Aktivitäten</span></b>), zeigt die Mitteilung einer Freigabe nur „Ein Agent braucht eine Freigabe“ und hat keine Knöpfe. Du gibst dann in der App frei.</li>
+  <li>Ist am iPhone <b>Inhalte auf dem Sperrbildschirm</b> aus (Standard, unter <b>Einstellungen › Mitteilungen</b>), zeigt die Mitteilung einer Freigabe nur „Ein Agent braucht eine Freigabe“ und hat keine Knöpfe. Du gibst dann in der App frei.</li>
   <li>Sind Agenten per MDM abgeschaltet (<code>AllowAgents</code>), gibt es auch keine Rückfragen.</li>
 </ul>
 
@@ -68,6 +68,15 @@
 <tr><td><b>Ohne Rückfrage</b></td><td>Alles außer Papierkorb und gesperrten Werkzeugen läuft ohne Frage. Nur in odAI Pro.</td></tr>
 </table></div>
 <p>Per MDM sperrt <code>AllowUnattendedTasks</code> die Stufe „Ohne Rückfrage“. Mit <code>RequireApprovalForWrites</code> verlangt deine Organisation eine Freigabe für jeden Schritt, der etwas ändert.</p>
+
+<h2 id="ergebnisse-pruefen">Prüfen und parallel</h2>
+<p>odAI lässt die Ergebnisse eines Agenten in einer frischen Sitzung prüfen. Das prüfende Modell sieht nur den Auftrag, das Ergebnis und die Ergebnisse der Werkzeuge, nicht den Verlauf des Laufs. So bewertet es das Ergebnis mit unverstelltem Blick.</p>
+<ul>
+  <li>Womit geprüft wird, wählst du in der Agentenliste im Menü <b>Ergebnisse prüfen</b>: <b>Demselben Modell wie der Lauf</b> oder ein anderes Modell.</li>
+  <li>Ein Prüfmodell, das Daten weiter nach außen gäbe als das Modell des Laufs, etwa die Cloud statt deines Geräts oder Node, nutzt odAI nicht.</li>
+  <li>Legt deine Organisation das Modell fest (<span class="nw">MDM-Schlüssel</span> <code>AgentReviewModel</code>), steht dort <b>Von deiner Organisation festgelegt</b>.</li>
+</ul>
+<p>Mehrere Agenten laufen gleichzeitig. In der Agentenliste stehen sie unter <b>Läuft gerade</b>, und in der Seitenleiste zeigt eine Zahl neben <b>Agenten</b>, wie viele es sind.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Öffne <b>Agenten</b> (<kbd>⌥⌘A</kbd>) und klick auf <b>Neuer Agent</b>, Name <code>Tagesbriefing</code>.</li>
 <li>Ziel: <code>Fasse meinen Tag zusammen: Termine und offene Erinnerungen, kurz und freundlich.</code></li>
