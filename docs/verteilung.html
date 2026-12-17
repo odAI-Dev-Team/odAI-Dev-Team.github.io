@@ -318,7 +318,7 @@
 <p>Mit <code>ModelMirrorURL</code> laden die Geräte Modelle von deinem eigenen Webserver statt von Hugging Face. Der Spiegel legt je Modell eine <code>manifest.json</code> mit Größe und <span class="nw">SHA-256</span> jeder Datei ab, daneben die Dateien selbst. Dateien ohne passende Prüfsumme lädt odAI nicht. Der Server sollte Teilabrufe (<span class="nw">HTTP-Range</span>) unterstützen.</p>
 
 <h2 id="schulmodus">Schulmodus</h2>
-<p>Mit dem Schulmodus arbeitet odAI an Schulen so, wie es für Kinder und Jugendliche passt. Er gilt für odAI auf iPhone und iPad, für odAI Pro auf dem Mac und für odAI Node. Du schaltest ihn nur per MDM ein, in der App gibt es keinen Schalter. Gib jeder Schülerin und jedem Schüler ein eigenes Gerät, geteilte iPads sind nicht vorgesehen.</p>
+<p>Mit dem Schulmodus arbeitet odAI an Schulen so, wie es für Kinder und Jugendliche passt. Er gilt für odAI auf iPhone und iPad, für odAI Pro auf dem Mac und für odAI Node. Du schaltest ihn nur per MDM ein, in der App gibt es keinen Schalter. Am einfachsten hat jede Schülerin und jeder Schüler ein eigenes iPad. Geteilte iPads mit verwalteten Apple Accounts gehen auch: Jede Person bekommt am Node einen eigenen, pseudonymen Zugang, und ihre Chats bleiben in ihrem eigenen Bereich des iPads.</p>
 <h3>Auf Schülergeräten</h3>
 <ul>
   <li>Alles läuft nur über den Node der Schule. Keine Cloud, kein <span class="nw">iCloud-Abgleich</span>, keine Fähigkeiten, keine <span class="nw">MCP-Server</span> und kein <span class="nw">Diagnose-Export</span>. Agenten laufen nur, wenn eine Lehrkraft die Anfrage annimmt.</li>
@@ -346,6 +346,7 @@
 <tr><td><code>SchoolMode</code></td><td>Gerät und Node</td><td>Bool, ab Werk aus</td><td>Schaltet den Schulmodus ein. Auf Schülergeräten gilt er vor anders gesetzten Schlüsseln.</td></tr>
 <tr><td><code>SchoolRole</code></td><td>Gerät</td><td>String</td><td><code>student</code> (Standard, mit Sperren) oder <code>teacher</code> (keine Sperren, „Meine Klassen“).</td></tr>
 <tr><td><code>SchoolName</code></td><td>Gerät und Node</td><td>String</td><td>Name der Schule, etwa für den Hinweis beim ersten Start.</td></tr>
+<tr><td><code>SchoolSharedDevice</code></td><td>iPhone, iPad</td><td>Bool, ab Werk aus</td><td>Nur im Schulmodus. <code>true</code>: Geteiltes iPad mit verwalteten Apple Accounts. Jede Person bekommt am Node einen eigenen, pseudonymen Zugang, Grundlage ist <code>NodeEnrollmentToken</code>, <code>UserEmail</code> wird dann nicht verwendet. Ihre Chats bleiben in ihrem eigenen Bereich des iPads.</td></tr>
 <tr><td><code>SchoolTeachers</code></td><td>Node</td><td>Array mit Dictionaries</td><td>Lehrkräfte und ihre Klassen: je Eintrag <code>Email</code> (wie bei der Anmeldung) und <code>Classes</code> (Teamnamen).</td></tr>
 </table></div>
 <pre><code>&lt;key&gt;SchoolTeachers&lt;/key&gt;

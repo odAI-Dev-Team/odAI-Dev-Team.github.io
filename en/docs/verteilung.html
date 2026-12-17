@@ -318,7 +318,7 @@
 <p>With <code>ModelMirrorURL</code>, devices download models from your own web server instead of Hugging Face. The mirror holds a <code>manifest.json</code> per model with the size and <span class="nw">SHA-256</span> of every file, next to the files themselves. odAI doesn't load files without a matching checksum. The server should support range requests (HTTP Range).</p>
 
 <h2 id="schulmodus">School mode</h2>
-<p>With school mode, odAI works in schools the way it should for children and teens. It applies to odAI on iPhone and iPad, odAI Pro on the Mac and odAI Node. You turn it on only through MDM; there's no switch in the app. Give every student their own device; shared iPads aren't supported.</p>
+<p>With school mode, odAI works in schools the way it should for children and teens. It applies to odAI on iPhone and iPad, odAI Pro on the Mac and odAI Node. You turn it on only through MDM; there's no switch in the app. The simplest setup is one iPad per student. Shared iPads with Managed Apple Accounts work too: each person gets their own pseudonymous node access, and their chats stay in their own area of the iPad.</p>
 <h3>On student devices</h3>
 <ul>
   <li>Everything runs only through the school's node. No cloud, no iCloud sync, no skills, no MCP servers and no diagnostics export. Agents run only when a teacher approves the request.</li>
@@ -346,6 +346,7 @@
 <tr><td><code>SchoolMode</code></td><td>Device and node</td><td>Bool, off by default</td><td>Turns on school mode. On student devices it overrides keys set otherwise.</td></tr>
 <tr><td><code>SchoolRole</code></td><td>Device</td><td>String</td><td><code>student</code> (default, with locks) or <code>teacher</code> (no locks, My Classes).</td></tr>
 <tr><td><code>SchoolName</code></td><td>Device and node</td><td>String</td><td>Name of the school, for example for the notice at first launch.</td></tr>
+<tr><td><code>SchoolSharedDevice</code></td><td>iPhone, iPad</td><td>Bool, off by default</td><td>School mode only. <code>true</code>: shared iPad with Managed Apple Accounts. Each person gets their own pseudonymous node access, based on <code>NodeEnrollmentToken</code>; <code>UserEmail</code> is not used. Their chats stay in their own area of the iPad.</td></tr>
 <tr><td><code>SchoolTeachers</code></td><td>Node</td><td>Array of dictionaries</td><td>Teachers and their classes: per entry <code>Email</code> (as used for enrollment) and <code>Classes</code> (team names).</td></tr>
 </table></div>
 <pre><code>&lt;key&gt;SchoolTeachers&lt;/key&gt;

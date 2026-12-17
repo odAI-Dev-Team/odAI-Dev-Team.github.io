@@ -1147,6 +1147,18 @@
         "en": "School name for the AI notice at first launch."
       },
       {
+        "key": "SchoolSharedDevice",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "mobile"
+        ],
+        "group": "school",
+        "example": true,
+        "de": "Geteiltes iPad (Shared iPad mit verwalteten Apple Accounts) im Schulmodus. Jede angemeldete Person bekommt über NodeEnrollmentToken einen eigenen, pseudonymen Zugang am Node; UserEmail wird dann nicht verwendet. Chats bleiben im Bereich der jeweiligen Person auf dem iPad. Nur per MDM.",
+        "en": "Shared iPad (with Managed Apple Accounts) in school mode. Each signed-in person gets their own pseudonymous node access via NodeEnrollmentToken; UserEmail is not used. Chats stay in that person's area on the iPad. MDM only."
+      },
+      {
         "key": "AutomaticUpdates",
         "type": "boolean",
         "default": true,
