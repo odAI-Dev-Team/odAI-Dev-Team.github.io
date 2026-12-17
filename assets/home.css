@@ -927,6 +927,11 @@ body.home .btn { background: #0071e3; color: #fff; }
 .zg-st > .eyebrow { margin: 0 0 6px; }
 .zg-st > h3 { font-size: 26px; margin: 0 0 6px; }
 .zg-st .zg-flow { margin-top: 8px; }
+@media (max-width: 800px) {
+  .zg-flow li:not(:has(.ic)) { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .zg-flow li:not(:has(.ic)) b { margin-top: 0; }
+  .zg-flow li:not(:has(.ic))::after { display: none; }
+}
 .zg-st .zg-whys { margin-top: 16px; }
 .zg-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; }
 .zg-st .pb { margin-top: 8px; }
