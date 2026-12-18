@@ -143,7 +143,7 @@
   <li>In the <b>odAI Node</b> window, open <b>People › Teams</b> and click <b>＋</b>.</li>
   <li>Enter <i>Sales</i> as the name, set <b>Per new person</b> to <i>50000</i> and click <b>Next</b> until <b>Done</b>.</li>
   <li>Under <b>People › Users</b>, use <b>＋</b> to add a person to the Sales team.</li>
-</ol><p class="expect"><b>What should happen:</b> The team appears in the list on the left. In the last step, the new person gets a QR code to connect in odAI under <b>Settings › Node</b>.</p></div>
+</ol><p class="expect"><b>What should happen:</b> The team appears in the list on the left. In the last step, the new person gets a QR code to connect in odAI under <b>Settings › Nodes</b>.</p></div>
 
 <h2 id="log-filters">Filter and export the log</h2>
 <p>Under <b>Routing › Log</b>, filter by <b>Period</b>, <b>Users</b>, <b>Team</b>, <b>Category</b> and target. <b>Reset Filters</b> shows everything again. The bottom shows how many entries match. The node never stores the content of requests.</p>
@@ -190,7 +190,7 @@
 
 <h3>1. Bridge in odAI Pro</h3>
 <ol>
-  <li>In odAI Pro, open <b>Settings › Node</b> and turn on the switch <b>Make Available to Xcode</b> in the <b>Xcode</b> section. With several nodes, pick one.</li>
+  <li>In odAI Pro, open <b>Settings › Nodes</b> and turn on the switch <b>Make Available to Xcode</b> in the <b>Xcode</b> section. With several nodes, pick one.</li>
   <li>In Xcode, open <b>Settings › Intelligence</b>, click <b>Add a Model Provider…</b>, choose <b>Locally Hosted</b> and enter port <code>11500</code>.</li>
   <li>Turn on the model <b>odAI Code</b>.</li>
 </ol>
@@ -310,7 +310,7 @@
 <p>You connect a node with <b>Connect Node</b>. In the <b>Nodes</b> tab you set up new node Macs (<b>Set Up Node</b>, see <a href="#setup">Set up a node with your iPhone</a>) and manage your nodes. This only works in this app; odAI itself only connects. The app is available <a href="https://testflight.apple.com/join/JnXsmNuD">through TestFlight</a>.</p>
 
 <h2 id="node-name">The node's name</h2>
-<p>Wherever you connect to a node, its name is shown: in <b>Settings › Node</b>, during setup, on Apple TV and in the <b>odAI Node</b> app. Tap the name to see the IP address, tap again to get the name back.</p>
+<p>Wherever you connect to a node, its name is shown: in <b>Settings › Nodes</b>, during setup, on Apple TV and in the <b>odAI Node</b> app. Tap the name to see the IP address, tap again to get the name back.</p>
 <p>Messages also use the node's name, such as “Found: …”, “Connecting to … ” or “… isn't responding. Is “Offer on Network” turned on?”. When you connect for the first time, compare the fingerprint with the odAI Node menu on that Mac (<b>Certificate</b>). Only then does the Mac get the code.</p>
 <figure class="shot narrow"><img src="../../assets/img/en/b39/node-name.jpg" alt="Settings › Node: the node found, shown by its name." decoding="async"><figcaption>Settings › Node: the node found, shown by its name.</figcaption></figure>
 
@@ -320,7 +320,7 @@
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on a second Mac (or, for testing, the same one) and choose <b>Manage Node…</b> from the menu bar icon.</li>
 <li>Under <b>People › Teams</b>, create the team <code>Test</code> and copy its company token.</li>
-<li>In odAI Pro, enter the token in the access code field under <b>Settings › Node</b>.</li>
+<li>In odAI Pro, enter the token in the access code field under <b>Settings › Nodes</b>.</li>
 <li>Pick the model <b>Automatic</b> in a chat and ask something.</li>
 <li>Look at <b>People › Users</b> and <b>Routing › Log</b> in the node.</li></ol><p class="expect"><b>What should happen:</b> Your device appears under Users, and the log shows the request with model and tokens, but without content.</p></div>
 <div class="pager"><a href="mdm-einstellungen.html">← All MDM settings</a><a href="routing.html">Router and <span class="nw">auto-routing</span> →</a></div>

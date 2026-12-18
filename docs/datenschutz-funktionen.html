@@ -65,9 +65,18 @@
   <li><code>Rating</code>: <code>4+</code>, <code>9+</code>, <code>13+</code>, <code>16+</code> oder <code>off</code>. Fehlt das Team, legt der Node es an.</li>
   <li>Kurz geht es auch so: <code>{"Klasse 5a": "9+", "Klasse 7": "13+"}</code>.</li>
   <li><code>StoresBlockedText</code> und <code>TextRetentionDays</code> (1 bis 90) legen fest, ob und wie lange der Admin die Texte blockierter Anfragen sieht.</li>
+  <li><code>DevicesNodeOnly</code> (ab Werk <code>true</code>): Geräte im Team fragen nur über den Node. <code>false</code> erlaubt ihnen wieder Modelle auf dem Gerät.</li>
   <li>In die Klasse kommen Schülerinnen und Schüler über das <span class="nw">Firmen-Token</span> des Teams oder über <span class="nw">SSO-Gruppen</span> (<code>SSOGroupTeams</code>, etwa die Gruppe „5a“ auf das Team „Klasse 5a“).</li>
   <li>Vorgegebene Teams sind unter <b>Personen › Teams</b> und <b>Personen › Jugendschutz</b> gesperrt. Andere Teams stellst du selbst ein.</li>
 </ul>
+<h2 id="nur-ueber-den-node">Nur über den Node</h2>
+<p>Der Jugendschutz prüft nur Fragen, die über den Node gehen. Damit ein Kind nicht am Node vorbei fragt, gibt es den Schalter <b>Nur über den Node</b>. Dann gehen Fragen nur an den Node und durch seinen Jugendschutz, nie an ein Modell auf dem Gerät oder in die Cloud. Ist kein Node erreichbar, antwortet odAI nicht.</p>
+<ul>
+  <li><b>Am Node:</b> Bei Teams mit Jugendschutz steht unter <b>Teams</b> › Team › <b>Modelle und Jugendschutz</b> der Schalter <b>Geräte nur über den Node</b>. Er ist ab Werk an. Für Geräte in so einem Team ist der Schalter in odAI fest an, ausschalten kann ihn nur, wer den Node verwaltet.</li>
+  <li><b>In odAI:</b> auf iPhone und iPad unter <b>Einstellungen › Grundlagen › Nodes</b>, am Mac unter <b>Einstellungen › Nodes</b>, jeweils im Abschnitt <b>Jugendschutz</b>.</li>
+  <li><b>Per MDM:</b> <code>NodeOnly</code> für odAI schaltet ihn ein und sperrt ihn. Am Node steuert <code>DevicesNodeOnly</code> in <code>YouthProtectionTeams</code> das je Team.</li>
+</ul>
+<div class="note"><p>Ganz dicht ist es erst zusammen mit Bildschirmzeit: Dort verhinderst du, dass das Kind odAI löscht.</p></div>
 
 <h2 id="ersetzen-vor-der-cloud">Ersetzen vor der Cloud, auch ohne Node</h2>
 <p>Auf Mac, iPhone und iPad ersetzt odAI persönliche Angaben schon auf deinem Gerät, bevor eine Frage an ein <span class="nw">Cloud-Modell</span> geht, auch im direkten Chat mit einem <span class="nw">Cloud-Anbieter</span> ohne Node. In der Antwort setzt odAI die echten Angaben wieder ein. Ab Werk ist das an.</p>

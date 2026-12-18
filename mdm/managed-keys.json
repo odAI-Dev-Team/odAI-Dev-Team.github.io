@@ -113,8 +113,8 @@
         ],
         "group": "models",
         "example": true,
-        "de": "Nur Modelle vom Node: keine Downloads, keine Cloud-Anbieter, keine eigenen API-Schlüssel.",
-        "en": "Node models only: no downloads, no cloud providers, no own API keys."
+        "de": "Nur über den Node: Fragen gehen nur an den Node, keine Modelle auf dem Gerät, keine Downloads, keine Cloud-Anbieter, keine eigenen API-Schlüssel. Schaltet „Nur über den Node“ (Jugendschutz) ein und sperrt den Schalter.",
+        "en": "Only through the node: questions go only to the node, no models on the device, no downloads, no cloud providers, no own API keys. Turns on “Only Through the Node” (Parental Controls) and locks the switch."
       },
       {
         "key": "DefaultModel",
@@ -1959,6 +1959,12 @@
             "type": "integer",
             "de": "Löschfrist dieser Texte in Tagen (1 bis 90)",
             "en": "Deletion period of these texts in days (1 to 90)"
+          },
+          "DevicesNodeOnly": {
+            "type": "boolean",
+            "default": true,
+            "de": "Geräte des Teams fragen nur über den Node (Schalter „Geräte nur über den Node“); false erlaubt ihnen wieder Modelle auf dem Gerät",
+            "en": "Devices in the team ask only through the node (“Devices Only Through the Node”); false allows models on the device again"
           }
         },
         "example": [
@@ -1976,8 +1982,8 @@
             "Rating": "off"
           }
         ],
-        "de": "Jugendschutz je Klasse oder Gruppe. Fehlende Teams legt der Node an; Personen kommen über Firmen-Tokens oder SSO-Gruppen (SSOGroupTeams) ins Team. Gesetzte Teams sind unter Personen › Teams gesperrt. Andere Teams stellt der Admin selbst ein.",
-        "en": "Parental controls per class or group. Missing teams are created by the node; people join a team via enrollment tokens or SSO groups (SSOGroupTeams). Teams set here are locked under People › Teams. The admin sets other teams."
+        "de": "Jugendschutz je Klasse oder Gruppe. Fehlende Teams legt der Node an; Personen kommen über Firmen-Tokens oder SSO-Gruppen (SSOGroupTeams) ins Team. Gesetzte Teams sind unter Personen › Teams gesperrt. Andere Teams stellt der Admin selbst ein. DevicesNodeOnly (ab Werk true) lässt Geräte des Teams nur über den Node fragen, false erlaubt wieder Modelle auf dem Gerät.",
+        "en": "Parental controls per class or group. Missing teams are created by the node; people join a team via enrollment tokens or SSO groups (SSOGroupTeams). Teams set here are locked under People › Teams. The admin sets other teams. DevicesNodeOnly (default true) makes the team's devices ask only through the node; false allows models on the device again."
       },
       {
         "key": "SchoolMode",

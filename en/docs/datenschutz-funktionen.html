@@ -65,9 +65,18 @@
   <li><code>Rating</code>: <code>4+</code>, <code>9+</code>, <code>13+</code>, <code>16+</code> or <code>off</code>. If the team doesn't exist, the node creates it.</li>
   <li>The short form works too: <code>{"Class 5a": "9+", "Class 7": "13+"}</code>.</li>
   <li><code>StoresBlockedText</code> and <code>TextRetentionDays</code> (1 to 90) decide whether and how long the admin sees the texts of blocked requests.</li>
+  <li><code>DevicesNodeOnly</code> (default <code>true</code>): devices in the team ask only through the node. <code>false</code> allows them models on the device again.</li>
   <li>Students join their class through the team's enrollment token or through SSO groups (<code>SSOGroupTeams</code>, for example the group “5a” to the team “Class 5a”).</li>
   <li>Teams set this way are locked under <b>People › Teams</b> and <b>People › Parental Controls</b>. You set other teams yourself.</li>
 </ul>
+<h2 id="nur-ueber-den-node">Only through the node</h2>
+<p>Parental Controls only check questions that go through the node. So that a child can’t ask around the node, there’s the <b>Only Through the Node</b> switch. Questions then go only to the node and through its Parental Controls, never to a model on the device or in the cloud. If no node is reachable, odAI doesn’t answer.</p>
+<ul>
+  <li><b>On the node:</b> teams with Parental Controls have the <b>Devices Only Through the Node</b> switch under <b>Teams</b> › team › <b>Models and Parental Controls</b>. It’s on by default. For devices in such a team, the switch in odAI is locked on, and only whoever manages the node can turn it off.</li>
+  <li><b>In odAI:</b> on iPhone and iPad under <b>Settings › Basics › Nodes</b>, on the Mac under <b>Settings › Nodes</b>, in the <b>Parental Controls</b> section.</li>
+  <li><b>With MDM:</b> <code>NodeOnly</code> for odAI turns it on and locks it. On the node, <code>DevicesNodeOnly</code> in <code>YouthProtectionTeams</code> controls it per team.</li>
+</ul>
+<div class="note"><p>It’s only airtight together with Screen Time, where you can prevent the child from deleting odAI.</p></div>
 
 <h2 id="replace-before-cloud">Replace before cloud, even without a node</h2>
 <p>On Mac, iPhone and iPad, odAI replaces personal details on your device before a question goes to a cloud model, even in a direct chat with a cloud provider without a node. odAI puts the real details back into the answer. This is on by default.</p>

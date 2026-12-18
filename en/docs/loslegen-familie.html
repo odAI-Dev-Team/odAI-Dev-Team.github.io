@@ -42,21 +42,23 @@
 
 <div class="note"><p><b>It worked if:</b> The iPhone says the Mac is set up, and it appears under <b>My Nodes</b>. You’re now its admin and get the node’s alerts.</p></div>
 <h3 id="schritt-3">3. Create a “Kids” team with Parental Controls</h3>
-<p>In the odAI Node window, choose <b>Teams</b> in the sidebar and <b>Create Team …</b>, name it <code>Kids</code> and pick an age rating like in the App Store under <b>Models and Parental Controls</b>. Then add each child to the <code>Kids</code> team under <b>Users</b> with <b>＋</b> and <b>Add User</b>.</p>
-<figure class="shot"><img src="../../assets/img/en/los/jugendschutz.jpg" alt="Parental Controls in odAI Node: the Kids team with age rating 9+." decoding="async"><figcaption>Parental Controls in odAI Node: the Kids team with age rating 9+.</figcaption></figure>
+<p>In the odAI Node window, choose <b>Teams</b> in the sidebar and <b>Create Team …</b>, name it <code>Kids</code> and pick an age rating like in the App Store under <b>Models and Parental Controls</b>. Below it, <b>Devices Only Through the Node</b> is on by default: the kids’ devices then ask only through the node and never around its Parental Controls. Then add each child to the <code>Kids</code> team under <b>Users</b> with <b>＋</b> and <b>Add User</b>.</p>
+<figure class="shot"><img src="../../assets/img/en/los/team-kinder.jpg" alt="The Kids team in odAI Node: age rating 9+ and Devices Only Through the Node." decoding="async"><figcaption>The Kids team in odAI Node: age rating 9+ and Devices Only Through the Node.</figcaption></figure>
 
 <div class="note"><p><b>It worked if:</b> <b>Parental Controls</b> in the sidebar shows the team with its age rating, and each child has an <b>Access Code</b>.</p></div>
 <h3 id="schritt-4">4. Connect the kids’ devices</h3>
 <p>The QR code is the easiest way. On the Mac, in odAI Node, select the child under <b>Users</b> and click <b>Pair with QR Code</b> next to the access code. Scan the code with the camera on the child’s device.</p>
-<p>Without a camera, open <b>Settings › Node</b> in odAI on the child’s device, pick your node under <b>On the network</b> and enter the access code.</p>
-<figure class="shot"><img src="../../assets/img/en/los/nutzer.jpg" alt="A person with team, access code and budget in the odAI Node window." decoding="async"><figcaption>A person with team, access code and budget in the odAI Node window.</figcaption></figure>
+<p>Without a camera, open <b>Settings › Nodes</b> in odAI on the child’s device, pick your node under <b>On the network</b> and enter the access code.</p>
+<p>Because the child is in the <code>Kids</code> team, the <b>Only Through the Node</b> switch under <b>Parental Controls</b> there is locked on. Only whoever manages the node can turn it off.</p>
+<figure class="shot narrow"><img src="../../assets/img/en/los/koppeln.jpg" alt="Settings › Nodes in odAI, with the Only Through the Node switch at the bottom." decoding="async"><figcaption>Settings › Nodes in odAI, with the Only Through the Node switch at the bottom.</figcaption></figure>
 
-<div class="note"><p><b>It worked if:</b> Below the chat title it says connected, see <a href="erste-schritte.html#node-status">Connection to your node</a>. The child’s questions go through the node and are checked against the age rating.</p></div>
+<div class="note"><p><b>It worked if:</b> Below the chat title it says connected, see <a href="erste-schritte.html#node-status">Connection to your node</a>. <b>Only Through the Node</b> is on under <b>Settings › Nodes</b>. The child’s questions go only through the node and are checked against the age rating.</p></div>
 <h2 id="empfehlungen">Settings we recommend</h2>
 <div class="scroll"><table>
 <tr><th>Setting</th><th>Where</th><th>Why</th></tr>
 <tr><td><b>A separate team for kids</b></td><td>Node: <b>Teams</b></td><td>Parental Controls apply per team. Adults get their own team without an age rating.</td></tr>
-<tr><td><b>Local models only</b></td><td>Node: <b>Parental Controls</b></td><td>Teams with Parental Controls automatically use only models on your Mac. Questions and answers are checked first.</td></tr>
+<tr><td><b>Devices Only Through the Node</b></td><td>Node: <b>Teams</b> › Kids</td><td>On by default. Kids never ask around the node to models on their device or in the cloud, and teams with Parental Controls only use models on your Mac.</td></tr>
+<tr><td><b>Screen Time</b></td><td>On the child’s device</td><td>Only then is it airtight: there you prevent the child from deleting odAI.</td></tr>
 <tr><td><b>Always in the Background</b></td><td>Node: <b>Launch Mode and Setup</b></td><td>The node is reachable after a restart without anyone logging in.</td></tr>
 <tr><td><b>Share projects, not devices</b></td><td><a href="familie.html#share-project">Share a project</a></td><td>Everyone keeps their own chats. Share what you have in common as a project.</td></tr>
 </table></div>
@@ -72,7 +74,8 @@
 <tr><td>The child’s device can’t find the node.</td><td>Both must be on the same <span class="nw">Wi-Fi</span>, and the Mac must be on. Check in the menu bar that <b>Offer on the network</b> is on.</td></tr>
 <tr><td>The access code doesn’t work.</td><td>Use <b>Regenerate …</b> for the child under <b>Users</b> to get a new one. The old one stops working.</td></tr>
 <tr><td>The iPhone doesn’t find the Mac during setup.</td><td>Both must be on the same network. Choose <b>Mac on the Network</b> and confirm with the serial number or the setup code from the Mac’s menu bar.</td></tr>
-<tr><td>Parental Controls don’t apply.</td><td>They only apply to questions through the node. Check that it says connected below the chat title.</td></tr>
+<tr><td>Parental Controls don’t apply.</td><td>Check that the child is in a team with Parental Controls and that <b>Devices Only Through the Node</b> is on there. On the child’s device, <b>Only Through the Node</b> must be on under <b>Settings › Nodes</b>.</td></tr>
+<tr><td>odAI doesn’t answer the child.</td><td>With <b>Only Through the Node</b>, odAI deliberately doesn’t answer when the node can’t be reached. Check that the Mac is on, see <a href="datenschutz-funktionen.html#nur-ueber-den-node">Only through the node</a>.</td></tr>
 </table></div>
 
 <div class="pager"><a href="loslegen-privat.html">← Just for you</a><a href="loslegen-team.html">For a small team →</a></div>
