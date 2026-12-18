@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For a small team – odAI Documentation</title>
+<link rel="alternate" hreflang="de" href="../../docs/loslegen-team.html">
+<meta name="description" content="One Mac as a shared node for an office, practice or firm, without IT staff.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="../../assets/img/icon.png">
+<link rel="apple-touch-icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+
+</head>
+<body class="">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../../assets/img/icon.png" alt="">odAI</a>
+  <nav class="links" aria-label="Main navigation"><a href="../index.html#fuerwen" class="opt">Who it's for</a><a href="../index.html#plattformen" class="opt">Platforms</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page"><span class="lg">Documentation</span><span class="sh">Docs</span></a><a href="../index.html#plattformen" class="">Download</a><a class="lang" href="../../docs/loslegen-team.html" hreflang="de" lang="de">Deutsch</a></nav>
+</div></header>
+<main>
+<div class="wrap docs">
+<details class="toc"><summary><span>Contents</span>For a small team</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Get started</h4><a href="loslegen.html">Where do I start?</a><a href="loslegen-privat.html">Just for you</a><a href="loslegen-familie.html">For your family</a><a href="loslegen-team.html" aria-current="page">For a small team</a><a href="loslegen-firma.html">For companies</a><a href="loslegen-schule.html">For schools</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><a href="faehigkeiten.html">Skills</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and <span class="nw">auto-routing</span></a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
+<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Get started</h4><a href="loslegen.html">Where do I start?</a><a href="loslegen-privat.html">Just for you</a><a href="loslegen-familie.html">For your family</a><a href="loslegen-team.html" aria-current="page">For a small team</a><a href="loslegen-firma.html">For companies</a><a href="loslegen-schule.html">For schools</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><a href="faehigkeiten.html">Skills</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and <span class="nw">auto-routing</span></a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav><script>(function(){var s=document.querySelector('.sidebar'),c=s&&s.querySelector('[aria-current]');if(c&&c.offsetTop+c.offsetHeight>s.clientHeight)s.scrollTop=c.offsetTop-s.clientHeight/2;})();</script>
+<article>
+<h1>For a small team</h1>
+<p class="intro">One Mac as a shared node for an office, practice or firm, without IT staff.</p>
+<h2 id="brauchst">What you need</h2>
+<ul>
+  <li>A Mac with Apple silicon that stays plugged in and on the network, such as a Mac mini or Mac Studio. It becomes your node.</li>
+  <li>For each person, odAI Pro on the Mac or odAI on iPhone and iPad.</li>
+  <li>For you, the admin app <b>odAI Node</b> on your iPhone, via <a href="https://testflight.apple.com/join/JnXsmNuD">TestFlight</a>. You use it to set up the node and get its alerts.</li>
+  <li>If you want cloud models: your company’s key for a cloud provider.</li>
+</ul>
+<h2 id="schritte">Ready in four steps</h2>
+<h3 id="schritt-1">1. Set up the node</h3>
+<p>Install odAI Node on the Mac from the <a href="https://github.com/odAI-Dev-Team/odAI-Dev/releases">release page</a>. The node then shows <b>Set Up with iPhone</b> in the menu bar. On your iPhone, open the <b>odAI Node</b> app and tap <b>Set Up Node</b> in the <b>Nodes</b> tab. If the iPhone is next to the Mac, the card <b>Set Up as odAI Node</b> appears. Otherwise choose <b>Mac on the Network</b> and confirm with the Mac’s serial number.</p>
+<p>The assistant asks for name, network, models, cloud keys (optional), teams and launch mode. For launch mode, choose <b>Always in the Background</b> so the node keeps running after a restart without anyone logging in. Finally, tap <b>Set Up</b>.</p>
+<figure class="shot"><img src="../../assets/img/en/los/node-iphone.jpg" alt="Setting up a node with the iPhone: confirm with the serial number, choose the launch mode, done." decoding="async"><figcaption>Setting up a node with the iPhone: confirm with the serial number, choose the launch mode, done.</figcaption></figure>
+
+<div class="note"><p><b>It worked if:</b> The iPhone says the Mac is set up, and it appears under <b>My Nodes</b>. You’re now its admin and get the node’s alerts.</p></div>
+<h3 id="schritt-2">2. Create a team</h3>
+<p>Choose <b>Teams</b> in the sidebar and <b>Create Team …</b>, enter a name like <code>Office</code> and set a shared cloud budget. Turn on <b>Allow Self <span class="nw">Sign-Up</span></b> so everyone can sign in with the team’s <b>Company Token</b>.</p>
+<div class="note"><p><b>It worked if:</b> The team is in the list, with its company token.</p></div>
+<h3 id="schritt-3">3. Set cloud rules</h3>
+<p>If you want cloud models, add the key in the cloud keys step of the setup. Then decide under <b>Routing</b> what may go to the cloud: <b>Local only</b> for confidential things, <b>Cloud redacted</b> for questions with names and addresses, <b>Cloud allowed</b> for the rest. Without a key, everything stays on the node.</p>
+<figure class="shot"><img src="../../assets/img/en/b26/live-routing.jpg" alt="Live › Routing: switches from local to cloud." decoding="async"><figcaption>Live › Routing: switches from local to cloud.</figcaption></figure>
+
+<div class="note"><p><b>It worked if:</b> Under <b>Routing</b>, every category has a level, and <b>Live</b> shows where a test question goes.</p></div>
+<h3 id="schritt-4">4. Connect everyone</h3>
+<p>The QR code is the easiest way. On the Mac, in odAI Node, select your team under <b>Teams</b> and click <b>Pair with QR Code</b> next to the company token. Anyone who scans the code with their iPhone is connected and signs in to the team. On a Mac, copy the link with <b>Copy Link</b> and paste it in odAI under <b>Settings › Node</b> at <b>By address</b>.</p>
+<p>If you’d rather add people one by one, use <b>Users › ＋ › Add User</b>. Each person then gets their own <b>Access Code</b> and budget.</p>
+<figure class="shot"><img src="../../assets/img/en/los/nutzer.jpg" alt="A person with team, access code and budget in the odAI Node window." decoding="async"><figcaption>A person with team, access code and budget in the odAI Node window.</figcaption></figure>
+
+<div class="note"><p><b>It worked if:</b> The person appears under <b>Users</b>, and their first question shows up in <b>Live</b>.</p></div>
+<h2 id="empfehlungen">Settings we recommend</h2>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>Where</th><th>Why</th></tr>
+<tr><td><b>Automatic mode</b></td><td>odAI on each device, model menu</td><td>The node picks the right model for each question, see <a href="routing.html">Router and <span class="nw">auto-routing</span></a>.</td></tr>
+<tr><td><b>Confidential stays local</b></td><td>Node: <b>Routing</b></td><td>Contracts, HR topics and customer data never leave your Mac.</td></tr>
+<tr><td><b>Budget per person</b></td><td>Node: <b>Users</b>, <b>Cloud tokens per month</b></td><td>Cloud costs stay predictable. Empty means unlimited, 0 means local models only.</td></tr>
+<tr><td><b>Alerts on your iPhone</b></td><td><b>odAI Node</b> iPhone app (<a href="https://testflight.apple.com/join/JnXsmNuD">TestFlight</a>)</td><td>You know right away if the node is unreachable or a budget runs low.</td></tr>
+<tr><td><b>Always in the Background</b></td><td>Node: <b>Launch Mode and Setup</b></td><td>The node keeps running after a restart, without anyone logging in.</td></tr>
+</table></div>
+<h2 id="weiter">Once it’s running</h2>
+<ul>
+  <li>Set up shared knowledge the whole team can search: <a href="wissen.html#team-collections">Team collections</a>.</li>
+  <li>Share your best templates with the team: <a href="vorlagen.html">Template gallery</a>.</li>
+  <li>Let agents handle recurring tasks: <a href="agenten.html">Agents and schedules</a>.</li>
+  <li>As the team grows, spread the load across several Macs: <a href="cluster.html">Cluster</a>.</li>
+</ul>
+<h2 id="stolpersteine">Common snags</h2>
+<div class="scroll"><table>
+<tr><th>You notice</th><th>What helps</th></tr>
+<tr><td>Devices can’t find the node.</td><td>On the Mac, odAI must be allowed in <b>System Settings › Privacy &amp; Security › Local Network</b>. Also check that <b>Offer on the network</b> is on.</td></tr>
+<tr><td>The node is gone after a restart.</td><td>Set the launch mode to <b>Always in the Background</b> under <b>Launch Mode and Setup</b>. If FileVault is on, see <a href="node.html#launch-mode">Launch mode</a>.</td></tr>
+<tr><td>Someone gets a budget message.</td><td>The person’s or team’s budget is used up. Raise it under <b>Users</b> or <b>Teams</b>, or let local models answer.</td></tr>
+<tr><td>An old company token is going around.</td><td><b>Create New Token</b> on the team blocks new <span class="nw">sign-ins</span> with the old one. People already connected stay connected.</td></tr>
+</table></div>
+
+<div class="pager"><a href="loslegen-familie.html">← For your family</a><a href="loslegen-firma.html">For companies →</a></div>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud and Mac Studio are trademarks of Apple Inc. Claude is a trademark of Anthropic, OpenAI a trademark of OpenAI. Images show <span class="nw">pre-release</span> versions.</div>
+  <nav><a href="../impressum.html">Imprint</a><a href="../datenschutz.html">Privacy</a><a href="../lizenz.html">License</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev">GitHub</a></nav>
+</div></footer>
+</body>
+</html>

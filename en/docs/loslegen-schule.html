@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For schools – odAI Documentation</title>
+<link rel="alternate" hreflang="de" href="../../docs/loslegen-schule.html">
+<meta name="description" content="odAI in school mode: a node on the school network, Parental Controls per class, unlocking by teachers.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="../../assets/img/icon.png">
+<link rel="apple-touch-icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+
+</head>
+<body class="">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../../assets/img/icon.png" alt="">odAI</a>
+  <nav class="links" aria-label="Main navigation"><a href="../index.html#fuerwen" class="opt">Who it's for</a><a href="../index.html#plattformen" class="opt">Platforms</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page"><span class="lg">Documentation</span><span class="sh">Docs</span></a><a href="../index.html#plattformen" class="">Download</a><a class="lang" href="../../docs/loslegen-schule.html" hreflang="de" lang="de">Deutsch</a></nav>
+</div></header>
+<main>
+<div class="wrap docs">
+<details class="toc"><summary><span>Contents</span>For schools</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Get started</h4><a href="loslegen.html">Where do I start?</a><a href="loslegen-privat.html">Just for you</a><a href="loslegen-familie.html">For your family</a><a href="loslegen-team.html">For a small team</a><a href="loslegen-firma.html">For companies</a><a href="loslegen-schule.html" aria-current="page">For schools</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><a href="faehigkeiten.html">Skills</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and <span class="nw">auto-routing</span></a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
+<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Get started</h4><a href="loslegen.html">Where do I start?</a><a href="loslegen-privat.html">Just for you</a><a href="loslegen-familie.html">For your family</a><a href="loslegen-team.html">For a small team</a><a href="loslegen-firma.html">For companies</a><a href="loslegen-schule.html" aria-current="page">For schools</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><a href="faehigkeiten.html">Skills</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and <span class="nw">auto-routing</span></a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav><script>(function(){var s=document.querySelector('.sidebar'),c=s&&s.querySelector('[aria-current]');if(c&&c.offsetTop+c.offsetHeight>s.clientHeight)s.scrollTop=c.offsetTop-s.clientHeight/2;})();</script>
+<article>
+<h1>For schools</h1>
+<p class="intro">odAI in school mode: a node on the school network, Parental Controls per class, unlocking by teachers.</p>
+<h2 id="brauchst">What you need</h2>
+<ul>
+  <li>A device management system (MDM) for the school’s iPads, such as Jamf Pro or Intune.</li>
+  <li>A Mac with Apple silicon as a node on the school network.</li>
+  <li>iPads for students, ideally one per person. Shared iPads with Managed Apple Accounts work too.</li>
+  <li>A list of teachers and their classes.</li>
+</ul>
+<h2 id="schritte">Ready in four steps</h2>
+<h3 id="schritt-1">1. Set up the school’s node</h3>
+<p>Deploy odAI Node with the template <code>odAI-Node-Schule-Beispiel.mobileconfig</code>. In it, turn on <code>SchoolMode</code>, enter the school’s name, create each class as a team with its own age rating, and assign teachers to their classes under <code>SchoolTeachers</code>.</p>
+<div class="note"><p><b>It worked if:</b> Your classes appear under <b>Teams</b>, and their age ratings under <b>Parental Controls</b>.</p></div>
+<h3 id="schritt-2">2. Set up student iPads</h3>
+<p>Assign odAI to student iPads with <code>odAI-Schule-Schueler-iPad-AppConfig.xml</code>. <code>HomeworkHelp</code> sets how much odAI helps with homework. For shared iPads, also set <code>SchoolSharedDevice</code>.</p>
+<figure class="shot narrow"><img src="../../assets/img/en/b38/schueler-ki-hinweis.jpg" alt="Notice at first launch on a student device." decoding="async"><figcaption>Notice at first launch on a student device.</figcaption></figure>
+
+<div class="note"><p><b>It worked if:</b> At first launch, a notice explains that odAI is an AI and that questions stay on the school network.</p></div>
+<h3 id="schritt-3">3. Set up teacher iPads</h3>
+<p>Assign odAI to teacher iPads with <code>odAI-Schule-Lehrkraft-iPad-AppConfig.xml</code>.</p>
+<figure class="shot narrow"><img src="../../assets/img/en/b38/meine-klassen.jpg" alt="My Classes on a teacher’s iPad." decoding="async"><figcaption>My Classes on a teacher’s iPad.</figcaption></figure>
+
+<div class="note"><p><b>It worked if:</b> In the <b>School</b> area, the teacher sees their classes under <b>My Classes</b>.</p></div>
+<h3 id="schritt-4">4. Run a trial lesson</h3>
+<p>The teacher taps <b>Unlock for One Hour</b> for their class. A student asks: <code>Search the web for how tall the Zugspitze is.</code> Then the teacher taps <b>End Now</b>.</p>
+<div class="note"><p><b>It worked if:</b> While unlocked, odAI answers with web search, and afterwards it no longer does.</p></div>
+<h2 id="empfehlungen">Settings we recommend</h2>
+<p>Everything about school mode is in <a href="verteilung.html#schulmodus">School mode</a>.</p>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>Where</th><th>Why</th></tr>
+<tr><td><b>One iPad per person</b></td><td>MDM</td><td>The simplest setup. Shared iPads work but need Managed Apple Accounts.</td></tr>
+<tr><td><b>An age rating per class</b></td><td>Node profile</td><td>Without a class, the strictest age rating applies.</td></tr>
+<tr><td><b>Teachers only with their classes</b></td><td><code>SchoolTeachers</code></td><td>Teachers unlock features, set assignments and see submissions, but never chats.</td></tr>
+</table></div>
+<h2 id="weiter">Once it’s running</h2>
+<ul>
+  <li>Teachers create assignments with <b>New Assignment…</b> and choose how much <b>Help from odAI</b> there is: <b>Full Help</b>, <b>Hints Only</b> or <b>None</b>. Under <b>Submissions</b> they give feedback.</li>
+  <li>Teachers approve or decline class requests under <b>Task Requests</b>, see <a href="verteilung.html#schulmodus">School mode</a>.</li>
+  <li>What Parental Controls check and what the log shows: <a href="datenschutz-funktionen.html">Approvals, Parental Controls and pseudonymization</a>.</li>
+  <li>Keep an eye on the node with the <b>odAI Node</b> app: <a href="node.html#alerts">Alerts</a>.</li>
+</ul>
+<h2 id="stolpersteine">Common snags</h2>
+<div class="scroll"><table>
+<tr><th>You notice</th><th>What helps</th></tr>
+<tr><td>The teacher sees that the node hasn’t assigned them a class yet.</td><td>The email in <code>SchoolTeachers</code> must match the teacher’s <span class="nw">sign-in</span> exactly, and the class name must match the team.</td></tr>
+<tr><td>Web search stops working after a while.</td><td>Unlocking lasts one hour. It also ends when the node restarts.</td></tr>
+<tr><td>A teacher wants to see chats.</td><td>That’s not possible by design. Teachers only see submissions. The node deletes assignments and submissions 30 days after the due date.</td></tr>
+</table></div>
+
+<div class="pager"><a href="loslegen-firma.html">← For companies</a><a href="installation.html">Installation →</a></div>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud and Mac Studio are trademarks of Apple Inc. Claude is a trademark of Anthropic, OpenAI a trademark of OpenAI. Images show <span class="nw">pre-release</span> versions.</div>
+  <nav><a href="../impressum.html">Imprint</a><a href="../datenschutz.html">Privacy</a><a href="../lizenz.html">License</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev">GitHub</a></nav>
+</div></footer>
+</body>
+</html>

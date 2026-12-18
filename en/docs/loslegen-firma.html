@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For companies – odAI Documentation</title>
+<link rel="alternate" hreflang="de" href="../../docs/loslegen-firma.html">
+<meta name="description" content="Deploy, preconfigure and secure odAI with your device management.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="../../assets/img/icon.png">
+<link rel="apple-touch-icon" href="../../assets/img/icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+
+</head>
+<body class="">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../../assets/img/icon.png" alt="">odAI</a>
+  <nav class="links" aria-label="Main navigation"><a href="../index.html#fuerwen" class="opt">Who it's for</a><a href="../index.html#plattformen" class="opt">Platforms</a><a href="../index.html#node" class="opt">For teams</a><a href="../docs/index.html" class="" aria-current="page"><span class="lg">Documentation</span><span class="sh">Docs</span></a><a href="../index.html#plattformen" class="">Download</a><a class="lang" href="../../docs/loslegen-firma.html" hreflang="de" lang="de">Deutsch</a></nav>
+</div></header>
+<main>
+<div class="wrap docs">
+<details class="toc"><summary><span>Contents</span>For companies</summary><nav class="sidebar-m" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Get started</h4><a href="loslegen.html">Where do I start?</a><a href="loslegen-privat.html">Just for you</a><a href="loslegen-familie.html">For your family</a><a href="loslegen-team.html">For a small team</a><a href="loslegen-firma.html" aria-current="page">For companies</a><a href="loslegen-schule.html">For schools</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><a href="faehigkeiten.html">Skills</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and <span class="nw">auto-routing</span></a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav></details>
+<nav class="sidebar" aria-label="Documentation"><h4>Start</h4><a href="index.html">Overview</a><a href="installation.html">Installation</a><a href="plattformen.html">Platforms</a><a href="erste-schritte.html">Getting started</a><a href="beta.html">Beta testing</a><a href="fehlersuche.html">Troubleshooting</a><h4>Get started</h4><a href="loslegen.html">Where do I start?</a><a href="loslegen-privat.html">Just for you</a><a href="loslegen-familie.html">For your family</a><a href="loslegen-team.html">For a small team</a><a href="loslegen-firma.html" aria-current="page">For companies</a><a href="loslegen-schule.html">For schools</a><h4>Features</h4><a href="modelle.html">Models</a><a href="wissen.html">Knowledge and collections</a><a href="projekte.html">Projects</a><a href="agenten.html">Agents and schedules</a><a href="werkzeuge.html">Tools and MCP</a><a href="vorlagen.html">Template gallery</a><a href="meetings.html">Meeting recording</a><a href="apple-funktionen.html">Siri, widgets and more</a><a href="familie.html">Family and sharing</a><a href="faehigkeiten.html">Skills</a><h4>Admin</h4><a href="verteilung.html">Deploy with MDM</a><a href="mdm-einstellungen.html">All MDM settings</a><a href="node.html">Set up odAI Node</a><a href="routing.html">Router and <span class="nw">auto-routing</span></a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization</a><a href="cluster.html">Cluster</a></nav><script>(function(){var s=document.querySelector('.sidebar'),c=s&&s.querySelector('[aria-current]');if(c&&c.offsetTop+c.offsetHeight>s.clientHeight)s.scrollTop=c.offsetTop-s.clientHeight/2;})();</script>
+<article>
+<h1>For companies</h1>
+<p class="intro">Deploy, preconfigure and secure odAI with your device management.</p>
+<h2 id="brauchst">What you need</h2>
+<ul>
+  <li>A device management system (MDM), such as Jamf Pro, Microsoft Intune, Kandji or Mosyle.</li>
+  <li>One or more Macs with Apple silicon as a node, always plugged in and on the company network.</li>
+  <li>The <span class="nw">ready-made</span> templates under <a href="verteilung.html#files">Files to download</a>.</li>
+  <li>A small pilot group of three to five people.</li>
+</ul>
+<h2 id="schritte">Ready in four steps</h2>
+<h3 id="schritt-1">1. Deploy the node</h3>
+<p>Deploy <code>odAI-Node-&lt;version&gt;.pkg</code> and a profile based on <code>odAI-Node-Beispiel.mobileconfig</code> to the node Mac. In it, set the name, <code>AlwaysOn</code>, the teams with their company tokens under <code>EnrollmentTokens</code>, and how long the log is kept. Then copy the certificate fingerprint from <b>Node › Access and Security</b> on the node.</p>
+<div class="note"><p><b>It worked if:</b> The node runs on its own after installation, and the teams from the profile are under <b>Teams</b>.</p></div>
+<h3 id="schritt-2">2. Build the device profile</h3>
+<p>Use <code>odAI-Pro-Beispiel.mobileconfig</code> for Macs and the app configuration for Jamf or Intune for iPhone and iPad. Enter the node address, fingerprint, company token and your MDM’s email variable. Also deploy the privacy profile and login items from the templates.</p>
+<div class="note"><p><b>It worked if:</b> Your MDM accepts the profiles without errors. Step by step for your MDM: <a href="verteilung.html#jamf">Jamf Pro</a> or <a href="verteilung.html#intune">Intune</a>.</p></div>
+<h3 id="schritt-3">3. Test with the pilot group</h3>
+<p>Assign the package and profiles to the pilot group first. odAI signs in to the node by itself on first launch.</p>
+<div class="note"><p><b>It worked if:</b> On pilot devices, it says connected below the chat title, locked settings show “Managed by your organization”, and the people appear under <b>Users</b>.</p></div>
+<h3 id="schritt-4">4. Set rules and roll out</h3>
+<p>Under <b>Routing</b>, decide what stays local, what may go to the cloud redacted and what may go to the cloud as is. Check this with the pilot group for a week in <b>Live</b> and in the log. Then assign everything to the other groups.</p>
+<figure class="shot"><img src="../../assets/img/en/b26/live-uebersicht.jpg" alt="Live › Overview: categories, the last hour by route, and the Macs." decoding="async"><figcaption>Live › Overview: categories, the last hour by route, and the Macs.</figcaption></figure>
+
+<div class="note"><p><b>It worked if:</b> The pilot group works without questions, and the log shows only questions in the cloud that are allowed there.</p></div>
+<h2 id="empfehlungen">Settings we recommend</h2>
+<p>Every key with an explanation is in <a href="mdm-einstellungen.html">All MDM settings</a>.</p>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>Where</th><th>Why</th></tr>
+<tr><td><code>NodeOnly</code> = <code>true</code></td><td>Device profile</td><td>Everything goes through your node, nothing around it.</td></tr>
+<tr><td><code>AllowOwnAPIKeys</code> = <code>false</code></td><td>Device profile</td><td>Nobody adds private cloud keys.</td></tr>
+<tr><td><code>AllowICloudSync</code> = <code>false</code></td><td>Device profile</td><td>Company data doesn’t end up in private iCloud accounts.</td></tr>
+<tr><td><code>RequireApprovalForWrites</code> = <code>true</code></td><td>Device profile</td><td>Agents ask before they change or send anything.</td></tr>
+<tr><td><code>LogRetentionDays</code> and <code>LogExportPath</code></td><td>Node profile</td><td>A log that fits your retention rules, with a daily export.</td></tr>
+<tr><td>Cloud only in the EU</td><td><code>odAI-Cloud-EU-Beispiel.mobileconfig</code></td><td>If cloud, then only with providers running in EU data centers.</td></tr>
+</table></div>
+<h2 id="weiter">Once it’s running</h2>
+<ul>
+  <li>Sign people in with their company account: SSO section in <a href="verteilung.html#sso">Deploying with MDM</a>.</li>
+  <li>Serve models from your own company mirror: <a href="modelle.html#company-mirror">Company mirror</a>.</li>
+  <li>Set compute for teams and agents and spread the load: <a href="node.html">Setting up odAI Node</a> and <a href="cluster.html">Cluster</a>.</li>
+  <li>Share company templates with all teams: <a href="vorlagen.html">Template gallery</a>.</li>
+</ul>
+<h2 id="stolpersteine">Common snags</h2>
+<div class="scroll"><table>
+<tr><th>You notice</th><th>What helps</th></tr>
+<tr><td>Devices don’t connect to the node.</td><td>Usually the fingerprint in the profile doesn’t match the node. Compare it with <b>Node › Access and Security</b>.</td></tr>
+<tr><td>People end up in the wrong team.</td><td>The company token in the profile belongs to another team. Check <code>EnrollmentTokens</code> in the node profile.</td></tr>
+<tr><td>A setting can’t be changed in the app.</td><td>That’s intended: whatever the profile sets is locked. Change it in your MDM.</td></tr>
+<tr><td>You want to see which values arrive.</td><td>See <a href="fehlersuche.html">Troubleshooting</a>, section on diagnostics and support.</td></tr>
+</table></div>
+
+<div class="pager"><a href="loslegen-team.html">← For a small team</a><a href="loslegen-schule.html">For schools →</a></div>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud and Mac Studio are trademarks of Apple Inc. Claude is a trademark of Anthropic, OpenAI a trademark of OpenAI. Images show <span class="nw">pre-release</span> versions.</div>
+  <nav><a href="../impressum.html">Imprint</a><a href="../datenschutz.html">Privacy</a><a href="../lizenz.html">License</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev">GitHub</a></nav>
+</div></footer>
+</body>
+</html>
