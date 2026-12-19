@@ -19,7 +19,7 @@
 </div></header>
 <main>
 <div class="wrap docs" style="grid-template-columns:1fr"><article><h1>Privacy Policy</h1>
-<p>Last updated: 16 December 2026</p>
+<p>Last updated: 19 December 2026</p>
 <h2 id="controller">1. Controller</h2>
 <p>Alexander Wolpert, Teisnacher Str. 10, 10318 Berlin, Germany, email:
 odAIDevTeam@icloud.com. No data protection officer is appointed, as none
@@ -29,6 +29,13 @@ is required.</p>
 for the app and receive neither chats nor files. Data only leaves your
 device when you or your organization use a feature that needs a service
 for it. Each case is listed below.</p>
+<p>We are the controller within the meaning of the GDPR only for this
+website, for emails to us, for the TestFlight beta and for the
+connections odAI makes on its own to GitHub and to model sources
+(sections 3, 4, 5.9 and 6). What happens on your device, you process
+yourself. If you use odAI for work or for an organization, you or your
+organization are responsible for this data, including the choice of
+cloud providers and the contracts with them.</p>
 <h2 id="this-website">3. This website</h2>
 <p>The website is served via GitHub Pages (GitHub, Inc., USA). GitHub
 processes your IP address and technical details such as browser and time
@@ -51,39 +58,48 @@ projects, knowledge collections, agents and settings on your device. API
 keys and access codes are kept in the device keychain. We have no access
 to them.</p>
 <p>5.2 iCloud sync. If you turn on sync and your organization allows it,
-Apple syncs the database between your devices via your private iCloud
-database, under Apple’s terms and privacy policy. We cannot see this
-data.</p>
+Apple syncs your content between your devices via your private iCloud
+database: chats, attachments including files and recognized text,
+projects with project memory, meeting transcripts and agent results. The
+search index and the collections’ vectors stay on the device. This
+happens under Apple’s terms and privacy policy. We cannot see this data.
+If you share a project, odAI puts a copy in your iCloud that invited
+people can read. We don’t see whom you invite.</p>
 <p>5.3 AI models. You choose which model answers:</p>
 <ul>
 <li>Local models and Apple Intelligence on device: Processing happens on
 your device.</li>
 <li>Apple Private Cloud Compute: The request goes to Apple servers under
 Apple’s privacy rules.</li>
-<li>Cloud providers with your own key, such as Anthropic, OpenAI or
-another service you add: Your request goes directly to that provider,
-not to us. On Mac, iPhone and iPad, odAI replaces detected personal
+<li>Cloud providers with your own key, such as Anthropic, OpenAI, Azure
+OpenAI, Google Gemini or Vertex AI, Mistral, OpenRouter or your own
+<span class="nw">OpenAI-compatible</span> server: Your request goes directly to that provider,
+not to us. OpenRouter forwards your request to the provider of the
+chosen model. On Mac, iPhone and iPad, odAI replaces detected personal
 details such as names, email addresses, phone numbers and IBANs with
 placeholders on your device before sending and puts them back into the
 answer (on by default, can be turned off under Settings › Privacy,
 organizations via MDM). This detection doesn’t catch everything;
 replaced data may still be personal data. Depending on the feature, it
 includes the conversation, instructions, attachments, excerpts from
-knowledge collections and tool results. Before the first transfer to a
-provider, odAI shows you which data goes where and asks for your
-permission. Your organization can also grant this permission in advance
-for its devices via device management (MDM); odAI then does not ask
-again. Permission you granted yourself can be revoked in settings at any
-time. The provider’s terms and privacy notice apply to its
-processing.</li>
+knowledge collections and tool results. Before the first transfer of a
+chat request to a provider, odAI shows you which data goes where and
+asks for your permission. Images you attach go to the provider
+unchanged; only text is replaced. Your organization can also grant this
+permission in advance for its devices via device management (MDM); odAI
+then does not ask again. Permission you granted yourself can be revoked
+in settings at any time. The provider’s terms and privacy notice apply
+to its processing.</li>
 <li>Your organization’s odAI Node: See 5.7.</li>
 </ul>
 <p>5.4 Tools and permissions. Depending on the feature, odAI asks for
-access to the microphone, speech recognition, calendars, reminders,
-contacts, notifications, the local network, AirPods motion data and, on
-the Mac, Notes and Mail. You can decline any permission or revoke it
-later in system settings; only that feature is then unavailable. What a
-tool finds can be included in the request to the chosen model.</p>
+access to the microphone, speech recognition, camera, photos, calendars,
+reminders, contacts, notifications, Bluetooth and the local network (to
+find and pair with a node), Face ID or Touch ID (for approvals and
+managing the node), AirPods motion data and, on the Mac, Notes and Mail.
+You can decline any permission or revoke it later in system settings;
+only that feature is then unavailable. What a tool finds can be included
+in the request to the chosen model.</p>
 <p>5.5 Speech, Siri, AirPods and CarPlay. Dictation and voice mode use
 Apple’s speech recognition, on device where possible; if your device
 doesn’t support that, Apple processes the audio on its servers.
@@ -107,25 +123,57 @@ requests to cloud providers and replace detected personal details with
 placeholders. This pseudonymization does not catch everything;
 pseudonymized data can still be personal data. A classification model
 chosen by your organization may receive an excerpt of the request before
-pseudonymization.</p>
+pseudonymization. Devices report to the Node how often an answer failed,
+depending on the setting with a shortened error message, never with the
+question or answer. The Node can notify admins by email or webhook; the
+organization chooses the recipients.</p>
+<p>5.7a School mode. If a school uses odAI in school mode, the school is
+responsible for the processing. Teachers can set assignments and see
+their group’s submissions, but no chats. In the Node’s log, students
+appear under pseudonyms.</p>
 <p>5.8 <span class="nw">Third-party</span> tools (MCP) and websites. If you connect MCP servers
 or import websites into a collection, odAI contacts these services
 directly. The same applies to online services you connect as a knowledge
 source, such as Google Drive, Dropbox, Notion, Confluence or GitHub:
 odAI reads the chosen content on your behalf and stores it in the
 collection on your device. When you sign in via OAuth, that provider
-sees your <span class="nw">sign-in</span>. Its terms apply.</p>
-<p>5.9 Updates and model downloads. odAI Pro and odAI Node check GitHub
-for updates daily and download updates from GitHub; you can turn this
-off in settings, organizations via MDM. odAI downloads models from
-Hugging Face (Hugging Face, Inc., USA). Both receive your IP address,
-Hugging Face also the model name. If you or your organization turn on
-ModelScope as a fallback source (off by default, never together with a
-company mirror), odAI tries a model that does not download from Hugging
-Face at ModelScope (modelscope.cn, a service of Alibaba, China).
-ModelScope then receives your IP address and the model name. There is no
-EU Commission adequacy decision for China, so only turn on this source
-if you agree to that. The legal basis is providing the feature you
+sees your <span class="nw">sign-in</span>. Its terms apply. If you connect Mail, Calendar,
+Reminders or Photos as a knowledge source, odAI reads this data on your
+device, recognizes text in photos on the device and stores the content
+in the collection on your device.</p>
+<p>5.8a Connected online services in detail. When you connect Google
+Drive, Dropbox, Notion, Confluence or GitHub, odAI reads only the
+content you select and changes nothing there. For Google Drive you pick
+the files in Google’s picker; odAI cannot see other files. odAI stores
+the content in the collection on your device, or on your organization’s
+node for a team collection, and keeps it in sync with the service. We
+run no server that receives this content and we do not use it to train
+AI models. If you choose a cloud model, the excerpts needed for your
+question are sent to that provider. odAI tells you beforehand and asks
+for your permission; what the provider does with the data is governed by
+its terms. When you disconnect a service, odAI deletes the access token;
+you can delete the collection in Settings. odAI’s use and transfer of
+information received from Google APIs will adhere to the Google API
+Services User Data Policy, including the Limited Use requirements.</p>
+<p>5.9 Updates and model downloads. odAI Pro and odAI Node regularly
+check GitHub for updates, currently every four hours, and download
+updates from GitHub; you can turn this off in settings, organizations
+via MDM. The Node also downloads a public price list for cloud models
+from GitHub and exchange rates from the European Central Bank about once
+a week to calculate costs. These providers receive the IP address, but
+no details about you or your usage. odAI downloads models from Hugging
+Face (Hugging Face, Inc., USA). Both receive your IP address, Hugging
+Face also the model name. The transfer to Hugging Face in the USA is
+necessary for the download you requested (Art. 49(1)(b) GDPR). If you or
+your organization turn on ModelScope as a fallback source (off by
+default, never together with a company mirror), odAI tries a model that
+does not download from Hugging Face at ModelScope (modelscope.cn, a
+service of Alibaba, China). ModelScope then receives your IP address and
+the model name. There is no EU Commission adequacy decision for China;
+authorities there can access connection data without you being able to
+defend yourself effectively. odAI therefore only uses ModelScope if you
+or your organization explicitly turn on this source after this notice
+(Art. 49(1)(a) GDPR). The legal basis is providing the feature you
 requested (Art. 6(1)(b) GDPR) and our legitimate interest in secure,
 <span class="nw">up-to-date</span> software (point f).</p>
 <p>5.10 Crash reports. odAI contains no analytics or tracking software
@@ -154,17 +202,22 @@ question goes to your organization’s Microsoft 365 Copilot, which
 answers it using mail, calendar, Teams and people. Both require the
 company <span class="nw">sign-in</span> described in 5.11. Your organization’s agreements with
 Microsoft apply to processing at Microsoft.</p>
-<p>5.13 Web search and links. If you turn on web search, odAI sends
-search terms to a search service and opens results. If you search
-through the node, your organization chooses the search service and
-whether queries are cleaned. If you search on your device, you choose:
-Brave Search (Brave Software, Inc., USA), Mojeek (Mojeek Ltd, United
-Kingdom) or a SearXNG server you specify; your setting for cleaning
-search queries and the service’s terms then apply. With reading links in
-questions, odAI fetches an address from your question; if the node
-answers, the node fetches it. The website receives the IP address of the
-device or node, but not your question. The legal basis is providing the
-feature you requested (Art. 6(1)(b) GDPR).</p>
+<p>5.13 Web search and links. Web search and reading links in questions
+are on by default, but only through your organization’s node and only if
+its admin has turned the feature on there. Without a node, nothing
+leaves the device for this. In school mode both are off and only
+possible through the node while a teacher has unlocked them. For a web
+search, odAI sends search terms to a search service and opens results.
+If you search through the node, your organization chooses the search
+service and whether queries are cleaned. You have to choose the direct
+route from your device yourself; you then search with Brave Search
+(Brave Software, Inc., USA), Mojeek (Mojeek Ltd, United Kingdom) or a
+SearXNG server you specify; your setting for cleaning search queries and
+the service’s terms then apply. With reading links in questions, odAI
+fetches an address from your question; if the node answers, the node
+fetches it. The website receives the IP address of the device or node,
+but not your question. The legal basis is providing the feature you
+requested (Art. 6(1)(b) GDPR).</p>
 <p>5.14 Creating images. With Image Playground, an image is created
 entirely on your device. Through the node, an image model runs on your
 organization’s Mac; the node does not store the images. If you choose
@@ -172,8 +225,9 @@ the cloud route with your own key, your image description goes directly
 to OpenAI or Google; with cleaning the description turned on, odAI first
 replaces names, addresses and numbers. If no local generator runs on the
 node, the node can also send the description to one of these providers.
-Confidential descriptions never go to the cloud, and images for child
-and teen profiles are only created with Image Playground. That
+Descriptions that odAI classifies as confidential by keywords don’t go
+to the cloud; this classification doesn’t catch everything. Images for
+child and teen profiles are only created with Image Playground. That
 provider’s terms and privacy notices apply.</p>
 <h2 id="testflight-beta">6. TestFlight beta</h2>
 <p>If you join the beta via TestFlight, Apple provides us with data on
