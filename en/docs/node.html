@@ -317,6 +317,15 @@
 <h2 id="view-example">View Example</h2>
 <p>On Apple TV and in the <b>odAI Node</b> app, <b>View Example</b> shows what it looks like with a node, using <span class="nw">made-up</span> values. A note at the top says that no real Mac is connected. <b>End Example</b> takes you back; on Apple TV, you can connect right from there with <b>Connect to Node</b>.</p>
 <p>The odAI Node app only asks for notifications once a node is connected.</p>
+
+<h2 id="anmeldungen"><span class="nw">Sign-ins</span> for Notion and Confluence</h2>
+<p>Notion and Confluence need a client secret for <span class="nw">sign-in</span>. So that it isn't stored on any device, your node takes over this step. In odAI Node open <b><span class="nw">Sign-Ins</span></b>, turn on <b>Devices sign in through this node</b> for the service and enter the <b>Client Secret</b>.</p>
+<ul>
+  <li>The secret stays on the node; devices never receive it. <b>Remove Secret</b> takes it out again.</li>
+  <li>Without your own client ID, odAI's registration applies. The odAI team provides its secret at <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>. If you use your own registration, enter its client ID and add the <b>Redirect URL</b> shown there at Notion or Atlassian.</li>
+  <li>Without a secret, devices sign in with a personal token as before.</li>
+  <li>With MDM: <code>NotionClientID</code>, <code>NotionClientSecret</code>, <code>ConfluenceClientID</code>, <code>ConfluenceClientSecret</code>.</li>
+</ul>
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on a second Mac (or, for testing, the same one) and choose <b>Manage Node…</b> from the menu bar icon.</li>
 <li>Under <b>People › Teams</b>, create the team <code>Test</code> and copy its company token.</li>

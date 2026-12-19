@@ -152,6 +152,62 @@
 <figure class="shot"><img src="../assets/img/b39/kalibrierung.jpg" alt="odAI Node › Routing › Automatik: Ähnlichkeit und Kalibrierung." decoding="async"><figcaption>odAI Node › Routing › Automatik: Ähnlichkeit und Kalibrierung.</figcaption></figure>
 
 <p>Per MDM legst du beides im <span class="nw">Node-Schlüssel</span> <code>RouterConfig</code> unter <code>autoRouting</code> fest: <code>usesCalibration</code> (<code>true</code> oder <code>false</code>) und <code>uncertainRoute</code> (<code>classifier</code> oder <code>standard</code>).</p>
+
+<h2 id="ruecksicht">Rücksicht auf diesen Mac</h2>
+<p>Ein Node läuft oft auf einem Mac, an dem auch jemand arbeitet, oder auf einem MacBook. Unter <b>Routing › Leistung › Rücksicht auf diesen Mac</b> legst du fest, wann der Node sich zurücknimmt: wenn der Mac warm wird, vom Akku läuft, im Stromsparmodus ist, der Speicher knapp wird oder jemand am Mac arbeitet. Ab Werk ist das an. Die Zeile <b>Gerade</b> zeigt, ob und warum der Node gerade bremst, zum Beispiel „Läuft ohne Bremse“.</p>
+<div class="scroll"><table>
+<tr><th>Wenn</th><th>Was der Node ab Werk tut</th></tr>
+<tr><td><b>Mac ist warm</b></td><td>Hintergrund pausieren, Aufgaben halbieren</td></tr>
+<tr><td><b>Mac ist sehr warm</b></td><td>Nur Interaktiv: nur noch Fragen von Menschen</td></tr>
+<tr><td><b>Akku</b></td><td>Hintergrund pausieren (nur Macs mit eingebautem Akku)</td></tr>
+<tr><td><b>Stromsparmodus</b></td><td>Hintergrund pausieren, Aufgaben halbieren</td></tr>
+<tr><td><b>Speicher knapp</b></td><td>Erst freigeben, dann begrenzen: keine neuen Modelle laden, bei sehr knappem Speicher auch Hintergrund und Aufgaben pausieren</td></tr>
+<tr><td><b>Jemand arbeitet am Mac</b></td><td>Hintergrund pausieren, sobald jemand Maus oder Tastatur benutzt. <b>Automatisch</b> beachtet das nur auf MacBooks. Nach 3 Minuten ohne Eingabe (<b>Unbenutzt nach</b>) läuft alles wieder.</td></tr>
+</table></div>
+<p>Für jede Zeile wählst du <b>Hintergrund pausieren</b>, <b>Hintergrund pausieren, Aufgaben halbieren</b>, <b>Hintergrund und Aufgaben pausieren</b>, <b>Nur Interaktiv</b> oder <b>Keine Reaktion</b>.</p>
+<ul>
+  <li>Laufende Antworten werden nie abgebrochen. Gebremst wird beim nächsten freien Platz.</li>
+  <li>Nach Wärme läuft alles erst nach 5 Minuten wieder voll, nach dem Akku nach 1 Minute.</li>
+  <li>Hintergrundarbeit wie das Indexieren von Wissen läuft in kleinen Stücken (<b>Arbeitsstück im Hintergrund</b>, ab Werk 250 ms), damit der Mac flüssig bleibt.</li>
+  <li>Die Zeit, in der der Node bremst, zählt nicht als Wartezeit einer Anfrage.</li>
+  <li>Im Cluster übernehmen andere Macs, was dieser Mac gerade nicht rechnet.</li>
+  <li>Jede Änderung steht im <b>Protokoll</b>. <b>Auf Empfehlung zurücksetzen</b> holt die Werte ab Werk zurück.</li>
+  <li>Die Einstellung gilt je Mac. Per MDM: <code>MacCarePolicy</code>.</li>
+</ul>
+
+<h2 id="kosten">Kosten in Euro</h2>
+<p>Unter <b>Routing › Kosten</b> siehst du, was <span class="nw">Cloud-Modelle</span> im Monat kosten und wie viel lokale Antworten gespart haben. Dort setzt du auch Grenzen in Euro.</p>
+<ul>
+  <li><b>Übersicht</b>: <span class="nw">Cloud-Kosten</span> und Zahl der Anfragen je Monat. Wählst du unter <b>Vergleich für „gespart“</b> ein <span class="nw">Cloud-Modell</span>, zeigt der Node, was lokale Antworten bei diesem Modell gekostet hätten.</li>
+  <li><b>Aufteilung</b>: nach Person, Team, Modell, Anbieter oder Kategorie. <b>Als CSV sichern …</b> schreibt dieselben Zahlen für Numbers oder Excel.</li>
+  <li><b>Preise</b>: Der Node lädt höchstens einmal pro Woche eine öffentliche Preisliste (LiteLLM, in <span class="nw">US-Dollar</span>) von GitHub und den <span class="nw">Euro-Kurs</span> der EZB. Dabei gehen keine Angaben über Personen oder Anfragen hinaus. Eigene Preise, etwa für Verträge mit Rabatt, trägst du per Klick auf den Preis eines Modells ein. Sie gehen vor.</li>
+  <li>Die Beträge sind eine Schätzung. Rechnungen der Anbieter können abweichen.</li>
+  <li>Der Node hebt Tageswerte 40 Tage und Monatswerte 13 Monate auf. Inhalte von Anfragen speichert er dafür nicht.</li>
+</ul>
+<h3>Grenzen</h3>
+<p>Mit <b>Grenze hinzufügen …</b> legst du eine Grenze in Euro fest: für den ganzen Node, ein Team, eine Person, ein Modell oder einen Anbieter, je Tag oder je Monat. Ab 80 % erscheint ein Hinweis unter <b>Alarme</b>. Bei 100 % gilt die Folge, die du wählst:</p>
+<div class="scroll"><table>
+<tr><th>Bei 100 %</th><th>Was passiert</th></tr>
+<tr><td><b>Lokal weiter</b></td><td><span class="nw">Cloud-Anfragen</span> gehen an lokale Modelle.</td></tr>
+<tr><td><b>Günstigeres <span class="nw">Cloud-Modell</span></b></td><td>Anfragen gehen an das günstigste erlaubte <span class="nw">Cloud-Modell</span>.</td></tr>
+<tr><td><b>Cloud abweisen</b></td><td><span class="nw">Cloud-Anfragen</span> werden abgelehnt.</td></tr>
+<tr><td><b>Lokal weiter und Admin fragen</b></td><td>Wie „Lokal weiter“, dazu ein Alarm, damit du die Grenze prüfst.</td></tr>
+</table></div>
+<ul>
+  <li>Laufende Antworten werden nie abgebrochen.</li>
+  <li>Budgets in <span class="nw">Cloud-Tokens</span> unter <b>Nutzer</b> und <b>Teams</b> gelten weiter daneben.</li>
+  <li><b>Ratenlimits</b>: Auf Wunsch höchstens so viele <span class="nw">Cloud-Anfragen</span> je Person oder Team und Minute. Darüber wartet niemand, die Anfrage geht an ein lokales Modell.</li>
+  <li>Grenzen gelten bei jeder Anfrage, auch für <span class="nw">Admin-Codes</span>. Schülerinnen und Schüler erscheinen im Kostenbericht nicht einzeln.</li>
+  <li>Ohne Grenzen zählt der Node nur. Per MDM: <code>CostPolicy</code>.</li>
+</ul>
+<div class="try"><h3>Probier es aus: Monatsgrenze für ein Team</h3><ol>
+<li>Öffne im Node <b>Routing › Kosten</b> und wähle <b>Grenze hinzufügen …</b></li>
+<li>Wähle bei <b>Für</b> ein Team, dann <b>Je Monat</b> und 50 €. Stell als Folge <b>Lokal weiter</b> ein und sichere.</li>
+<li>Stell eine Frage aus diesem Team, die in die Cloud geht.</li></ol>
+<p class="expect"><b>Das sollte passieren:</b> Die Grenze zeigt den verbrauchten Betrag in Euro. Ab 80 % steht ein Hinweis unter <b>Alarme</b>, ab 100 % antworten lokale Modelle.</p></div>
+
+<h2 id="kategorie-entfernen">Kategorie entfernen</h2>
+<p>Unter <b>Routing › Kategorien</b> entfernst du eine Kategorie mit Rechtsklick › <b>Kategorie entfernen …</b>, mit der Taste ⌫ oder mit <b>−</b>. Anfragen dieser Art ordnet der Node dann einer anderen Kategorie oder dem Standardmodell zu. Mitgelieferte Kategorien holst du über <b>＋ › Vorlagen</b> zurück.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Leg im Node unter <b>Routing › Kategorien</b> die Kategorie <code>Personal</code> an, Stichwörter <code>Gehalt, Kündigung, Krankmeldung</code>, Modell: ein lokales Modell, Stufe <b>nur lokal</b>.</li>
 <li>Frag in odAI mit dem Modell <b>Automatisch</b>: <code>Wie hoch ist das Gehalt von Max laut Liste?</code></li>

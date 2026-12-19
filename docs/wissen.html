@@ -75,13 +75,16 @@
 <li><b>Hinzufügen › Kalender …</b>, deinen Kalender wählen und erlauben.</li>
 <li>Wähle im Chat die Sammlung <b>Alltag</b> und frag: <code>Wann war ich zuletzt beim Zahnarzt?</code></li></ol><p class="expect"><b>Das sollte passieren:</b> Die Antwort nennt den Termin und zeigt ihn als Quelle. Termine, die du danach anlegst, findet odAI spätestens nach 15 Minuten.</p></div>
 <h3 id="online-dienste"><span class="nw">Online-Dienste</span> verbinden</h3>
-<div class="note soon"><p>Google Drive, Dropbox, Notion, Confluence und GitHub sind eine Vorschau. Sie sind fertig gebaut, aber noch nicht mit echten Konten getestet. Für Google Drive und Dropbox braucht odAI noch eine eigene Registrierung beim Anbieter. Bis dahin gehen sie nur mit der <span class="nw">Client-ID</span> deiner Organisation.</p></div>
+<div class="note soon"><p>Google Drive, Dropbox und GitHub verbindest du ab Werk mit deinem Konto. Bei Google Drive prüft Google die Registrierung von odAI noch. Bis Google sie freigibt, kann die Anmeldung abgelehnt werden, Firmen verteilen dann ihre eigene <span class="nw">Client-ID</span> per MDM. Notion und Confluence meldest du über deinen Node an, wenn dein Admin das eingerichtet hat, sonst mit einem persönlichen Token.</p></div>
 <p>Jeder Dienst hat einen eigenen Dialog unter <b>Hinzufügen</b>. Du meldest dich im Fenster des Anbieters an oder fügst unter <b>Oder mit Token</b> ein persönliches Token ein. Zugangsdaten liegen im Schlüsselbund.</p>
 <ul>
   <li><b>Notion</b>: Am einfachsten mit eigenem Token. Leg unter notion.so/my-integrations eine interne Integration an, die nur Inhalte lesen darf, und kopiere das Token. Teile dann in Notion die gewünschten Seiten mit der Integration (<b>…</b> › <b>Verbindungen</b>). Unterseiten sind automatisch dabei.</li>
   <li><b>Confluence</b> (Cloud): Erstell unter id.atlassian.com › Sicherheit ein <span class="nw">API-Token</span>. Trag in odAI die Website (<code>firma.atlassian.net</code>), deine <span class="nw">E-Mail</span> und das Token ein.</li>
-  <li><b>GitHub</b>: Erstell ein „<span class="nw">Fine-grained</span> token“ nur für die gewünschten Repositorys, mit Leserechten für Contents, Issues und Metadata. odAI liest README, Markdown- und Textdateien und auf Wunsch Issues. Ein Unterordner geht so: <code>owner/repo@main:docs</code>.</li>
-  <li><b>Google Drive und Dropbox</b>: Anmeldung im Fenster des Anbieters. <span class="nw">Google-Dokumente</span>, -Tabellen und -Präsentationen liest odAI als Text, dazu PDF und <span class="nw">Office-Dateien</span>.</li>
+  <li><b>GitHub</b>: Klick auf <b>Bei GitHub anmelden</b>. odAI zeigt einen Code und kopiert ihn gleich. Öffne mit <b>Seite öffnen</b> die Seite von GitHub, füge den Code ein und bestätige. Danach wählst du mit <b>odAI Connect für Repositorys freigeben …</b>, welche Repositorys odAI sehen darf. Die GitHub App „odAI Connect“ darf nur lesen.</li>
+  <li><b>GitHub mit Token</b>: Alternativ erstellst du ein „<span class="nw">Fine-grained</span> token“ nur für die gewünschten Repositorys, mit Leserechten für Contents, Issues und Metadata. odAI liest README, Markdown- und Textdateien und auf Wunsch Issues. Ein Unterordner geht so: <code>owner/repo@main:docs</code>.</li>
+  <li><b>Notion und Confluence über den Node</b>: Hat dein Admin die Anmeldung im Node eingerichtet, meldest du dich im Fenster des Dienstes an und dein Node schließt die Anmeldung ab. Ein eigenes Token brauchst du dann nicht. odAI sieht dein Passwort nicht und liest nur. Siehe <a href="node.html#anmeldungen">Anmeldungen im Node</a>.</li>
+  <li><b>Google Drive</b>: Klick auf <b>Bei Google Drive anmelden</b>. Im Auswahlfenster von Google wählst du die Dateien und Ordner, die odAI sehen darf. Alles andere in deinem Drive bleibt für odAI unsichtbar. <span class="nw">Google-Dokumente</span>, -Tabellen und -Präsentationen liest odAI als Text, dazu PDF und <span class="nw">Office-Dateien</span>.</li>
+  <li><b>Dropbox</b>: Klick auf <b>Bei Dropbox anmelden</b> und melde dich im Fenster von Dropbox an. Eine eigene Registrierung brauchst du nicht. odAI darf nur lesen.</li>
 </ul>
 <p>Im Unternehmen verteilt die IT die Registrierungen per MDM und kann jede Quellart einzeln abschalten. Siehe <a href="verteilung.html#wissen-schluessel">Schlüssel für Wissensquellen</a>.</p>
 
@@ -97,6 +100,9 @@
   <li><b>Cloud erlaubt</b>: Treffer gehen unverändert mit.</li>
 </ul>
 <p>Deine Organisation kann per MDM eine strengere Stufe vorgeben, nie eine lockerere (<code>TeamKnowledgeCloudPolicy</code>).</p>
+
+<h2 id="ruecksicht-mac">Rücksicht auf diesen Mac</h2>
+<p>Am Mac indexiert odAI Pro dein Wissen im Hintergrund. Damit dein Mac dabei kühl und leise bleibt, pausiert das Indexieren, solange der Mac warm ist, vom Akku läuft, im Stromsparmodus ist oder der Speicher knapp wird. Chats laufen immer weiter. Du findest den Schalter unter <b>Einstellungen › Allgemein › Rücksicht auf diesen Mac</b>, ab Werk ist er an. Per MDM: <code>MacCareEnabled</code>.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Öffne <b>Wissen</b> (<kbd>⇧⌘K</kbd>) und klick auf <b>Neue Sammlung</b>, Name <code>Handbuch</code>.</li>
 <li>Klick auf <b>+ › Dateien oder Ordner …</b> und wähle ein paar PDFs oder <span class="nw">Word-Dateien</span>, etwa Bedienungsanleitungen.</li>

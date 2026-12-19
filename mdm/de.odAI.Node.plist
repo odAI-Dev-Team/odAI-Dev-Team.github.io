@@ -108,6 +108,14 @@
 </array>
 <key>LocalModelsEnabled</key>
 <false/>
+<key>NotionClientID</key>
+<string>CLIENT-ID</string>
+<key>NotionClientSecret</key>
+<string>SECRET</string>
+<key>ConfluenceClientID</key>
+<string>CLIENT-ID</string>
+<key>ConfluenceClientSecret</key>
+<string>SECRET</string>
 <key>CloudClassification</key>
 <true/>
 <key>DeviceToolsRouting</key>
@@ -125,6 +133,8 @@
 <key>WebSearchMonthlyLimit</key>
 <integer>200</integer>
 <key>ReadLinksInChat</key>
+<true/>
+<key>WebSearchLocalService</key>
 <true/>
 <key>ImageGenerationEnabled</key>
 <true/>
@@ -144,8 +154,8 @@
 <string>https://firma.openai.azure.com/openai/v1/</string>
 <key>AzureOpenAIDeployments</key>
 <array>
-  <string>gpt-5-eu</string>
-  <string>gpt-5-mini-eu</string>
+  <string>chat-eu</string>
+  <string>chat-klein-eu</string>
 </array>
 <key>AzureOpenAIDataZone</key>
 <string>eu</string>
@@ -170,8 +180,22 @@
 </array>
 <key>KnowledgeCloudPolicy</key>
 <string>localOnly</string>
+<key>RouterTiers</key>
+<true/>
+<key>RouterDecider</key>
+<string>apple</string>
+<key>RouterQualityBias</key>
+<string>balanced</string>
+<key>RouterDifficultyTable</key>
+<string>{"easy": "small", "medium": "medium", "hard": "large", "reasoning": "cloud"}</string>
+<key>RouterInjectionThresholdPercent</key>
+<integer>80</integer>
 <key>ComputePolicy</key>
 <string>{"AgentCapPercent": 40, "InteractiveReservePercent": 20, "OffHoursStart": "22:00", "OffHoursEnd": "06:00", "Teams": [{"Team": "Vertrieb", "GuaranteePercent": 30, "MaxPercent": 60, "CanBorrow": true, "CloudOverflow": true}], "Locked": false}</string>
+<key>MacCarePolicy</key>
+<string>{"OnBattery": "PauseBackground", "ThermalSerious": "PauseBackgroundHalveAgents", "Workplace": "Auto", "WorkplaceIdleMinutes": 3, "Locked": ["OnBattery"]}</string>
+<key>CostPolicy</key>
+<string>{"Budgets": [{"Scope": "Team", "Value": "Vertrieb", "Window": "Month", "LimitEUR": 200, "Action": "LocalOnly"}, {"Scope": "User", "Value": "bea@example.com", "Window": "Day", "LimitEUR": 5, "Action": "CheaperCloud"}], "CloudRequestsPerMinutePerUser": 20, "ComparisonModel": "anbieter:modell"}</string>
 <key>ClusterMaxMemoryGB</key>
 <integer>96</integer>
 <key>ClusterMaxConcurrentRequests</key>
@@ -201,6 +225,10 @@
 <key>SSODefaultTeam</key>
 <string>Allgemein</string>
 <key>SetupModeDisabled</key>
+<true/>
+<key>AdminDeviceMaxIdleDays</key>
+<integer>90</integer>
+<key>AdminDevicesLocked</key>
 <true/>
 <key>LaunchMode</key>
 <string>background</string>
@@ -300,3 +328,41 @@
 <string>{"budget": "warning", "hardware.thermal": "off"}</string>
 <key>AlertExternalNames</key>
 <false/>
+<key>BackupEnabled</key>
+<true/>
+<key>BackupSchedule</key>
+<string>daily</string>
+<key>BackupRetention</key>
+<string>14,8,12</string>
+<key>BackupIncludeSecrets</key>
+<true/>
+<key>BackupRecoveryCertificate</key>
+<string>MIIB…</string>
+<key>BackupDestinationType</key>
+<string>s3</string>
+<key>BackupFolder</key>
+<string>/Volumes/Backup/odAI Node</string>
+<key>BackupSMBURL</key>
+<string>smb://backup@nas.local/odai/node</string>
+<key>BackupSMBPassword</key>
+<string>GEHEIM</string>
+<key>BackupS3Bucket</key>
+<string>odai-backups</string>
+<key>BackupS3Region</key>
+<string>eu-central-1</string>
+<key>BackupS3Endpoint</key>
+<string>https://fsn1.your-objectstorage.com</string>
+<key>BackupS3Prefix</key>
+<string>node/mac-studio</string>
+<key>BackupS3AccessKeyID</key>
+<string>AKIA…</string>
+<key>BackupS3SecretAccessKey</key>
+<string>GEHEIMER-SCHLUESSEL</string>
+<key>BackupAzureAccount</key>
+<string>firmabackup</string>
+<key>BackupAzureContainer</key>
+<string>odai-node</string>
+<key>BackupAzurePrefix</key>
+<string>mac-studio</string>
+<key>BackupAzureSAS</key>
+<string>sv=2024-11-04&amp;ss=b&amp;srt=co&amp;sp=rwdl&amp;sig=…</string>

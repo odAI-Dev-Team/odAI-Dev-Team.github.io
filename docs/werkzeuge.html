@@ -212,6 +212,12 @@
   <li>Deine Firma braucht Lizenzen für Microsoft 365 Copilot oder Copilot Credits.</li>
   <li>Im Chat schaltest du beides unter <b>„+“ › Anbindungen</b> ab.</li>
 </ul>
+<h3 id="kalender-quellen">Kalender für Terminfragen</h3>
+<p>Am Mac wählst du in odAI Pro unter <b>Einstellungen › Microsoft 365</b>, welche Kalender odAI bei Fragen wie „Was steht morgen an?“ ansieht: <b><span class="nw">Apple-Kalender</span></b>, <b>Microsoft 365 (Outlook)</b> oder beide. Sind beide an, fragt odAI beide und zeigt je Termin die Quelle, etwa privat im <span class="nw">Apple-Kalender</span> und beruflich in Outlook.</p>
+<ul>
+  <li>Für Outlook braucht die <span class="nw">Entra-App</span> die delegierte Berechtigung <code>Calendars.Read</code>. Ohne sie hilft Work IQ, wenn es an ist.</li>
+  <li>Per MDM: <code>CalendarSources</code> mit <code>apple</code> und/oder <code>m365</code>. Gesetzt ist die Auswahl gesperrt.</li>
+</ul>
 <h3>Für Admins: <span class="nw">Entra-App</span> einrichten</h3>
 <p>Beides läuft nur im Namen der angemeldeten Person (delegiert). <span class="nw">App-Berechtigungen</span> ohne Nutzer unterstützt Microsoft hier nicht. Voraussetzung ist die <span class="nw">Firmen-Anmeldung</span> mit Entra ID (<code>SSOIssuer</code>, <code>SSOClientID</code>), wie für SharePoint als Wissensquelle, siehe <a href="verteilung.html">Verteilung per MDM</a>.</p>
 <ol>

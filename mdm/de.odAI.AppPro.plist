@@ -16,6 +16,8 @@
 <false/>
 <key>AllowModelComparison</key>
 <false/>
+<key>AllowInteractiveResults</key>
+<false/>
 <key>AllowedModelSources</key>
 <array>
   <string>node</string>
@@ -52,6 +54,11 @@
 <true/>
 <key>M365WorkIQEnabled</key>
 <false/>
+<key>CalendarSources</key>
+<array>
+  <string>apple</string>
+  <string>m365</string>
+</array>
 <key>ImageGenerationRoute</key>
 <string>auto</string>
 <key>ImageGenerationCloudProvider</key>
@@ -61,6 +68,8 @@
 <key>MenuBarIcon</key>
 <true/>
 <key>QuickWindowEnabled</key>
+<true/>
+<key>MacCareEnabled</key>
 <true/>
 <key>ModelMirrorURL</key>
 <string>https://modelle.firma.de</string>
@@ -119,6 +128,8 @@
 <true/>
 <key>AllowOwnAPIKeys</key>
 <false/>
+<key>AllowAPIKeyTransfer</key>
+<false/>
 <key>CloudConsentGranted</key>
 <array>
   <string>anthropic</string>
@@ -127,8 +138,8 @@
 <string>https://firma.openai.azure.com/openai/v1/</string>
 <key>AzureOpenAIDeployments</key>
 <array>
-  <string>gpt-5-eu</string>
-  <string>gpt-5-mini-eu</string>
+  <string>chat-eu</string>
+  <string>chat-klein-eu</string>
 </array>
 <key>AzureOpenAIDataZone</key>
 <string>eu</string>
@@ -176,18 +187,74 @@
 <true/>
 <key>AllowDataDeletion</key>
 <true/>
+<key>TagsEnabled</key>
+<true/>
+<key>TagNames</key>
+<array>
+  <string>Wichtig</string>
+  <string>Kunde</string>
+  <string></string>
+  <string>Privat</string>
+  <string>Schule</string>
+  <string></string>
+  <string></string>
+</array>
 <key>SchoolMode</key>
 <true/>
 <key>SchoolRole</key>
 <string>student</string>
+<key>HomeworkHelp</key>
+<string>hints</string>
+<key>AddressForm</key>
+<string>sie</string>
+<key>DocumentCreation</key>
+<false/>
+<key>DocumentFont</key>
+<string>Avenir Next</string>
+<key>DocumentAccentColor</key>
+<string>#0A5CA8</string>
+<key>DocumentPaperSize</key>
+<string>letter</string>
 <key>SchoolName</key>
 <string>Gesamtschule Musterstadt</string>
 <key>AutomaticUpdates</key>
 <false/>
+<key>BackupEnabled</key>
+<true/>
+<key>BackupSchedule</key>
+<string>daily</string>
+<key>BackupDestination</key>
+<string>/Volumes/Sicherung/odAI</string>
+<key>BackupRetention</key>
+<string>7,4,6</string>
+<key>BackupIncludeSecrets</key>
+<false/>
+<key>BackupIncludeSearchIndex</key>
+<true/>
+<key>BackupRecoveryCertificate</key>
+<string>MIIC…(Base64, DER)</string>
+<key>BackupTestRestoreInterval</key>
+<integer>30</integer>
+<key>AllowBackupRestore</key>
+<true/>
 <key>AutoArchiveProjectsAfterDays</key>
 <integer>180</integer>
+<key>AutoArchiveChatsAfterDays</key>
+<integer>90</integer>
+<key>AutoDeleteArchivedChatsAfterDays</key>
+<integer>365</integer>
+<key>AutoDeleteArchivedProjectsAfterDays</key>
+<integer>365</integer>
+<key>CleanupNotifyBefore</key>
+<true/>
+<key>CleanupKeepDeleted</key>
+<true/>
 <key>AllowProjectDeletion</key>
 <false/>
+<key>AllowPinning</key>
+<true/>
+<key>CleanupSkipPinned</key>
+<true/>
 <key>AllowSkills</key>
 <true/>
 <key>AllowSkillImport</key>
@@ -208,6 +275,12 @@
 <integer>120</integer>
 <key>SkillScriptMemoryMB</key>
 <integer>2048</integer>
+<key>SkillScriptAutoInstall</key>
+<false/>
+<key>SkillScriptSaveToProject</key>
+<true/>
+<key>SkillScriptCloudModels</key>
+<false/>
 <key>SSOIssuer</key>
 <string>https://login.microsoftonline.com/TENANT-ID/v2.0</string>
 <key>SSOClientID</key>

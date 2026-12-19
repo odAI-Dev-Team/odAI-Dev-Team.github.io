@@ -212,6 +212,12 @@
   <li>Your company needs Microsoft 365 Copilot licenses or Copilot Credits.</li>
   <li>In a chat you turn both off under <b>“+” › Connections</b>.</li>
 </ul>
+<h3 id="kalender-quellen">Calendars for appointment questions</h3>
+<p>On the Mac, in odAI Pro under <b>Settings › Microsoft 365</b>, you choose which calendars odAI looks at for questions like “What's on tomorrow?”: <b>Apple Calendar</b>, <b>Microsoft 365 (Outlook)</b> or both. With both on, odAI asks both and shows the source of each event, for example personal in Apple Calendar and work in Outlook.</p>
+<ul>
+  <li>Outlook needs the delegated permission <code>Calendars.Read</code> in the Entra app. Without it, Work IQ helps if it is on.</li>
+  <li>With MDM: <code>CalendarSources</code> with <code>apple</code> and/or <code>m365</code>. If set, the choice is locked.</li>
+</ul>
 <h3>For admins: set up the Entra app</h3>
 <p>Both run only on behalf of the <span class="nw">signed-in</span> person (delegated). Microsoft doesn't support <span class="nw">app-only</span> permissions here. You need the company <span class="nw">sign-in</span> with Entra ID (<code>SSOIssuer</code>, <code>SSOClientID</code>), as for SharePoint as a knowledge source, see <a href="verteilung.html">Deployment with MDM</a>.</p>
 <ol>

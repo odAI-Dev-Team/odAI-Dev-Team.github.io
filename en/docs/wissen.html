@@ -75,13 +75,16 @@
 <li><b>Add › Calendar …</b>, choose your calendar and allow access.</li>
 <li>In a chat, choose the collection <b>Everyday</b> and ask: <code>When did I last see the dentist?</code></li></ol><p class="expect"><b>What should happen:</b> The answer names the appointment and shows it as a source. Appointments you add later are found within 15 minutes.</p></div>
 <h3 id="online-services">Connect online services</h3>
-<div class="note soon"><p>Google Drive, Dropbox, Notion, Confluence and GitHub are a preview. They're fully built but not yet tested with real accounts. Google Drive and Dropbox still need odAI's own registration with the provider. Until then they only work with your organization's client ID.</p></div>
+<div class="note soon"><p>You connect Google Drive, Dropbox and GitHub with your account out of the box. For Google Drive, Google is still reviewing odAI's registration. Until Google approves it, <span class="nw">sign-in</span> may be refused; companies can then deploy their own client ID with MDM. You sign in to Notion and Confluence through your node if your admin set it up, otherwise with a personal token.</p></div>
 <p>Each service has its own dialog under <b>Add</b>. You sign in in the provider's window or paste a personal token under <b>Or with a Token</b>. Credentials are kept in the keychain.</p>
 <ul>
   <li><b>Notion</b>: Easiest with your own token. Create an internal integration at notion.so/my-integrations that can only read content, and copy the token. Then share the pages you want with the integration in Notion (<b>…</b> › <b>Connections</b>). Subpages are included automatically.</li>
   <li><b>Confluence</b> (Cloud): Create an API token at id.atlassian.com › Security. In odAI, enter the site (<code>company.atlassian.net</code>), your email and the token.</li>
-  <li><b>GitHub</b>: Create a <span class="nw">fine-grained</span> token for just the repositories you want, with read access to Contents, Issues and Metadata. odAI reads the README, Markdown and text files, and issues if you like. For a subfolder use <code>owner/repo@main:docs</code>.</li>
-  <li><b>Google Drive and Dropbox</b>: sign in in the provider's window. odAI reads Google Docs, Sheets and Slides as text, plus PDF and Office files.</li>
+  <li><b>GitHub</b>: Click <b>Sign In to GitHub</b>. odAI shows a code and copies it right away. Use <b>Open Page</b> to open GitHub's page, paste the code and confirm. Then choose with <b>Allow odAI Connect for Repositories…</b> which repositories odAI may see. The GitHub app “odAI Connect” can only read.</li>
+  <li><b>GitHub with a token</b>: Alternatively, create a <span class="nw">fine-grained</span> token for just the repositories you want, with read access to Contents, Issues and Metadata. odAI reads the README, Markdown and text files, and issues if you like. For a subfolder use <code>owner/repo@main:docs</code>.</li>
+  <li><b>Notion and Confluence through the node</b>: If your admin set up <span class="nw">sign-in</span> on the node, you sign in in the service's window and your node completes it. You don't need your own token then. odAI never sees your password and only reads. See <a href="node.html#anmeldungen"><span class="nw">Sign-ins</span> on the node</a>.</li>
+  <li><b>Google Drive</b>: Click <b>Sign In to Google Drive</b>. In Google's picker you choose the files and folders odAI may see. Everything else in your Drive stays invisible to odAI. It reads Google Docs, Sheets and Slides as text, plus PDF and Office files.</li>
+  <li><b>Dropbox</b>: Click <b>Sign In to Dropbox</b> and sign in in Dropbox's window. You don't need your own registration. odAI can only read.</li>
 </ul>
 <p>In a company, IT distributes the registrations via MDM and can turn off each source kind individually. See <a href="verteilung.html#knowledge-keys">Keys for knowledge sources</a>.</p>
 
@@ -97,6 +100,9 @@
   <li><b>Cloud allowed</b>: results are included unchanged.</li>
 </ul>
 <p>Your organization can set a stricter tier via MDM, never a looser one (<code>TeamKnowledgeCloudPolicy</code>).</p>
+
+<h2 id="ruecksicht-mac">Care for This Mac</h2>
+<p>On the Mac, odAI Pro indexes your knowledge in the background. To keep your Mac cool and quiet, indexing pauses while the Mac is warm, on battery, in Low Power Mode or low on memory. Chats always continue. You find the switch under <b>Settings › General › Care for This Mac</b>; it's on by default. With MDM: <code>MacCareEnabled</code>.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Open <b>Knowledge</b> (<kbd>⇧⌘K</kbd>) and click <b>New Collection</b>, name <code>Manuals</code>.</li>
 <li>Click <b>+ › Files or Folders…</b> and pick a few PDFs or Word files, such as user manuals.</li>

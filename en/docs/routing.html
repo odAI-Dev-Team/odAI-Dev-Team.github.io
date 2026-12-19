@@ -152,6 +152,62 @@
 <figure class="shot"><img src="../../assets/img/en/b39/kalibrierung.jpg" alt="odAI Node › Routing › Automatic: Similarity and Calibration." decoding="async"><figcaption>odAI Node › Routing › Automatic: Similarity and Calibration.</figcaption></figure>
 
 <p>With MDM, set both in the node key <code>RouterConfig</code> under <code>autoRouting</code>: <code>usesCalibration</code> (<code>true</code> or <code>false</code>) and <code>uncertainRoute</code> (<code>classifier</code> or <code>standard</code>).</p>
+
+<h2 id="ruecksicht">Care for This Mac</h2>
+<p>A node often runs on a Mac that someone also works on, or on a MacBook. Under <b>Routing › Compute › Care for This Mac</b> you decide when the node steps back: when the Mac gets warm, runs on battery, is in Low Power Mode, runs low on memory or someone is using it. It's on by default. The <b>Right Now</b> row shows whether and why the node is holding back, for example “Running at Full Speed”.</p>
+<div class="scroll"><table>
+<tr><th>When</th><th>What the node does by default</th></tr>
+<tr><td><b>Mac Is Warm</b></td><td>Pause background, halve tasks</td></tr>
+<tr><td><b>Mac Is Very Warm</b></td><td>Interactive only: just questions from people</td></tr>
+<tr><td><b>Battery</b></td><td>Pause background (only Macs with a <span class="nw">built-in</span> battery)</td></tr>
+<tr><td><b>Low Power Mode</b></td><td>Pause background, halve tasks</td></tr>
+<tr><td><b>Memory Low</b></td><td>Free up first, then limit: load no new models, and with very low memory also pause background and tasks</td></tr>
+<tr><td><b>Someone Is Using the Mac</b></td><td>Pause background as soon as someone uses the mouse or keyboard. <b>Automatic</b> only considers this on MacBooks. After 3 minutes without input (<b>Idle After</b>) everything runs again.</td></tr>
+</table></div>
+<p>For each row you choose <b>Pause Background</b>, <b>Pause Background, Halve Tasks</b>, <b>Pause Background and Tasks</b>, <b>Interactive Only</b> or <b>No Reaction</b>.</p>
+<ul>
+  <li>Running answers are never stopped. Limits take effect at the next free slot.</li>
+  <li>After heat, full speed returns after 5 minutes, after battery after 1 minute.</li>
+  <li>Background work such as indexing knowledge runs in small pieces (<b>Background Work Slice</b>, 250 ms by default) so the Mac stays smooth.</li>
+  <li>Time the node spends holding back doesn't count as a request's waiting time.</li>
+  <li>In a cluster, other Macs take over what this Mac isn't computing right now.</li>
+  <li>Every change is listed in the <b>Log</b>. <b>Reset to Recommendation</b> brings back the factory values.</li>
+  <li>The setting applies per Mac. With MDM: <code>MacCarePolicy</code>.</li>
+</ul>
+
+<h2 id="kosten">Costs in euros</h2>
+<p>Under <b>Routing › Costs</b> you see what cloud models cost per month and how much local answers saved. You also set limits in euros there.</p>
+<ul>
+  <li><b>Overview</b>: cloud costs and number of requests per month. If you choose a cloud model under <b>Comparison for “saved”</b>, the node shows what local answers would have cost with that model.</li>
+  <li><b>Split</b>: by person, team, model, provider or category. <b>Save as CSV…</b> writes the same numbers for Numbers or Excel.</li>
+  <li><b>Prices</b>: The node loads a public price list (LiteLLM, in US dollars) from GitHub at most once a week, and the euro rate from the ECB. No information about people or requests is sent. You enter custom prices, for example for discounted contracts, by clicking a model's price. They take precedence.</li>
+  <li>Amounts are an estimate. Provider invoices may differ.</li>
+  <li>The node keeps daily values for 40 days and monthly values for 13 months. It doesn't store request contents for this.</li>
+</ul>
+<h3>Limits</h3>
+<p>With <b>Add Limit…</b> you set a limit in euros: for the entire node, a team, a person, a model or a provider, per day or per month. From 80% a notice appears under <b>Alerts</b>. At 100% the action you choose applies:</p>
+<div class="scroll"><table>
+<tr><th>At 100%</th><th>What happens</th></tr>
+<tr><td><b>Continue locally</b></td><td>Cloud requests go to local models.</td></tr>
+<tr><td><b>Cheaper cloud model</b></td><td>Requests go to the cheapest allowed cloud model.</td></tr>
+<tr><td><b>Reject cloud</b></td><td>Cloud requests are rejected.</td></tr>
+<tr><td><b>Continue locally and ask admin</b></td><td>Like “Continue locally”, plus an alert so you check the limit.</td></tr>
+</table></div>
+<ul>
+  <li>Running answers are never cut off.</li>
+  <li>Budgets in cloud tokens under <b>Users</b> and <b>Teams</b> still apply alongside.</li>
+  <li><b>Rate Limits</b>: optionally at most this many cloud requests per person or team per minute. Nobody waits above that; the request goes to a local model.</li>
+  <li>Limits apply to every request, including admin codes. Students don't appear individually in the cost report.</li>
+  <li>Without limits the node only counts. With MDM: <code>CostPolicy</code>.</li>
+</ul>
+<div class="try"><h3>Try it: a monthly limit for a team</h3><ol>
+<li>In the node, open <b>Routing › Costs</b> and choose <b>Add Limit…</b></li>
+<li>Under <b>For</b> choose a team, then <b>Per month</b> and €50. Set the action to <b>Continue locally</b> and save.</li>
+<li>Ask a question from this team that goes to the cloud.</li></ol>
+<p class="expect"><b>What should happen:</b> The limit shows the amount used in euros. From 80% there's a notice under <b>Alerts</b>, from 100% local models answer.</p></div>
+
+<h2 id="kategorie-entfernen">Remove a category</h2>
+<p>Under <b>Routing › Categories</b> you remove a category with <span class="nw">Control-click</span> › <b>Remove Category…</b>, with the ⌫ key or with <b>−</b>. The node then assigns such requests to another category or the default model. You add <span class="nw">built-in</span> categories again under <b>＋ › Templates</b>.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>In the node under <b>Routing › Categories</b>, create the category <code>HR</code> with keywords <code>salary, termination, sick note</code>, a local model and the level <b>local only</b>.</li>
 <li>In odAI, using the model <b>Automatic</b>, ask: <code>What is Max's salary according to the list?</code></li>

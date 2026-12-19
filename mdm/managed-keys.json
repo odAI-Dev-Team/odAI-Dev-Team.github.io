@@ -1,5 +1,5 @@
 {
-  "about": "Alle verwalteten Schlüssel von odAI. Quelle der Wahrheit für Jamf-Schemas, Intune-Vorlagen und Doku. Der Test ManagedKeyManifestTests prüft diese Liste gegen ManagedKey und NodeManagedPolicy.Key im Code. Nach Änderungen: python3 scripts/mdm-generate.py && python3 scripts/mdm-check.py",
+  "about": "Alle verwalteten Schlüssel von odAI (Build 54), mit Typ, Standard, Beispiel und Erklärung auf Deutsch und Englisch. Lesbar unter https://odai-dev-team.github.io/docs/mdm-einstellungen.html",
   "teamIdentifier": "26CGE3XLGK",
   "apps": [
     {
@@ -113,8 +113,8 @@
         ],
         "group": "models",
         "example": true,
-        "de": "Nur über den Node: Fragen gehen nur an den Node, keine Modelle auf dem Gerät, keine Downloads, keine Cloud-Anbieter, keine eigenen API-Schlüssel. Schaltet „Nur über den Node“ (Jugendschutz) ein und sperrt den Schalter.",
-        "en": "Only through the node: questions go only to the node, no models on the device, no downloads, no cloud providers, no own API keys. Turns on “Only Through the Node” (Parental Controls) and locks the switch."
+        "de": "Nur Modelle vom Node: keine Downloads, keine Cloud-Anbieter, keine eigenen API-Schlüssel. In der App heißt der Schalter „Nur über den Node“ (iPhone: Einstellungen › Nodes › Jugendschutz; Mac: Einstellungen › Nodes); ein Node mit Jugendschutz-Team schaltet ihn auch ohne Profil ein. Ist kein Node erreichbar, antwortet odAI nicht.",
+        "en": "Node models only: no downloads, no cloud providers, no own API keys. In the app the switch is called “Only Through the Node” (iPhone: Settings › Nodes › Parental Controls; Mac: Settings › Nodes); a node with a parental-controls team turns it on even without a profile. If no node is reachable, odAI does not answer."
       },
       {
         "key": "DefaultModel",
@@ -154,6 +154,19 @@
         "example": false,
         "de": "false: Einstellungen › Modellvergleich ausblenden. Der Modell-Berater nutzt dann keine gespeicherten Messwerte.",
         "en": "false: hide Settings › Model Comparison. The model advisor then ignores stored measurements."
+      },
+      {
+        "key": "AllowInteractiveResults",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": false,
+        "de": "Interaktive Ergebnisse: Rechner, Diagramme und Quiz als Karten in Antworten. Das Modell wählt nur einen eingebauten Baustein und trägt Werte ein, es läuft kein Code aus der Antwort. false: aus. Gesetzt: Schalter gesperrt.",
+        "en": "Interactive results: calculators, charts and quizzes as cards in replies. The model only picks a built-in component and fills in values; no code from the reply runs. false: off. Set: switch locked."
       },
       {
         "key": "AllowedModelSources",
@@ -243,8 +256,8 @@
         ],
         "group": "models",
         "example": false,
-        "de": "Modelle auch über Mobilfunk, persönlichen Hotspot oder im Datensparmodus laden. Ab Werk aus: Downloads warten auf WLAN oder Kabel. Gesetzt: Schalter unter Einstellungen › Modelle auf diesem Gerät gesperrt.",
-        "en": "Also download models over cellular, a personal hotspot or in Low Data Mode. Off by default: downloads wait for Wi-Fi or Ethernet. If set: switch under Settings › Models on this device is locked."
+        "de": "Modelle auch über Mobilfunk, persönlichen Hotspot oder im Datensparmodus laden. Ab Werk aus: Downloads warten auf WLAN oder Kabel. Gesetzt: Schalter unter Einstellungen › Modelle gesperrt.",
+        "en": "Also download models over cellular, a personal hotspot or in Low Data Mode. Off by default: downloads wait for Wi-Fi or Ethernet. If set: switch under Settings › Models is locked."
       },
       {
         "key": "ModelsDirectory",
@@ -256,8 +269,8 @@
         ],
         "group": "models",
         "example": "/Volumes/Modelle/odAI",
-        "de": "Speicherort für Modelle (Pfad, ~ für den Benutzerordner, auch externe Laufwerke). Gesetzt: Auswahl in Einstellungen › Modelle auf diesem Gerät gesperrt. Modelle am bisherigen Ort werden nicht automatisch verschoben oder gelöscht; die Person kann sie per Knopf übernehmen. Fehlt der Ordner, sind die Modelle dort nicht verfügbar und odAI lädt nicht ersatzweise in den Standardordner.",
-        "en": "Model storage location (path, ~ for the home folder, external drives allowed). Set: the choice in Settings › Models on this device is locked. Models at the previous location are never moved or deleted automatically; people can bring them over with a button. If the folder is missing, models there are unavailable and odAI does not fall back to downloading into the default folder."
+        "de": "Speicherort für Modelle (Pfad, ~ für den Benutzerordner, auch externe Laufwerke). Gesetzt: Auswahl in Einstellungen › Modelle gesperrt. Modelle am bisherigen Ort werden nicht automatisch verschoben oder gelöscht; die Person kann sie per Knopf übernehmen. Fehlt der Ordner, sind die Modelle dort nicht verfügbar und odAI lädt nicht ersatzweise in den Standardordner.",
+        "en": "Model storage location (path, ~ for the home folder, external drives allowed). Set: the choice in Settings › Models is locked. Models at the previous location are never moved or deleted automatically; people can bring them over with a button. If the folder is missing, models there are unavailable and odAI does not fall back to downloading into the default folder."
       },
       {
         "key": "AllowModelImport",
@@ -314,8 +327,8 @@
         ],
         "group": "features",
         "example": true,
-        "de": "„Bild erstellen“ im Chat (Plus-Menü und Werkzeug für das Modell). Gesetzt: Schalter unter Einstellungen › Bilder gesperrt.",
-        "en": "“Create image” in chat (plus menu and tool for the model). If set: switch under Settings › Images is locked."
+        "de": "„Bild erstellen“ im Chat (Plus-Menü und Werkzeug für das Modell). Gesetzt: Schalter unter Einstellungen › Assistent › Bilder gesperrt.",
+        "en": "“Create image” in chat (plus menu and tool for the model). If set: switch under Settings › Assistant › Images is locked."
       },
       {
         "key": "M365RetrievalEnabled",
@@ -327,8 +340,8 @@
         ],
         "group": "features",
         "example": true,
-        "de": "„In Microsoft 365 suchen“ im Chat: rechtegeprüfte Textstellen aus SharePoint und OneDrive über die Copilot Retrieval API. Braucht die Firmen-Anmeldung mit Microsoft (Files.Read.All, Sites.Read.All) und Copilot-Lizenzen. Gesetzt: Schalter unter Einstellungen › Microsoft 365 gesperrt.",
-        "en": "“Search Microsoft 365” in chat: permission-trimmed passages from SharePoint and OneDrive via the Copilot Retrieval API. Needs company sign-in with Microsoft (Files.Read.All, Sites.Read.All) and Copilot licenses. If set: switch under Settings › Microsoft 365 is locked."
+        "de": "„In Microsoft 365 suchen“ im Chat: rechtegeprüfte Textstellen aus SharePoint und OneDrive über die Copilot Retrieval API. Braucht die Firmen-Anmeldung mit Microsoft (Files.Read.All, Sites.Read.All) und Copilot-Lizenzen. Gesetzt: Schalter unter Einstellungen › Assistent › Microsoft 365 gesperrt.",
+        "en": "“Search Microsoft 365” in chat: permission-trimmed passages from SharePoint and OneDrive via the Copilot Retrieval API. Needs company sign-in with Microsoft (Files.Read.All, Sites.Read.All) and Copilot licenses. If set: switch under Settings › Assistant › Microsoft 365 is locked."
       },
       {
         "key": "M365WorkIQEnabled",
@@ -342,6 +355,26 @@
         "example": false,
         "de": "„Work IQ fragen“ im Chat: Fragen zu Mail, Kalender, Teams und Personen an Microsoft 365 Copilot (Work IQ API, Websuche aus). Braucht die delegierte Berechtigung WorkIQAgent.Ask in der Entra-App und Copilot-Lizenzen oder Credits. Gesetzt: Schalter gesperrt.",
         "en": "“Ask Work IQ” in chat: questions about mail, calendar, Teams and people go to Microsoft 365 Copilot (Work IQ API, web search off). Needs the delegated permission WorkIQAgent.Ask in the Entra app and Copilot licenses or credits. If set: switch is locked."
+      },
+      {
+        "key": "CalendarSources",
+        "type": "array<string>",
+        "enum": [
+          "apple",
+          "m365"
+        ],
+        "default": null,
+        "defaultNote": "alle verbundenen / all connected",
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "example": [
+          "apple",
+          "m365"
+        ],
+        "de": "Kalender für Terminfragen im Chat: apple (Kalender-App des Geräts) und m365 (Outlook-Kalender über die Firmen-Anmeldung, Microsoft Graph Calendars.Read). Mehrere werden zusammengeführt, mit der Quelle je Termin. Gesetzt: Auswahl gesperrt.",
+        "en": "Calendars for appointment questions in chat: apple (the device's Calendar app) and m365 (Outlook calendar through company sign-in, Microsoft Graph Calendars.Read). Several are merged, with the source per event. If set: choice is locked."
       },
       {
         "key": "ImageGenerationRoute",
@@ -402,8 +435,8 @@
         ],
         "group": "features",
         "example": true,
-        "de": "Symbol von odAI Pro in der Menüleiste (neue Frage, Bildschirmausschnitt, laufende Agenten, Freigaben, letzte Chats). odAI läuft dann weiter, wenn alle Fenster zu sind. Gesetzt: Schalter unter Einstellungen › Allgemein gesperrt.",
-        "en": "odAI Pro icon in the menu bar (new question, screen capture, running agents, approvals, recent chats). odAI keeps running when all windows are closed. If set: switch under Settings › General is locked."
+        "de": "Symbol von odAI Pro in der Menüleiste (neue Frage, Bildschirmausschnitt, laufende Aufgaben, Freigaben, letzte Chats). odAI läuft dann weiter, wenn alle Fenster zu sind. Gesetzt: Schalter unter Einstellungen › Allgemein gesperrt.",
+        "en": "odAI Pro icon in the menu bar (new question, screen capture, running tasks, approvals, recent chats). odAI keeps running when all windows are closed. If set: switch under Settings › General is locked."
       },
       {
         "key": "QuickWindowEnabled",
@@ -416,6 +449,18 @@
         "example": true,
         "de": "Schnellfenster mit systemweitem Kürzel (Standard ⌥ Leertaste, Bildschirmausschnitt ⌥⇧ Leertaste). false: kein Kürzel und kein Schnellfenster. Gesetzt: Einstellung gesperrt.",
         "en": "Quick window with system-wide shortcut (default ⌥ Space, screen capture ⌥⇧ Space). false: no shortcut and no quick window. If set: setting is locked."
+      },
+      {
+        "key": "MacCareEnabled",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "example": true,
+        "de": "Rücksicht auf diesen Mac (Einstellungen › Allgemein): Wissen indexieren pausiert, solange der Mac warm ist, vom Akku läuft, im Stromsparmodus ist oder der Speicher knapp wird. Chats laufen immer weiter. Gesetzt: Einstellung gesperrt. Für odAI Node gilt das Wörterbuch MacCarePolicy.",
+        "en": "Care for this Mac (Settings › General): indexing knowledge pauses while the Mac is warm, on battery, in Low Power Mode or low on memory. Chats always continue. If set: setting is locked. For odAI Node, use the MacCarePolicy dictionary."
       },
       {
         "key": "ModelMirrorURL",
@@ -763,6 +808,19 @@
         "en": "false: people may not enter their own API keys."
       },
       {
+        "key": "AllowAPIKeyTransfer",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "example": false,
+        "de": "Eigene API-Schlüssel per QR-Code vom Mac aufs iPhone oder iPad übertragen (Code gilt zwei Minuten, nur odAI liest ihn). false: Knopf und Scanner fehlen. Ohne eigene Keys (AllowOwnAPIKeys = false) ohnehin aus.",
+        "en": "Transfer own API keys from the Mac to iPhone or iPad by QR code (code is valid for two minutes, only odAI reads it). false: button and scanner are hidden. Off anyway without own keys (AllowOwnAPIKeys = false)."
+      },
+      {
         "key": "CloudConsentGranted",
         "type": "boolean-or-array<string>",
         "enum": [
@@ -812,8 +870,8 @@
         ],
         "group": "cloud",
         "example": [
-          "gpt-5-eu",
-          "gpt-5-mini-eu"
+          "chat-eu",
+          "chat-klein-eu"
         ],
         "de": "Deployments der Azure-Ressource, die als Modelle erscheinen. Gesetzt: in den Einstellungen gesperrt.",
         "en": "Deployments of the Azure resource that appear as models. If set: locked in settings."
@@ -993,8 +1051,8 @@
         ],
         "group": "features",
         "example": true,
-        "de": "false: Agenten und Projekt-Aufgaben ausgeblendet; laufende und geplante Läufe (auch auf dem Node) stoppen sofort, Kurzbefehle lehnen ab.",
-        "en": "false: agents and project tasks are hidden; running and scheduled runs (also on the node) stop at once, shortcuts refuse."
+        "de": "false: Aufgaben ausgeblendet; laufende und geplante Läufe (auch auf dem Node) stoppen sofort, Kurzbefehle lehnen ab.",
+        "en": "false: tasks are hidden; running and scheduled runs (also on the node) stop at once, shortcuts refuse."
       },
       {
         "key": "AgentReviewModel",
@@ -1007,8 +1065,8 @@
         ],
         "group": "features",
         "example": "node:auto",
-        "de": "Modell, das Agentenläufe in einer neuen Sitzung prüft (sieht nur Auftrag, Ergebnis und Werkzeugergebnisse). Leer oder same: das Modell des Laufs. Ein Prüfmodell, das Daten weiter nach außen gäbe als das Modell des Laufs (Cloud statt Gerät oder Node), wird nicht benutzt.",
-        "en": "Model that reviews agent runs in a fresh session (sees only the task, the result and tool results). Empty or same: the run's model. A review model that would send data further out than the run's model (cloud instead of device or node) is not used."
+        "de": "Modell, das Läufe von Aufgaben in einer neuen Sitzung prüft (sieht nur Auftrag, Ergebnis und Werkzeugergebnisse). Leer oder same: das Modell des Laufs. Ein Prüfmodell, das Daten weiter nach außen gäbe als das Modell des Laufs (Cloud statt Gerät oder Node), wird nicht benutzt.",
+        "en": "Model that reviews task runs in a fresh session (sees only the task, the result and tool results). Empty or same: the run's model. A review model that would send data further out than the run's model (cloud instead of device or node) is not used."
       },
       {
         "key": "AllowedMCPServers",
@@ -1049,8 +1107,8 @@
         ],
         "group": "features",
         "example": true,
-        "de": "Agenten fragen vor schreibenden Aktionen; geplante Agenten ohne Person lehnen sie ab. Ausdrücklich true: auch MCP-Werkzeuge, die sich als „nur lesend“ ausgeben, brauchen eine Freigabe. false schaltet Freigaben nicht ab.",
-        "en": "Agents ask before write actions; scheduled agents without a person decline them. Explicitly true: MCP tools that claim to be read-only need approval too. false does not turn approvals off."
+        "de": "Aufgaben fragen vor schreibenden Aktionen; geplante Aufgaben ohne Person lehnen sie ab. Ausdrücklich true: auch MCP-Werkzeuge, die sich als „nur lesend“ ausgeben, brauchen eine Freigabe. false schaltet Freigaben nicht ab.",
+        "en": "Tasks ask before write actions; scheduled tasks without a person decline them. Explicitly true: MCP tools that claim to be read-only need approval too. false does not turn approvals off."
       },
       {
         "key": "AllowAutomaticApproval",
@@ -1087,8 +1145,8 @@
         ],
         "group": "features",
         "example": true,
-        "de": "Einstellungen › Meine Daten: „Alle Daten exportieren“ (ZIP mit allen Chats, Projekten und Dateien). false: Knopf gesperrt, etwa wenn Daten das Gerät nicht verlassen sollen.",
-        "en": "Settings › My Data: “Export All Data” (ZIP with all chats, projects and files). false: button locked, for example when data must not leave the device."
+        "de": "Einstellungen › Deine Daten: „Alle Daten exportieren“ (ZIP mit allen Chats, Projekten und Dateien). false: Knopf gesperrt, etwa wenn Daten das Gerät nicht verlassen sollen.",
+        "en": "Settings › Your Data: “Export All Data” (ZIP with all chats, projects and files). false: button locked, for example when data must not leave the device."
       },
       {
         "key": "AllowDataDeletion",
@@ -1100,8 +1158,42 @@
         ],
         "group": "features",
         "example": true,
-        "de": "Einstellungen › Meine Daten: „Alle Daten löschen“ (auf diesem Gerät, auf Wunsch auch in iCloud). false: Knopf gesperrt, etwa bei Aufbewahrungspflichten.",
-        "en": "Settings › My Data: “Delete All Data” (on this device and, if chosen, in iCloud). false: button locked, for example under retention rules."
+        "de": "Einstellungen › Deine Daten: „Alle Daten löschen“ (auf diesem Gerät, auf Wunsch auch in iCloud). false: Knopf gesperrt, etwa bei Aufbewahrungspflichten.",
+        "en": "Settings › Your Data: “Delete All Data” (on this device and, if chosen, in iCloud). false: button locked, for example under retention rules."
+      },
+      {
+        "key": "TagsEnabled",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": true,
+        "de": "Farb-Tags für Chats, Projekte und Aufgaben (Kontextmenü, Filterleiste, Seitenleiste „Tags“, Einstellungen › Tags). false: Tags ausgeblendet; vergebene Tags bleiben gespeichert.",
+        "en": "Color tags for chats, projects and tasks (context menu, filter bar, sidebar “Tags”, Settings › Tags). false: tags hidden; assigned tags stay stored."
+      },
+      {
+        "key": "TagNames",
+        "type": "array<string>",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": [
+          "Wichtig",
+          "Kunde",
+          "",
+          "Privat",
+          "Schule",
+          "",
+          ""
+        ],
+        "de": "Namen der sieben Tag-Farben in fester Reihenfolge: Rot, Orange, Gelb, Grün, Blau, Lila, Grau. Ein leerer Eintrag lässt den Namen frei. Gesetzte Namen sind unter Einstellungen › Tags gesperrt.",
+        "en": "Names of the seven tag colors in fixed order: red, orange, yellow, green, blue, purple, gray. An empty entry leaves that name free. Names set here are locked under Settings › Tags."
       },
       {
         "key": "SchoolMode",
@@ -1113,8 +1205,8 @@
         ],
         "group": "school",
         "example": true,
-        "de": "Schulgerät. Auf Schülergeräten (SchoolRole student) gesetzt und gesperrt: NodeOnly, AllowICloudSync false, ImageGenerationEnabled false, ReplyFailureReporting off, AllowAgents, AllowSkills, AllowStdioMCP und AllowDiagnosticsExport false, keine MCP-Server, keine Cloud. Websuche, Links und Bilder nur über den Node und nur, solange die Lehrkraft sie für die Klasse freigeschaltet hat (eine Stunde). Beim ersten Start ein KI-Hinweis. Gilt vor anders gesetzten Schlüsseln. Bewusst nur per MDM.",
-        "en": "School device. On student devices (SchoolRole student) sets and locks: NodeOnly, AllowICloudSync false, ImageGenerationEnabled false, ReplyFailureReporting off, AllowAgents, AllowSkills, AllowStdioMCP and AllowDiagnosticsExport false, no MCP servers, no cloud. Web search, links and images only through the node and only while the teacher has unlocked them for the class (one hour). Shows an AI notice at first launch. Overrides other keys. MDM only by design."
+        "de": "Schulgerät. Auf Schülergeräten (SchoolRole student) gesetzt und gesperrt: NodeOnly, AllowICloudSync false, ImageGenerationEnabled false, ReplyFailureReporting off, AllowAgents, AllowSkills, AllowStdioMCP und AllowDiagnosticsExport false, keine MCP-Server, keine Cloud. Websuche, Links und Bilder nur über den Node und nur, solange die Lehrkraft sie für die Klasse freigeschaltet hat (eine Stunde). Hilfe bei Aufgaben höchstens hints (HomeworkHelp). Beim ersten Start ein KI-Hinweis. Gilt vor anders gesetzten Schlüsseln. Bewusst nur per MDM.",
+        "en": "School device. On student devices (SchoolRole student) sets and locks: NodeOnly, AllowICloudSync false, ImageGenerationEnabled false, ReplyFailureReporting off, AllowAgents, AllowSkills, AllowStdioMCP and AllowDiagnosticsExport false, no MCP servers, no cloud. Web search, links and images only through the node and only while the teacher has unlocked them for the class (one hour). Help with assignments at most hints (HomeworkHelp). Shows an AI notice at first launch. Overrides other keys. MDM only by design."
       },
       {
         "key": "SchoolRole",
@@ -1130,8 +1222,99 @@
           "teacher"
         ],
         "example": "student",
-        "de": "Rolle im Schulmodus: student (Sperren aktiv) oder teacher (keine Sperren; Freischalten und Agenten-Anfragen über den Node, siehe SchoolTeachers). Ohne Wert gilt student.",
-        "en": "Role in school mode: student (locks active) or teacher (no locks; unlocks and agent requests through the node, see SchoolTeachers). Defaults to student."
+        "de": "Rolle im Schulmodus: student (Sperren aktiv) oder teacher (keine Sperren; Freischalten und Aufgaben-Anfragen über den Node, siehe SchoolTeachers). Ohne Wert gilt student.",
+        "en": "Role in school mode: student (locks active) or teacher (no locks; unlocks and task requests through the node, see SchoolTeachers). Defaults to student."
+      },
+      {
+        "key": "HomeworkHelp",
+        "type": "string",
+        "default": "full",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "school",
+        "enum": [
+          "full",
+          "hints",
+          "off"
+        ],
+        "example": "hints",
+        "de": "Hilfe bei Aufgaben (Schule, Übungen): full = vollständige Lösung mit Rechenweg, hints = nur Hinweise und Rückfragen, keine fertige Lösung, off = keine Hilfe bei Aufgaben, nur allgemeine Erklärungen. Gesetzt: Auswahl gesperrt. Auf Schülergeräten (SchoolMode, SchoolRole student) gilt mindestens hints; off bleibt off.",
+        "en": "Help with assignments (school, exercises): full = complete solution with steps, hints = hints and questions only, no finished solution, off = no help with assignments, general explanations only. If set: choice is locked. On student devices (SchoolMode, SchoolRole student) at least hints applies; off stays off."
+      },
+      {
+        "key": "AddressForm",
+        "type": "string",
+        "default": "du",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "enum": [
+          "du",
+          "sie"
+        ],
+        "example": "sie",
+        "de": "Anrede in deutschen Antworten: du (ab Werk) oder sie. Gesetzt: Auswahl gesperrt. Gilt nur, wenn das Modell auf Deutsch antwortet.",
+        "en": "Form of address in German answers: du (informal, default) or sie (formal). If set: choice is locked. Applies only when the model answers in German."
+      },
+      {
+        "key": "DocumentCreation",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": false,
+        "de": "„Dokument erstellen“: odAI darf Word-, Excel-, PowerPoint-, PDF-, RTF-, HTML- und Markdown-Dateien erzeugen (auf dem Gerät, ohne Netz). false: Werkzeug aus. Gesetzt: Schalter gesperrt.",
+        "en": "\"Create document\": odAI may create Word, Excel, PowerPoint, PDF, RTF, HTML and Markdown files (on the device, offline). false: tool off. If set: switch is locked."
+      },
+      {
+        "key": "DocumentFont",
+        "type": "string",
+        "default": "Helvetica Neue",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": "Avenir Next",
+        "de": "Schrift erzeugter Dokumente (Firmenvorlage). Muss auf den Geräten installiert sein, sonst nimmt das Zielprogramm eine Ersatzschrift. Gesetzt: Auswahl gesperrt.",
+        "en": "Font of created documents (company template). Must be installed on the devices, otherwise the target app substitutes it. If set: choice is locked."
+      },
+      {
+        "key": "DocumentAccentColor",
+        "type": "string",
+        "default": "#1D1D1F",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": "#0A5CA8",
+        "de": "Farbe der Überschriften erzeugter Dokumente als #RRGGBB (Firmenvorlage). Gesetzt: Auswahl gesperrt.",
+        "en": "Heading color of created documents as #RRGGBB (company template). If set: choice is locked."
+      },
+      {
+        "key": "DocumentPaperSize",
+        "type": "string",
+        "default": "a4",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "enum": [
+          "a4",
+          "letter"
+        ],
+        "example": "letter",
+        "de": "Papierformat erzeugter Dokumente: a4 oder letter. Gesetzt: Auswahl gesperrt.",
+        "en": "Paper size of created documents: a4 or letter. If set: choice is locked."
       },
       {
         "key": "SchoolName",
@@ -1184,6 +1367,172 @@
         "en": "iPhone, iPad, Vision Pro only. true: access codes readable after first unlock (Siri via AirPods while locked). false: only while unlocked."
       },
       {
+        "key": "HomeViewWidgetsEnabled",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "true, die Person kann umschalten / true, user can switch",
+        "apps": [
+          "mobile"
+        ],
+        "group": "features",
+        "example": false,
+        "de": "Nur iPhone. false: Widgets „Node“ und „Aufgaben“ auf HomeView und in CarPlay aus (zeigen nur einen Hinweis). Andere im Haushalt sehen diese Widgets mit.",
+        "en": "iPhone only. false: the Node and Tasks widgets on HomeView and in CarPlay are off (they only show a notice). Others in the household can see these widgets."
+      },
+      {
+        "key": "HomeViewNodeWidget",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "true, die Person kann umschalten / true, user can switch",
+        "apps": [
+          "mobile"
+        ],
+        "group": "features",
+        "example": true,
+        "de": "Nur iPhone. Widget „Node“ (Name, Stand, Zahl der Modelle) ein oder aus. Gilt nur, wenn HomeViewWidgetsEnabled nicht false ist.",
+        "en": "iPhone only. Node widget (name, status, number of models) on or off. Applies only if HomeViewWidgetsEnabled is not false."
+      },
+      {
+        "key": "HomeViewAgentsWidget",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "true, die Person kann umschalten / true, user can switch",
+        "apps": [
+          "mobile"
+        ],
+        "group": "features",
+        "example": true,
+        "de": "Nur iPhone. Widget „Aufgaben“ (erledigt, läuft, Rückfragen, nächster Termin) ein oder aus. Gilt nur, wenn HomeViewWidgetsEnabled nicht false ist.",
+        "en": "iPhone only. Tasks widget (done, running, questions, next run) on or off. Applies only if HomeViewWidgetsEnabled is not false."
+      },
+      {
+        "key": "BackupEnabled",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "false, die Person kann einschalten / false, user can switch on",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "backup",
+        "example": true,
+        "de": "Einstellungen › Backup: automatische, verschlüsselte Backups (.odaibackup) an oder aus. Gesetzt: Schalter gesperrt. Ohne Ziel und Passwort (oder BackupRecoveryCertificate) läuft kein Backup.",
+        "en": "Settings › Backup: automatic encrypted backups (.odaibackup) on or off. If set, the switch is locked. Without a destination and a password (or BackupRecoveryCertificate) no backup runs."
+      },
+      {
+        "key": "BackupSchedule",
+        "type": "string",
+        "enum": [
+          "daily",
+          "weekly",
+          "manual"
+        ],
+        "default": null,
+        "defaultNote": "daily",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "backup",
+        "example": "daily",
+        "de": "Wie oft automatisch gesichert wird: daily, weekly oder manual (nur von Hand). Auf iPhone und iPad im Hintergrund, wenn das Gerät lädt.",
+        "en": "How often backups run: daily, weekly or manual. On iPhone and iPad in the background while charging."
+      },
+      {
+        "key": "BackupDestination",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro"
+        ],
+        "group": "backup",
+        "example": "/Volumes/Sicherung/odAI",
+        "de": "Nur Mac. Ordner für die Backups (Pfad). Gesetzt: Ziel gesperrt. Auf iPhone und iPad wählt die Person den Ordner in der Dateien-App.",
+        "en": "Mac only. Folder for backups (path). If set, the destination is locked. On iPhone and iPad the user picks a folder in the Files app."
+      },
+      {
+        "key": "BackupRetention",
+        "type": "string",
+        "default": null,
+        "defaultNote": "Mac 7,4,6; iPhone/iPad 7,4,0",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "backup",
+        "example": "7,4,6",
+        "de": "Aufbewahrung als „täglich,wöchentlich,monatlich“: so viele Backups je Stufe bleiben, ältere löscht odAI im Zielordner.",
+        "en": "Retention as “daily,weekly,monthly”: how many backups of each tier are kept; odAI deletes older ones in the destination folder."
+      },
+      {
+        "key": "BackupIncludeSecrets",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "true, die Person kann umschalten / true, user can switch",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "backup",
+        "example": false,
+        "de": "Eigene Cloud-Schlüssel, Anbindungen und Node-Kopplungen mitsichern (nur verschlüsselt, wie das ganze Backup).",
+        "en": "Include own cloud keys, connections and node pairings (encrypted only, like the whole backup)."
+      },
+      {
+        "key": "BackupIncludeSearchIndex",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "Mac true, iPhone/iPad false",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "backup",
+        "example": true,
+        "de": "Suchindex der Wissenssammlungen mitsichern. Ohne baut odAI ihn nach dem Wiederherstellen neu auf.",
+        "en": "Include the knowledge search index. Without it, odAI rebuilds the index after a restore."
+      },
+      {
+        "key": "BackupRecoveryCertificate",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "backup",
+        "example": "MIIC…(Base64, DER)",
+        "de": "Wiederherstellungs-Zertifikat der IT (Base64 oder PEM, nur öffentlicher Schlüssel, RSA oder P-256). Jedes Backup wird zusätzlich darauf verschlüsselt; die IT öffnet es mit dem privaten Schlüssel. Gesetzt: Backups laufen auch ohne Passwort.",
+        "en": "IT recovery certificate (Base64 or PEM, public key only, RSA or P-256). Every backup is additionally encrypted to it; IT opens it with the private key. If set, backups also run without a password."
+      },
+      {
+        "key": "BackupTestRestoreInterval",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "30",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "backup",
+        "example": 30,
+        "de": "Probe-Wiederherstellung alle so vielen Tage: odAI spielt das neueste Backup in eine Datenbank nur im Speicher und vergleicht die Anzahlen. 0: aus.",
+        "en": "Test restore every this many days: odAI restores the newest backup into an in-memory database and compares the counts. 0: off."
+      },
+      {
+        "key": "AllowBackupRestore",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "backup",
+        "example": true,
+        "de": "Einstellungen › Backup: „Wiederherstellen …“. false: gesperrt, etwa wenn nur die IT zurückspielen soll.",
+        "en": "Settings › Backup: “Restore …”. false: locked, for example if only IT should restore."
+      },
+      {
         "key": "MemorySpaceStyle",
         "type": "string",
         "enum": [
@@ -1217,15 +1566,85 @@
         "key": "AutoArchiveProjectsAfterDays",
         "type": "integer",
         "default": null,
-        "defaultNote": "aus / off",
+        "defaultNote": "180",
         "apps": [
           "pro",
           "mobile"
         ],
         "group": "projects",
         "example": 180,
-        "de": "Projekte ohne Änderung seit so vielen Tagen automatisch archivieren.",
-        "en": "Automatically archive projects unchanged for this many days."
+        "de": "Einstellungen › Aufräumen: Projekte ohne Änderung seit so vielen Tagen automatisch archivieren. 0: nie. Gesetzt: Auswahl gesperrt.",
+        "en": "Settings › Clean Up: automatically archive projects unchanged for this many days. 0: never. If set: choice is locked."
+      },
+      {
+        "key": "AutoArchiveChatsAfterDays",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "90",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "projects",
+        "example": 90,
+        "de": "Einstellungen › Aufräumen: Chats ohne Projekt nach so vielen Tagen ohne Aktivität archivieren. 0: nie. Chats mit Tag bleiben immer. Gesetzt: Auswahl gesperrt.",
+        "en": "Settings › Clean Up: archive chats without a project after this many days without activity. 0: never. Chats with a tag always stay. If set: choice is locked."
+      },
+      {
+        "key": "AutoDeleteArchivedChatsAfterDays",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "0 (nie) / 0 (never)",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "projects",
+        "example": 365,
+        "de": "Archivierte Chats so viele Tage nach dem Archivieren löschen. 0: nie. Mit CleanupKeepDeleted liegen sie danach noch 30 Tage unter „Zuletzt gelöscht“. Gesetzt: Auswahl gesperrt.",
+        "en": "Delete archived chats this many days after they were archived. 0: never. With CleanupKeepDeleted they then stay under “Recently Deleted” for 30 days. If set: choice is locked."
+      },
+      {
+        "key": "AutoDeleteArchivedProjectsAfterDays",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "0 (nie) / 0 (never)",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "projects",
+        "example": 365,
+        "de": "Archivierte Projekte (mit Chats und Gedächtnis) so viele Tage nach dem Archivieren löschen. 0: nie. Wirkt nicht, wenn AllowProjectDeletion false ist. Gesetzt: Auswahl gesperrt.",
+        "en": "Delete archived projects (with chats and memory) this many days after they were archived. 0: never. Has no effect if AllowProjectDeletion is false. If set: choice is locked."
+      },
+      {
+        "key": "CleanupNotifyBefore",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "true, die Person kann umschalten / true, user can switch",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "projects",
+        "example": true,
+        "de": "7 Tage bevor etwas archiviert oder gelöscht wird, kommt eine Mitteilung. Gesetzt: Schalter gesperrt.",
+        "en": "A notification arrives 7 days before something is archived or deleted. If set: switch is locked."
+      },
+      {
+        "key": "CleanupKeepDeleted",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "true, die Person kann umschalten / true, user can switch",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "projects",
+        "example": true,
+        "de": "Automatisch Gelöschtes 30 Tage unter „Zuletzt gelöscht“ aufbewahren, dort lässt es sich wiederherstellen. false: sofort endgültig löschen. Gesetzt: Schalter gesperrt.",
+        "en": "Keep automatically deleted items under “Recently Deleted” for 30 days, where they can be restored. false: delete permanently right away. If set: switch is locked."
       },
       {
         "key": "AllowProjectDeletion",
@@ -1241,6 +1660,33 @@
         "en": "false: projects can only be archived, not deleted."
       },
       {
+        "key": "AllowPinning",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "projects",
+        "example": true,
+        "de": "false: Chats und Projekte lassen sich nicht anheften, der Abschnitt „Angeheftet“ ist ausgeblendet.",
+        "en": "false: chats and projects cannot be pinned, the “Pinned” section is hidden."
+      },
+      {
+        "key": "CleanupSkipPinned",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "true, die Person kann umschalten / true, user can switch",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "projects",
+        "example": true,
+        "de": "Angeheftete Chats und Projekte nie automatisch archivieren oder löschen. Gesetzt: Schalter unter Einstellungen › Aufräumen gesperrt.",
+        "en": "Never archive or delete pinned chats and projects automatically. If set: switch under Settings › Clean Up is locked."
+      },
+      {
         "key": "AllowSkills",
         "type": "boolean",
         "default": true,
@@ -1250,8 +1696,8 @@
         ],
         "group": "features",
         "example": true,
-        "de": "false: Fähigkeiten ganz aus. Keine Einstellungsseite, keine „/“-Liste, keine Vorauswahl im Chat, keine Fähigkeiten in Projekten und Agenten.",
-        "en": "false: skills are off entirely. No settings page, no “/” list, no preselection in chat, no skills in projects and agents."
+        "de": "false: Fähigkeiten ganz aus. Keine Einstellungsseite, keine „/“-Liste, keine Vorauswahl im Chat, keine Fähigkeiten in Projekten und Aufgaben.",
+        "en": "false: skills are off entirely. No settings page, no “/” list, no preselection in chat, no skills in projects and tasks."
       },
       {
         "key": "AllowSkillImport",
@@ -1361,6 +1807,42 @@
         "example": 2048,
         "de": "Arbeitsspeicher der Skript-VM in MB (256 bis 16384).",
         "en": "Memory of the script VM in MB (256 to 16384)."
+      },
+      {
+        "key": "SkillScriptAutoInstall",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "example": false,
+        "de": "odAI darf Apples „container“ selbst einrichten: signiertes Paket von GitHub laden, Signatur und Team-ID prüfen, den macOS-Installer öffnen (Admin-Passwort gibt die Person dort ein) und „container“ starten. false: Admins verteilen das Paket selbst; odAI zeigt dann nur den Zustand.",
+        "en": "odAI may set up Apple's “container” itself: download the signed package from GitHub, check signature and Team ID, open the macOS installer (the person enters the admin password there) and start “container”. false: admins distribute the package themselves; odAI then only shows the status."
+      },
+      {
+        "key": "SkillScriptSaveToProject",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "example": true,
+        "de": "Ergebnisdateien eines Skripts (out/) im Projekt des Chats speichern: im Arbeitsordner des Projekts, sonst unter den Dateien des Projekts. false: nur im temporären Ordner. Gesetzt: Schalter gesperrt.",
+        "en": "Save a script's result files (out/) in the chat's project: in the project's work folder, otherwise among the project's files. false: temporary folder only. If set: switch is locked."
+      },
+      {
+        "key": "SkillScriptCloudModels",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "example": false,
+        "de": "Skripte von Fähigkeiten auch mit Cloud-Modellen ausführen, die Werkzeuge aufrufen können. Das Modell bekommt dann nur run_skill_script und read_skill_file; jeder Lauf braucht eine Freigabe, Ausgaben werden vor der Cloud bereinigt. Gesetzt: Schalter gesperrt.",
+        "en": "Run skill scripts with cloud models that can call tools, too. The model then only gets run_skill_script and read_skill_file; every run needs approval, output is redacted before it reaches the cloud. If set: switch is locked."
       },
       {
         "key": "SSOIssuer",
@@ -1479,8 +1961,8 @@
         ],
         "group": "knowledge",
         "example": "redacted",
-        "de": "Mindest-Cloud-Stufe für Team-Sammlungen vom Node: localOnly (Treffer nie an Cloud-Modelle), redacted (nur bereinigt) oder allowed. Verschärft nur; gilt die strengere Stufe aus Node und Profil.",
-        "en": "Minimum cloud tier for team collections from the node: localOnly (hits never go to cloud models), redacted (only redacted) or allowed. Can only tighten; the stricter of node and profile applies."
+        "de": "Mindest-Cloud-Stufe für Team-Wissen vom Node: localOnly (Treffer nie an Cloud-Modelle), redacted (nur bereinigt) oder allowed. Verschärft nur; gilt die strengere Stufe aus Node und Profil.",
+        "en": "Minimum cloud tier for team knowledge from the node: localOnly (hits never go to cloud models), redacted (only redacted) or allowed. Can only tighten; the stricter of node and profile applies."
       },
       {
         "key": "GoogleDriveClientID",
@@ -1727,8 +2209,8 @@
         ],
         "group": "errors",
         "example": "sameTier",
-        "de": "Rückfall auf ein anderes Modell: off (aus), sameTier (lokal nur auf lokal, Cloud nur auf Cloud), localAllowed (zusätzlich Cloud auf lokal), cloudAllowed (auch lokal auf Cloud). Lokal auf Cloud nie, wenn Routing-Stufe, Fokus, Team-Sammlung, fehlende Zustimmung oder MDM das verbieten.",
-        "en": "Fall back to another model: off, sameTier (local only to local, cloud only to cloud), localAllowed (also cloud to local), cloudAllowed (also local to cloud). Never local to cloud when routing tier, Focus, team collection, missing consent or MDM forbid it."
+        "de": "Rückfall auf ein anderes Modell: off (aus), sameTier (lokal nur auf lokal, Cloud nur auf Cloud), localAllowed (zusätzlich Cloud auf lokal), cloudAllowed (auch lokal auf Cloud). Lokal auf Cloud nie, wenn Routing-Stufe, Fokus, Team-Wissen, fehlende Zustimmung oder MDM das verbieten.",
+        "en": "Fall back to another model: off, sameTier (local only to local, cloud only to cloud), localAllowed (also cloud to local), cloudAllowed (also local to cloud). Never local to cloud when routing tier, Focus, team knowledge, missing consent or MDM forbid it."
       },
       {
         "key": "ReplyFallbackOrder",
@@ -1962,9 +2444,8 @@
           },
           "DevicesNodeOnly": {
             "type": "boolean",
-            "default": true,
-            "de": "Geräte des Teams fragen nur über den Node (Schalter „Geräte nur über den Node“); false erlaubt ihnen wieder Modelle auf dem Gerät",
-            "en": "Devices in the team ask only through the node (“Devices Only Through the Node”); false allows models on the device again"
+            "de": "Geräte des Teams fragen nur über den Node (Standard: true). Auf dem Gerät nicht abschaltbar.",
+            "en": "Devices of the team ask only through the node (default: true). Cannot be turned off on the device."
           }
         },
         "example": [
@@ -1982,8 +2463,8 @@
             "Rating": "off"
           }
         ],
-        "de": "Jugendschutz je Klasse oder Gruppe. Fehlende Teams legt der Node an; Personen kommen über Firmen-Tokens oder SSO-Gruppen (SSOGroupTeams) ins Team. Gesetzte Teams sind unter Personen › Teams gesperrt. Andere Teams stellt der Admin selbst ein. DevicesNodeOnly (ab Werk true) lässt Geräte des Teams nur über den Node fragen, false erlaubt wieder Modelle auf dem Gerät.",
-        "en": "Parental controls per class or group. Missing teams are created by the node; people join a team via enrollment tokens or SSO groups (SSOGroupTeams). Teams set here are locked under People › Teams. The admin sets other teams. DevicesNodeOnly (default true) makes the team's devices ask only through the node; false allows models on the device again."
+        "de": "Jugendschutz je Klasse oder Gruppe. Fehlende Teams legt der Node an; Personen kommen über Firmen-Tokens oder SSO-Gruppen (SSOGroupTeams) ins Team. Gesetzte Teams sind unter Personen › Teams gesperrt. Andere Teams stellt der Admin selbst ein.",
+        "en": "Parental controls per class or group. Missing teams are created by the node; people join a team via enrollment tokens or SSO groups (SSOGroupTeams). Teams set here are locked under People › Teams. The admin sets other teams."
       },
       {
         "key": "SchoolMode",
@@ -1994,8 +2475,8 @@
         ],
         "group": "school",
         "example": true,
-        "de": "Schulmodus des Nodes. Klassen sind Teams (mit YouthProtectionTeams oder als Klasse markiert). Für Schüler/innen: keine Routing-Statistik und keine Vektoren, im Protokoll und in Jugendschutz-Ereignissen nur eine pseudonyme Kennung, nie Texte blockierter Anfragen, ohne Klasse die strengste Altersstufe. Lehrkräfte (SchoolTeachers) schalten Websuche und Bilder für ihre Klassen eine Stunde frei und entscheiden über Agenten-Anfragen; sie sehen weder Protokoll noch Ereignisse noch Chats. Freischaltungen und Anfragen liegen nur im Speicher. Gesetzt: im Node-Fenster gesperrt.",
-        "en": "School mode of the node. Classes are teams (with YouthProtectionTeams or marked as a class). For students: no routing statistics and no vectors, only a pseudonymous ID in the log and in youth protection events, never texts of blocked requests, the strictest age rating without a class. Teachers (SchoolTeachers) unlock web search and images for their classes for one hour and decide on agent requests; they see neither the log nor events nor chats. Unlocks and requests are kept in memory only. If set: locked in the node window."
+        "de": "Schulmodus des Nodes. Klassen sind Teams (mit YouthProtectionTeams oder als Klasse markiert). Für Schüler/innen: keine Routing-Statistik und keine Vektoren, im Protokoll und in Jugendschutz-Ereignissen nur eine pseudonyme Kennung, nie Texte blockierter Anfragen, ohne Klasse die strengste Altersstufe. Lehrkräfte (SchoolTeachers) schalten Websuche und Bilder für ihre Klassen eine Stunde frei und entscheiden über Aufgaben-Anfragen; sie sehen weder Protokoll noch Ereignisse noch Chats. Freischaltungen und Anfragen liegen nur im Speicher. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "School mode of the node. Classes are teams (with YouthProtectionTeams or marked as a class). For students: no routing statistics and no vectors, only a pseudonymous ID in the log and in youth protection events, never texts of blocked requests, the strictest age rating without a class. Teachers (SchoolTeachers) unlock web search and images for their classes for one hour and decide on task requests; they see neither the log nor events nor chats. Unlocks and requests are kept in memory only. If set: locked in the node window."
       },
       {
         "key": "SchoolName",
@@ -2296,6 +2777,56 @@
         "en": "false: cloud-only mode. The node never answers with its own models, offers none to devices and does not fall back to a local model when the cloud budget is used up. \"Local only\" categories (e.g. Confidential) get a clear refusal, never the cloud. Classification stays on Apple On-Device unless a cloud model is chosen for it and CloudClassification allows it. If set: locked in the node window."
       },
       {
+        "key": "NotionClientID",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "CLIENT-ID",
+        "de": "Client-ID der Notion-Registrierung, mit der der Node für Geräte den Anmeldecode tauscht. Ohne Wert gilt die Registrierung von odAI. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Client ID of the Notion registration the node uses to exchange sign-in codes for devices. Without a value, odAI's registration applies. If set: locked in the node window."
+      },
+      {
+        "key": "NotionClientSecret",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "secret": true,
+        "example": "SECRET",
+        "de": "Client-Secret der Notion-Registrierung. Bleibt am Node, Geräte bekommen es nie. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Client secret of the Notion registration. Stays on the node; devices never receive it. If set: locked in the node window."
+      },
+      {
+        "key": "ConfluenceClientID",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "CLIENT-ID",
+        "de": "Client-ID der Atlassian-Registrierung (Confluence), mit der der Node für Geräte den Anmeldecode tauscht. Ohne Wert gilt die Registrierung von odAI. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Client ID of the Atlassian (Confluence) registration the node uses to exchange sign-in codes for devices. Without a value, odAI's registration applies. If set: locked in the node window."
+      },
+      {
+        "key": "ConfluenceClientSecret",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "secret": true,
+        "example": "SECRET",
+        "de": "Client-Secret der Atlassian-Registrierung (Confluence). Bleibt am Node, Geräte bekommen es nie. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Client secret of the Atlassian (Confluence) registration. Stays on the node; devices never receive it. If set: locked in the node window."
+      },
+      {
         "key": "CloudClassification",
         "type": "boolean",
         "default": false,
@@ -2333,8 +2864,8 @@
         ],
         "group": "router",
         "example": true,
-        "de": "Werkzeug „Im Web suchen“ für Chats über den Node, Agenten und Geräte ohne eigenen Key. Braucht WebSearchService und einen Key im Schlüsselbund (Dienst de.odAI.Node, Account websearch-brave oder websearch-mojeek) bzw. bei SearXNG WebSearchAddress. Gesetzt: im Node-Fenster gesperrt.",
-        "en": "Tool “Search the web” for chats through the node, agents and devices without their own key. Needs WebSearchService and a key in the keychain (service de.odAI.Node, account websearch-brave or websearch-mojeek), or WebSearchAddress for SearXNG. If set: locked in the node window."
+        "de": "Werkzeug „Im Web suchen“ für Chats über den Node, Aufgaben und Geräte ohne eigenen Key. Braucht WebSearchService und einen Key im Schlüsselbund (Dienst de.odAI.Node, Account websearch-brave oder websearch-mojeek) bzw. bei SearXNG WebSearchAddress. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Tool “Search the web” for chats through the node, tasks and devices without their own key. Needs WebSearchService and a key in the keychain (service de.odAI.Node, account websearch-brave or websearch-mojeek), or WebSearchAddress for SearXNG. If set: locked in the node window."
       },
       {
         "key": "WebSearchService",
@@ -2412,6 +2943,18 @@
         "example": true,
         "de": "Links in Fragen abrufen und den Text der Seite mitgeben (nur öffentliche Adressen, ohne Suchdienst).",
         "en": "Fetch links in questions and pass the page text along (public addresses only, no search service needed)."
+      },
+      {
+        "key": "WebSearchLocalService",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": true,
+        "de": "Eigener Suchdienst: SearXNG mit Apples container auf dem Node-Mac einrichten und mit dem Node starten (nur 127.0.0.1, JSON, ohne Key). An: Suchdienst SearXNG mit dieser Adresse, sofern WebSearchService und WebSearchAddress nicht gesetzt sind. Braucht Apples container. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Own search service: set up SearXNG with Apple's container on the node Mac and start it with the node (127.0.0.1 only, JSON, no key). On: search service SearXNG with this address unless WebSearchService and WebSearchAddress are set. Needs Apple's container. If set: locked in the node window."
       },
       {
         "key": "ImageGenerationEnabled",
@@ -2529,8 +3072,8 @@
         ],
         "group": "router",
         "example": [
-          "gpt-5-eu",
-          "gpt-5-mini-eu"
+          "chat-eu",
+          "chat-klein-eu"
         ],
         "de": "Deployments der Azure-Ressource, die als Modelle erscheinen. Gesetzt: im Node-Fenster gesperrt.",
         "en": "Deployments of the Azure resource that appear as models. If set: locked in the node window."
@@ -2680,8 +3223,69 @@
         ],
         "group": "router",
         "example": "localOnly",
-        "de": "Cloud-Stufe für alle Team-Sammlungen des Nodes: localOnly (Treffer nie an Cloud-Modelle), redacted (nur bereinigt) oder allowed. Überschreibt die Einstellung je Sammlung und sperrt sie im Node-Fenster.",
-        "en": "Cloud tier for all team collections on the node: localOnly (hits never go to cloud models), redacted (only redacted) or allowed. Overrides the per-collection setting and locks it in the node window."
+        "de": "Cloud-Stufe für das gesamte Team-Wissen des Nodes: localOnly (Treffer nie an Cloud-Modelle), redacted (nur bereinigt) oder allowed. Überschreibt die Einstellung je Sammlung und sperrt sie im Node-Fenster.",
+        "en": "Cloud tier for all team knowledge on the node: localOnly (hits never go to cloud models), redacted (only redacted) or allowed. Overrides the per-collection setting and locks it in the node window."
+      },
+      {
+        "key": "RouterTiers",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": true,
+        "de": "Modellstufen nach Schwierigkeit: einfache Anfragen an kleine lokale Modelle, schwere an große oder die Cloud. false: wie bisher Modell der Kategorie bzw. Standardmodell.",
+        "en": "Model tiers by difficulty: easy requests go to small local models, hard ones to large models or the cloud. false: category model or default model as before."
+      },
+      {
+        "key": "RouterDecider",
+        "type": "string",
+        "default": "apple",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "apple",
+        "de": "Wer die Schwierigkeit einschätzt: heuristic (Regeln, ohne Modell), apple (Apple On-Device), decision (Router-Modell Decision 3.0, sobald geladen).",
+        "en": "Who estimates difficulty: heuristic (rules, no model), apple (Apple on-device), decision (Decision 3.0 router model once loaded)."
+      },
+      {
+        "key": "RouterQualityBias",
+        "type": "string",
+        "default": "balanced",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "balanced",
+        "de": "Regler Sparsam ↔ Qualität: saving (eine Stufe kleiner), balanced, quality (eine Stufe größer).",
+        "en": "Saving ↔ quality slider: saving (one tier smaller), balanced, quality (one tier larger)."
+      },
+      {
+        "key": "RouterDifficultyTable",
+        "type": "dict-or-json-string",
+        "default": null,
+        "defaultNote": "easy → small, medium → medium, hard → large, reasoning → cloud",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "{\"easy\": \"small\", \"medium\": \"medium\", \"hard\": \"large\", \"reasoning\": \"cloud\"}",
+        "de": "Schwierigkeit (easy, medium, hard, reasoning) → Modellstufe (small, medium, large, cloud). Cloud nur, wo die Kategorie Cloud erlaubt; sonst das größte lokale Modell.",
+        "en": "Difficulty (easy, medium, hard, reasoning) → model tier (small, medium, large, cloud). Cloud only where the category allows it; otherwise the largest local model."
+      },
+      {
+        "key": "RouterInjectionThresholdPercent",
+        "type": "integer",
+        "default": 80,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": 80,
+        "de": "Ab dieser Wahrscheinlichkeit (50–100) gilt eine Anfrage als Prompt-Injection-Versuch und bleibt lokal.",
+        "en": "From this probability (50–100) a request counts as a prompt injection attempt and stays local."
       },
       {
         "key": "ComputePolicy",
@@ -2693,8 +3297,34 @@
         ],
         "group": "router",
         "example": "{\"AgentCapPercent\": 40, \"InteractiveReservePercent\": 20, \"OffHoursStart\": \"22:00\", \"OffHoursEnd\": \"06:00\", \"Teams\": [{\"Team\": \"Vertrieb\", \"GuaranteePercent\": 30, \"MaxPercent\": 60, \"CanBorrow\": true, \"CloudOverflow\": true}], \"Locked\": false}",
-        "de": "Vorrang und Anteile an der Leistung des Nodes (Router › Leistung), als Dictionary oder JSON-Text. Schlüssel: Enabled, TierOrder (Liste aus Interactive, Agent, Background), RouterReservePerMac, InteractiveReservePercent, AgentCapPercent, AgentCapSoft, OffHoursStart/OffHoursEnd (\"22:00\", leer = kein Fenster), BorrowThresholdPercent, MaxWaitSeconds (Interactive, Agent, Background; 0 = unbegrenzt), BackgroundAgingMinutes, QueueLimit, PausesBackground, PerUserMaxSlots, FairnessHalfLifeMinutes, InteractiveFallback (SmallerThenCloud, Cloud, Wait), CloudOverflowInteractive, CloudOverflowAgents, ManualAgentRunsAreInteractive, WaitsForOpenMac (Agenten warten auf einen Mac, der nicht „nur Interaktiv“ ist, statt abzubrechen), Teams (Liste: Team, GuaranteePercent, MaxPercent, CanBorrow, CloudOverflow, PerUserMaxSlots), OthersGuaranteePercent, OthersMaxPercent, AgentLimits (Agent → Plätze), SlotsPerMac (0 = automatisch), CloudMaxConcurrent (0 = ohne Grenze), CloudUsesTeamShares, Locked. Gesetzte Werte gelten und sind im Fenster gesperrt; Locked = true sperrt den ganzen Bereich.",
-        "en": "Priority and shares of the node's compute (Router › Compute), as dictionary or JSON text. Keys: Enabled, TierOrder (list of Interactive, Agent, Background), RouterReservePerMac, InteractiveReservePercent, AgentCapPercent, AgentCapSoft, OffHoursStart/OffHoursEnd (\"22:00\", empty = no window), BorrowThresholdPercent, MaxWaitSeconds (Interactive, Agent, Background; 0 = unlimited), BackgroundAgingMinutes, QueueLimit, PausesBackground, PerUserMaxSlots, FairnessHalfLifeMinutes, InteractiveFallback (SmallerThenCloud, Cloud, Wait), CloudOverflowInteractive, CloudOverflowAgents, ManualAgentRunsAreInteractive, WaitsForOpenMac (agents wait for a Mac that is not interactive-only instead of failing), Teams (list: Team, GuaranteePercent, MaxPercent, CanBorrow, CloudOverflow, PerUserMaxSlots), OthersGuaranteePercent, OthersMaxPercent, AgentLimits (agent → slots), SlotsPerMac (0 = automatic), CloudMaxConcurrent (0 = no limit), CloudUsesTeamShares, Locked. Set values apply and are locked in the window; Locked = true locks the whole area."
+        "de": "Vorrang und Anteile an der Leistung des Nodes (Router › Leistung), als Dictionary oder JSON-Text. Schlüssel: Enabled, TierOrder (Liste aus Interactive, Agent, Background), RouterReservePerMac, InteractiveReservePercent, AgentCapPercent, AgentCapSoft, OffHoursStart/OffHoursEnd (\"22:00\", leer = kein Fenster), BorrowThresholdPercent, MaxWaitSeconds (Interactive, Agent, Background; 0 = unbegrenzt), BackgroundAgingMinutes, QueueLimit, PausesBackground, PerUserMaxSlots, FairnessHalfLifeMinutes, InteractiveFallback (SmallerThenCloud, Cloud, Wait), CloudOverflowInteractive, CloudOverflowAgents, ManualAgentRunsAreInteractive, WaitsForOpenMac (Aufgaben warten auf einen Mac, der nicht „nur Interaktiv“ ist, statt abzubrechen), Teams (Liste: Team, GuaranteePercent, MaxPercent, CanBorrow, CloudOverflow, PerUserMaxSlots), OthersGuaranteePercent, OthersMaxPercent, AgentLimits (Agent → Plätze), SlotsPerMac (0 = automatisch), CloudMaxConcurrent (0 = ohne Grenze), CloudUsesTeamShares, Locked. Gesetzte Werte gelten und sind im Fenster gesperrt; Locked = true sperrt den ganzen Bereich.",
+        "en": "Priority and shares of the node's compute (Router › Compute), as dictionary or JSON text. Keys: Enabled, TierOrder (list of Interactive, Agent, Background), RouterReservePerMac, InteractiveReservePercent, AgentCapPercent, AgentCapSoft, OffHoursStart/OffHoursEnd (\"22:00\", empty = no window), BorrowThresholdPercent, MaxWaitSeconds (Interactive, Agent, Background; 0 = unlimited), BackgroundAgingMinutes, QueueLimit, PausesBackground, PerUserMaxSlots, FairnessHalfLifeMinutes, InteractiveFallback (SmallerThenCloud, Cloud, Wait), CloudOverflowInteractive, CloudOverflowAgents, ManualAgentRunsAreInteractive, WaitsForOpenMac (tasks wait for a Mac that is not interactive-only instead of failing), Teams (list: Team, GuaranteePercent, MaxPercent, CanBorrow, CloudOverflow, PerUserMaxSlots), OthersGuaranteePercent, OthersMaxPercent, AgentLimits (task → slots), SlotsPerMac (0 = automatic), CloudMaxConcurrent (0 = no limit), CloudUsesTeamShares, Locked. Set values apply and are locked in the window; Locked = true locks the whole area."
+      },
+      {
+        "key": "MacCarePolicy",
+        "type": "dict-or-json-string",
+        "default": null,
+        "defaultNote": "Empfehlung ab Werk / factory recommendation",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "{\"OnBattery\": \"PauseBackground\", \"ThermalSerious\": \"PauseBackgroundHalveAgents\", \"Workplace\": \"Auto\", \"WorkplaceIdleMinutes\": 3, \"Locked\": [\"OnBattery\"]}",
+        "de": "Rücksicht auf diesen Mac (Node › Leistung › Rücksicht auf diesen Mac), als Dictionary oder JSON-Text. Gilt je Mac. Schlüssel: Enabled, BackgroundSliceMilliseconds (50 bis 2000, Vorgabe 250), ThermalSerious, ThermalCritical, OnBattery, LowPowerMode (je None, PauseBackground, PauseBackgroundHalveAgents, PauseBackgroundAndAgents, InteractiveOnly), MemoryPressure (None, FreeThenLimit), Workplace (Auto, Always, Never; Auto = MacBooks mit angemeldeter Person), WorkplaceIdleMinutes (1 bis 120), ResumeAfterSeconds (Dictionary Thermal, Power), Locked (true oder Liste von Schlüsseln). Laufende Antworten werden nie abgebrochen; gesetzte Werte gelten und sind im Fenster gesperrt.",
+        "en": "Care for this Mac (Node › Compute › Care for this Mac), as dictionary or JSON text. Applies per Mac. Keys: Enabled, BackgroundSliceMilliseconds (50 to 2000, default 250), ThermalSerious, ThermalCritical, OnBattery, LowPowerMode (each None, PauseBackground, PauseBackgroundHalveAgents, PauseBackgroundAndAgents, InteractiveOnly), MemoryPressure (None, FreeThenLimit), Workplace (Auto, Always, Never; Auto = MacBooks with someone logged in), WorkplaceIdleMinutes (1 to 120), ResumeAfterSeconds (dictionary Thermal, Power), Locked (true or list of keys). Running answers are never aborted; set values apply and are locked in the window."
+      },
+      {
+        "key": "CostPolicy",
+        "type": "dict-or-json-string",
+        "default": null,
+        "defaultNote": "Empfehlung ab Werk / factory recommendation",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": "{\"Budgets\": [{\"Scope\": \"Team\", \"Value\": \"Vertrieb\", \"Window\": \"Month\", \"LimitEUR\": 200, \"Action\": \"LocalOnly\"}, {\"Scope\": \"User\", \"Value\": \"bea@example.com\", \"Window\": \"Day\", \"LimitEUR\": 5, \"Action\": \"CheaperCloud\"}], \"CloudRequestsPerMinutePerUser\": 20, \"ComparisonModel\": \"anbieter:modell\"}",
+        "de": "Kostenregeln in Euro (Router › Kosten), als Dictionary oder JSON-Text. Schlüssel: PriceSourceURL (Preisdatei im Format von LiteLLM, https; leer = keine laden, Vorgabe die Datei von LiteLLM auf GitHub), DollarsPerEuro (eigener Kurs; 0 = EZB-Referenzkurs), ComparisonModel (Modell des Nodes für „gespart durch lokal“, als anbieter:modell), WarnPercent (10 bis 99, Vorgabe 80), CloudRequestsPerMinutePerUser, CloudRequestsPerMinutePerTeam (0 = ohne Grenze), Budgets (Liste: Scope Node, Team, User, Model oder Provider; Value (Team, Person per E-Mail, Name oder ID, Modell anbieter:modell, Anbieter wie azure); Window Day oder Month; LimitEUR; Action LocalOnly, CheaperCloud, Block oder RequestMore), Prices (Dictionary Modell → Input, Output, CachedInput in US-Dollar je 1 Mio. Tokens), Locked (true oder Liste von Schlüsseln). Ohne Schlüssel zählt der Node nur, ohne Grenzen.",
+        "en": "Cost rules in euros (Router › Costs), as dictionary or JSON text. Keys: PriceSourceURL (price file in LiteLLM format, https; empty = load none, default LiteLLM's file on GitHub), DollarsPerEuro (own rate; 0 = ECB reference rate), ComparisonModel (node model for “saved by local”, as provider:model), WarnPercent (10 to 99, default 80), CloudRequestsPerMinutePerUser, CloudRequestsPerMinutePerTeam (0 = no limit), Budgets (list: Scope Node, Team, User, Model or Provider; Value (team, person by email, name or ID, model provider:model, provider such as azure); Window Day or Month; LimitEUR; Action LocalOnly, CheaperCloud, Block or RequestMore), Prices (dictionary model → Input, Output, CachedInput in US dollars per 1M tokens), Locked (true or list of keys). Without the key the node only counts, without limits."
       },
       {
         "key": "ClusterMaxMemoryGB",
@@ -2796,8 +3426,8 @@
         ],
         "group": "cluster",
         "example": true,
-        "de": "true: Dieser Mac rechnet im Cluster nur für Menschen (Chat, Sprache, CarPlay, Watch), keine Agenten und keine Hintergrundarbeit. Seine Plätze zählen zur Reserve für Interaktives.",
-        "en": "true: in the cluster this Mac only computes for people (chat, voice, CarPlay, Watch), no agents and no background work. Its slots count toward the interactive reserve."
+        "de": "true: Dieser Mac rechnet im Cluster nur für Menschen (Chat, Sprache, CarPlay, Watch), keine Aufgaben und keine Hintergrundarbeit. Seine Plätze zählen zur Reserve für Interaktives.",
+        "en": "true: in the cluster this Mac only computes for people (chat, voice, CarPlay, Watch), no tasks and no background work. Its slots count toward the interactive reserve."
       },
       {
         "key": "SSOIssuer",
@@ -2870,6 +3500,30 @@
         "example": true,
         "de": "true: kein Einrichtungsfenster nach dem Start (keine Bluetooth-Werbung, keine Kopplung per Seriennummer oder QR). Kopplung dann nur per Code, Firmen-Token oder SSO.",
         "en": "true: no setup window after start (no Bluetooth advertising, no pairing via serial number or QR). Pairing then only via code, enrollment token or SSO."
+      },
+      {
+        "key": "AdminDeviceMaxIdleDays",
+        "type": "integer",
+        "default": 0,
+        "apps": [
+          "node"
+        ],
+        "group": "setup",
+        "example": 90,
+        "de": "Admin-Geräte (iPhones mit der App odAI Node), die sich so viele Tage nicht gemeldet haben, entfernt der Node selbst; ihr Code gilt dann nicht mehr. 0 = nie. Gesetzt ist die Wahl im Fenster gesperrt.",
+        "en": "Admin devices (iPhones with the odAI Node app) that have not checked in for this many days are removed by the node; their code stops working. 0 = never. When set the choice in the window is locked."
+      },
+      {
+        "key": "AdminDevicesLocked",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "node"
+        ],
+        "group": "setup",
+        "example": true,
+        "de": "true: Admin-Geräte lassen sich in der Node-App nicht von Hand entfernen (nur Anzeige). Die automatische Bereinigung (AdminDeviceMaxIdleDays) gilt weiter.",
+        "en": "true: admin devices cannot be removed by hand in the node app (display only). Automatic cleanup (AdminDeviceMaxIdleDays) still applies."
       },
       {
         "key": "LaunchMode",
@@ -3353,6 +4007,252 @@
         "example": false,
         "de": "Namen von Personen auch in E-Mail und Webhooks zeigen (sonst „Nutzer 1“).",
         "en": "Show people's names in emails and webhooks too (otherwise “User 1”)."
+      },
+      {
+        "key": "BackupEnabled",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "true",
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "example": true,
+        "de": "Node-Backup an oder aus, gesperrt im Fenster. Ab Werk an (täglich, sobald ein Ziel gesetzt ist).",
+        "en": "Node backup on or off, locked in the window. On by default (daily, once a destination is set)."
+      },
+      {
+        "key": "BackupSchedule",
+        "type": "string",
+        "default": null,
+        "defaultNote": "daily",
+        "enum": [
+          "daily",
+          "weekly",
+          "manual"
+        ],
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "example": "daily",
+        "de": "Takt: daily, weekly oder manual. Vor Update, Wechsel der Startart und Regel-Import sichert der Node zusätzlich.",
+        "en": "Schedule: daily, weekly or manual. The node also backs up before an update, a launch mode switch and a rules import."
+      },
+      {
+        "key": "BackupRetention",
+        "type": "string",
+        "default": null,
+        "defaultNote": "14,8,12",
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "example": "14,8,12",
+        "de": "Aufbewahrung als „Tage,Wochen,Monate“: so viele tägliche, wöchentliche und monatliche Backups bleiben.",
+        "en": "Retention as “days,weeks,months”: how many daily, weekly and monthly backups are kept."
+      },
+      {
+        "key": "BackupIncludeSecrets",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "true",
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "example": true,
+        "de": "Schlüsselbund (Admin-Code, Cloud-Schlüssel, Spiegel, SMTP, SSO, Cluster) und TLS-Identität mitsichern. Alles im Backup ist verschlüsselt.",
+        "en": "Include the keychain (admin code, cloud keys, mirror, SMTP, SSO, cluster) and the TLS identity. Everything in the backup is encrypted."
+      },
+      {
+        "key": "BackupRecoveryCertificate",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "example": "MIIB…",
+        "de": "Zertifikat der IT (PEM oder Base64-DER, RSA oder P-256): jedes Backup lässt sich zusätzlich mit dem privaten Schlüssel der IT öffnen.",
+        "en": "IT certificate (PEM or Base64 DER, RSA or P-256): every backup can also be opened with the IT's private key."
+      },
+      {
+        "key": "BackupDestinationType",
+        "type": "string",
+        "default": null,
+        "enum": [
+          "folder",
+          "smb",
+          "s3",
+          "azureBlob"
+        ],
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "example": "s3",
+        "de": "Ziel: folder (Ordner oder eingehängtes Laufwerk), smb (Freigabe mit eigenen Zugangsdaten), s3 (Amazon S3 oder S3-kompatibel), azureBlob (Azure Blob Storage).",
+        "en": "Destination: folder (folder or mounted volume), smb (share with own credentials), s3 (Amazon S3 or S3-compatible), azureBlob (Azure Blob Storage)."
+      },
+      {
+        "key": "BackupFolder",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "example": "/Volumes/Backup/odAI Node",
+        "de": "Ordner für folder, z. B. /Volumes/Backup/odAI Node. Liegt er auf derselben Platte wie die Node-Daten, meldet der Node einen Alarm.",
+        "en": "Folder for folder, e.g. /Volumes/Backup/odAI Node. If it is on the same disk as the node data, the node raises an alert."
+      },
+      {
+        "key": "BackupSMBURL",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "example": "smb://backup@nas.local/odai/node",
+        "de": "Freigabe für smb mit Benutzer und Unterordner, z. B. smb://backup@nas.local/odai/node. Der Node hängt sie nur für das Backup ein.",
+        "en": "Share for smb with user and subfolder, e.g. smb://backup@nas.local/odai/node. The node mounts it only for the backup."
+      },
+      {
+        "key": "BackupSMBPassword",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "secret": true,
+        "example": "GEHEIM",
+        "de": "Passwort des SMB-Benutzers. odAI legt es beim Start im Schlüsselbund ab; liegt es dort schon, darf es im Profil fehlen.",
+        "en": "Password of the SMB user. odAI stores it in the keychain on launch; if it is already there, the profile may omit it."
+      },
+      {
+        "key": "BackupS3Bucket",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "example": "odai-backups",
+        "de": "S3-Bucket für s3.",
+        "en": "S3 bucket for s3."
+      },
+      {
+        "key": "BackupS3Region",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "example": "eu-central-1",
+        "de": "Region des Buckets (SigV4). Standard: us-east-1.",
+        "en": "Bucket region (SigV4). Default: us-east-1."
+      },
+      {
+        "key": "BackupS3Endpoint",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "example": "https://fsn1.your-objectstorage.com",
+        "de": "Eigener Endpunkt für S3-kompatible Speicher (MinIO, Wasabi, Hetzner …). Leer: AWS.",
+        "en": "Own endpoint for S3-compatible storage (MinIO, Wasabi, Hetzner …). Empty: AWS."
+      },
+      {
+        "key": "BackupS3Prefix",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "example": "node/mac-studio",
+        "de": "Ordner (Präfix) im Bucket.",
+        "en": "Folder (prefix) in the bucket."
+      },
+      {
+        "key": "BackupS3AccessKeyID",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "example": "AKIA…",
+        "de": "Zugriffsschlüssel-ID mit Rechten zum Lesen, Schreiben und Löschen unter dem Präfix.",
+        "en": "Access key ID with read, write and delete rights under the prefix."
+      },
+      {
+        "key": "BackupS3SecretAccessKey",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "secret": true,
+        "example": "GEHEIMER-SCHLUESSEL",
+        "de": "Geheimer Zugriffsschlüssel. odAI legt ihn beim Start im Schlüsselbund ab; liegt er dort schon, darf er im Profil fehlen.",
+        "en": "Secret access key. odAI stores it in the keychain on launch; if it is already there, the profile may omit it."
+      },
+      {
+        "key": "BackupAzureAccount",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "example": "firmabackup",
+        "de": "Azure-Speicherkonto für azureBlob (Name; mit Punkt ein vollständiger Blob-Host).",
+        "en": "Azure storage account for azureBlob (name; with a dot, a full blob host)."
+      },
+      {
+        "key": "BackupAzureContainer",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "example": "odai-node",
+        "de": "Container im Speicherkonto.",
+        "en": "Container in the storage account."
+      },
+      {
+        "key": "BackupAzurePrefix",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "example": "mac-studio",
+        "de": "Ordner (Präfix) im Container.",
+        "en": "Folder (prefix) in the container."
+      },
+      {
+        "key": "BackupAzureSAS",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "secret": true,
+        "example": "sv=2024-11-04&ss=b&srt=co&sp=rwdl&sig=…",
+        "de": "SAS-Token mit Rechten zum Lesen, Schreiben, Auflisten und Löschen. odAI legt ihn beim Start im Schlüsselbund ab.",
+        "en": "SAS token with read, write, list and delete rights. odAI stores it in the keychain on launch."
       }
     ]
   }

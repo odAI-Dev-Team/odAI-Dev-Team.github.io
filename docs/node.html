@@ -317,6 +317,15 @@
 <h2 id="beispiel-ansehen">Beispiel ansehen</h2>
 <p>Auf dem Apple TV und in der App <b>odAI Node</b> zeigt <b>Beispiel ansehen</b>, wie es mit einem Node aussieht, mit erfundenen Werten. Ein Hinweis oben sagt, dass kein echter Mac verbunden ist. Mit <b>Beispiel beenden</b> gehst du zurück, auf dem Apple TV verbindest du dich von dort direkt mit <b>Mit Node verbinden</b>.</p>
 <p>Die App odAI Node fragt erst nach Mitteilungen, wenn ein Node verbunden ist.</p>
+
+<h2 id="anmeldungen">Anmeldungen für Notion und Confluence</h2>
+<p>Notion und Confluence brauchen für die Anmeldung ein <span class="nw">Client-Secret</span>. Damit es auf keinem Gerät liegt, übernimmt dein Node diesen Schritt. Öffne in odAI Node <b>Anmeldungen</b>, schalte beim Dienst <b>Geräte melden sich über diesen Node an</b> ein und trag das <b><span class="nw">Client-Secret</span></b> ein.</p>
+<ul>
+  <li>Das Secret bleibt am Node, Geräte bekommen es nie. <b>Secret entfernen</b> nimmt es wieder heraus.</li>
+  <li>Ohne eigene <span class="nw">Client-ID</span> gilt die Registrierung von odAI. Das Secret dazu bekommst du beim <span class="nw">odAI-Team</span> unter <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>. Nutzt ihr eine eigene Registrierung, trag deren <span class="nw">Client-ID</span> ein und hinterleg bei Notion bzw. Atlassian die angezeigte <b>Rücksprungadresse</b>.</li>
+  <li>Ohne Secret melden sich Geräte wie bisher mit einem persönlichen Token an.</li>
+  <li>Per MDM: <code>NotionClientID</code>, <code>NotionClientSecret</code>, <code>ConfluenceClientID</code>, <code>ConfluenceClientSecret</code>.</li>
+</ul>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Installiere odAI Node auf einem zweiten Mac (oder zum Testen auf demselben) und öffne über das <span class="nw">Menüleisten-Symbol</span> <b>Node verwalten …</b>.</li>
 <li>Leg unter <b>Personen › Teams</b> das Team <code>Test</code> an und kopiere sein <span class="nw">Firmen-Token</span>.</li>

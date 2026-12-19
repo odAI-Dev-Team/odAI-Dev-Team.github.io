@@ -30,7 +30,7 @@
       <key>AzureOpenAIEndpoint</key><string>https://FIRMA.openai.azure.com/openai/v1/</string>
       <key>AzureOpenAIDeployments</key>
       <array>
-        <string>gpt-5-eu</string>
+        <string>chat-eu</string>
       </array>
       <key>AzureOpenAIDataZone</key><string>eu</string>
       <key>VertexProject</key><string>firma-ki-eu</string>
@@ -51,7 +51,7 @@
       <key>AzureOpenAIEndpoint</key><string>https://FIRMA.openai.azure.com/openai/v1/</string>
       <key>AzureOpenAIDeployments</key>
       <array>
-        <string>gpt-5-eu</string>
+        <string>chat-eu</string>
       </array>
       <key>AzureOpenAIDataZone</key><string>eu</string>
       <key>VertexProject</key><string>firma-ki-eu</string>
