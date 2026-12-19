@@ -1069,3 +1069,10 @@ body.home .btn { background: #0071e3; color: #fff; }
 .nb-chip { background: #e8f1ff; color: #0058c4; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; white-space: nowrap; }
 @media (max-width: 900px) { .nb-cards { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 @media (max-width: 800px) { .st-cards, .nb-cards { grid-template-columns: 1fr; } .nb-c h3 { min-height: 0; } }
+
+@supports (grid-template-rows: subgrid) {
+  .nb-c { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+  .nb-plus { margin-top: 0; }
+}
+@media (max-width: 800px) { .nb-c { display: flex; grid-row: auto; } }
+.zg-anc { display: block; scroll-margin-top: 80px; }

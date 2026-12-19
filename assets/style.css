@@ -29,6 +29,7 @@ img { max-width: 100%; height: auto; }
 .nav .links a { color: var(--label); opacity: .85; }
 .nav .links a[aria-current] { color: var(--blue); opacity: 1; }
 @media (max-width: 640px) { .nav .links a.opt { display: none; } }
+@media (min-width: 641px) and (max-width: 760px) { .nav .links { gap: 14px; } }
 
 /* Buttons */
 .btn { display: inline-block; background: var(--blue); color: #fff; border-radius: 980px; padding: 10px 22px; font-weight: 500; }
