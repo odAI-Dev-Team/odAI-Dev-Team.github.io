@@ -113,6 +113,15 @@
 </ul>
 <figure class="shot narrow"><img src="../assets/img/b38/deine-daten-loeschen.jpg" alt="Rückfrage vor dem Löschen." decoding="async"><figcaption>Rückfrage vor dem Löschen.</figcaption></figure>
 <p>Per MDM sperren <code>AllowDataExport</code> und <code>AllowDataDeletion</code> die beiden Knöpfe, etwa bei Aufbewahrungspflichten. Dann steht dort „Von deiner Organisation verwaltet.“</p>
+
+<h2 id="nachfrage-dienste">Nachfrage vor Websuche und Bildern</h2>
+<p>Sucht odAI mit deinem eigenen Suchdienst im Web oder erstellt ein Bild in der Cloud, gehen Suchbegriffe oder Bildbeschreibung an diesen Dienst. odAI fragt vorher. Unter <b>Einstellungen › Datenschutz › Websuche und Bilder vom Gerät</b> wählst du bei <b>Vorher fragen</b>:</p>
+<ul>
+  <li><b>Beim ersten Mal je Dienst</b> (ab Werk)</li>
+  <li><b>Jedes Mal</b></li>
+  <li><b>Nicht fragen</b></li>
+</ul>
+<p>Darunter stehen die Dienste, die du erlaubt hast. Mit Wischen oder Rechtsklick nimmst du eine Erlaubnis mit <b>Widerrufen</b> zurück. Über den Node entscheidet der Node, dann fragt odAI nicht. Per MDM: <code>ThirdPartyConsent</code> mit <code>firstUse</code>, <code>everyTime</code> oder <code>never</code>.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li><b>Pseudonymisierung:</b> Stell im Node eine Kategorie auf <b>Cloud nur bereinigt</b> und ein <span class="nw">Cloud-Modell</span> ein. Frag dann mit <b>Automatisch</b>: <code>Schreib Jana Becker, Kundennummer 48213, eine Antwort auf ihre Reklamation vom 3. Mai.</code></li>
 <li><b>Jugendschutz:</b> Wähle im Node unter <b>Personen › Teams</b> für das Team <code>Test</code> eine Altersstufe, etwa 9+, und stell dann eine Frage, die für Kinder ungeeignet ist.</li>

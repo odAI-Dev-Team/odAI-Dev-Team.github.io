@@ -178,6 +178,7 @@
   <li><b>Suchen über Node:</b> Es gelten Suchdienst, Bereinigung und Budget deines Node. Einen eigenen Key brauchst du nicht.</li>
   <li><b>Suchen über Dieses Gerät:</b> Du wählst den Suchdienst selbst und trägst einen eigenen Key ein. Zur Wahl stehen Brave Search, Mojeek und ein eigener <span class="nw">SearXNG-Server</span>. <b>Suchanfragen bereinigen</b> entfernt Namen, Adressen und Nummern vor dem Senden. Mit <b>Suche testen</b> prüfst du den Zugang.</li>
 </ul>
+<p>Suchst du über dieses Gerät, fragt odAI vorher, ob die Suchbegriffe an den Dienst gehen dürfen, ab Werk einmal je Dienst. Mehr unter <a href="datenschutz-funktionen.html#nachfrage-dienste">Nachfrage vor Websuche und Bildern</a>.</p>
 
 <h2 id="links">Links in Fragen lesen</h2>
 <p>Steht in deiner Frage eine Adresse, ruft odAI die Seite ab und gibt ihren Text mit, auch ohne Suchdienst. Antwortet ein Node, liest er die Seite selbst. Seiteninhalte gelten für das Modell als fremde Daten, nicht als Anweisungen. Den Schalter <b>Links in Fragen lesen</b> findest du ebenfalls unter <b>Websuche</b>.</p>
@@ -197,6 +198,7 @@
 <tr><td><b>Cloud (eigener Key)</b></td><td>OpenAI oder Google mit deinem eigenen Key. <b>Beschreibung bereinigen</b> ersetzt vorher Namen, Adressen und Nummern.</td></tr>
 </table></div>
 <p>Was odAI als vertraulich einordnet, geht nicht in die Cloud, auch wenn du sie wählst. Das erkennt odAI an Stichwörtern in der Beschreibung. Per MDM legst du das mit <code>ImageGenerationEnabled</code>, <code>ImageGenerationRoute</code> und <code>ImageGenerationCloudProvider</code> fest.</p>
+<p>Vor dem ersten Bild aus der Cloud fragt odAI, ob die Beschreibung an OpenAI oder Google gehen darf. Erzeugte Bilder tragen in der Datei die Kennzeichnung „von KI erzeugt“ (IPTC und XMP), auf dem Gerät und am Node.</p>
 
 <h2 id="microsoft-365">Microsoft 365</h2>
 <div class="note"><p>Microsoft 365 ist neu und bereit zum Testen. Mit einem echten <span class="nw">Firmen-Mandanten</span> ist es noch nicht erprobt. Schick uns deine Rückmeldung an <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>.</p></div>
@@ -211,6 +213,7 @@
   <li>Beides braucht die <b><span class="nw">Firmen-Anmeldung</span> mit Microsoft</b>. Deine Organisation richtet die Anmeldung mit Entra ID per MDM ein. Danach meldest du dich unter <b>Nodes</b> mit deinem Firmenkonto an.</li>
   <li>Deine Firma braucht Lizenzen für Microsoft 365 Copilot oder Copilot Credits.</li>
   <li>Im Chat schaltest du beides unter <b>„+“ › Anbindungen</b> ab.</li>
+  <li>Ordnet odAI eine Frage als <b>Vertraulich</b> ein, darf ein lokales Modell mit Werkzeugen trotzdem in SharePoint und OneDrive suchen. Die Frage selbst geht nicht in die Cloud.</li>
 </ul>
 <h3 id="kalender-quellen">Kalender für Terminfragen</h3>
 <p>Am Mac wählst du in odAI Pro unter <b>Einstellungen › Microsoft 365</b>, welche Kalender odAI bei Fragen wie „Was steht morgen an?“ ansieht: <b><span class="nw">Apple-Kalender</span></b>, <b>Microsoft 365 (Outlook)</b> oder beide. Sind beide an, fragt odAI beide und zeigt je Termin die Quelle, etwa privat im <span class="nw">Apple-Kalender</span> und beruflich in Outlook.</p>

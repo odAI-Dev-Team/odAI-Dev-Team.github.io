@@ -305,7 +305,9 @@
 <ul>
   <li><b>Offen</b> und <b>Verlauf</b> je Node, mit Stufe, Bereich und Beginn.</li>
   <li>Alarme bestätigen und stummschalten, auch auf der Apple Watch.</li>
-  <li>Neue Alarme kommen als Mitteilung. Einstellungen und Kanäle änderst du am <span class="nw">Node-Mac</span>.</li>
+  <li>Neue Alarme kommen als Mitteilung, kritische als „Dringlich“. <b>Testalarm an dieses Gerät</b> prüft, ob Alarme ankommen.</li>
+  <li>Je Node siehst du <b>Live</b> wie auf dem Apple TV, die <b>Kosten</b> des Monats, die Nutzer und die Startart, zum Lesen. Einstellungen, Kanäle, Nutzer und Grenzen änderst du am <span class="nw">Node-Mac</span>.</li>
+  <li><b>Schlüssel</b> und <b><span class="nw">Firmen-Anmeldung</span></b> setzt du auch hier, siehe <a href="#schluessel">Schlüssel aus der <span class="nw">Admin-App</span></a>.</li>
 </ul>
 <p>Du verbindest einen Node mit <b>Node verbinden</b>. Im Tab <b>Nodes</b> richtest du neue <span class="nw">Node-Macs</span> ein (<b>Node einrichten</b>, siehe <a href="#einrichten">Node per iPhone einrichten</a>) und verwaltest deine Nodes. Das geht nur noch in dieser App, odAI selbst verbindet sich nur. Die App gibt es <a href="https://testflight.apple.com/join/JnXsmNuD">über TestFlight</a>.</p>
 
@@ -324,8 +326,44 @@
   <li>Das Secret bleibt am Node, Geräte bekommen es nie. <b>Secret entfernen</b> nimmt es wieder heraus.</li>
   <li>Ohne eigene <span class="nw">Client-ID</span> gilt die Registrierung von odAI. Das Secret dazu bekommst du beim <span class="nw">odAI-Team</span> unter <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>. Nutzt ihr eine eigene Registrierung, trag deren <span class="nw">Client-ID</span> ein und hinterleg bei Notion bzw. Atlassian die angezeigte <b>Rücksprungadresse</b>.</li>
   <li>Ohne Secret melden sich Geräte wie bisher mit einem persönlichen Token an.</li>
-  <li>Per MDM: <code>NotionClientID</code>, <code>NotionClientSecret</code>, <code>ConfluenceClientID</code>, <code>ConfluenceClientSecret</code>.</li>
+  <li>Per MDM nur die <span class="nw">Client-ID</span>: <code>NotionClientID</code>, <code>ConfluenceClientID</code>. Das Secret gehört nicht ins Profil, du setzt es hier oder in der App odAI Node unter <b>Schlüssel</b>.</li>
 </ul>
+
+<h2 id="schluessel">Schlüssel und <span class="nw">Firmen-Anmeldung</span> aus der <span class="nw">Admin-App</span></h2>
+<p><span class="nw">API-Keys</span> und Zugänge des Nodes setzt du am <span class="nw">Node-Mac</span> im Fenster odAI Node oder unterwegs in der App <b>odAI Node</b> unter <b>Nodes › dein Node › Schlüssel</b>. Dort stehen <span class="nw">Cloud-Anbieter</span>, Notion und Confluence, der Zugang zum <span class="nw">Firmen-Spiegel</span>, Websuche, Bilder und das <span class="nw">Backup-Ziel</span>.</p>
+<ul>
+  <li><b>Setzen …</b>, <b>Ersetzen …</b> und Entfernen bestätigst du jedes Mal mit Face ID. Die App unterschreibt jede Änderung mit ihrem eigenen Geräteschlüssel.</li>
+  <li>Die Werte gehen verschlüsselt an den Node und bleiben dort im Schlüsselbund. Die App zeigt nur <b>An</b> oder <b>Fehlt</b>, nie den Wert.</li>
+  <li>Jede Änderung steht im Protokoll des Node, etwa „Schlüssel „OpenAI“ gesichert von …“.</li>
+  <li><span class="nw">SMTP-Passwörter</span> und Webhooks für Alarme richtest du weiter am <span class="nw">Node-Mac</span> ein.</li>
+</ul>
+<p>Unter <b><span class="nw">Firmen-Anmeldung</span> (SSO)</b> änderst du Aussteller, <span class="nw">Client-ID</span>, <b><span class="nw">Gruppen-Claim</span></b> und die Zuordnung <b>Gruppe → Team</b>. Die erste passende Gruppe bestimmt das Team, für <b>Ohne passende Gruppe</b> wählst du ein Team oder <b>Kein Zugang</b>. Ein Secret braucht es dafür nicht. Werte aus dem <span class="nw">MDM-Profil</span> des Node haben Vorrang.</p>
+
+<h2 id="firmen-tokens"><span class="nw">Firmen-Tokens</span>: Ablauf, Höchstzahl, nur echte Apps</h2>
+<p>Unter <b>Personen › Teams</b> erzeugst du das <span class="nw">Firmen-Token</span> eines Teams mit <b>Erzeugen</b>. Es ist <b>nur jetzt sichtbar</b>: Kopiere es oder zeig den <span class="nw">QR-Code</span>. Danach speichert der Node nur noch einen Hash und zeigt <b>Verborgen</b>.</p>
+<ul>
+  <li><b>Ablaufdatum</b>: Neue Tokens laufen ab Werk nach 90 Tagen ab. Danach meldet sich mit diesem Token niemand mehr neu an.</li>
+  <li><b>Höchstzahl Anmeldungen</b>: So viele Geräte dürfen sich mit dem Token anmelden. <b>Anmeldungen mit diesem Token</b> zeigt, wie viele es schon sind.</li>
+  <li>Ein neues Token sperrt nur neue Anmeldungen mit dem alten. Angemeldete Geräte bleiben verbunden.</li>
+  <li>Falsche Tokens bremst der Node: nach 10 Versuchen von einer Quelle oder 100 insgesamt in 15 Minuten nimmt er eine Weile keine weiteren an.</li>
+  <li><b>Nur echte <span class="nw">odAI-Apps</span> (alle Teams)</b>: Mit <span class="nw">Firmen-Token</span> treten dann nur echte <span class="nw">odAI-Apps</span> auf <span class="nw">Apple-Geräten</span> bei (App Attest). Geräte ohne App Attest treten per <span class="nw">Firmen-Anmeldung</span> oder Zugangscode bei. Per MDM: <code>EnrollmentRequiresAppAttest</code>.</li>
+</ul>
+<p>Beim Beitritt erzeugt jedes Gerät einen eigenen Schlüssel in der Secure Enclave. Ein Gerät tritt nur automatisch bei, wenn sein Profil den Fingerabdruck des Node enthält (<code>NodeCertificateFingerprint</code>). Fehlt er, meldet odAI „Im Profil fehlt der Fingerabdruck des Nodes“.</p>
+<p>Setzt dein MDM die Tokens (<code>EnrollmentTokens</code>), gib besser nur den Hash an (<code>TokenHash</code>), dann steht kein Geheimnis im Profil. Dasselbe Profil erneut anzuwenden hebt eine Sperre nicht auf und setzt den Zähler nicht zurück. Beispiel unter <a href="verteilung.html">Verteilung per MDM</a>.</p>
+
+<h2 id="alarme-icloud">Alarme unterwegs über iCloud</h2>
+<p>Unter <b>Node › Benachrichtigungen</b> schaltest du <b>Unterwegs über iCloud</b> ein. Dann bekommen Admins mit der App odAI Node Alarme auch, wenn ihr iPhone nicht im Netz des Node ist. Der Inhalt ist verschlüsselt, Apple stellt nur die allgemeine Mitteilung „Neuer Alarm an einem Node“ zu. Das braucht einen bei iCloud angemeldeten Nutzer am <span class="nw">Node-Mac</span>, als Hintergrunddienst ohne Anmeldung geht es nicht. <span class="nw">E-Mail</span> und Webhook gehen immer. Ab Werk ist es aus, per MDM: <code>AlertICloudRelay</code>.</p>
+
+<h2 id="programmier-werkzeuge">Claude Code, Codex und <span class="nw">Ollama-Apps</span></h2>
+<p>Neben Xcode verstehen sich auch andere <span class="nw">Programmier-Werkzeuge</span> mit deinem Node. Er spricht zusätzlich die Schnittstellen von Claude (<code>/v1/messages</code>), OpenAI Responses (<code>/v1/responses</code>) und Ollama (<code>/api/chat</code>, <code>/api/generate</code>, <code>/api/tags</code>). Für jede Anfrage gelten dieselben Regeln wie im Chat: Zugangscode oder <span class="nw">Firmen-Anmeldung</span>, Router, Budget, Ersetzen vor der Cloud und Protokoll.</p>
+<div class="scroll"><table>
+<tr><th>Programm</th><th>So stellst du es ein</th></tr>
+<tr><td>Claude Code auf dem <span class="nw">Node-Mac</span></td><td><code>ANTHROPIC_BASE_URL=http://localhost:11500</code>, <code>ANTHROPIC_AUTH_TOKEN=odai</code>, <code>ANTHROPIC_MODEL=odai-code</code></td></tr>
+<tr><td>Claude Code im Netzwerk</td><td><code>ANTHROPIC_BASE_URL</code> = die Adresse für Xcode, <code>ANTHROPIC_AUTH_TOKEN</code> = dein Zugangscode, Profil installiert</td></tr>
+<tr><td>Codex und andere Programme mit OpenAI Responses</td><td><span class="nw">Basis-URL</span> mit <code>/v1</code> am Ende, <span class="nw">API-Key</span> = dein Zugangscode</td></tr>
+<tr><td><span class="nw">Ollama-Apps</span></td><td><span class="nw">Basis-URL</span> <code>http://localhost:11500</code> auf dem <span class="nw">Node-Mac</span>. Im Netzwerk nur Apps, die einen <span class="nw">API-Key</span> mitschicken.</td></tr>
+</table></div>
+<p>Die Adressen sind dieselben wie für <a href="#xcode">Xcode</a>. Die Brücke in odAI Pro reicht nur Chat Completions weiter. Werkzeuge der Programme, etwa Dateien lesen oder Befehle ausführen, laufen weiter im Programm selbst. Bilder gehen mit, Dateien und „Denken“-Blöcke nicht.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Installiere odAI Node auf einem zweiten Mac (oder zum Testen auf demselben) und öffne über das <span class="nw">Menüleisten-Symbol</span> <b>Node verwalten …</b>.</li>
 <li>Leg unter <b>Personen › Teams</b> das Team <code>Test</code> an und kopiere sein <span class="nw">Firmen-Token</span>.</li>

@@ -85,6 +85,7 @@
 <figure class="shot"><img src="../assets/img/b26/mitglied.jpg" alt="Ein Mitglied zeigt oben, zu welchem Cluster es gehört." decoding="async"><figcaption>Ein Mitglied zeigt oben, zu welchem Cluster es gehört.</figcaption></figure>
 <h2 id="ausfall">Wenn ein Mac ausfällt</h2>
 <p>Fällt ein Mac aus, bevor die Antwort begonnen hat, schickt der <span class="nw">Haupt-Node</span> die Anfrage einmal an den nächsten passenden Mac. Du merkst davon nichts. War die Antwort schon zu sehen, endet sie mit dem Hinweis, sie noch einmal zu senden. Die <span class="nw">Live-Ansicht</span> zählt, wie oft das heute passiert ist.</p>
+<p>Bei einem aufgeteilten Modell verteilt der Node es ohne den ausgefallenen Mac neu, wenn der Speicher der übrigen reicht (<b>Bei Ausfall eines Macs ohne ihn neu verteilen</b>). Unter dem Modell steht dann „Nach einem Ausfall ohne … neu verteilt“, mit <b>Wieder mit allen Macs starten</b>. Bis es wieder läuft, gehen Anfragen mit <b>Solange es nicht läuft, auf ein anderes Modell ausweichen</b> an „Automatisch“. Ist das aus, scheitern sie mit Meldung. Per MDM: <code>SplitRedistribute</code> und <code>SplitFallback</code>. Mit mehreren echten Macs ist das noch nicht erprobt.</p>
 
 <h2 id="verbuende">Verbünde kombinieren</h2>
 <p>Ein <b>Verbund</b> sind Macs, die per Thunderbolt 5 untereinander verbunden sind. Im Fenster <b>Modell aufteilen …</b> wählst du bei <b>Aufteilung</b>:</p>
@@ -124,6 +125,20 @@
   <li>Ist der <span class="nw">Haupt-Node</span> zurück, gibt die Reserve sofort ab. Was beim Ausfall gerade wartete, schicken die Geräte noch einmal.</li>
 </ul>
 <p>Der <span class="nw">Reserve-Node</span> ist bereit zum Testen, mit zwei echten Macs aber noch nicht erprobt. Schick uns deine Rückmeldung an <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>.</p>
+
+<h2 id="instanzen">Mehrere Instanzen eines Modells</h2>
+<p>Unter <b>Ressourcen › Cluster</b> legst du bei einem aufgeteilten Modell mit <b>Weitere Instanz …</b> eine zweite Kopie an, auch ganz auf anderen Macs. Alle Instanzen stehen als ein Modell zur Wahl. Der Node schickt jede Anfrage an eine freie Instanz, fällt eine aus, rechnen die anderen weiter. Außerdem laufen mehrere Anfragen gleichzeitig durch ein nach Schichten aufgeteiltes Modell, und gleiche Anfänge von Gesprächen rechnet der Node nur einmal.</p>
+
+<h2 id="messen">Verbindungen messen und Kabel prüfen</h2>
+<ul>
+  <li><b>Messen</b> misst von diesem Mac aus Antwortzeit und Durchsatz zu jedem Mac. Die Vorschau in <b>Modell aufteilen …</b> nutzt die Messung und sagt, welche Aufteilung sie vorschlägt und warum.</li>
+  <li><b><span class="nw">Kabel-Assistent</span> …</b> zeigt für Thunderbolt 5 und RDMA (Vorschau) jedes Paar Macs: <b>Verbunden</b>, <b>Kabel fehlt</b> oder <b>RDMA nicht bereit</b>. Jedes Paar braucht ein eigenes Kabel, direkt von Mac zu Mac, ohne Hub.</li>
+  <li><b>Messlauf starten</b> misst ein laufendes aufgeteiltes Modell. <b>Diagnose sichern …</b> legt ein Paket für die Fehlersuche ab.</li>
+</ul>
+<p>Große <span class="nw">Experten-Modelle</span> (MoE) lassen sich nach Schichten aufteilen, einige auch nach Köpfen als Vorschau. Passt ein Modell nicht, sagt odAI, welche Art es kann.</p>
+
+<h2 id="sprecher">Ein Standort mit eigenen Macs (Vorschau)</h2>
+<p>Mit <b>Sprecher für Macs an diesem Standort</b> nimmt ein Mitglied die Anfragen des <span class="nw">Haupt-Nodes</span> an und verteilt sie selbst auf weitere Macs vor Ort, etwa in einer Filiale. Der <span class="nw">Haupt-Node</span> sieht den Standort wie einen Mac mit allen Modellen dieser Macs. Per MDM: <code>ClusterSpeaker</code>.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Installiere odAI Node auf zwei Macs im selben Netz.</li>
 <li>Öffne auf dem zweiten Mac im Fenster „odAI Node“ <b>Ressourcen › Cluster</b> und klick auf <b>Einem Cluster beitreten …</b>. Der Mac zeigt einen Code mit 4 Ziffern.</li>

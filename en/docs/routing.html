@@ -208,6 +208,9 @@
 
 <h2 id="kategorie-entfernen">Remove a category</h2>
 <p>Under <b>Routing › Categories</b> you remove a category with <span class="nw">Control-click</span> › <b>Remove Category…</b>, with the ⌫ key or with <b>−</b>. The node then assigns such requests to another category or the default model. You add <span class="nw">built-in</span> categories again under <b>＋ › Templates</b>.</p>
+
+<h2 id="cloud-failure">When the cloud doesn't respond</h2>
+<p>Under <b>Routing › Automatic</b>, <b>Answer locally if the cloud fails</b> is on by default. If a cloud model fails before any text arrives, for example during an outage or a timeout, the node tries once more and then answers with a loaded local model. The answer says “local model because the cloud did not respond”. If the switch is off, the person gets the error with <b>Send Again</b>. This never applies in <span class="nw">cloud-only</span> mode. With MDM: <code>CloudFailureFallsBackLocal</code>.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>In the node under <b>Routing › Categories</b>, create the category <code>HR</code> with keywords <code>salary, termination, sick note</code>, a local model and the level <b>local only</b>.</li>
 <li>In odAI, using the model <b>Automatic</b>, ask: <code>What is Max's salary according to the list?</code></li>

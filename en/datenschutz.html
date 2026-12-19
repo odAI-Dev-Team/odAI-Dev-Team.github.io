@@ -213,22 +213,28 @@ service and whether queries are cleaned. You have to choose the direct
 route from your device yourself; you then search with Brave Search
 (Brave Software, Inc., USA), Mojeek (Mojeek Ltd, United Kingdom) or a
 SearXNG server you specify; your setting for cleaning search queries and
-the service’s terms then apply. With reading links in questions, odAI
-fetches an address from your question; if the node answers, the node
-fetches it. The website receives the IP address of the device or node,
-but not your question. The legal basis is providing the feature you
-requested (Art. 6(1)(b) GDPR).</p>
+the service’s terms then apply. Before search terms go to that service,
+odAI asks for your permission, by default once per service; under
+Settings › Privacy you can choose “Every time” or “Don’t ask” instead,
+organizations via MDM. With reading links in questions, odAI fetches an
+address from your question; if the node answers, the node fetches it.
+The website receives the IP address of the device or node, but not your
+question. The legal basis is providing the feature you requested (Art.
+6(1)(b) GDPR).</p>
 <p>5.14 Creating images. With Image Playground, an image is created
 entirely on your device. Through the node, an image model runs on your
 organization’s Mac; the node does not store the images. If you choose
 the cloud route with your own key, your image description goes directly
-to OpenAI or Google; with cleaning the description turned on, odAI first
+to OpenAI or Google. odAI asks for your permission first, as with web
+search (5.13); with cleaning the description turned on, odAI first
 replaces names, addresses and numbers. If no local generator runs on the
 node, the node can also send the description to one of these providers.
 Descriptions that odAI classifies as confidential by keywords don’t go
 to the cloud; this classification doesn’t catch everything. Images for
-child and teen profiles are only created with Image Playground. That
-provider’s terms and privacy notices apply.</p>
+child and teen profiles are only created with Image Playground. Images
+that odAI creates on the device or on the node are labelled in the file
+as <span class="nw">AI-generated</span> in <span class="nw">machine-readable</span> form (IPTC/XMP); no details about
+you are added. That provider’s terms and privacy notices apply.</p>
 <h2 id="testflight-beta">6. TestFlight beta</h2>
 <p>If you join the beta via TestFlight, Apple provides us with data on
 installation, device, usage time and crashes. If you send feedback, we

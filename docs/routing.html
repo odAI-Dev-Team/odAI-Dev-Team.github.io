@@ -208,6 +208,9 @@
 
 <h2 id="kategorie-entfernen">Kategorie entfernen</h2>
 <p>Unter <b>Routing › Kategorien</b> entfernst du eine Kategorie mit Rechtsklick › <b>Kategorie entfernen …</b>, mit der Taste ⌫ oder mit <b>−</b>. Anfragen dieser Art ordnet der Node dann einer anderen Kategorie oder dem Standardmodell zu. Mitgelieferte Kategorien holst du über <b>＋ › Vorlagen</b> zurück.</p>
+
+<h2 id="cloud-ausfall">Wenn die Cloud nicht antwortet</h2>
+<p>Unter <b>Routing › Automatik</b> ist <b>Bei <span class="nw">Cloud-Ausfall</span> lokal antworten</b> ab Werk an. Scheitert ein <span class="nw">Cloud-Modell</span>, bevor Text kam, etwa bei einem Ausfall oder einer Zeitüberschreitung, versucht der Node es einmal neu und antwortet dann mit einem geladenen lokalen Modell. In der Antwort steht „lokales Modell, weil die Cloud nicht antwortete“. Ist der Schalter aus, bekommt die Person den Fehler mit <b>Nochmal senden</b>. Im <span class="nw">Nur-Cloud-Modus</span> gilt das nie. Per MDM: <code>CloudFailureFallsBackLocal</code>.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Leg im Node unter <b>Routing › Kategorien</b> die Kategorie <code>Personal</code> an, Stichwörter <code>Gehalt, Kündigung, Krankmeldung</code>, Modell: ein lokales Modell, Stufe <b>nur lokal</b>.</li>
 <li>Frag in odAI mit dem Modell <b>Automatisch</b>: <code>Wie hoch ist das Gehalt von Max laut Liste?</code></li>

@@ -1,5 +1,5 @@
 {
-  "about": "Alle verwalteten Schlüssel von odAI (Build 54), mit Typ, Standard, Beispiel und Erklärung auf Deutsch und Englisch. Lesbar unter https://odai-dev-team.github.io/docs/mdm-einstellungen.html",
+  "about": "Alle verwalteten Schlüssel von odAI (Build 56), mit Typ, Standard, Beispiel und Erklärung auf Deutsch und Englisch. Lesbar unter https://odai-dev-team.github.io/docs/mdm-einstellungen.html",
   "teamIdentifier": "26CGE3XLGK",
   "apps": [
     {
@@ -35,6 +35,28 @@
       "keySet": "node"
     }
   ],
+  "retiredSecrets": {
+    "de": "Entfallen ab Build 56: Geheimnisse gehören nicht ins Profil. Ist einer dieser Schlüssel noch gesetzt, übernimmt odAI den Wert einmal in den Schlüsselbund (nur wenn dort noch keiner liegt), warnt im Node-Fenster, in den verwalteten Einstellungen und in der Diagnose und liest ihn danach nicht mehr. Eingabe stattdessen im Node-Fenster oder in der Admin-App „odAI Node“. Wird das Profil entfernt, bleiben übernommene Werte im Schlüsselbund, bis ein Admin sie dort löscht.",
+    "en": "Removed in build 56: secrets do not belong in profiles. If one of these keys is still set, odAI copies the value into the keychain once (only if none is stored yet), warns in the node window, the managed settings and diagnostics, and ignores it afterwards. Enter them in the node window or the admin app “odAI Node” instead. If the profile is removed, copied values stay in the keychain until an admin deletes them there.",
+    "client": [
+      "ModelMirrorToken",
+      "ModelMirrorS3SecretAccessKey",
+      "ModelMirrorAzureSAS",
+      "NotionClientSecret",
+      "ConfluenceClientSecret",
+      "GitHubClientSecret"
+    ],
+    "node": [
+      "NotionClientSecret",
+      "ConfluenceClientSecret",
+      "ModelMirrorToken",
+      "ModelMirrorS3SecretAccessKey",
+      "ModelMirrorAzureSAS",
+      "BackupSMBPassword",
+      "BackupS3SecretAccessKey",
+      "BackupAzureSAS"
+    ]
+  },
   "keySets": {
     "client": [
       {
@@ -392,8 +414,8 @@
         ],
         "group": "features",
         "example": "auto",
-        "de": "Weg für Bilder. auto: Illustrationen mit Image Playground, Fotos über den Node, sonst Cloud. device: nur Image Playground. node: nur über den Node. cloud: Cloud mit eigenem Key. Vertrauliches geht nie in die Cloud. Gesetzt: Auswahl gesperrt.",
-        "en": "Route for images. auto: illustrations with Image Playground, photos through the node, otherwise cloud. device: Image Playground only. node: through the node only. cloud: cloud with own key. Confidential descriptions never go to the cloud. If set: choice is locked."
+        "de": "Weg für Bilder. auto: Illustrationen mit Image Playground, Fotos über den Node, sonst Cloud. device: nur Image Playground. node: nur über den Node. cloud: Cloud mit eigenem Key. Was odAI als vertraulich einordnet, geht nicht in die Cloud. Gesetzt: Auswahl gesperrt.",
+        "en": "Route for images. auto: illustrations with Image Playground, photos through the node, otherwise cloud. device: Image Playground only. node: through the node only. cloud: cloud with own key. What odAI classifies as confidential is not sent to the cloud. If set: choice is locked."
       },
       {
         "key": "ImageGenerationCloudProvider",
@@ -474,20 +496,6 @@
         "example": "https://modelle.firma.de",
         "de": "Firmen-Spiegel für Modelle. Gesetzt heißt: nie Hugging Face, auch nicht als Ersatz.",
         "en": "Company model mirror. If set, odAI never downloads from Hugging Face, not even as a fallback."
-      },
-      {
-        "key": "ModelMirrorToken",
-        "type": "string",
-        "default": null,
-        "apps": [
-          "pro",
-          "mobile"
-        ],
-        "group": "models",
-        "secret": true,
-        "example": "SPIEGEL-TOKEN",
-        "de": "Zugangscode für den Spiegel (Authorization: Bearer). odAI legt ihn beim Start im Schlüsselbund ab.",
-        "en": "Access token for the mirror (Authorization: Bearer). odAI stores it in the keychain on launch."
       },
       {
         "key": "ModelMirrorType",
@@ -587,20 +595,6 @@
         "en": "Access key ID (read-only). If set: odAI signs every request with SigV4. Empty: unsigned requests (public bucket)."
       },
       {
-        "key": "ModelMirrorS3SecretAccessKey",
-        "type": "string",
-        "default": null,
-        "apps": [
-          "pro",
-          "mobile"
-        ],
-        "group": "models",
-        "secret": true,
-        "example": "GEHEIMER-SCHLUESSEL",
-        "de": "Geheimer Zugriffsschlüssel zur ID. odAI legt ihn beim Start im Schlüsselbund ab; liegt er dort schon, darf er im Profil fehlen.",
-        "en": "Secret access key for the ID. odAI stores it in the keychain on launch; if it is already there, the profile may omit it."
-      },
-      {
         "key": "ModelMirrorAzureAccount",
         "type": "string",
         "default": null,
@@ -638,20 +632,6 @@
         "example": "mlx",
         "de": "Ordner (Präfix) im Container, unter dem <org>/<name>/manifest.json liegt.",
         "en": "Folder (prefix) in the container that holds <org>/<name>/manifest.json."
-      },
-      {
-        "key": "ModelMirrorAzureSAS",
-        "type": "string",
-        "default": null,
-        "apps": [
-          "pro",
-          "mobile"
-        ],
-        "group": "models",
-        "secret": true,
-        "example": "sv=2026-04-06&sp=rl&sig=…",
-        "de": "SAS-Token (nur Lesen und Auflisten) für den Container, ohne führendes ?. odAI legt ihn beim Start im Schlüsselbund ab.",
-        "en": "SAS token (read and list only) for the container, without leading ?. odAI stores it in the keychain on launch."
       },
       {
         "key": "ModelMirrorAzureUseEntra",
@@ -845,6 +825,24 @@
         ],
         "de": "Zustimmung zur Cloud-Übermittlung vorab erteilt: true für alle oder Liste (anthropic, openai, azure, gemini, vertex, mistral, openrouter, custom).",
         "en": "Consent to sending data to cloud providers granted in advance: true for all, or a list (anthropic, openai, azure, gemini, vertex, mistral, openrouter, custom)."
+      },
+      {
+        "key": "ThirdPartyConsent",
+        "type": "string",
+        "enum": [
+          "firstUse",
+          "everyTime",
+          "never"
+        ],
+        "default": "firstUse",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "example": "everyTime",
+        "de": "Nachfrage, bevor die Websuche vom Gerät (Brave, Mojeek, SearXNG) oder Bilder aus der Cloud (OpenAI, Gemini) etwas an diesen Dienst schicken: firstUse (einmal je Dienst), everyTime (jedes Mal) oder never (nie, die Organisation hat zugestimmt). Gesetzt: Auswahl gesperrt. Websuche und Bilder über den Node regelt der Node.",
+        "en": "Ask before web search from the device (Brave, Mojeek, SearXNG) or cloud images (OpenAI, Gemini) send anything to that service: firstUse (once per service), everyTime (every time) or never (never, the organization has consented). If set: choice is locked. Web search and images via the node are governed by the node."
       },
       {
         "key": "AzureOpenAIEndpoint",
@@ -1643,8 +1641,8 @@
         ],
         "group": "projects",
         "example": true,
-        "de": "Automatisch Gelöschtes 30 Tage unter „Zuletzt gelöscht“ aufbewahren, dort lässt es sich wiederherstellen. false: sofort endgültig löschen. Gesetzt: Schalter gesperrt.",
-        "en": "Keep automatically deleted items under “Recently Deleted” for 30 days, where they can be restored. false: delete permanently right away. If set: switch is locked."
+        "de": "Gelöschte Chats (von Hand in der Liste oder beim Aufräumen) und automatisch gelöschte Projekte 30 Tage unter „Zuletzt gelöscht“ aufbewahren, dort lassen sie sich wiederherstellen. false: sofort endgültig löschen. Gesetzt: Schalter gesperrt.",
+        "en": "Keep deleted chats (by hand in the list or by tidy-up) and automatically deleted projects under “Recently Deleted” for 30 days, where they can be restored. false: delete permanently right away. If set: switch is locked."
       },
       {
         "key": "AllowProjectDeletion",
@@ -2004,20 +2002,6 @@
         "en": "Client ID of the Notion app registration for OAuth sign-in. Locks the field in odAI."
       },
       {
-        "key": "NotionClientSecret",
-        "type": "string",
-        "default": null,
-        "apps": [
-          "pro",
-          "mobile"
-        ],
-        "group": "knowledge",
-        "secret": true,
-        "example": "SECRET",
-        "de": "Client-Secret der App-Registrierung bei Notion. odAI legt es im Schlüsselbund ab.",
-        "en": "Client secret of the Notion app registration. odAI keeps it in the keychain."
-      },
-      {
         "key": "ConfluenceClientID",
         "type": "string",
         "default": null,
@@ -2031,20 +2015,6 @@
         "en": "Client ID of the Atlassian (Confluence) app registration for OAuth sign-in. Locks the field in odAI."
       },
       {
-        "key": "ConfluenceClientSecret",
-        "type": "string",
-        "default": null,
-        "apps": [
-          "pro",
-          "mobile"
-        ],
-        "group": "knowledge",
-        "secret": true,
-        "example": "SECRET",
-        "de": "Client-Secret der App-Registrierung bei Atlassian (Confluence). odAI legt es im Schlüsselbund ab.",
-        "en": "Client secret of the Atlassian (Confluence) app registration. odAI keeps it in the keychain."
-      },
-      {
         "key": "GitHubClientID",
         "type": "string",
         "default": null,
@@ -2056,20 +2026,6 @@
         "example": "CLIENT-ID",
         "de": "Client-ID der App-Registrierung bei GitHub für die Anmeldung per OAuth. Sperrt das Feld in odAI.",
         "en": "Client ID of the GitHub app registration for OAuth sign-in. Locks the field in odAI."
-      },
-      {
-        "key": "GitHubClientSecret",
-        "type": "string",
-        "default": null,
-        "apps": [
-          "pro",
-          "mobile"
-        ],
-        "group": "knowledge",
-        "secret": true,
-        "example": "SECRET",
-        "de": "Client-Secret der App-Registrierung bei GitHub. odAI legt es im Schlüsselbund ab.",
-        "en": "Client secret of the GitHub app registration. odAI keeps it in the keychain."
       },
       {
         "key": "AllowSameAccountPairing",
@@ -2370,17 +2326,31 @@
         "group": "router",
         "secret": true,
         "itemProperties": {
+          "TokenHash": {
+            "type": "string",
+            "de": "SHA-256 (hex, 64 Zeichen) des Tokens in Großbuchstaben, z. B. printf '%s' 'TEAM-…' | shasum -a 256. Besser als Token: Das Profil enthält dann kein Geheimnis.",
+            "en": "SHA-256 (hex, 64 characters) of the token in upper case, e.g. printf '%s' 'TEAM-…' | shasum -a 256. Better than Token: the profile then contains no secret."
+          },
           "Token": {
             "type": "string",
-            "required": true,
-            "de": "Firmen-Token (TEAM-…)",
-            "en": "Enrollment token (TEAM-…)"
+            "de": "Firmen-Token (TEAM-…), nur wenn kein TokenHash angegeben ist; der Node speichert nur den Hash",
+            "en": "Enrollment token (TEAM-…), only without TokenHash; the node stores only the hash"
           },
           "Team": {
             "type": "string",
             "required": true,
             "de": "Teamname",
             "en": "Team name"
+          },
+          "ValidUntil": {
+            "type": "string",
+            "de": "Ablaufdatum (ISO 8601, z. B. 2027-03-31)",
+            "en": "Expiry date (ISO 8601, e.g. 2027-03-31)"
+          },
+          "MaxEnrollments": {
+            "type": "integer",
+            "de": "Höchstzahl Anmeldungen mit diesem Token",
+            "en": "Maximum number of enrollments with this token"
           },
           "TeamBudget": {
             "type": "integer",
@@ -2395,14 +2365,16 @@
         },
         "example": [
           {
-            "Token": "TEAM-VERTRIEB-XXXX-XXXX",
+            "TokenHash": "3f1c0e3a5b8d4c2e9f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e",
             "Team": "Vertrieb",
+            "ValidUntil": "2027-03-31",
+            "MaxEnrollments": 50,
             "TeamBudget": 200000,
             "MemberBudget": 50000
           }
         ],
-        "de": "Firmen-Tokens je Team; fehlende Teams legt der Node an.",
-        "en": "Enrollment tokens per team; missing teams are created by the node."
+        "de": "Firmen-Tokens je Team (am besten nur als TokenHash), mit Ablauf und Höchstzahl; fehlende Teams legt der Node an. Ein erneut angewendetes Profil mit demselben Token setzt Sperre und Zähler nicht zurück, nur ein neues Token. Fehlversuche bremst der Node (je Quelle 10, insgesamt 100 in 15 Minuten).",
+        "en": "Enrollment tokens per team (preferably as TokenHash only), with expiry and maximum; missing teams are created by the node. Re-applying a profile with the same token does not reset a lock or the counter, only a new token does. The node throttles failed attempts (10 per source, 100 in total per 15 minutes)."
       },
       {
         "key": "YouthProtectionTeams",
@@ -2715,6 +2687,18 @@
         "en": "Folder for the daily CSV export."
       },
       {
+        "key": "EnrollmentRequiresAppAttest",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": true,
+        "de": "Beitritt per Firmen-Token nur aus echten odAI-Apps auf Apple-Geräten (App Attest). Geräte ohne App Attest (Simulator, ältere Macs) treten dann nur per Firmen-Anmeldung oder Zugangscode bei.",
+        "en": "Enrollment with a team token only from genuine odAI apps on Apple devices (App Attest). Devices without App Attest (simulator, older Macs) then join only via company sign-in or access code."
+      },
+      {
         "key": "MemoryRetentionDays",
         "type": "integer",
         "default": null,
@@ -2765,6 +2749,18 @@
         "en": "Cloud providers the node may use and pass on to devices: anthropic, openai (api.openai.com only), azure, gemini (Gemini Developer API), vertex, mistral, openrouter, custom (own OpenAI-compatible endpoints on the internet). Empty list: none. OpenAI-compatible servers on the Mac and on the local network stay allowed."
       },
       {
+        "key": "CloudFailureFallsBackLocal",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "example": false,
+        "de": "Scheitert ein Cloud-Modell, bevor Text kam (Ausfall, Fehler 5xx, Zeitüberschreitung), wiederholt der Node einmal und antwortet dann mit einem geladenen lokalen Modell, mit Hinweis in der Antwort. false: kein Rückfall, die Person bekommt den Fehler mit „Nochmal senden“. Gilt nie im Nur-Cloud-Modus. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "If a cloud model fails before any text arrives (outage, 5xx error, timeout), the node retries once and then answers with a loaded local model, with a note in the answer. false: no fallback, the person gets the error with \"Send again\". Never applies in cloud-only mode. If set: locked in the node window."
+      },
+      {
         "key": "LocalModelsEnabled",
         "type": "boolean",
         "default": true,
@@ -2789,19 +2785,6 @@
         "en": "Client ID of the Notion registration the node uses to exchange sign-in codes for devices. Without a value, odAI's registration applies. If set: locked in the node window."
       },
       {
-        "key": "NotionClientSecret",
-        "type": "string",
-        "default": null,
-        "apps": [
-          "node"
-        ],
-        "group": "router",
-        "secret": true,
-        "example": "SECRET",
-        "de": "Client-Secret der Notion-Registrierung. Bleibt am Node, Geräte bekommen es nie. Gesetzt: im Node-Fenster gesperrt.",
-        "en": "Client secret of the Notion registration. Stays on the node; devices never receive it. If set: locked in the node window."
-      },
-      {
         "key": "ConfluenceClientID",
         "type": "string",
         "default": null,
@@ -2812,19 +2795,6 @@
         "example": "CLIENT-ID",
         "de": "Client-ID der Atlassian-Registrierung (Confluence), mit der der Node für Geräte den Anmeldecode tauscht. Ohne Wert gilt die Registrierung von odAI. Gesetzt: im Node-Fenster gesperrt.",
         "en": "Client ID of the Atlassian (Confluence) registration the node uses to exchange sign-in codes for devices. Without a value, odAI's registration applies. If set: locked in the node window."
-      },
-      {
-        "key": "ConfluenceClientSecret",
-        "type": "string",
-        "default": null,
-        "apps": [
-          "node"
-        ],
-        "group": "router",
-        "secret": true,
-        "example": "SECRET",
-        "de": "Client-Secret der Atlassian-Registrierung (Confluence). Bleibt am Node, Geräte bekommen es nie. Gesetzt: im Node-Fenster gesperrt.",
-        "en": "Client secret of the Atlassian (Confluence) registration. Stays on the node; devices never receive it. If set: locked in the node window."
       },
       {
         "key": "CloudClassification",
@@ -3430,6 +3400,41 @@
         "en": "true: in the cluster this Mac only computes for people (chat, voice, CarPlay, Watch), no tasks and no background work. Its slots count toward the interactive reserve."
       },
       {
+        "key": "SplitRedistribute",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "cluster",
+        "example": true,
+        "de": "Aufgeteilte Modelle: Fällt ein Mac aus, verteilt der Node das Modell ohne ihn neu, wenn der Speicher der übrigen Macs reicht. false: Das Modell bleibt stehen, bis alle Macs wieder da sind. Gesetzt: Schalter im Node-Fenster gesperrt.",
+        "en": "Split models: if a Mac fails, the node redistributes the model without it if the remaining Macs have enough memory. false: the model stays stopped until all Macs are back. If set: switch in the node window is locked."
+      },
+      {
+        "key": "ClusterSpeaker",
+        "type": "boolean",
+        "apps": [
+          "node"
+        ],
+        "group": "cluster",
+        "example": true,
+        "de": "Sprecher für Macs an einem Standort: Ein Mitglied nimmt Anfragen des Haupt-Nodes an und verteilt sie selbst auf eigene Macs (etwa in einer Filiale). Gesetzt: Schalter im Node-Fenster gesperrt.",
+        "en": "Speaker for the Macs at a site: a member takes requests from the main node and spreads them across its own Macs (for example in a branch office). If set: switch in the node window is locked."
+      },
+      {
+        "key": "SplitFallback",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "cluster",
+        "example": true,
+        "de": "Aufgeteilte Modelle: Läuft ein ausdrücklich gewähltes aufgeteiltes Modell gerade nicht, gehen Anfragen an „Automatisch“ (mit allen Regeln dort). false: solche Anfragen scheitern mit Meldung. Gesetzt: Schalter im Node-Fenster gesperrt.",
+        "en": "Split models: if an explicitly chosen split model is not running, requests go to “Automatic” (with all its rules). false: such requests fail with a message. If set: switch in the node window is locked."
+      },
+      {
         "key": "SSOIssuer",
         "type": "string",
         "default": null,
@@ -3598,19 +3603,6 @@
         "en": "Company model mirror. If set, odAI never downloads from Hugging Face, not even as a fallback."
       },
       {
-        "key": "ModelMirrorToken",
-        "type": "string",
-        "default": null,
-        "apps": [
-          "node"
-        ],
-        "group": "server",
-        "secret": true,
-        "example": "SPIEGEL-TOKEN",
-        "de": "Zugangscode für den Spiegel (Authorization: Bearer). odAI legt ihn beim Start im Schlüsselbund ab.",
-        "en": "Access token for the mirror (Authorization: Bearer). odAI stores it in the keychain on launch."
-      },
-      {
         "key": "ModelMirrorType",
         "type": "string",
         "enum": [
@@ -3701,19 +3693,6 @@
         "en": "Access key ID (read-only). If set: odAI signs every request with SigV4. Empty: unsigned requests (public bucket)."
       },
       {
-        "key": "ModelMirrorS3SecretAccessKey",
-        "type": "string",
-        "default": null,
-        "apps": [
-          "node"
-        ],
-        "group": "server",
-        "secret": true,
-        "example": "GEHEIMER-SCHLUESSEL",
-        "de": "Geheimer Zugriffsschlüssel zur ID. odAI legt ihn beim Start im Schlüsselbund ab; liegt er dort schon, darf er im Profil fehlen.",
-        "en": "Secret access key for the ID. odAI stores it in the keychain on launch; if it is already there, the profile may omit it."
-      },
-      {
         "key": "ModelMirrorAzureAccount",
         "type": "string",
         "default": null,
@@ -3748,19 +3727,6 @@
         "example": "mlx",
         "de": "Ordner (Präfix) im Container, unter dem <org>/<name>/manifest.json liegt.",
         "en": "Folder (prefix) in the container that holds <org>/<name>/manifest.json."
-      },
-      {
-        "key": "ModelMirrorAzureSAS",
-        "type": "string",
-        "default": null,
-        "apps": [
-          "node"
-        ],
-        "group": "server",
-        "secret": true,
-        "example": "sv=2026-04-06&sp=rl&sig=…",
-        "de": "SAS-Token (nur Lesen und Auflisten) für den Container, ohne führendes ?. odAI legt ihn beim Start im Schlüsselbund ab.",
-        "en": "SAS token (read and list only) for the container, without leading ?. odAI stores it in the keychain on launch."
       },
       {
         "key": "AllowCoreAI",
@@ -4009,6 +3975,18 @@
         "en": "Show people's names in emails and webhooks too (otherwise “User 1”)."
       },
       {
+        "key": "AlertICloudRelay",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "example": false,
+        "de": "Alarme unterwegs über iCloud an die App „odAI Node“ der Admins (ab Werk aus). Braucht einen bei iCloud angemeldeten Nutzer am Node-Mac; Inhalte sind verschlüsselt, die Mitteilung bleibt allgemein. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Alerts on the go via iCloud to the admins' “odAI Node” app (off by default). Needs a user signed in to iCloud on the node Mac; contents are encrypted, the notification stays generic. If set: locked in the node window."
+      },
+      {
         "key": "BackupEnabled",
         "type": "boolean",
         "default": null,
@@ -4120,19 +4098,6 @@
         "en": "Share for smb with user and subfolder, e.g. smb://backup@nas.local/odai/node. The node mounts it only for the backup."
       },
       {
-        "key": "BackupSMBPassword",
-        "type": "string",
-        "default": null,
-        "apps": [
-          "node"
-        ],
-        "group": "backup",
-        "secret": true,
-        "example": "GEHEIM",
-        "de": "Passwort des SMB-Benutzers. odAI legt es beim Start im Schlüsselbund ab; liegt es dort schon, darf es im Profil fehlen.",
-        "en": "Password of the SMB user. odAI stores it in the keychain on launch; if it is already there, the profile may omit it."
-      },
-      {
         "key": "BackupS3Bucket",
         "type": "string",
         "default": null,
@@ -4193,19 +4158,6 @@
         "en": "Access key ID with read, write and delete rights under the prefix."
       },
       {
-        "key": "BackupS3SecretAccessKey",
-        "type": "string",
-        "default": null,
-        "apps": [
-          "node"
-        ],
-        "group": "backup",
-        "secret": true,
-        "example": "GEHEIMER-SCHLUESSEL",
-        "de": "Geheimer Zugriffsschlüssel. odAI legt ihn beim Start im Schlüsselbund ab; liegt er dort schon, darf er im Profil fehlen.",
-        "en": "Secret access key. odAI stores it in the keychain on launch; if it is already there, the profile may omit it."
-      },
-      {
         "key": "BackupAzureAccount",
         "type": "string",
         "default": null,
@@ -4240,19 +4192,6 @@
         "example": "mac-studio",
         "de": "Ordner (Präfix) im Container.",
         "en": "Folder (prefix) in the container."
-      },
-      {
-        "key": "BackupAzureSAS",
-        "type": "string",
-        "default": null,
-        "apps": [
-          "node"
-        ],
-        "group": "backup",
-        "secret": true,
-        "example": "sv=2024-11-04&ss=b&srt=co&sp=rwdl&sig=…",
-        "de": "SAS-Token mit Rechten zum Lesen, Schreiben, Auflisten und Löschen. odAI legt ihn beim Start im Schlüsselbund ab.",
-        "en": "SAS token with read, write, list and delete rights. odAI stores it in the keychain on launch."
       }
     ]
   }

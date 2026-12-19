@@ -111,6 +111,15 @@
   <li>Afterwards, restart odAI so that caches are empty too.</li>
 </ul>
 <p>With MDM, <code>AllowDataExport</code> and <code>AllowDataDeletion</code> lock the two buttons, for example under retention rules. They then show “Managed by your organization.”</p>
+
+<h2 id="ask-services">Asking before web search and images</h2>
+<p>When odAI searches the web with your own search service or creates an image in the cloud, the search terms or the image description go to that service. odAI asks first. Under <b>Settings › Privacy › Web search and images from this device</b>, choose under <b>Ask first</b>:</p>
+<ul>
+  <li><b>The first time for each service</b> (default)</li>
+  <li><b>Every time</b></li>
+  <li><b>Don’t ask</b></li>
+</ul>
+<p>Below that are the services you've allowed. Swipe or <span class="nw">right-click</span> and choose <b>Revoke</b> to take back a permission. Via the node, the node decides and odAI doesn't ask. With MDM: <code>ThirdPartyConsent</code> with <code>firstUse</code>, <code>everyTime</code> or <code>never</code>.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li><b>Pseudonymization:</b> In the node, set a category to <b>cloud cleaned only</b> with a cloud model. Then ask with <b>Automatic</b>: <code>Write Jana Becker, customer number 48213, a reply to her complaint from May 3.</code></li>
 <li><b>Youth protection:</b> In the node under <b>People › Teams</b>, choose an age rating for the team <code>Test</code>, such as 9+, then ask a question that isn't suitable for children.</li>

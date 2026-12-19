@@ -228,24 +228,31 @@ Suchdienst und ob Suchanfragen bereinigt werden. Den direkten Weg über
 dein Gerät musst du selbst wählen; dann suchst du mit Brave Search
 (Brave Software, Inc., USA), Mojeek (Mojeek Ltd, Vereinigtes Königreich)
 oder einem <span class="nw">SearXNG-Server</span>, den du angibst. Dann gelten deine Einstellung
-„Suchanfragen bereinigen“ und die Bedingungen des Dienstes. Mit „Links
-in Fragen lesen“ ruft odAI eine Adresse aus deiner Frage ab, bei einer
-Antwort über den Node ruft der Node sie ab. Die Website erhält dabei die
-<span class="nw">IP-Adresse</span> des Geräts oder Node, aber nicht deine Frage. Rechtsgrundlage
-ist die Bereitstellung der von dir gewünschten Funktion (Art. 6 Abs. 1
-lit. b DSGVO).</p>
+„Suchanfragen bereinigen“ und die Bedingungen des Dienstes. Bevor
+Suchbegriffe an diesen Dienst gehen, fragt odAI nach deiner Erlaubnis,
+ab Werk einmal je Dienst; unter Einstellungen › Datenschutz wählst du
+stattdessen „Jedes Mal“ oder „Nicht fragen“, Organisationen per MDM. Mit
+„Links in Fragen lesen“ ruft odAI eine Adresse aus deiner Frage ab, bei
+einer Antwort über den Node ruft der Node sie ab. Die Website erhält
+dabei die <span class="nw">IP-Adresse</span> des Geräts oder Node, aber nicht deine Frage.
+Rechtsgrundlage ist die Bereitstellung der von dir gewünschten Funktion
+(Art. 6 Abs. 1 lit. b DSGVO).</p>
 <p>5.14 Bilder erstellen. Mit Image Playground entsteht ein Bild ganz
 auf deinem Gerät. Über den Node rechnet ein Bildmodell auf dem Mac
 deiner Organisation; der Node speichert die Bilder nicht. Wählst du den
 Weg Cloud mit eigenem Schlüssel, geht deine Bildbeschreibung direkt an
-OpenAI oder Google; mit „Beschreibung bereinigen“ ersetzt odAI vorher
+OpenAI oder Google. Vorher fragt odAI nach deiner Erlaubnis wie bei der
+Websuche (5.13); mit „Beschreibung bereinigen“ ersetzt odAI vorher
 Namen, Adressen und Nummern. Läuft auf dem Node kein lokaler Generator,
 kann auch der Node die Beschreibung an einen dieser Anbieter schicken.
 Beschreibungen, die odAI anhand von Stichwörtern als vertraulich
 einordnet, gehen nicht in die Cloud; diese Einordnung findet nicht
 alles. Bilder für Kinder- und Jugendprofile entstehen nur mit Image
-Playground. Für die Verarbeitung beim Anbieter gelten dessen Bedingungen
-und Datenschutzhinweise.</p>
+Playground. Bilder, die odAI auf dem Gerät oder am Node erzeugt,
+kennzeichnet odAI in der Datei maschinenlesbar als <span class="nw">KI-erzeugt</span>
+(IPTC/XMP); dabei werden keine Angaben zu dir eingetragen. Für die
+Verarbeitung beim Anbieter gelten dessen Bedingungen und
+Datenschutzhinweise.</p>
 <h2 id="testflight-beta">6. <span class="nw">TestFlight-Beta</span></h2>
 <p>Nimmst du an der Beta über TestFlight teil, stellt Apple uns Daten zu
 Installation, Gerät, Nutzungsdauer und Abstürzen bereit. Sendest du

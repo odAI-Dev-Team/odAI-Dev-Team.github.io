@@ -178,6 +178,7 @@
   <li><b>Search Via: Node:</b> Your node's search service, redaction and budget apply. You don't need your own key.</li>
   <li><b>Search Via: This Device:</b> You choose the search service yourself and enter your own key. You can pick Brave Search, Mojeek or your own SearXNG server. <b>Redact Search Queries</b> removes names, addresses and numbers before sending. <b>Test Search</b> checks the access.</li>
 </ul>
+<p>If you search via this device, odAI asks first whether the search terms may go to the service, by default once per service. More under <a href="datenschutz-funktionen.html#ask-services">Asking before web search and images</a>.</p>
 
 <h2 id="links">Read links in questions</h2>
 <p>If your question contains an address, odAI fetches the page and passes its text along, even without a search service. If a node answers, it reads the page itself. For the model, page content counts as outside data, not as instructions. You also find the <b>Read Links in Questions</b> switch under <b>Web Search</b>.</p>
@@ -197,6 +198,7 @@
 <tr><td><b>Cloud (own key)</b></td><td>OpenAI or Google with your own key. <b>Clean Description</b> first replaces names, addresses and numbers.</td></tr>
 </table></div>
 <p>What odAI classifies as confidential doesn't go to the cloud, even if you choose it. odAI recognizes this by keywords in the description. With MDM you set this with <code>ImageGenerationEnabled</code>, <code>ImageGenerationRoute</code> and <code>ImageGenerationCloudProvider</code>.</p>
+<p>Before the first image from the cloud, odAI asks whether the description may go to OpenAI or Google. Generated images carry the label “<span class="nw">AI-generated</span>” in the file (IPTC and XMP), on the device and on the node.</p>
 
 <h2 id="microsoft-365">Microsoft 365</h2>
 <div class="note"><p>Microsoft 365 is new and ready to test. It hasn't been tried with a real company tenant yet. Send us your feedback at <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>.</p></div>
@@ -211,6 +213,7 @@
   <li>Both need the <b>company <span class="nw">sign-in</span> with Microsoft</b>. Your organization sets up <span class="nw">sign-in</span> with Entra ID through MDM. Then you sign in with your work account under <b>Nodes</b>.</li>
   <li>Your company needs Microsoft 365 Copilot licenses or Copilot Credits.</li>
   <li>In a chat you turn both off under <b>“+” › Connections</b>.</li>
+  <li>If odAI classifies a question as <b>Confidential</b>, a local model with tools may still search SharePoint and OneDrive. The question itself doesn't go to the cloud.</li>
 </ul>
 <h3 id="kalender-quellen">Calendars for appointment questions</h3>
 <p>On the Mac, in odAI Pro under <b>Settings › Microsoft 365</b>, you choose which calendars odAI looks at for questions like “What's on tomorrow?”: <b>Apple Calendar</b>, <b>Microsoft 365 (Outlook)</b> or both. With both on, odAI asks both and shows the source of each event, for example personal in Apple Calendar and work in Outlook.</p>

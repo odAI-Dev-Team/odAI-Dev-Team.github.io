@@ -85,6 +85,7 @@
 <figure class="shot"><img src="../../assets/img/en/b26/mitglied.jpg" alt="A member shows at the top which cluster it belongs to." decoding="async"><figcaption>A member shows at the top which cluster it belongs to.</figcaption></figure>
 <h2 id="failover">When a Mac goes down</h2>
 <p>If a Mac goes down before the answer has started, the main node sends the request once to the next suitable Mac. You won't notice. If the answer was already visible, it ends with a note to send it again. The live view counts how often that happened today.</p>
+<p>For a split model, the node redistributes it without the failed Mac if the remaining Macs have enough memory (<b>Redistribute without a Mac if it fails</b>). The model then shows “Redistributed without … after a failure”, with <b>Restart with all Macs</b>. Until it runs again, <b>Use another model while it is not running</b> sends requests to “Automatic”. If that's off, they fail with a message. With MDM: <code>SplitRedistribute</code> and <code>SplitFallback</code>. This hasn't been tried with several real Macs yet.</p>
 
 <h2 id="groups">Combine Thunderbolt groups</h2>
 <p>A <b>Thunderbolt group</b> is a set of Macs connected to each other with Thunderbolt 5. In the window they are called “Cluster 1”, “Cluster 2” and so on. In the <b>Split Model…</b> window, choose under <b>Split</b>:</p>
@@ -124,6 +125,20 @@
   <li>When the main node is back, the standby hands over immediately. Whatever was waiting during the outage, the devices send again.</li>
 </ul>
 <p>The standby node is ready to test but hasn't been tried with two real Macs yet. Send us your feedback at <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>.</p>
+
+<h2 id="instances">Several instances of a model</h2>
+<p>Under <b>Resources › Cluster</b>, <b>Another Instance …</b> adds a second copy of a split model, even entirely on other Macs. All instances appear as one model. The node sends each request to a free instance; if one fails, the others keep computing. Several requests also run through a model split by layers at the same time, and the node computes identical conversation beginnings only once.</p>
+
+<h2 id="measure">Measure connections and check cables</h2>
+<ul>
+  <li><b>Measure</b> measures response time and throughput from this Mac to every Mac. The preview in <b>Split Model…</b> uses the measurement and says which split it suggests and why.</li>
+  <li><b>Cable Assistant …</b> shows each pair of Macs for Thunderbolt 5 and RDMA (preview): <b>Connected</b>, <b>Cable missing</b> or <b>RDMA not ready</b>. Every pair needs its own cable, directly from Mac to Mac, without a hub.</li>
+  <li><b>Run Benchmark</b> measures a running split model. <b>Save Diagnostics …</b> saves a package for troubleshooting.</li>
+</ul>
+<p>Large <span class="nw">mixture-of-experts</span> (MoE) models can be split by layers, some also by heads as a preview. If a model doesn't fit, odAI says which kind of split it supports.</p>
+
+<h2 id="speaker">A site with its own Macs (preview)</h2>
+<p>With <b>Speaker for the Macs at this site</b>, a member takes the main node's requests and spreads them across more Macs on site, for example in a branch office. The main node sees the site as one Mac with all the models of those Macs. With MDM: <code>ClusterSpeaker</code>.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on two Macs on the same network.</li>
 <li>On the second Mac, open <b>Resources › Cluster</b> in the “odAI Node” window and click <b>Join a Cluster…</b>. The Mac shows a <span class="nw">4-digit</span> code.</li>

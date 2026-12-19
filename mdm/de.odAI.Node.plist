@@ -15,10 +15,14 @@
 <key>EnrollmentTokens</key>
 <array>
   <dict>
-    <key>Token</key>
-    <string>TEAM-VERTRIEB-XXXX-XXXX</string>
+    <key>TokenHash</key>
+    <string>3f1c0e3a5b8d4c2e9f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e</string>
     <key>Team</key>
     <string>Vertrieb</string>
+    <key>ValidUntil</key>
+    <string>2027-03-31</string>
+    <key>MaxEnrollments</key>
+    <integer>50</integer>
     <key>TeamBudget</key>
     <integer>200000</integer>
     <key>MemberBudget</key>
@@ -97,6 +101,8 @@
 <integer>90</integer>
 <key>LogExportPath</key>
 <string>/Users/Shared/odAI-Audit</string>
+<key>EnrollmentRequiresAppAttest</key>
+<true/>
 <key>MemoryRetentionDays</key>
 <integer>365</integer>
 <key>CloudKeysFromKeychain</key>
@@ -106,16 +112,14 @@
   <string>anthropic</string>
   <string>vertex</string>
 </array>
+<key>CloudFailureFallsBackLocal</key>
+<false/>
 <key>LocalModelsEnabled</key>
 <false/>
 <key>NotionClientID</key>
 <string>CLIENT-ID</string>
-<key>NotionClientSecret</key>
-<string>SECRET</string>
 <key>ConfluenceClientID</key>
 <string>CLIENT-ID</string>
-<key>ConfluenceClientSecret</key>
-<string>SECRET</string>
 <key>CloudClassification</key>
 <true/>
 <key>DeviceToolsRouting</key>
@@ -214,6 +218,12 @@
 <false/>
 <key>ClusterInteractiveOnly</key>
 <true/>
+<key>SplitRedistribute</key>
+<true/>
+<key>ClusterSpeaker</key>
+<true/>
+<key>SplitFallback</key>
+<true/>
 <key>SSOIssuer</key>
 <string>https://login.microsoftonline.com/TENANT-ID/v2.0</string>
 <key>SSOClientID</key>
@@ -242,8 +252,6 @@
 <string>GRUPPEN-OBJEKT-ID</string>
 <key>ModelMirrorURL</key>
 <string>https://modelle.firma.de</string>
-<key>ModelMirrorToken</key>
-<string>SPIEGEL-TOKEN</string>
 <key>ModelMirrorType</key>
 <string>s3</string>
 <key>ModelMirrorS3Bucket</key>
@@ -258,16 +266,12 @@
 <true/>
 <key>ModelMirrorS3AccessKeyID</key>
 <string>AKIAIOSFODNN7EXAMPLE</string>
-<key>ModelMirrorS3SecretAccessKey</key>
-<string>GEHEIMER-SCHLUESSEL</string>
 <key>ModelMirrorAzureAccount</key>
 <string>firmamodelle</string>
 <key>ModelMirrorAzureContainer</key>
 <string>modelle</string>
 <key>ModelMirrorAzurePrefix</key>
 <string>mlx</string>
-<key>ModelMirrorAzureSAS</key>
-<string>sv=2026-04-06&amp;sp=rl&amp;sig=…</string>
 <key>AllowCoreAI</key>
 <false/>
 <key>CoreAIEnabled</key>
@@ -328,6 +332,8 @@
 <string>{"budget": "warning", "hardware.thermal": "off"}</string>
 <key>AlertExternalNames</key>
 <false/>
+<key>AlertICloudRelay</key>
+<false/>
 <key>BackupEnabled</key>
 <true/>
 <key>BackupSchedule</key>
@@ -344,8 +350,6 @@
 <string>/Volumes/Backup/odAI Node</string>
 <key>BackupSMBURL</key>
 <string>smb://backup@nas.local/odai/node</string>
-<key>BackupSMBPassword</key>
-<string>GEHEIM</string>
 <key>BackupS3Bucket</key>
 <string>odai-backups</string>
 <key>BackupS3Region</key>
@@ -356,13 +360,9 @@
 <string>node/mac-studio</string>
 <key>BackupS3AccessKeyID</key>
 <string>AKIA…</string>
-<key>BackupS3SecretAccessKey</key>
-<string>GEHEIMER-SCHLUESSEL</string>
 <key>BackupAzureAccount</key>
 <string>firmabackup</string>
 <key>BackupAzureContainer</key>
 <string>odai-node</string>
 <key>BackupAzurePrefix</key>
 <string>mac-studio</string>
-<key>BackupAzureSAS</key>
-<string>sv=2024-11-04&amp;ss=b&amp;srt=co&amp;sp=rwdl&amp;sig=…</string>

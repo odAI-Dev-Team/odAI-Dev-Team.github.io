@@ -305,7 +305,9 @@
 <ul>
   <li><b>Open</b> and <b>History</b> per node, with level, area and start.</li>
   <li>Acknowledge and mute alerts, also on Apple Watch.</li>
-  <li>New alerts arrive as notifications. You change settings and channels on the node Mac.</li>
+  <li>New alerts arrive as notifications, critical ones as time sensitive. <b>Test alert to this device</b> checks that alerts get through.</li>
+  <li>For each node you see <b>Live</b> as on Apple TV, the month's <b>costs</b>, the users and the launch mode, read only. You change settings, channels, users and limits on the node Mac.</li>
+  <li>You can also set <b>Keys</b> and <b>Company <span class="nw">Sign-In</span></b> here, see <a href="#keys">Keys from the admin app</a>.</li>
 </ul>
 <p>You connect a node with <b>Connect Node</b>. In the <b>Nodes</b> tab you set up new node Macs (<b>Set Up Node</b>, see <a href="#setup">Set up a node with your iPhone</a>) and manage your nodes. This only works in this app; odAI itself only connects. The app is available <a href="https://testflight.apple.com/join/JnXsmNuD">through TestFlight</a>.</p>
 
@@ -324,8 +326,44 @@
   <li>The secret stays on the node; devices never receive it. <b>Remove Secret</b> takes it out again.</li>
   <li>Without your own client ID, odAI's registration applies. The odAI team provides its secret at <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>. If you use your own registration, enter its client ID and add the <b>Redirect URL</b> shown there at Notion or Atlassian.</li>
   <li>Without a secret, devices sign in with a personal token as before.</li>
-  <li>With MDM: <code>NotionClientID</code>, <code>NotionClientSecret</code>, <code>ConfluenceClientID</code>, <code>ConfluenceClientSecret</code>.</li>
+  <li>With MDM, only the client ID: <code>NotionClientID</code>, <code>ConfluenceClientID</code>. The secret doesn't belong in the profile; set it here or in the odAI Node app under <b>Keys</b>.</li>
 </ul>
+
+<h2 id="keys">Keys and company <span class="nw">sign-in</span> from the admin app</h2>
+<p>You set the node's API keys and credentials on the node Mac in the odAI Node window, or on the go in the <b>odAI Node</b> app under <b>Nodes › your node › Keys</b>. That covers cloud providers, Notion and Confluence, company mirror access, web search, images and the backup destination.</p>
+<ul>
+  <li>You confirm <b>Set…</b>, <b>Replace…</b> and removing with Face ID every time. The app signs every change with its own device key.</li>
+  <li>The values are sent encrypted to the node and stay in its keychain. The app only shows <b>On</b> or <b>Missing</b>, never the value.</li>
+  <li>Every change is listed in the node's log, for example “Key “OpenAI” saved by …”.</li>
+  <li>You still set up SMTP passwords and webhooks for alerts on the node Mac.</li>
+</ul>
+<p>Under <b>Company <span class="nw">Sign-In</span> (SSO)</b> you change the issuer, client ID, <b>Group Claim</b> and the <b>Group → Team</b> mapping. The first matching group determines the team. For <b>Without Matching Group</b> you pick a team or <b>No Access</b>. No secret is needed. Values from the node's MDM profile take precedence.</p>
+
+<h2 id="team-tokens">Team tokens: expiry, maximum, genuine apps only</h2>
+<p>Under <b>People › Teams</b> you create a team's token with <b>Create</b>. It is <b>visible only now</b>: copy it or show the QR code. After that the node stores only a hash and shows <b>Hidden</b>.</p>
+<ul>
+  <li><b>Expiry Date</b>: new tokens expire after 90 days by default. After that, nobody new can enroll with this token.</li>
+  <li><b>Maximum Enrollments</b>: how many devices may enroll with the token. <b>Enrollments With This Token</b> shows how many already have.</li>
+  <li>A new token only blocks new enrollments with the old one. Enrolled devices stay connected.</li>
+  <li>The node throttles wrong tokens: after 10 attempts from one source, or 100 in total within 15 minutes, it stops accepting more for a while.</li>
+  <li><b>Genuine odAI Apps Only (All Teams)</b>: only genuine odAI apps on Apple devices can then enroll with a team token (App Attest). Devices without App Attest join via company <span class="nw">sign-in</span> or an access code. With MDM: <code>EnrollmentRequiresAppAttest</code>.</li>
+</ul>
+<p>When enrolling, each device creates its own key in the Secure Enclave. A device only enrolls automatically if its profile contains the node's fingerprint (<code>NodeCertificateFingerprint</code>). If it's missing, odAI says “The profile is missing the node's fingerprint”.</p>
+<p>If your MDM sets the tokens (<code>EnrollmentTokens</code>), better give only the hash (<code>TokenHash</code>), so the profile contains no secret. Applying the same profile again doesn't lift a block or reset the counter. Example under <a href="verteilung.html">Deploy with MDM</a>.</p>
+
+<h2 id="alerts-icloud">Alerts on the go via iCloud</h2>
+<p>Under <b>Node › Notifications</b> turn on <b>On the go via iCloud</b>. Admins with the odAI Node app then get alerts even when their iPhone isn't on the node's network. The content is encrypted; Apple only delivers the generic notification “New alert on a node”. This needs a user signed in to iCloud on the node Mac; it doesn't work as a background service without a <span class="nw">signed-in</span> user. Email and webhooks always work. Off by default, with MDM: <code>AlertICloudRelay</code>.</p>
+
+<h2 id="coding-tools">Claude Code, Codex and Ollama apps</h2>
+<p>Besides Xcode, other coding tools work with your node too. It also speaks the Claude API (<code>/v1/messages</code>), OpenAI Responses (<code>/v1/responses</code>) and Ollama (<code>/api/chat</code>, <code>/api/generate</code>, <code>/api/tags</code>). Every request follows the same rules as in chat: access code or company <span class="nw">sign-in</span>, router, budget, replacing before the cloud, and the log.</p>
+<div class="scroll"><table>
+<tr><th>Program</th><th>How to set it up</th></tr>
+<tr><td>Claude Code on the node Mac</td><td><code>ANTHROPIC_BASE_URL=http://localhost:11500</code>, <code>ANTHROPIC_AUTH_TOKEN=odai</code>, <code>ANTHROPIC_MODEL=odai-code</code></td></tr>
+<tr><td>Claude Code on the network</td><td><code>ANTHROPIC_BASE_URL</code> = the address for Xcode, <code>ANTHROPIC_AUTH_TOKEN</code> = your access code, profile installed</td></tr>
+<tr><td>Codex and other OpenAI Responses clients</td><td>Base URL ending in <code>/v1</code>, API key = your access code</td></tr>
+<tr><td>Ollama apps</td><td>Base URL <code>http://localhost:11500</code> on the node Mac. On the network, only apps that send an API key.</td></tr>
+</table></div>
+<p>The addresses are the same as for <a href="#xcode">Xcode</a>. The bridge in odAI Pro only passes on Chat Completions. The programs' own tools, such as reading files or running commands, keep running in the program. Images are passed on, files and “thinking” blocks are not.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on a second Mac (or, for testing, the same one) and choose <b>Manage Node…</b> from the menu bar icon.</li>
 <li>Under <b>People › Teams</b>, create the team <code>Test</code> and copy its company token.</li>

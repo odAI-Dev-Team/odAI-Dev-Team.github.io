@@ -139,7 +139,7 @@
     },
     "EnrollmentTokens": {
       "title": "EnrollmentTokens",
-      "description": "Enrollment tokens per team; missing teams are created by the node. Default: –. Secret: distribute only via encrypted profiles and keep out of reports.",
+      "description": "Enrollment tokens per team (preferably as TokenHash only), with expiry and maximum; missing teams are created by the node. Re-applying a profile with the same token does not reset a lock or the counter, only a new token does. The node throttles failed attempts (10 per source, 100 in total per 15 minutes). Default: –. Secret: distribute only via encrypted profiles and keep out of reports.",
       "property_order": 40,
       "options": {
         "infoText": "Key: EnrollmentTokens"
@@ -155,15 +155,30 @@
           "items": {
             "type": "object",
             "properties": {
+              "TokenHash": {
+                "type": "string",
+                "title": "TokenHash",
+                "description": "SHA-256 (hex, 64 characters) of the token in upper case, e.g. printf '%s' 'TEAM-…' | shasum -a 256. Better than Token: the profile then contains no secret."
+              },
               "Token": {
                 "type": "string",
                 "title": "Token",
-                "description": "Enrollment token (TEAM-…)"
+                "description": "Enrollment token (TEAM-…), only without TokenHash; the node stores only the hash"
               },
               "Team": {
                 "type": "string",
                 "title": "Team",
                 "description": "Team name"
+              },
+              "ValidUntil": {
+                "type": "string",
+                "title": "ValidUntil",
+                "description": "Expiry date (ISO 8601, e.g. 2027-03-31)"
+              },
+              "MaxEnrollments": {
+                "type": "integer",
+                "title": "MaxEnrollments",
+                "description": "Maximum number of enrollments with this token"
               },
               "TeamBudget": {
                 "type": "integer",
@@ -177,7 +192,6 @@
               }
             },
             "required": [
-              "Token",
               "Team"
             ]
           }
@@ -603,10 +617,29 @@
         }
       ]
     },
+    "EnrollmentRequiresAppAttest": {
+      "title": "EnrollmentRequiresAppAttest",
+      "description": "Enrollment with a team token only from genuine odAI apps on Apple devices (App Attest). Devices without App Attest (simulator, older Macs) then join only via company sign-in or access code. Default: false.",
+      "property_order": 140,
+      "options": {
+        "infoText": "Key: EnrollmentRequiresAppAttest"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
     "MemoryRetentionDays": {
       "title": "MemoryRetentionDays",
       "description": "Retention period for memories on devices that use this node. Default: –.",
-      "property_order": 140,
+      "property_order": 145,
       "options": {
         "infoText": "Key: MemoryRetentionDays"
       },
@@ -624,7 +657,7 @@
     "CloudKeysFromKeychain": {
       "title": "CloudKeysFromKeychain",
       "description": "Cloud keys only from the keychain (service de.odAI.Node, account anthropic/openai, azure-openai, gemini, vertex, mistral, openrouter). Default: false.",
-      "property_order": 145,
+      "property_order": 150,
       "options": {
         "infoText": "Key: CloudKeysFromKeychain"
       },
@@ -643,7 +676,7 @@
     "AllowedCloudProviders": {
       "title": "AllowedCloudProviders",
       "description": "Cloud providers the node may use and pass on to devices: anthropic, openai (api.openai.com only), azure, gemini (Gemini Developer API), vertex, mistral, openrouter, custom (own OpenAI-compatible endpoints on the internet). Empty list: none. OpenAI-compatible servers on the Mac and on the local network stay allowed. Default: all.",
-      "property_order": 150,
+      "property_order": 155,
       "options": {
         "infoText": "Key: AllowedCloudProviders"
       },
@@ -671,10 +704,29 @@
         }
       ]
     },
+    "CloudFailureFallsBackLocal": {
+      "title": "CloudFailureFallsBackLocal",
+      "description": "If a cloud model fails before any text arrives (outage, 5xx error, timeout), the node retries once and then answers with a loaded local model, with a note in the answer. false: no fallback, the person gets the error with \"Send again\". Never applies in cloud-only mode. If set: locked in the node window. Default: true.",
+      "property_order": 160,
+      "options": {
+        "infoText": "Key: CloudFailureFallsBackLocal"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
     "LocalModelsEnabled": {
       "title": "LocalModelsEnabled",
       "description": "false: cloud-only mode. The node never answers with its own models, offers none to devices and does not fall back to a local model when the cloud budget is used up. \"Local only\" categories (e.g. Confidential) get a clear refusal, never the cloud. Classification stays on Apple On-Device unless a cloud model is chosen for it and CloudClassification allows it. If set: locked in the node window. Default: true.",
-      "property_order": 155,
+      "property_order": 165,
       "options": {
         "infoText": "Key: LocalModelsEnabled"
       },
@@ -693,27 +745,9 @@
     "NotionClientID": {
       "title": "NotionClientID",
       "description": "Client ID of the Notion registration the node uses to exchange sign-in codes for devices. Without a value, odAI's registration applies. If set: locked in the node window. Default: –.",
-      "property_order": 160,
+      "property_order": 170,
       "options": {
         "infoText": "Key: NotionClientID"
-      },
-      "anyOf": [
-        {
-          "type": "null",
-          "title": "Not Configured"
-        },
-        {
-          "title": "Configured",
-          "type": "string"
-        }
-      ]
-    },
-    "NotionClientSecret": {
-      "title": "NotionClientSecret",
-      "description": "Client secret of the Notion registration. Stays on the node; devices never receive it. If set: locked in the node window. Default: –. Secret: distribute only via encrypted profiles and keep out of reports.",
-      "property_order": 165,
-      "options": {
-        "infoText": "Key: NotionClientSecret"
       },
       "anyOf": [
         {
@@ -729,27 +763,9 @@
     "ConfluenceClientID": {
       "title": "ConfluenceClientID",
       "description": "Client ID of the Atlassian (Confluence) registration the node uses to exchange sign-in codes for devices. Without a value, odAI's registration applies. If set: locked in the node window. Default: –.",
-      "property_order": 170,
-      "options": {
-        "infoText": "Key: ConfluenceClientID"
-      },
-      "anyOf": [
-        {
-          "type": "null",
-          "title": "Not Configured"
-        },
-        {
-          "title": "Configured",
-          "type": "string"
-        }
-      ]
-    },
-    "ConfluenceClientSecret": {
-      "title": "ConfluenceClientSecret",
-      "description": "Client secret of the Atlassian (Confluence) registration. Stays on the node; devices never receive it. If set: locked in the node window. Default: –. Secret: distribute only via encrypted profiles and keep out of reports.",
       "property_order": 175,
       "options": {
-        "infoText": "Key: ConfluenceClientSecret"
+        "infoText": "Key: ConfluenceClientID"
       },
       "anyOf": [
         {
@@ -1641,10 +1657,66 @@
         }
       ]
     },
+    "SplitRedistribute": {
+      "title": "SplitRedistribute",
+      "description": "Split models: if a Mac fails, the node redistributes the model without it if the remaining Macs have enough memory. false: the model stays stopped until all Macs are back. If set: switch in the node window is locked. Default: true.",
+      "property_order": 405,
+      "options": {
+        "infoText": "Key: SplitRedistribute"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "ClusterSpeaker": {
+      "title": "ClusterSpeaker",
+      "description": "Speaker for the Macs at a site: a member takes requests from the main node and spreads them across its own Macs (for example in a branch office). If set: switch in the node window is locked. Default: –.",
+      "property_order": 410,
+      "options": {
+        "infoText": "Key: ClusterSpeaker"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean"
+        }
+      ]
+    },
+    "SplitFallback": {
+      "title": "SplitFallback",
+      "description": "Split models: if an explicitly chosen split model is not running, requests go to “Automatic” (with all its rules). false: such requests fail with a message. If set: switch in the node window is locked. Default: true.",
+      "property_order": 415,
+      "options": {
+        "infoText": "Key: SplitFallback"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
     "SSOIssuer": {
       "title": "SSOIssuer",
       "description": "OpenID Connect issuer, same as on the devices. Default: –.",
-      "property_order": 405,
+      "property_order": 420,
       "options": {
         "infoText": "Key: SSOIssuer"
       },
@@ -1662,7 +1734,7 @@
     "SSOClientID": {
       "title": "SSOClientID",
       "description": "Client ID of the app registration, same as on the devices. Default: –.",
-      "property_order": 410,
+      "property_order": 425,
       "options": {
         "infoText": "Key: SSOClientID"
       },
@@ -1680,7 +1752,7 @@
     "SSOGroupClaim": {
       "title": "SSOGroupClaim",
       "description": "Claim(s) holding the groups; several separated by space or comma (e.g. \"groups roles\" for Entra groups and app roles), nested ones with a dot (e.g. \"realm_access.roles\" for Keycloak). Okta: add a groups claim to the authorization server and request the groups scope. Default: groups.",
-      "property_order": 415,
+      "property_order": 430,
       "options": {
         "infoText": "Key: SSOGroupClaim"
       },
@@ -1699,7 +1771,7 @@
     "SSOGroupTeams": {
       "title": "SSOGroupTeams",
       "description": "Group → team, as dictionary or JSON text, e.g. {\"<object id>\":\"Sales\"}. Default: –.",
-      "property_order": 420,
+      "property_order": 435,
       "options": {
         "infoText": "Key: SSOGroupTeams"
       },
@@ -1717,7 +1789,7 @@
     "SSODefaultTeam": {
       "title": "SSODefaultTeam",
       "description": "Team for people without a matching group; if missing, no access. Default: –.",
-      "property_order": 425,
+      "property_order": 440,
       "options": {
         "infoText": "Key: SSODefaultTeam"
       },
@@ -1735,7 +1807,7 @@
     "SetupModeDisabled": {
       "title": "SetupModeDisabled",
       "description": "true: no setup window after start (no Bluetooth advertising, no pairing via serial number or QR). Pairing then only via code, enrollment token or SSO. Default: false.",
-      "property_order": 430,
+      "property_order": 445,
       "options": {
         "infoText": "Key: SetupModeDisabled"
       },
@@ -1754,7 +1826,7 @@
     "AdminDeviceMaxIdleDays": {
       "title": "AdminDeviceMaxIdleDays",
       "description": "Admin devices (iPhones with the odAI Node app) that have not checked in for this many days are removed by the node; their code stops working. 0 = never. When set the choice in the window is locked. Default: 0.",
-      "property_order": 435,
+      "property_order": 450,
       "options": {
         "infoText": "Key: AdminDeviceMaxIdleDays"
       },
@@ -1773,7 +1845,7 @@
     "AdminDevicesLocked": {
       "title": "AdminDevicesLocked",
       "description": "true: admin devices cannot be removed by hand in the node app (display only). Automatic cleanup (AdminDeviceMaxIdleDays) still applies. Default: false.",
-      "property_order": 440,
+      "property_order": 455,
       "options": {
         "infoText": "Key: AdminDevicesLocked"
       },
@@ -1792,7 +1864,7 @@
     "LaunchMode": {
       "title": "LaunchMode",
       "description": "Launch mode: background = always in the background (LaunchDaemon, before login, System keychain), userSession = only while logged in (login item, user keychain). When set the choice is locked. Without a value: set up via MDM = background. Default: –.",
-      "property_order": 445,
+      "property_order": 460,
       "options": {
         "infoText": "Key: LaunchMode"
       },
@@ -1810,7 +1882,7 @@
     "NodeAddress": {
       "title": "NodeAddress",
       "description": "Address devices use to reach the node (DNS name or IP, optional :port). Used in QR codes and pairing results instead of the auto-detected IPv4 address. Default: –.",
-      "property_order": 450,
+      "property_order": 465,
       "options": {
         "infoText": "Key: NodeAddress"
       },
@@ -1828,7 +1900,7 @@
     "NodeCertificateName": {
       "title": "NodeCertificateName",
       "description": "Common name of a certificate with private key delivered via certificate payload (PKCS#12) into the System keychain. The node uses it instead of its self-signed certificate; clients pin its fingerprint (NodeCertificateFingerprint). Default: –.",
-      "property_order": 455,
+      "property_order": 470,
       "options": {
         "infoText": "Key: NodeCertificateName"
       },
@@ -1846,7 +1918,7 @@
     "AllowSameAccountPairing": {
       "title": "AllowSameAccountPairing",
       "description": "false: no code-free pairing with the same private Apple Account. Managed Macs never offer it anyway. Default: true.",
-      "property_order": 460,
+      "property_order": 475,
       "options": {
         "infoText": "Key: AllowSameAccountPairing"
       },
@@ -1865,7 +1937,7 @@
     "SSOAdminGroup": {
       "title": "SSOAdminGroup",
       "description": "Group in the group claim (Entra: object ID or app role, Okta/Keycloak: group name) whose members become node admins after company sign-in; several as a list. Applies per session and is re-evaluated from the ID token at every sign-in and silent renewal: only whole claim entries count (never name or email), only from the configured issuer. If the group is missing from the token, the next session has no admin rights; removing the key or changing the group downgrades running admin sessions immediately. Entra with more than 200 groups (overage) grants no admin rights: limit groups to the app or use app roles with SSOGroupClaim \"groups roles\". Google Workspace does not put groups in the ID token. Default: –.",
-      "property_order": 465,
+      "property_order": 480,
       "options": {
         "infoText": "Key: SSOAdminGroup"
       },
@@ -1883,27 +1955,9 @@
     "ModelMirrorURL": {
       "title": "ModelMirrorURL",
       "description": "Company model mirror. If set, odAI never downloads from Hugging Face, not even as a fallback. Default: –.",
-      "property_order": 470,
+      "property_order": 485,
       "options": {
         "infoText": "Key: ModelMirrorURL"
-      },
-      "anyOf": [
-        {
-          "type": "null",
-          "title": "Not Configured"
-        },
-        {
-          "title": "Configured",
-          "type": "string"
-        }
-      ]
-    },
-    "ModelMirrorToken": {
-      "title": "ModelMirrorToken",
-      "description": "Access token for the mirror (Authorization: Bearer). odAI stores it in the keychain on launch. Default: –. Secret: distribute only via encrypted profiles and keep out of reports.",
-      "property_order": 475,
-      "options": {
-        "infoText": "Key: ModelMirrorToken"
       },
       "anyOf": [
         {
@@ -1919,7 +1973,7 @@
     "ModelMirrorType": {
       "title": "ModelMirrorType",
       "description": "Kind of company mirror: http (web server, also pre-signed or public S3/Azure URLs via ModelMirrorURL), s3 (Amazon S3 or S3-compatible), azureBlob (Azure Blob Storage), sharePoint (SharePoint/OneDrive via Microsoft Graph). If missing: http when ModelMirrorURL is set, otherwise the kind whose target is set. Incomplete settings: odAI downloads nothing from the internet. Default: –.",
-      "property_order": 480,
+      "property_order": 490,
       "options": {
         "infoText": "Key: ModelMirrorType"
       },
@@ -1943,7 +1997,7 @@
     "ModelMirrorS3Bucket": {
       "title": "ModelMirrorS3Bucket",
       "description": "S3 bucket of the mirror (3–63 characters: lowercase letters, digits, dot, hyphen). Default: –.",
-      "property_order": 485,
+      "property_order": 495,
       "options": {
         "infoText": "Key: ModelMirrorS3Bucket"
       },
@@ -1961,7 +2015,7 @@
     "ModelMirrorS3Region": {
       "title": "ModelMirrorS3Region",
       "description": "Bucket region for the signature (SigV4). Default: us-east-1. Default: –.",
-      "property_order": 490,
+      "property_order": 500,
       "options": {
         "infoText": "Key: ModelMirrorS3Region"
       },
@@ -1979,7 +2033,7 @@
     "ModelMirrorS3Endpoint": {
       "title": "ModelMirrorS3Endpoint",
       "description": "Own endpoint for S3-compatible storage (MinIO, Wasabi, Hetzner …). Empty: AWS (https://s3.<region>.amazonaws.com). Default: –.",
-      "property_order": 495,
+      "property_order": 505,
       "options": {
         "infoText": "Key: ModelMirrorS3Endpoint"
       },
@@ -1997,7 +2051,7 @@
     "ModelMirrorS3Prefix": {
       "title": "ModelMirrorS3Prefix",
       "description": "Folder (prefix) in the bucket that holds <org>/<name>/manifest.json. Default: –.",
-      "property_order": 500,
+      "property_order": 510,
       "options": {
         "infoText": "Key: ModelMirrorS3Prefix"
       },
@@ -2015,7 +2069,7 @@
     "ModelMirrorS3PathStyle": {
       "title": "ModelMirrorS3PathStyle",
       "description": "true: path-style (endpoint/bucket/key), false: virtual-hosted style (bucket.endpoint/key). Missing: AWS virtual-hosted, own endpoint or bucket with a dot path-style. Default: –.",
-      "property_order": 505,
+      "property_order": 515,
       "options": {
         "infoText": "Key: ModelMirrorS3PathStyle"
       },
@@ -2033,27 +2087,9 @@
     "ModelMirrorS3AccessKeyID": {
       "title": "ModelMirrorS3AccessKeyID",
       "description": "Access key ID (read-only). If set: odAI signs every request with SigV4. Empty: unsigned requests (public bucket). Default: –.",
-      "property_order": 510,
+      "property_order": 520,
       "options": {
         "infoText": "Key: ModelMirrorS3AccessKeyID"
-      },
-      "anyOf": [
-        {
-          "type": "null",
-          "title": "Not Configured"
-        },
-        {
-          "title": "Configured",
-          "type": "string"
-        }
-      ]
-    },
-    "ModelMirrorS3SecretAccessKey": {
-      "title": "ModelMirrorS3SecretAccessKey",
-      "description": "Secret access key for the ID. odAI stores it in the keychain on launch; if it is already there, the profile may omit it. Default: –. Secret: distribute only via encrypted profiles and keep out of reports.",
-      "property_order": 515,
-      "options": {
-        "infoText": "Key: ModelMirrorS3SecretAccessKey"
       },
       "anyOf": [
         {
@@ -2069,7 +2105,7 @@
     "ModelMirrorAzureAccount": {
       "title": "ModelMirrorAzureAccount",
       "description": "Azure storage account (name; with a dot a full blob host, e.g. for other Azure clouds). Default: –.",
-      "property_order": 520,
+      "property_order": 525,
       "options": {
         "infoText": "Key: ModelMirrorAzureAccount"
       },
@@ -2087,7 +2123,7 @@
     "ModelMirrorAzureContainer": {
       "title": "ModelMirrorAzureContainer",
       "description": "Container in the storage account. Default: –.",
-      "property_order": 525,
+      "property_order": 530,
       "options": {
         "infoText": "Key: ModelMirrorAzureContainer"
       },
@@ -2105,27 +2141,9 @@
     "ModelMirrorAzurePrefix": {
       "title": "ModelMirrorAzurePrefix",
       "description": "Folder (prefix) in the container that holds <org>/<name>/manifest.json. Default: –.",
-      "property_order": 530,
-      "options": {
-        "infoText": "Key: ModelMirrorAzurePrefix"
-      },
-      "anyOf": [
-        {
-          "type": "null",
-          "title": "Not Configured"
-        },
-        {
-          "title": "Configured",
-          "type": "string"
-        }
-      ]
-    },
-    "ModelMirrorAzureSAS": {
-      "title": "ModelMirrorAzureSAS",
-      "description": "SAS token (read and list only) for the container, without leading ?. odAI stores it in the keychain on launch. Default: –. Secret: distribute only via encrypted profiles and keep out of reports.",
       "property_order": 535,
       "options": {
-        "infoText": "Key: ModelMirrorAzureSAS"
+        "infoText": "Key: ModelMirrorAzurePrefix"
       },
       "anyOf": [
         {
@@ -2477,10 +2495,29 @@
         }
       ]
     },
+    "AlertICloudRelay": {
+      "title": "AlertICloudRelay",
+      "description": "Alerts on the go via iCloud to the admins' “odAI Node” app (off by default). Needs a user signed in to iCloud on the node Mac; contents are encrypted, the notification stays generic. If set: locked in the node window. Default: false.",
+      "property_order": 620,
+      "options": {
+        "infoText": "Key: AlertICloudRelay"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
     "BackupEnabled": {
       "title": "BackupEnabled",
       "description": "Node backup on or off, locked in the window. On by default (daily, once a destination is set). Default: true.",
-      "property_order": 620,
+      "property_order": 625,
       "options": {
         "infoText": "Key: BackupEnabled"
       },
@@ -2498,7 +2535,7 @@
     "BackupSchedule": {
       "title": "BackupSchedule",
       "description": "Schedule: daily, weekly or manual. The node also backs up before an update, a launch mode switch and a rules import. Default: daily.",
-      "property_order": 625,
+      "property_order": 630,
       "options": {
         "infoText": "Key: BackupSchedule"
       },
@@ -2521,7 +2558,7 @@
     "BackupRetention": {
       "title": "BackupRetention",
       "description": "Retention as “days,weeks,months”: how many daily, weekly and monthly backups are kept. Default: 14,8,12.",
-      "property_order": 630,
+      "property_order": 635,
       "options": {
         "infoText": "Key: BackupRetention"
       },
@@ -2539,7 +2576,7 @@
     "BackupIncludeSecrets": {
       "title": "BackupIncludeSecrets",
       "description": "Include the keychain (admin code, cloud keys, mirror, SMTP, SSO, cluster) and the TLS identity. Everything in the backup is encrypted. Default: true.",
-      "property_order": 635,
+      "property_order": 640,
       "options": {
         "infoText": "Key: BackupIncludeSecrets"
       },
@@ -2557,7 +2594,7 @@
     "BackupRecoveryCertificate": {
       "title": "BackupRecoveryCertificate",
       "description": "IT certificate (PEM or Base64 DER, RSA or P-256): every backup can also be opened with the IT's private key. Default: –.",
-      "property_order": 640,
+      "property_order": 645,
       "options": {
         "infoText": "Key: BackupRecoveryCertificate"
       },
@@ -2575,7 +2612,7 @@
     "BackupDestinationType": {
       "title": "BackupDestinationType",
       "description": "Destination: folder (folder or mounted volume), smb (share with own credentials), s3 (Amazon S3 or S3-compatible), azureBlob (Azure Blob Storage). Default: –.",
-      "property_order": 645,
+      "property_order": 650,
       "options": {
         "infoText": "Key: BackupDestinationType"
       },
@@ -2599,7 +2636,7 @@
     "BackupFolder": {
       "title": "BackupFolder",
       "description": "Folder for folder, e.g. /Volumes/Backup/odAI Node. If it is on the same disk as the node data, the node raises an alert. Default: –.",
-      "property_order": 650,
+      "property_order": 655,
       "options": {
         "infoText": "Key: BackupFolder"
       },
@@ -2617,27 +2654,9 @@
     "BackupSMBURL": {
       "title": "BackupSMBURL",
       "description": "Share for smb with user and subfolder, e.g. smb://backup@nas.local/odai/node. The node mounts it only for the backup. Default: –.",
-      "property_order": 655,
-      "options": {
-        "infoText": "Key: BackupSMBURL"
-      },
-      "anyOf": [
-        {
-          "type": "null",
-          "title": "Not Configured"
-        },
-        {
-          "title": "Configured",
-          "type": "string"
-        }
-      ]
-    },
-    "BackupSMBPassword": {
-      "title": "BackupSMBPassword",
-      "description": "Password of the SMB user. odAI stores it in the keychain on launch; if it is already there, the profile may omit it. Default: –. Secret: distribute only via encrypted profiles and keep out of reports.",
       "property_order": 660,
       "options": {
-        "infoText": "Key: BackupSMBPassword"
+        "infoText": "Key: BackupSMBURL"
       },
       "anyOf": [
         {
@@ -2740,28 +2759,10 @@
         }
       ]
     },
-    "BackupS3SecretAccessKey": {
-      "title": "BackupS3SecretAccessKey",
-      "description": "Secret access key. odAI stores it in the keychain on launch; if it is already there, the profile may omit it. Default: –. Secret: distribute only via encrypted profiles and keep out of reports.",
-      "property_order": 690,
-      "options": {
-        "infoText": "Key: BackupS3SecretAccessKey"
-      },
-      "anyOf": [
-        {
-          "type": "null",
-          "title": "Not Configured"
-        },
-        {
-          "title": "Configured",
-          "type": "string"
-        }
-      ]
-    },
     "BackupAzureAccount": {
       "title": "BackupAzureAccount",
       "description": "Azure storage account for azureBlob (name; with a dot, a full blob host). Default: –.",
-      "property_order": 695,
+      "property_order": 690,
       "options": {
         "infoText": "Key: BackupAzureAccount"
       },
@@ -2779,7 +2780,7 @@
     "BackupAzureContainer": {
       "title": "BackupAzureContainer",
       "description": "Container in the storage account. Default: –.",
-      "property_order": 700,
+      "property_order": 695,
       "options": {
         "infoText": "Key: BackupAzureContainer"
       },
@@ -2797,27 +2798,9 @@
     "BackupAzurePrefix": {
       "title": "BackupAzurePrefix",
       "description": "Folder (prefix) in the container. Default: –.",
-      "property_order": 705,
+      "property_order": 700,
       "options": {
         "infoText": "Key: BackupAzurePrefix"
-      },
-      "anyOf": [
-        {
-          "type": "null",
-          "title": "Not Configured"
-        },
-        {
-          "title": "Configured",
-          "type": "string"
-        }
-      ]
-    },
-    "BackupAzureSAS": {
-      "title": "BackupAzureSAS",
-      "description": "SAS token with read, write, list and delete rights. odAI stores it in the keychain on launch. Default: –. Secret: distribute only via encrypted profiles and keep out of reports.",
-      "property_order": 710,
-      "options": {
-        "infoText": "Key: BackupAzureSAS"
       },
       "anyOf": [
         {
