@@ -28,8 +28,8 @@
 <div class="note"><p><b>Das Wichtigste zuerst:</b> Im normalen Chat nutzt odAI von sich aus nur <b>Kalender</b>, <b>Erinnerungen</b> und <b>Kontakte</b>, dazu die Werkzeuge, die eine Projektvorlage mitbringt, und, wenn eingeschaltet, <b>Im Web suchen</b> und <b>Bild erstellen</b>. Was davon in einem Chat gilt, schaltest du über <b>„+“ › Anbindungen</b> (siehe <a href="#je-chat">Anbindungen je Chat</a>). Alle anderen Werkzeuge, auch alle <span class="nw">MCP-Server</span>, nutzt du über einen <a href="agenten.html">Agenten</a>: Dort schaltest du unter <b>Werkzeuge</b> ein, was er verwenden darf.</p></div>
 
 <h2>Wo du Werkzeuge findest</h2>
-<p>Öffne <b>odAI › Einstellungen › Anbindungen</b> (<kbd>⌘,</kbd>). Dort gibt es diese Bereiche:</p>
-<figure class="shot narrow"><img src="../assets/img/b31/anbindungen.jpg" alt="Einstellungen › Anbindungen mit Apple-Apps und Online-Diensten." decoding="async"><figcaption>Einstellungen › Anbindungen mit <span class="nw">Apple-Apps</span> und <span class="nw">Online-Diensten</span>.</figcaption></figure>
+<p>Öffne <b>odAI › Einstellungen › Anbindungen › <span class="nw">Online-Dienste</span> &amp; Apps</b> (<kbd>⌘,</kbd>). Dort gibt es diese Bereiche:</p>
+<figure class="shot narrow"><img src="../assets/img/b31/anbindungen.jpg" alt="Einstellungen › Anbindungen › Online-Dienste &amp; Apps mit Apple-Apps und Online-Diensten." decoding="async"><figcaption>Einstellungen › Anbindungen › <span class="nw">Online-Dienste</span> &amp; Apps mit <span class="nw">Apple-Apps</span> und <span class="nw">Online-Diensten</span>.</figcaption></figure>
 
 <div class="scroll"><table>
 <tr><th>Bereich</th><th>Was drin ist</th><th>Einrichtung</th></tr>
@@ -65,7 +65,7 @@
 <p>Die Datei liegt im Ergebnisordner. Im Finder: <b>Gehe zu › Gehe zum Ordner …</b> und <code>~/Library/Application Support/odAI/Ergebnisse</code> eingeben.</p>
 
 <h2>Fertige Vorlagen einrichten</h2>
-<p>Alle Vorlagen findest du unter <b>Einstellungen › Anbindungen › Vorlagen</b>. Nach dem Einrichten erscheinen sie unter <b>Server (MCP)</b> mit dem Hinweis „<i>n</i> Werkzeuge“. Dann sind sie bereit für deine Agenten.</p>
+<p>Alle Vorlagen findest du unter <b>Einstellungen › Anbindungen › <span class="nw">Online-Dienste</span> &amp; Apps › Vorlagen</b>. Nach dem Einrichten erscheinen sie unter <b>Server (MCP)</b> mit dem Hinweis „<i>n</i> Werkzeuge“. Dann sind sie bereit für deine Agenten.</p>
 
 <h3>Ordner</h3>
 <p>Ein Agent darf Dateien in genau einem Ordner lesen, suchen und schreiben. Nur dieser Ordner ist erreichbar.</p>
@@ -111,7 +111,7 @@
 <p>Für Keynote und Numbers gehst du genauso vor.</p>
 
 <h2>Eigenen <span class="nw">MCP-Server</span> hinzufügen</h2>
-<p>Unter <b>Einstellungen › Anbindungen › Server (MCP)</b> klickst du auf <b>Server hinzufügen …</b>. Es gibt zwei Arten:</p>
+<p>Unter <b>Einstellungen › Anbindungen › <span class="nw">Online-Dienste</span> &amp; Apps › Server (MCP)</b> klickst du auf <b>Server hinzufügen …</b>. Es gibt zwei Arten:</p>
 
 <h3>Lokales Programm (stdio)</h3>
 <p>Der Server läuft als Programm auf deinem Mac. Nur in odAI Pro. Zum Ausprobieren eignet sich der Testserver des <span class="nw">MCP-Projekts</span>:</p>
@@ -172,8 +172,8 @@
 <p>Etwas in den Papierkorb legen fragt immer. Bei einem <span class="nw">MCP-Server</span> kannst du <b>Lesenden Werkzeugen ohne Rückfrage vertrauen</b> einschalten. Für Agenten gibt es zusätzlich Stufen je Aufgabe, siehe <a href="agenten.html#freigabe-stufen">Agenten</a>. Per MDM sperrt <code>AllowAutomaticApproval</code> „Immer erlauben“ und „Ohne Rückfrage“, dann fragt alles, was etwas ändert.</p>
 
 <h2 id="websuche">Im Web suchen</h2>
-<p>Mit <b>Im Web suchen</b> kann das Modell nach aktuellen Informationen suchen und Treffer öffnen. Im Chat steht dann die Zeile <b>Im Web gesucht</b> mit den Quellen. Du findest den Schalter unter <b>Einstellungen › Websuche</b>.</p>
-<figure class="shot narrow"><img src="../assets/img/b31/websuche.jpg" alt="Einstellungen › Websuche: Suchen über den Node oder dieses Gerät." decoding="async"><figcaption>Einstellungen › Websuche: Suchen über den Node oder dieses Gerät.</figcaption></figure>
+<p>Mit <b>Im Web suchen</b> kann das Modell nach aktuellen Informationen suchen und Treffer öffnen. Im Chat steht dann die Zeile <b>Im Web gesucht</b> mit den Quellen. Du findest den Schalter unter <b>Einstellungen › Funktionen › Websuche</b>.</p>
+<figure class="shot narrow"><img src="../assets/img/b31/websuche.jpg" alt="Einstellungen › Funktionen › Websuche: Suchen über den Node oder dieses Gerät." decoding="async"><figcaption>Einstellungen › Funktionen › Websuche: Suchen über den Node oder dieses Gerät.</figcaption></figure>
 <ul>
   <li><b>Suchen über Node:</b> Es gelten Suchdienst, Bereinigung und Budget deines Node. Einen eigenen Key brauchst du nicht.</li>
   <li><b>Suchen über Dieses Gerät:</b> Du wählst den Suchdienst selbst und trägst einen eigenen Key ein. Zur Wahl stehen Brave Search, Mojeek und ein eigener <span class="nw">SearXNG-Server</span>. <b>Suchanfragen bereinigen</b> entfernt Namen, Adressen und Nummern vor dem Senden. Mit <b>Suche testen</b> prüfst du den Zugang.</li>
@@ -188,8 +188,8 @@
 
 <h2 id="bilder">Bilder erstellen</h2>
 <p>Im Chat erstellst du Bilder über <b>„+“ › Bild erstellen …</b> oder mit einer Bitte wie <i>„Mal mir einen Leuchtturm im Sturm.“</i> Das Bild bleibt im Chat auf deinen Geräten. Darunter stehen <b>Sichern …</b>, <b>Teilen …</b>, <b>Nochmal</b> und <b>Anderer Stil</b>.</p>
-<figure class="shot narrow"><img src="../assets/img/b31/bilder.jpg" alt="Einstellungen › Bilder: der Weg für Bilder und die Cloud." decoding="async"><figcaption>Einstellungen › Bilder: der Weg für Bilder und die Cloud.</figcaption></figure>
-<p>Unter <b>Einstellungen › Bilder</b> wählst du den Weg:</p>
+<figure class="shot narrow"><img src="../assets/img/b31/bilder.jpg" alt="Einstellungen › Funktionen › Bilder erstellen: der Weg für Bilder und die Cloud." decoding="async"><figcaption>Einstellungen › Funktionen › Bilder erstellen: der Weg für Bilder und die Cloud.</figcaption></figure>
+<p>Unter <b>Einstellungen › Funktionen › Bilder erstellen</b> wählst du den Weg:</p>
 <div class="scroll"><table>
 <tr><th>Weg</th><th>Was passiert</th></tr>
 <tr><td><b>Automatisch</b></td><td>Illustrationen, Animationen und Skizzen mit Image Playground. Fotos und realistische Bilder über den Node, sonst über die Cloud.</td></tr>
@@ -202,8 +202,8 @@
 
 <h2 id="microsoft-365">Microsoft 365</h2>
 <div class="note"><p>Microsoft 365 ist neu und bereit zum Testen. Mit einem echten <span class="nw">Firmen-Mandanten</span> ist es noch nicht erprobt. Schick uns deine Rückmeldung an <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>.</p></div>
-<p>Arbeitet deine Firma mit Microsoft 365, kann odAI dort für dich nachsehen. Du findest es unter <b>Einstellungen › Microsoft 365</b>. Ab Werk ist beides aus.</p>
-<figure class="shot narrow"><img src="../assets/img/b34/microsoft-365.jpg" alt="Einstellungen › Microsoft 365: In Microsoft 365 suchen und Work IQ fragen." decoding="async"><figcaption>Einstellungen › Microsoft 365: In Microsoft 365 suchen und Work IQ fragen.</figcaption></figure>
+<p>Arbeitet deine Firma mit Microsoft 365, kann odAI dort für dich nachsehen. Du findest es unter <b>Einstellungen › Anbindungen › Microsoft 365</b>. Ab Werk ist beides aus.</p>
+<figure class="shot narrow"><img src="../assets/img/b34/microsoft-365.jpg" alt="Einstellungen › Anbindungen › Microsoft 365: In Microsoft 365 suchen und Work IQ fragen." decoding="async"><figcaption>Einstellungen › Anbindungen › Microsoft 365: In Microsoft 365 suchen und Work IQ fragen.</figcaption></figure>
 <div class="scroll"><table>
 <tr><th>Schalter</th><th>Was passiert</th></tr>
 <tr><td><b>In Microsoft 365 suchen</b></td><td>odAI findet passende Stellen in SharePoint und OneDrive, nur was du sehen darfst. Die Antwort schreibt das Modell deines Chats.</td></tr>
@@ -216,7 +216,7 @@
   <li>Ordnet odAI eine Frage als <b>Vertraulich</b> ein, darf ein lokales Modell mit Werkzeugen trotzdem in SharePoint und OneDrive suchen. Die Frage selbst geht nicht in die Cloud.</li>
 </ul>
 <h3 id="kalender-quellen">Kalender für Terminfragen</h3>
-<p>Am Mac wählst du in odAI Pro unter <b>Einstellungen › Microsoft 365</b>, welche Kalender odAI bei Fragen wie „Was steht morgen an?“ ansieht: <b><span class="nw">Apple-Kalender</span></b>, <b>Microsoft 365 (Outlook)</b> oder beide. Sind beide an, fragt odAI beide und zeigt je Termin die Quelle, etwa privat im <span class="nw">Apple-Kalender</span> und beruflich in Outlook.</p>
+<p>Am Mac wählst du in odAI Pro unter <b>Einstellungen › Anbindungen › Microsoft 365</b>, welche Kalender odAI bei Fragen wie „Was steht morgen an?“ ansieht: <b><span class="nw">Apple-Kalender</span></b>, <b>Microsoft 365 (Outlook)</b> oder beide. Sind beide an, fragt odAI beide und zeigt je Termin die Quelle, etwa privat im <span class="nw">Apple-Kalender</span> und beruflich in Outlook.</p>
 <ul>
   <li>Für Outlook braucht die <span class="nw">Entra-App</span> die delegierte Berechtigung <code>Calendars.Read</code>. Ohne sie hilft Work IQ, wenn es an ist.</li>
   <li>Per MDM: <code>CalendarSources</code> mit <code>apple</code> und/oder <code>m365</code>. Gesetzt ist die Auswahl gesperrt.</li>
@@ -235,13 +235,16 @@
   <li>Per MDM: <code>M365RetrievalEnabled</code> und <code>M365WorkIQEnabled</code>. Gesetzt sind die Schalter gesperrt.</li>
   <li>Verbindungen gehen an <code>graph.microsoft.com</code> (Suche) und <code>workiq.svc.cloud.microsoft</code> (Work IQ).</li>
 </ul>
-<p>Unter <b>Einstellungen › Microsoft 365</b> prüft <b>Verbindung prüfen</b> beide Wege mit einer harmlosen Testanfrage.</p>
+<p>Unter <b>Einstellungen › Anbindungen › Microsoft 365</b> prüft <b>Verbindung prüfen</b> beide Wege mit einer harmlosen Testanfrage.</p>
 <div class="scroll"><table>
 <tr><th>Meldung</th><th>Ursache</th></tr>
 <tr><td>„Bitte zuerst mit dem Firmenkonto anmelden“</td><td>Keine <span class="nw">Firmen-Anmeldung</span> mit Microsoft eingerichtet, oder du bist abgemeldet.</td></tr>
 <tr><td>„Microsoft 365 lehnt den Zugriff ab“ (403)</td><td><span class="nw">Copilot-Lizenz</span> oder Administratorzustimmung fehlt.</td></tr>
 <tr><td>„Anmeldung abgelaufen“ (401)</td><td>Melde dich neu an.</td></tr>
 </table></div>
+
+<h2 id="plus-menue">Websuche und Bilder wieder einschalten</h2>
+<p>Websuche und Bilder sind ab Werk an. Hast du eins davon ausgeschaltet, zeigt das <span class="nw">Plus-Menü</span> im Chat an seiner Stelle <b>In Einstellungen einschalten …</b> und führt dich direkt zu <b>Einstellungen › Funktionen › Websuche</b> bzw. <b>Bilder erstellen</b>.</p>
 
 <div class="pager"><a href="agenten.html">← Agenten und Zeitplan</a><a href="vorlagen.html"><span class="nw">Vorlagen-Galerie</span> →</a></div>
 </article>

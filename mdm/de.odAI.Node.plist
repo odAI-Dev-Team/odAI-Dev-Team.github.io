@@ -103,6 +103,80 @@
 <string>/Users/Shared/odAI-Audit</string>
 <key>EnrollmentRequiresAppAttest</key>
 <true/>
+<key>NodeRedactionKinds</key>
+<array>
+  <string>PERSON</string>
+  <string>EMAIL</string>
+  <string>TELEFON</string>
+  <string>IBAN</string>
+  <string>KUNDENNR</string>
+  <string>GEHEIM</string>
+</array>
+<key>NodeRedactionExcludedKinds</key>
+<array>
+  <string>ORT</string>
+  <string>FIRMA</string>
+</array>
+<key>NodeSensitiveTopicsAction</key>
+<string>redact</string>
+<key>NodeSensitiveTopics</key>
+<array>
+  <string>GESUNDHEIT</string>
+  <string>STRAFSACHEN</string>
+  <string>PERSONAL</string>
+</array>
+<key>RedactionProfile</key>
+<string>business</string>
+<key>RedactionPatterns</key>
+<array>
+  <dict>
+    <key>name</key>
+    <string>Mandantennummer</string>
+    <key>placeholder</key>
+    <string>MANDANT</string>
+    <key>pattern</key>
+    <string>KD-######</string>
+    <key>context</key>
+    <array>
+      <string>Mandant</string>
+      <string>Mdt.-Nr.</string>
+    </array>
+  </dict>
+</array>
+<key>RedactionContextWords</key>
+<dict>
+  <key>KUNDENNR</key>
+  <array>
+    <string>Debitor-Nr.</string>
+    <string>Kundenkonto</string>
+  </array>
+  <key>MANDANT</key>
+  <array>
+    <string>Mandantenkennung</string>
+  </array>
+</dict>
+<key>RedactionTerms</key>
+<array>
+  <dict>
+    <key>term</key>
+    <string>Falke</string>
+    <key>placeholder</key>
+    <string>PROJEKT</string>
+  </dict>
+  <dict>
+    <key>term</key>
+    <string>Übernahme Musterbau</string>
+    <key>localOnly</key>
+    <true/>
+  </dict>
+</array>
+<key>RedactionAllowList</key>
+<array>
+  <string>Musterfirma GmbH</string>
+  <string>odAI</string>
+</array>
+<key>RedactionLocalModel</key>
+<true/>
 <key>MemoryRetentionDays</key>
 <integer>365</integer>
 <key>CloudKeysFromKeychain</key>

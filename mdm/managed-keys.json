@@ -68,6 +68,7 @@
           "mobile"
         ],
         "group": "node",
+        "page": "nodes",
         "example": "studio.firma.local",
         "de": "Adresse des odAI Node (Host oder Host:Port). Port 52525 ist Standard.",
         "en": "Address of the odAI Node (host or host:port). Port 52525 is the default."
@@ -81,6 +82,7 @@
           "mobile"
         ],
         "group": "node",
+        "page": "nodes",
         "example": "AB:CD:EF:01:23:45",
         "de": "SHA-256-Fingerabdruck des Node-Zertifikats aus den Node-Einstellungen. odAI vertraut dann nur diesem Zertifikat.",
         "en": "SHA-256 fingerprint of the node certificate (shown in the node settings). odAI then trusts only this certificate."
@@ -94,6 +96,7 @@
           "mobile"
         ],
         "group": "node",
+        "page": "nodes",
         "secret": true,
         "example": "TEAM-XXXX-XXXX-XXXX-XXXX",
         "de": "Firmen-Token des Teams. odAI meldet sich damit beim ersten Start selbst am Node an.",
@@ -108,6 +111,7 @@
           "mobile"
         ],
         "group": "node",
+        "page": "nodes",
         "example": "person@firma.de",
         "de": "E-Mail der Person für die Anmeldung am Node. Am besten als MDM-Variable: Jamf $EMAIL, Intune {{mail}}.",
         "en": "The person's email for node enrollment. Best set via MDM variable: Jamf $EMAIL, Intune {{mail}}."
@@ -121,6 +125,7 @@
           "mobile"
         ],
         "group": "node",
+        "page": "nodes",
         "example": "Vertrieb",
         "de": "Erwartetes Team. Gehört das Firmen-Token zu einem anderen Team, meldet sich odAI nicht an und zeigt einen Hinweis.",
         "en": "Expected team. If the enrollment token belongs to another team, odAI does not enroll and shows a notice."
@@ -134,6 +139,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "nodes",
         "example": true,
         "de": "Nur Modelle vom Node: keine Downloads, keine Cloud-Anbieter, keine eigenen API-Schlüssel. In der App heißt der Schalter „Nur über den Node“ (iPhone: Einstellungen › Nodes › Jugendschutz; Mac: Einstellungen › Nodes); ein Node mit Jugendschutz-Team schaltet ihn auch ohne Profil ein. Ist kein Node erreichbar, antwortet odAI nicht.",
         "en": "Node models only: no downloads, no cloud providers, no own API keys. In the app the switch is called “Only Through the Node” (iPhone: Settings › Nodes › Parental Controls; Mac: Settings › Nodes); a node with a parental-controls team turns it on even without a profile. If no node is reachable, odAI does not answer."
@@ -160,6 +166,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": false,
         "de": "false: keine Modelle aus dem Internet laden (Hugging Face oder Spiegel).",
         "en": "false: do not download models from the internet (Hugging Face or mirror)."
@@ -173,6 +180,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "comparison",
         "example": false,
         "de": "false: Einstellungen › Modellvergleich ausblenden. Der Modell-Berater nutzt dann keine gespeicherten Messwerte.",
         "en": "false: hide Settings › Model Comparison. The model advisor then ignores stored measurements."
@@ -186,6 +194,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "interactive",
         "example": false,
         "de": "Interaktive Ergebnisse: Rechner, Diagramme und Quiz als Karten in Antworten. Das Modell wählt nur einen eingebauten Baustein und trägt Werte ein, es läuft kein Code aus der Antwort. false: aus. Gesetzt: Schalter gesperrt.",
         "en": "Interactive results: calculators, charts and quizzes as cards in replies. The model only picks a built-in component and fills in values; no code from the reply runs. false: off. Set: switch locked."
@@ -205,6 +214,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": [
           "node",
           "mirror"
@@ -220,6 +230,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": false,
         "de": "ModelScope (modelscope.cn, Alibaba) als Ausweichquelle, wenn ein MLX-Modell von Hugging Face nicht lädt. Ab Werk aus. Nie mit Firmen-Spiegel oder NodeOnly; AllowedModelSources muss modelscope enthalten, wenn die Liste gesetzt ist. odAI prüft jede Datei mit ihrer SHA-256 von ModelScope. Gesetzt: Schalter gesperrt.",
         "en": "ModelScope (modelscope.cn, Alibaba) as a fallback when an MLX model does not download from Hugging Face. Off by default. Never with a company mirror or NodeOnly; AllowedModelSources must contain modelscope if the list is set. odAI checks every file against its SHA-256 from ModelScope. If set: switch is locked."
@@ -233,6 +244,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": [
           "mlx-community/*"
         ],
@@ -248,6 +260,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": [
           "mlx-community/Bad-Model"
         ],
@@ -264,6 +277,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": 20,
         "de": "Größte erlaubte Modellgröße in GB.",
         "en": "Largest allowed model size in GB."
@@ -277,6 +291,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": false,
         "de": "Modelle auch über Mobilfunk, persönlichen Hotspot oder im Datensparmodus laden. Ab Werk aus: Downloads warten auf WLAN oder Kabel. Gesetzt: Schalter unter Einstellungen › Modelle gesperrt.",
         "en": "Also download models over cellular, a personal hotspot or in Low Data Mode. Off by default: downloads wait for Wi-Fi or Ethernet. If set: switch under Settings › Models is locked."
@@ -290,6 +305,7 @@
           "pro"
         ],
         "group": "models",
+        "page": "local",
         "example": "/Volumes/Modelle/odAI",
         "de": "Speicherort für Modelle (Pfad, ~ für den Benutzerordner, auch externe Laufwerke). Gesetzt: Auswahl in Einstellungen › Modelle gesperrt. Modelle am bisherigen Ort werden nicht automatisch verschoben oder gelöscht; die Person kann sie per Knopf übernehmen. Fehlt der Ordner, sind die Modelle dort nicht verfügbar und odAI lädt nicht ersatzweise in den Standardordner.",
         "en": "Model storage location (path, ~ for the home folder, external drives allowed). Set: the choice in Settings › Models is locked. Models at the previous location are never moved or deleted automatically; people can bring them over with a button. If the folder is missing, models there are unavailable and odAI does not fall back to downloading into the default folder."
@@ -302,6 +318,7 @@
           "pro"
         ],
         "group": "models",
+        "page": "local",
         "example": false,
         "de": "false: keine Modelle aus anderen Apps (LM Studio, Ollama, Hugging-Face-Cache) übernehmen. Schon übernommene Modelle sind dann nicht verfügbar; ihre Dateien bleiben unberührt. Mit NodeOnly immer aus.",
         "en": "false: do not use models from other apps (LM Studio, Ollama, Hugging Face cache). Models already added become unavailable; their files stay untouched. Always off with NodeOnly."
@@ -320,6 +337,7 @@
           "pro"
         ],
         "group": "models",
+        "page": "local",
         "example": [
           "lmstudio",
           "huggingface"
@@ -335,6 +353,7 @@
           "pro"
         ],
         "group": "models",
+        "page": "local",
         "example": false,
         "de": "false: Modelle anderer Apps nur als Verweis nutzen (sie bleiben an ihrem Ort), nicht in den Speicherort von odAI kopieren.",
         "en": "false: use models from other apps only by reference (they stay where they are), never copy them into odAI's model storage."
@@ -348,9 +367,10 @@
           "mobile"
         ],
         "group": "features",
+        "page": "images",
         "example": true,
-        "de": "„Bild erstellen“ im Chat (Plus-Menü und Werkzeug für das Modell). Gesetzt: Schalter unter Einstellungen › Assistent › Bilder gesperrt.",
-        "en": "“Create image” in chat (plus menu and tool for the model). If set: switch under Settings › Assistant › Images is locked."
+        "de": "„Bild erstellen“ im Chat (Plus-Menü und Werkzeug für das Modell). Gesetzt: Schalter unter Einstellungen › Bilder gesperrt.",
+        "en": "“Create image” in chat (plus menu and tool for the model). If set: switch under Settings › Images is locked."
       },
       {
         "key": "M365RetrievalEnabled",
@@ -361,9 +381,10 @@
           "mobile"
         ],
         "group": "features",
+        "page": "m365",
         "example": true,
-        "de": "„In Microsoft 365 suchen“ im Chat: rechtegeprüfte Textstellen aus SharePoint und OneDrive über die Copilot Retrieval API. Braucht die Firmen-Anmeldung mit Microsoft (Files.Read.All, Sites.Read.All) und Copilot-Lizenzen. Gesetzt: Schalter unter Einstellungen › Assistent › Microsoft 365 gesperrt.",
-        "en": "“Search Microsoft 365” in chat: permission-trimmed passages from SharePoint and OneDrive via the Copilot Retrieval API. Needs company sign-in with Microsoft (Files.Read.All, Sites.Read.All) and Copilot licenses. If set: switch under Settings › Assistant › Microsoft 365 is locked."
+        "de": "„In Microsoft 365 suchen“ im Chat: rechtegeprüfte Textstellen aus SharePoint und OneDrive über die Copilot Retrieval API. Braucht die Firmen-Anmeldung mit Microsoft (Files.Read.All, Sites.Read.All) und Copilot-Lizenzen. Gesetzt: Schalter unter Einstellungen › Microsoft 365 gesperrt.",
+        "en": "“Search Microsoft 365” in chat: permission-trimmed passages from SharePoint and OneDrive via the Copilot Retrieval API. Needs company sign-in with Microsoft (Files.Read.All, Sites.Read.All) and Copilot licenses. If set: switch under Settings › Microsoft 365 is locked."
       },
       {
         "key": "M365WorkIQEnabled",
@@ -374,6 +395,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "m365",
         "example": false,
         "de": "„Work IQ fragen“ im Chat: Fragen zu Mail, Kalender, Teams und Personen an Microsoft 365 Copilot (Work IQ API, Websuche aus). Braucht die delegierte Berechtigung WorkIQAgent.Ask in der Entra-App und Copilot-Lizenzen oder Credits. Gesetzt: Schalter gesperrt.",
         "en": "“Ask Work IQ” in chat: questions about mail, calendar, Teams and people go to Microsoft 365 Copilot (Work IQ API, web search off). Needs the delegated permission WorkIQAgent.Ask in the Entra app and Copilot licenses or credits. If set: switch is locked."
@@ -391,6 +413,7 @@
           "pro"
         ],
         "group": "features",
+        "page": "m365",
         "example": [
           "apple",
           "m365"
@@ -413,6 +436,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "images",
         "example": "auto",
         "de": "Weg für Bilder. auto: Illustrationen mit Image Playground, Fotos über den Node, sonst Cloud. device: nur Image Playground. node: nur über den Node. cloud: Cloud mit eigenem Key. Was odAI als vertraulich einordnet, geht nicht in die Cloud. Gesetzt: Auswahl gesperrt.",
         "en": "Route for images. auto: illustrations with Image Playground, photos through the node, otherwise cloud. device: Image Playground only. node: through the node only. cloud: cloud with own key. What odAI classifies as confidential is not sent to the cloud. If set: choice is locked."
@@ -431,6 +455,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "images",
         "example": "none",
         "de": "Cloud-Dienst für Bilder mit eigenem Key: openai, gemini oder none (keine Bilder aus der Cloud auf dem Gerät). Gesetzt: Auswahl gesperrt. Ohne eigene Keys (AllowOwnAPIKeys = false oder NodeOnly) gibt es keine Cloud-Bilder auf dem Gerät.",
         "en": "Cloud service for images with own key: openai, gemini or none (no cloud images on the device). If set: choice is locked. Without own keys (AllowOwnAPIKeys = false or NodeOnly) there are no cloud images on the device."
@@ -444,6 +469,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "images",
         "example": true,
         "de": "Bildbeschreibungen vor dem Senden an die Cloud bereinigen (Namen, Adressen, Nummern werden ersetzt). Gesetzt: Schalter gesperrt.",
         "en": "Clean image descriptions before sending them to the cloud (names, addresses, numbers are replaced). If set: switch is locked."
@@ -456,6 +482,7 @@
           "pro"
         ],
         "group": "features",
+        "page": "general",
         "example": true,
         "de": "Symbol von odAI Pro in der Menüleiste (neue Frage, Bildschirmausschnitt, laufende Aufgaben, Freigaben, letzte Chats). odAI läuft dann weiter, wenn alle Fenster zu sind. Gesetzt: Schalter unter Einstellungen › Allgemein gesperrt.",
         "en": "odAI Pro icon in the menu bar (new question, screen capture, running tasks, approvals, recent chats). odAI keeps running when all windows are closed. If set: switch under Settings › General is locked."
@@ -468,6 +495,7 @@
           "pro"
         ],
         "group": "features",
+        "page": "general",
         "example": true,
         "de": "Schnellfenster mit systemweitem Kürzel (Standard ⌥ Leertaste, Bildschirmausschnitt ⌥⇧ Leertaste). false: kein Kürzel und kein Schnellfenster. Gesetzt: Einstellung gesperrt.",
         "en": "Quick window with system-wide shortcut (default ⌥ Space, screen capture ⌥⇧ Space). false: no shortcut and no quick window. If set: setting is locked."
@@ -480,6 +508,7 @@
           "pro"
         ],
         "group": "features",
+        "page": "general",
         "example": true,
         "de": "Rücksicht auf diesen Mac (Einstellungen › Allgemein): Wissen indexieren pausiert, solange der Mac warm ist, vom Akku läuft, im Stromsparmodus ist oder der Speicher knapp wird. Chats laufen immer weiter. Gesetzt: Einstellung gesperrt. Für odAI Node gilt das Wörterbuch MacCarePolicy.",
         "en": "Care for this Mac (Settings › General): indexing knowledge pauses while the Mac is warm, on battery, in Low Power Mode or low on memory. Chats always continue. If set: setting is locked. For odAI Node, use the MacCarePolicy dictionary."
@@ -493,6 +522,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": "https://modelle.firma.de",
         "de": "Firmen-Spiegel für Modelle. Gesetzt heißt: nie Hugging Face, auch nicht als Ersatz.",
         "en": "Company model mirror. If set, odAI never downloads from Hugging Face, not even as a fallback."
@@ -512,6 +542,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": "s3",
         "de": "Art des Firmen-Spiegels: http (Webserver, auch vorsignierte oder öffentliche S3-/Azure-Adressen über ModelMirrorURL), s3 (Amazon S3 oder S3-kompatibel), azureBlob (Azure Blob Storage), sharePoint (SharePoint/OneDrive über Microsoft Graph). Fehlt der Schlüssel, gilt http bei gesetzter ModelMirrorURL, sonst die Art, deren Ziel gesetzt ist. Unvollständige Angaben: odAI lädt nichts aus dem Internet.",
         "en": "Kind of company mirror: http (web server, also pre-signed or public S3/Azure URLs via ModelMirrorURL), s3 (Amazon S3 or S3-compatible), azureBlob (Azure Blob Storage), sharePoint (SharePoint/OneDrive via Microsoft Graph). If missing: http when ModelMirrorURL is set, otherwise the kind whose target is set. Incomplete settings: odAI downloads nothing from the internet."
@@ -525,6 +556,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": "odai-modelle",
         "de": "S3-Bucket des Spiegels (3–63 Zeichen: Kleinbuchstaben, Ziffern, Punkt, Bindestrich).",
         "en": "S3 bucket of the mirror (3–63 characters: lowercase letters, digits, dot, hyphen)."
@@ -538,6 +570,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": "eu-central-1",
         "de": "Region des Buckets für die Signatur (SigV4). Standard: us-east-1.",
         "en": "Bucket region for the signature (SigV4). Default: us-east-1."
@@ -551,6 +584,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": "https://fsn1.your-objectstorage.com",
         "de": "Eigener Endpunkt für S3-kompatible Speicher (MinIO, Wasabi, Hetzner …). Leer: AWS (https://s3.<Region>.amazonaws.com).",
         "en": "Own endpoint for S3-compatible storage (MinIO, Wasabi, Hetzner …). Empty: AWS (https://s3.<region>.amazonaws.com)."
@@ -564,6 +598,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": "modelle",
         "de": "Ordner (Präfix) im Bucket, unter dem <org>/<name>/manifest.json liegt.",
         "en": "Folder (prefix) in the bucket that holds <org>/<name>/manifest.json."
@@ -577,6 +612,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": true,
         "de": "true: path-style (Endpunkt/Bucket/Schlüssel), false: virtual-hosted-style (Bucket.Endpunkt/Schlüssel). Fehlt: AWS virtual-hosted, eigener Endpunkt oder Bucket mit Punkt path-style.",
         "en": "true: path-style (endpoint/bucket/key), false: virtual-hosted style (bucket.endpoint/key). Missing: AWS virtual-hosted, own endpoint or bucket with a dot path-style."
@@ -590,6 +626,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": "AKIAIOSFODNN7EXAMPLE",
         "de": "Zugriffsschlüssel-ID (nur Lesen). Gesetzt: odAI signiert jede Anfrage mit SigV4. Leer: unsignierte Anfragen (öffentlicher Bucket).",
         "en": "Access key ID (read-only). If set: odAI signs every request with SigV4. Empty: unsigned requests (public bucket)."
@@ -603,6 +640,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": "firmamodelle",
         "de": "Azure-Speicherkonto (Name; mit Punkt ein vollständiger Blob-Host, z. B. für andere Azure-Clouds).",
         "en": "Azure storage account (name; with a dot a full blob host, e.g. for other Azure clouds)."
@@ -616,6 +654,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": "modelle",
         "de": "Container im Speicherkonto.",
         "en": "Container in the storage account."
@@ -629,6 +668,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": "mlx",
         "de": "Ordner (Präfix) im Container, unter dem <org>/<name>/manifest.json liegt.",
         "en": "Folder (prefix) in the container that holds <org>/<name>/manifest.json."
@@ -642,6 +682,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": true,
         "de": "true: Anmeldung mit Entra ID über die Firmen-Anmeldung (Scope https://storage.azure.com/.default, Rolle „Storage Blob Data Reader“). Nur mit SSO bei Microsoft; nicht auf dem Node.",
         "en": "true: sign in with Entra ID through company sign-in (scope https://storage.azure.com/.default, role \"Storage Blob Data Reader\"). Microsoft SSO only; not on the node."
@@ -655,6 +696,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": "firma.sharepoint.com/sites/KI",
         "de": "SharePoint-Website des Spiegels (Host/Pfad, volle Adresse oder Graph-Site-ID). Zugriff delegiert über die Firmen-Anmeldung mit Microsoft (Files.Read.All, Sites.Read.All); nicht auf dem Node.",
         "en": "SharePoint site of the mirror (host/path, full URL or Graph site ID). Delegated access through company sign-in with Microsoft (Files.Read.All, Sites.Read.All); not on the node."
@@ -668,6 +710,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": "Modelle",
         "de": "Dokumentbibliothek der Website (Name). Leer: Standardbibliothek.",
         "en": "Document library of the site (name). Empty: default library."
@@ -681,6 +724,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": "Spiegel/mlx",
         "de": "Ordner in der Bibliothek, unter dem <org>/<name>/manifest.json liegt.",
         "en": "Folder in the library that holds <org>/<name>/manifest.json."
@@ -706,6 +750,7 @@
           "mobile"
         ],
         "group": "cloud",
+        "page": "cloud",
         "example": [
           "pcc",
           "vertex"
@@ -722,6 +767,7 @@
           "mobile"
         ],
         "group": "cloud",
+        "page": "privacy",
         "example": true,
         "de": "Vor dem Senden an ein Cloud-Modell Namen, E-Mail-Adressen, Telefonnummern, IBAN und Ähnliches durch Platzhalter ersetzen und in der Antwort wieder einsetzen. Gesetzt: Schalter unter Einstellungen › Datenschutz › Ersetzen vor der Cloud gesperrt.",
         "en": "Before sending to a cloud model, replace names, email addresses, phone numbers, IBANs and similar with placeholders and put them back into the reply. If set: switch under Settings › Privacy › Replace before cloud is locked."
@@ -735,20 +781,50 @@
           "FIRMA",
           "EMAIL",
           "TELEFON",
+          "ADRESSE",
+          "PLZ",
+          "GEBURTSDATUM",
+          "DATUM",
           "IBAN",
+          "BIC",
+          "KONTONR",
           "KARTE",
           "STEUER_ID",
-          "DATUM",
-          "ADRESSE",
-          "PLZ"
+          "KRYPTO",
+          "STEUERNR",
+          "USTID",
+          "HANDELSREGISTER",
+          "AUSWEIS",
+          "PASS",
+          "FUEHRERSCHEIN",
+          "SVNR",
+          "AHV",
+          "KVNR",
+          "IP",
+          "KFZ",
+          "GERAET",
+          "SCHUELER_ID",
+          "SCHULNR",
+          "KLASSE",
+          "KUNDENNR",
+          "VERTRAGSNR",
+          "BELEGNR",
+          "PERSONALNR",
+          "MITGLIEDSNR",
+          "AKTENZEICHEN",
+          "VORGANGSNR",
+          "CODE",
+          "GEHEIM",
+          "INTERN"
         ],
         "default": null,
-        "defaultNote": "alle außer DATUM / all except DATUM",
+        "defaultNote": "alle außer DATUM, VORGANGSNR, CODE, SCHULNR, KFZ, KRYPTO, GERAET / all except DATUM, VORGANGSNR, CODE, SCHULNR, KFZ, KRYPTO, GERAET",
         "apps": [
           "pro",
           "mobile"
         ],
         "group": "cloud",
+        "page": "privacy",
         "example": [
           "PERSON",
           "EMAIL",
@@ -758,8 +834,287 @@
           "STEUER_ID",
           "ADRESSE"
         ],
-        "de": "Welche Angaben vor der Cloud ersetzt werden: PERSON, ORT, FIRMA, EMAIL, TELEFON, IBAN, KARTE, STEUER_ID, DATUM, ADRESSE, PLZ. Datumsangaben sind ab Werk ausgenommen, sonst lassen sich Fragen zu Fristen und Terminen nicht beantworten. Gesetzt: Auswahl in der App gesperrt.",
-        "en": "Which details are replaced before the cloud: PERSON, ORT (place), FIRMA (company), EMAIL, TELEFON (phone), IBAN, KARTE (card), STEUER_ID (tax ID), DATUM (date), ADRESSE (address), PLZ (postal code). Dates are excluded by default, otherwise questions about deadlines and appointments cannot be answered. If set: selection in the app is locked."
+        "de": "Welche Angaben vor der Cloud ersetzt werden, als feste Liste. Neue Arten späterer Versionen kommen damit nicht automatisch dazu; dafür CloudRedactionExcludedKinds nehmen. Werte: Personen und Kontakt (PERSON, ORT, FIRMA, EMAIL, TELEFON, ADRESSE, PLZ, GEBURTSDATUM, DATUM), Finanzen (IBAN, BIC, KONTONR, KARTE, STEUER_ID, STEUERNR, USTID, HANDELSREGISTER, KRYPTO), Ausweise, Versicherung und Technik (AUSWEIS, PASS, FUEHRERSCHEIN, SVNR für DE und AT, AHV, KVNR, IP, KFZ, GERAET), Schule (SCHUELER_ID, SCHULNR, KLASSE), Firmen-Nummern über Kontextwörter (KUNDENNR, VERTRAGSNR, BELEGNR, PERSONALNR, MITGLIEDSNR, AKTENZEICHEN, VORGANGSNR, CODE), Zugangsdaten (GEHEIM) und eigene Begriffe (INTERN). Datum, Ticket- und Produktnummern, Schulnummern, Kfz-Kennzeichen, Krypto-Adressen und Gerätekennungen sind ab Werk ausgenommen. Gesetzt: Auswahl in der App gesperrt.",
+        "en": "Which details are replaced before the cloud, as a fixed list. New kinds of later versions are not added automatically; use CloudRedactionExcludedKinds for that. Values: people and contact (PERSON, ORT place, FIRMA company, EMAIL, TELEFON phone, ADRESSE address, PLZ postal code, GEBURTSDATUM date of birth, DATUM date), finance (IBAN, BIC, KONTONR account number, KARTE card, STEUER_ID tax ID, STEUERNR tax number, USTID VAT ID, HANDELSREGISTER commercial register, KRYPTO crypto address), ID documents, insurance and technology (AUSWEIS ID card, PASS passport, FUEHRERSCHEIN driving licence, SVNR social security DE and AT, AHV Swiss social security, KVNR health insurance, IP, KFZ licence plate, GERAET device ID), school (SCHUELER_ID student ID, SCHULNR school number, KLASSE class next to a name), company numbers via context words (KUNDENNR customer, VERTRAGSNR contract, BELEGNR invoice/order, PERSONALNR employee, MITGLIEDSNR member/client/patient, AKTENZEICHEN case reference, VORGANGSNR ticket, CODE project/product), credentials (GEHEIM) and own terms (INTERN). Dates, ticket and product numbers, school numbers, licence plates, crypto addresses and device IDs are excluded by default. If set: selection in the app is locked."
+      },
+      {
+        "key": "CloudRedactionExcludedKinds",
+        "type": "array<string>",
+        "enum": [
+          "PERSON",
+          "ORT",
+          "FIRMA",
+          "EMAIL",
+          "TELEFON",
+          "ADRESSE",
+          "PLZ",
+          "GEBURTSDATUM",
+          "DATUM",
+          "IBAN",
+          "BIC",
+          "KONTONR",
+          "KARTE",
+          "STEUER_ID",
+          "KRYPTO",
+          "STEUERNR",
+          "USTID",
+          "HANDELSREGISTER",
+          "AUSWEIS",
+          "PASS",
+          "FUEHRERSCHEIN",
+          "SVNR",
+          "AHV",
+          "KVNR",
+          "IP",
+          "KFZ",
+          "GERAET",
+          "SCHUELER_ID",
+          "SCHULNR",
+          "KLASSE",
+          "KUNDENNR",
+          "VERTRAGSNR",
+          "BELEGNR",
+          "PERSONALNR",
+          "MITGLIEDSNR",
+          "AKTENZEICHEN",
+          "VORGANGSNR",
+          "CODE",
+          "GEHEIM",
+          "INTERN"
+        ],
+        "default": null,
+        "defaultNote": "nicht gesetzt / not set",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "page": "privacy",
+        "example": [
+          "ORT",
+          "FIRMA"
+        ],
+        "de": "Alles ersetzen außer diesen Arten. Anders als CloudRedactionKinds kommen neue Arten späterer Versionen mit ihrer Voreinstellung dazu. Werte wie bei CloudRedactionKinds. Gesetzt: Auswahl in der App gesperrt; CloudRedactionKinds hat Vorrang.",
+        "en": "Replace everything except these kinds. Unlike CloudRedactionKinds, new kinds of later versions are added with their default. Values as in CloudRedactionKinds. If set: selection in the app is locked; CloudRedactionKinds takes precedence."
+      },
+      {
+        "key": "SensitiveTopicsAction",
+        "type": "string",
+        "enum": [
+          "ask",
+          "localOnly",
+          "off"
+        ],
+        "default": "ask",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "page": "privacy",
+        "example": "localOnly",
+        "de": "Was die App tut, wenn eine Frage an ein Cloud-Modell besondere Inhalte enthält (Gesundheit, Strafsachen, Förderbedarf …): ask fragt vor dem Senden („Auf diesem Gerät beantworten“ oder „Trotzdem senden“), localOnly beantwortet sie ohne Frage auf dem Gerät, off greift nicht ein. Über den Node entscheidet NodeSensitiveTopicsAction.",
+        "en": "What the app does when a question to a cloud model contains special categories (health, criminal matters, special educational needs …): ask asks before sending (“Answer on This Device” or “Send Anyway”), localOnly answers on the device without asking, off does not intervene. Through the node, NodeSensitiveTopicsAction decides."
+      },
+      {
+        "key": "SensitiveTopics",
+        "type": "array<string>",
+        "enum": [
+          "GESUNDHEIT",
+          "SEXUALITAET",
+          "BIOMETRIE",
+          "STRAFSACHEN",
+          "PERSONAL",
+          "SCHULE_FOERDER",
+          "SCHULE_KINDERSCHUTZ",
+          "RELIGION",
+          "HERKUNFT",
+          "POLITIK"
+        ],
+        "default": null,
+        "defaultNote": "alle außer RELIGION, HERKUNFT, POLITIK / all except RELIGION, HERKUNFT, POLITIK",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "page": "privacy",
+        "example": [
+          "GESUNDHEIT",
+          "STRAFSACHEN",
+          "SCHULE_FOERDER"
+        ],
+        "de": "Welche besonderen Inhalte gelten, als feste Liste: Gesundheit, Sexualleben, Biometrie und Genetik, Strafsachen, Personalangaben zu einer Person (Gehalt, Abmahnung, Krankmeldung), Förderbedarf, Kinderschutz, Religion, Herkunft, Politik. Gesetzt: Auswahl in der App gesperrt.",
+        "en": "Which special categories apply, as a fixed list: health, sex life, biometrics and genetics, criminal matters, personnel details about a person (salary, warning, sick note), special educational needs, child protection, religion, origin, politics. If set: selection in the app is locked."
+      },
+      {
+        "key": "RedactionProfile",
+        "type": "string",
+        "enum": [
+          "standard",
+          "business",
+          "school",
+          "strict"
+        ],
+        "default": "standard",
+        "defaultNote": "standard, im Schulmodus school / standard, school in school mode",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "page": "privacy",
+        "example": "business",
+        "de": "Wie streng ersetzt wird. standard und business ersetzen ab mittlerer Sicherheit (Muster mit Prüfziffer oder Kontextwort); school und strict auch bei niedriger (z. B. 11 Ziffern ohne gültige Steuer-ID-Prüfziffer, Orte ohne Person in der Nähe, BIC ohne Kontextwort). Gesetzt: in der App gesperrt.",
+        "en": "How strictly details are replaced. standard and business replace from medium confidence (pattern with check digit or context word); school and strict also at low confidence (e.g. 11 digits without a valid tax ID check digit, places without a person nearby, BIC without a context word). If set: locked in the app."
+      },
+      {
+        "key": "RedactionPatterns",
+        "type": "array<object>",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "page": "privacy",
+        "itemProperties": {
+          "name": {
+            "type": "string",
+            "de": "Name im Bericht, z. B. Mandantennummer",
+            "en": "Name in the report, e.g. client number"
+          },
+          "placeholder": {
+            "type": "string",
+            "required": true,
+            "de": "Eigener Platzhalter, nur A–Z, 0–9, Unterstrich",
+            "en": "Own placeholder, only A–Z, 0–9, underscore"
+          },
+          "pattern": {
+            "type": "string",
+            "de": "Einfache Schreibweise: # Ziffer, A Buchstabe, * beides, ? optionales Zeichen, sonst wörtlich (z. B. KD-######)",
+            "en": "Simple notation: # digit, A letter, * either, ? optional character, otherwise literal (e.g. KD-######)"
+          },
+          "regex": {
+            "type": "string",
+            "de": "Alternativ ein regulärer Ausdruck",
+            "en": "Alternatively a regular expression"
+          },
+          "context": {
+            "type": "array<string>",
+            "de": "Kontextwörter davor; bei Mustern unter 6 Zeichen Pflicht",
+            "en": "Context words before; required for patterns under 6 characters"
+          },
+          "checksum": {
+            "type": "string",
+            "enum": [
+              "none",
+              "luhn",
+              "mod97",
+              "mod11"
+            ],
+            "de": "Prüfziffer",
+            "en": "Check digit"
+          }
+        },
+        "example": [
+          {
+            "name": "Mandantennummer",
+            "placeholder": "MANDANT",
+            "pattern": "KD-######",
+            "context": [
+              "Mandant",
+              "Mdt.-Nr."
+            ]
+          }
+        ],
+        "de": "Eigene Muster für firmen- oder schuleigene Nummern. Kurze Muster brauchen Kontextwörter. Gesetzt: ersetzt die eigenen Muster in der App.",
+        "en": "Own patterns for company or school numbers. Short patterns need context words. If set: replaces the own patterns in the app."
+      },
+      {
+        "key": "RedactionContextWords",
+        "type": "dict-or-json-string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "page": "privacy",
+        "example": "{\"KUNDENNR\": [\"Debitor-Nr.\", \"Kundenkonto\"], \"MANDANT\": [\"Mandantenkennung\"]}",
+        "de": "Zusätzliche Kontextwörter je Platzhalter (eingebaute wie KUNDENNR oder eigene). Die Zahl nach dem Wort wird ersetzt, auch in Tabellenspalten mit diesem Kopf.",
+        "en": "Additional context words per placeholder (built-in like KUNDENNR or own). The number after the word is replaced, also in table columns with this header."
+      },
+      {
+        "key": "RedactionTerms",
+        "type": "array<object>",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "page": "privacy",
+        "itemProperties": {
+          "term": {
+            "type": "string",
+            "required": true,
+            "de": "Wort oder Name, z. B. Projekt Falke",
+            "en": "Word or name, e.g. project Falcon"
+          },
+          "placeholder": {
+            "type": "string",
+            "de": "Platzhalter, ohne Angabe INTERN",
+            "en": "Placeholder, INTERN if not given"
+          },
+          "localOnly": {
+            "type": "boolean",
+            "de": "Statt ersetzen: Anfrage nur lokal beantworten",
+            "en": "Instead of replacing: answer the request locally only"
+          }
+        },
+        "example": [
+          {
+            "term": "Falke",
+            "placeholder": "PROJEKT"
+          },
+          {
+            "term": "Übernahme Musterbau",
+            "localOnly": true
+          }
+        ],
+        "de": "Begriffsliste: Wörter oder Namen, die immer ersetzt werden, oder die eine Anfrage nur lokal beantworten lassen. Gesetzt: ersetzt die eigene Liste in der App.",
+        "en": "Term list: words or names that are always replaced, or that make a request answered locally only. If set: replaces the own list in the app."
+      },
+      {
+        "key": "RedactionAllowList",
+        "type": "array<string>",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "page": "privacy",
+        "example": [
+          "Musterfirma GmbH",
+          "odAI"
+        ],
+        "de": "Begriffe, die nie ersetzt werden, etwa der eigene Firmenname, Produktnamen oder der Name der Schule.",
+        "en": "Terms that are never replaced, such as the own company name, product names or the school name."
+      },
+      {
+        "key": "RedactionLocalModel",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro"
+        ],
+        "group": "cloud",
+        "page": "privacy",
+        "example": true,
+        "de": "Das lokale Apple-Modell sucht vor dem Senden an die Cloud zusätzlich Namen, die die Muster übersehen. Kostet pro Anfrage etwas Zeit, der Text bleibt dafür auf dem Gerät. Ab Werk aus.",
+        "en": "Before sending to the cloud, the local Apple model also looks for names the patterns miss. Takes a little time per request; the text stays on the device for this. Off by default."
       },
       {
         "key": "CloudPreviewRequired",
@@ -770,6 +1125,7 @@
           "mobile"
         ],
         "group": "cloud",
+        "page": "privacy",
         "example": true,
         "de": "Vor jedem Senden an ein Cloud-Modell zeigen, was ersetzt wurde, und erst nach Bestätigung senden. Ab Werk aus. Gesetzt: Schalter in der App gesperrt.",
         "en": "Before every send to a cloud model, show what was replaced and send only after confirmation. Off by default. If set: switch in the app is locked."
@@ -783,6 +1139,7 @@
           "mobile"
         ],
         "group": "cloud",
+        "page": "cloud",
         "example": false,
         "de": "false: Personen dürfen keine eigenen API-Schlüssel eintragen.",
         "en": "false: people may not enter their own API keys."
@@ -796,6 +1153,7 @@
           "mobile"
         ],
         "group": "cloud",
+        "page": "cloud",
         "example": false,
         "de": "Eigene API-Schlüssel per QR-Code vom Mac aufs iPhone oder iPad übertragen (Code gilt zwei Minuten, nur odAI liest ihn). false: Knopf und Scanner fehlen. Ohne eigene Keys (AllowOwnAPIKeys = false) ohnehin aus.",
         "en": "Transfer own API keys from the Mac to iPhone or iPad by QR code (code is valid for two minutes, only odAI reads it). false: button and scanner are hidden. Off anyway without own keys (AllowOwnAPIKeys = false)."
@@ -820,6 +1178,7 @@
           "mobile"
         ],
         "group": "cloud",
+        "page": "privacy",
         "example": [
           "anthropic"
         ],
@@ -840,6 +1199,7 @@
           "mobile"
         ],
         "group": "cloud",
+        "page": "privacy",
         "example": "everyTime",
         "de": "Nachfrage, bevor die Websuche vom Gerät (Brave, Mojeek, SearXNG) oder Bilder aus der Cloud (OpenAI, Gemini) etwas an diesen Dienst schicken: firstUse (einmal je Dienst), everyTime (jedes Mal) oder never (nie, die Organisation hat zugestimmt). Gesetzt: Auswahl gesperrt. Websuche und Bilder über den Node regelt der Node.",
         "en": "Ask before web search from the device (Brave, Mojeek, SearXNG) or cloud images (OpenAI, Gemini) send anything to that service: firstUse (once per service), everyTime (every time) or never (never, the organization has consented). If set: choice is locked. Web search and images via the node are governed by the node."
@@ -853,6 +1213,7 @@
           "mobile"
         ],
         "group": "cloud",
+        "page": "cloud",
         "example": "https://firma.openai.azure.com/openai/v1/",
         "de": "Azure OpenAI / Microsoft Foundry: vorgegebene Ressource (OpenAI-v1-Endpunkt, nur https, Host auf .openai.azure.com, .services.ai.azure.com oder .cognitiveservices.azure.com). Gesetzt: in den Einstellungen gesperrt.",
         "en": "Azure OpenAI / Microsoft Foundry: preset resource (OpenAI v1 endpoint, https only, host ending in .openai.azure.com, .services.ai.azure.com or .cognitiveservices.azure.com). If set: locked in settings."
@@ -867,6 +1228,7 @@
           "mobile"
         ],
         "group": "cloud",
+        "page": "cloud",
         "example": [
           "chat-eu",
           "chat-klein-eu"
@@ -888,6 +1250,7 @@
           "mobile"
         ],
         "group": "cloud",
+        "page": "cloud",
         "example": "eu",
         "de": "Data-Zone der Azure-Deployments für Routing-Etikett und Datenschutz-Angabe: eu oder global. Gesetzt: gesperrt.",
         "en": "Data zone of the Azure deployments for the routing label and privacy information: eu or global. If set: locked."
@@ -901,6 +1264,7 @@
           "mobile"
         ],
         "group": "cloud",
+        "page": "cloud",
         "example": "firma-ki-eu",
         "de": "Vertex AI: vorgegebenes Google-Cloud-Projekt (Projekt-ID). Gesetzt: gesperrt.",
         "en": "Vertex AI: preset Google Cloud project (project ID). If set: locked."
@@ -915,6 +1279,7 @@
           "mobile"
         ],
         "group": "cloud",
+        "page": "cloud",
         "example": "europe-west3",
         "de": "Vertex AI: vorgegebene Region, z. B. europe-west3 (Frankfurt) oder eu (EU-Multi-Region). Außerhalb der EU (auch global) gehen Anfragen über einen Node nur bereinigt dorthin. Gesetzt: gesperrt.",
         "en": "Vertex AI: preset region, e.g. europe-west3 (Frankfurt) or eu (EU multi-region). Outside the EU (including global) requests via a node are only sent redacted. If set: locked."
@@ -933,6 +1298,7 @@
           "mobile"
         ],
         "group": "cloud",
+        "page": "cloud",
         "example": "eu",
         "de": "Mistral: eu (api.eu.mistral.ai, Verarbeitung in der EU) oder global (api.mistral.ai, ohne Zusage zum Ort; Anfragen über einen Node dann nur bereinigt). Gesetzt: in den Einstellungen gesperrt.",
         "en": "Mistral: eu (api.eu.mistral.ai, processed in the EU) or global (api.mistral.ai, no commitment on location; requests via a node are then only sent redacted). If set: locked in settings."
@@ -946,6 +1312,7 @@
           "mobile"
         ],
         "group": "cloud",
+        "page": "cloud",
         "example": true,
         "de": "OpenRouter: nur Anbieter ohne Datenspeicherung (provider.data_collection = deny, provider.zdr = true). Manche Modelle sind dann nicht erreichbar. Gesetzt: in den Einstellungen gesperrt.",
         "en": "OpenRouter: only providers without data retention (provider.data_collection = deny, provider.zdr = true). Some models are then unavailable. If set: locked in settings."
@@ -959,6 +1326,7 @@
           "mobile"
         ],
         "group": "cloud",
+        "page": "cloud",
         "example": "https://ki.firma.de/v1",
         "de": "Eigener OpenAI-kompatibler Endpunkt (Basis-URL mit /v1). Im Internet nur https; im eigenen Netz (private IP-Adressen, .local, .lan, .internal) auch http, dort gilt er als lokal und nicht als Cloud. Ersetzt den Endpunkt im Abschnitt „OpenAI und kompatible Anbieter“. Gesetzt: in den Einstellungen gesperrt.",
         "en": "Own OpenAI-compatible endpoint (base URL with /v1). On the internet https only; on the local network (private IP addresses, .local, .lan, .internal) http too, where it counts as local, not cloud. Replaces the endpoint in the section “OpenAI and compatible providers”. If set: locked in settings."
@@ -973,6 +1341,7 @@
           "mobile"
         ],
         "group": "cloud",
+        "page": "cloud",
         "example": "Firmen-KI",
         "de": "Name des eigenen Endpunkts für Modellnamen, Routing-Etikett und Zustimmung. Gesetzt: in den Einstellungen gesperrt.",
         "en": "Name of the own endpoint for model names, routing label and consent. If set: locked in settings."
@@ -992,6 +1361,7 @@
           "mobile"
         ],
         "group": "cloud",
+        "page": "cloud",
         "example": "eu",
         "de": "Wo der eigene Endpunkt rechnet: eu, non-eu oder unknown. Nur mit eu gilt er wie andere EU-Cloud-Anbieter, sonst gehen Anfragen über einen Node nur bereinigt dorthin. Gesetzt: in den Einstellungen gesperrt.",
         "en": "Where the own endpoint processes requests: eu, non-eu or unknown. Only with eu does it count like other EU cloud providers; otherwise requests via a node are only sent redacted. If set: locked in settings."
@@ -1006,6 +1376,7 @@
           "mobile"
         ],
         "group": "cloud",
+        "page": "cloud",
         "example": [
           "llama-4-70b",
           "qwen3-32b"
@@ -1022,6 +1393,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "yourData",
         "example": false,
         "de": "false: iCloud-Synchronisierung und Teilen über iCloud gesperrt. Bei laufender App startet odAI Pro neu (iPhone/iPad: beim nächsten Öffnen).",
         "en": "false: iCloud sync and iCloud sharing are blocked. A running odAI Pro restarts (iPhone/iPad: on next launch)."
@@ -1035,6 +1407,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "collections",
         "example": false,
         "de": "false: nur einzelne Dateien als Wissen, keine Ordner.",
         "en": "false: only single files as knowledge, no folders."
@@ -1067,6 +1440,51 @@
         "en": "Model that reviews task runs in a fresh session (sees only the task, the result and tool results). Empty or same: the run's model. A review model that would send data further out than the run's model (cloud instead of device or node) is not used."
       },
       {
+        "key": "AgentReviewMode",
+        "type": "string",
+        "enum": [
+          "off",
+          "simple",
+          "thorough"
+        ],
+        "default": "simple",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": "thorough",
+        "de": "Gegenprüfen für alle Aufgaben: off (aus), simple (ein Prüfer, ab Werk) oder thorough (zwei Prüfer mit den Blickwinkeln Fakten und Vollständigkeit; widersprechen sie sich, gilt die Aussage als ungeprüft). Der Prüfbericht steht zugeklappt unter dem Ergebnis; findet der Prüfer eine Lücke, bessert die Aufgabe genau einmal nach.",
+        "en": "Double-check for all tasks: off, simple (one reviewer, default) or thorough (two reviewers looking at facts and completeness; if they disagree, the claim counts as unchecked). The review report sits collapsed below the result; if the reviewer finds a gap, the task improves it exactly once."
+      },
+      {
+        "key": "AgentReviewTools",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "example": false,
+        "de": "false: der Prüfer kann keine Belege nachschlagen und prüft nur gegen die Werkzeugergebnisse des Laufs. Ab Werk darf er lesende Werkzeuge des Laufs nutzen (Seiten, Wissen, Websuche), mit denselben Freigaben, demselben Budget und derselben Pseudonymisierung; schreibende nie.",
+        "en": "false: the reviewer cannot look up evidence and checks only against the run's tool results. By default it may use the run's read-only tools (pages, knowledge, web search) with the same approvals, budget and pseudonymization; never writing ones."
+      },
+      {
+        "key": "ChatReviewAllowed",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "errors",
+        "page": "errors",
+        "example": false,
+        "de": "false: kein „Antwort gegenprüfen“ unter Antworten im Chat. Ab Werk prüft das Modell, das geantwortet hat, die Antwort in einer neuen Sitzung und hängt einen Prüfbericht an (bestätigt, nicht belegt, widerlegt); vor der Cloud wird ersetzt wie beim Senden.",
+        "en": "false: no “Double-check answer” below chat answers. By default the model that answered reviews the answer in a fresh session and attaches a review report (confirmed, not supported, refuted); before the cloud, data is replaced as when sending."
+      },
+      {
         "key": "AllowedMCPServers",
         "type": "array<string>",
         "default": null,
@@ -1076,6 +1494,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "tools",
         "example": [
           "mcp.atlassian.com",
           "https://intern.firma.de/mcp"
@@ -1091,6 +1510,7 @@
           "pro"
         ],
         "group": "features",
+        "page": "tools",
         "example": false,
         "de": "Nur Mac. false: keine lokalen MCP-Programme.",
         "en": "Mac only. false: no local MCP programs."
@@ -1104,6 +1524,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "tools",
         "example": true,
         "de": "Aufgaben fragen vor schreibenden Aktionen; geplante Aufgaben ohne Person lehnen sie ab. Ausdrücklich true: auch MCP-Werkzeuge, die sich als „nur lesend“ ausgeben, brauchen eine Freigabe. false schaltet Freigaben nicht ab.",
         "en": "Tasks ask before write actions; scheduled tasks without a person decline them. Explicitly true: MCP tools that claim to be read-only need approval too. false does not turn approvals off."
@@ -1117,6 +1538,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "tools",
         "example": false,
         "de": "Freigaben je Werkzeug: false sperrt „Immer erlauben“ und „Ohne Rückfrage“, alles Schreibende fragt. Sperren einzelner Werkzeuge bleibt möglich. RequireApprovalForWrites ausdrücklich true wirkt genauso.",
         "en": "Approval per tool: false locks “Always Allow” and “Without Asking”; everything that writes asks. Blocking single tools stays possible. RequireApprovalForWrites explicitly true has the same effect."
@@ -1129,6 +1551,7 @@
           "pro"
         ],
         "group": "features",
+        "page": "tools",
         "example": false,
         "de": "Freigabe-Stufe „Ohne Rückfrage“ für Aufgaben anbieten (Papierkorb fragt trotzdem). Gibt es in der App-Store-Variante nie.",
         "en": "Offer the approval level “Without Asking” for tasks (moving to the Trash still asks). Never available in the App Store version."
@@ -1142,9 +1565,10 @@
           "mobile"
         ],
         "group": "features",
+        "page": "yourData",
         "example": true,
-        "de": "Einstellungen › Deine Daten: „Alle Daten exportieren“ (ZIP mit allen Chats, Projekten und Dateien). false: Knopf gesperrt, etwa wenn Daten das Gerät nicht verlassen sollen.",
-        "en": "Settings › Your Data: “Export All Data” (ZIP with all chats, projects and files). false: button locked, for example when data must not leave the device."
+        "de": "Einstellungen › Meine Daten: „Alle Daten exportieren“ (ZIP mit allen Chats, Projekten und Dateien). false: Knopf gesperrt, etwa wenn Daten das Gerät nicht verlassen sollen.",
+        "en": "Settings › My Data: “Export All Data” (ZIP with all chats, projects and files). false: button locked, for example when data must not leave the device."
       },
       {
         "key": "AllowDataDeletion",
@@ -1155,9 +1579,10 @@
           "mobile"
         ],
         "group": "features",
+        "page": "yourData",
         "example": true,
-        "de": "Einstellungen › Deine Daten: „Alle Daten löschen“ (auf diesem Gerät, auf Wunsch auch in iCloud). false: Knopf gesperrt, etwa bei Aufbewahrungspflichten.",
-        "en": "Settings › Your Data: “Delete All Data” (on this device and, if chosen, in iCloud). false: button locked, for example under retention rules."
+        "de": "Einstellungen › Meine Daten: „Alle Daten löschen“ (auf diesem Gerät, auf Wunsch auch in iCloud). false: Knopf gesperrt, etwa bei Aufbewahrungspflichten.",
+        "en": "Settings › My Data: “Delete All Data” (on this device and, if chosen, in iCloud). false: button locked, for example under retention rules."
       },
       {
         "key": "TagsEnabled",
@@ -1168,9 +1593,86 @@
           "mobile"
         ],
         "group": "features",
+        "page": "tags",
         "example": true,
-        "de": "Farb-Tags für Chats, Projekte und Aufgaben (Kontextmenü, Filterleiste, Seitenleiste „Tags“, Einstellungen › Tags). false: Tags ausgeblendet; vergebene Tags bleiben gespeichert.",
-        "en": "Color tags for chats, projects and tasks (context menu, filter bar, sidebar “Tags”, Settings › Tags). false: tags hidden; assigned tags stay stored."
+        "de": "Tags (Farb-Tags und eigene) für Chats, Projekte und Aufgaben (Kontextmenü, Filterleiste, Seitenleiste „Tags“, Einstellungen › Tags). false: Tags ausgeblendet; vergebene Tags bleiben gespeichert.",
+        "en": "Tags (color tags and custom ones) for chats, projects and tasks (context menu, filter bar, sidebar “Tags”, Settings › Tags). false: tags hidden; assigned tags stay stored."
+      },
+      {
+        "key": "ProjectFolderFinderTags",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "page": "tags",
+        "example": true,
+        "de": "Mac: Dateien, die odAI in den Arbeitsordner eines Projekts schreibt, bekommen die Tags des Projekts als Finder-Tags (Einstellungen › Tags). Nur in diese Richtung; vorhandene Finder-Tags bleiben.",
+        "en": "Mac: files odAI writes to a project's working folder get the project's tags as Finder tags (Settings › Tags). One direction only; existing Finder tags stay."
+      },
+      {
+        "key": "SpeechVoice",
+        "type": "string",
+        "default": null,
+        "defaultNote": "beste geladene Stimme / best installed voice",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "airpods",
+        "example": "com.apple.voice.premium.de-DE.Anna",
+        "de": "Stimme für Sprachmodus, CarPlay und Ansagen in den AirPods (Kennung einer AVSpeechSynthesisVoice). Fehlt sie auf dem Gerät, nimmt odAI die beste geladene. Gesetzt: Auswahl „Stimme“ unter Einstellungen › Sprache und Diktat gesperrt.",
+        "en": "Voice for voice mode, CarPlay and announcements in AirPods (identifier of an AVSpeechSynthesisVoice). If it is missing on the device, odAI uses the best installed one. If set: the “Voice” picker under Settings › Speech and Dictation is locked."
+      },
+      {
+        "key": "ProjectFolderAccess",
+        "type": "string",
+        "enum": [
+          "off",
+          "read",
+          "readWrite"
+        ],
+        "default": "readWrite",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "projects",
+        "example": "read",
+        "de": "Arbeitsordner der Projekte: off (keiner, odAI greift auf keinen Ordner zu), read (nur lesen und durchsuchen) oder readWrite (dazu anlegen, ersetzen, verschieben und in den Papierkorb legen, jedes Mal nur mit Freigabe). Gesetzt: Auswahl „odAI darf“ unter Projekt › Informationen › Arbeitsordner höchstens bis zu diesem Wert.",
+        "en": "Project working folders: off (none, odAI accesses no folder), read (read and search only) or readWrite (also create, replace, move and move to Trash, each time only with approval). If set: the “odAI may” picker under Project › Info › Working Folder goes at most up to this value."
+      },
+      {
+        "key": "ProjectFolderStudentAccess",
+        "type": "string",
+        "enum": [
+          "read",
+          "readWrite"
+        ],
+        "default": "read",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "school",
+        "example": "readWrite",
+        "de": "Schülergeräte (SchoolMode, SchoolRole student): Arbeitsordner read (Standard, nur lesen) oder readWrite (schreiben mit Freigabe). Höchstens so viel wie ProjectFolderAccess.",
+        "en": "Student devices (SchoolMode, SchoolRole student): working folder read (default, read only) or readWrite (write with approval). At most as much as ProjectFolderAccess."
+      },
+      {
+        "key": "ProjectFolderTeacherMayChange",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "school",
+        "example": true,
+        "de": "Schülergeräte: true lässt die Lehrkraft den Arbeitsordner je Klasse auf „nur lesen“ oder „lesen und schreiben“ stellen (Meine Klassen › Arbeitsordner). Der Wert kommt vom Node und gilt statt ProjectFolderStudentAccess, höchstens bis ProjectFolderAccess.",
+        "en": "Student devices: true lets the teacher set the working folder per class to “read only” or “read and write” (My Classes › Working Folder). The value comes from the node and replaces ProjectFolderStudentAccess, at most up to ProjectFolderAccess."
       },
       {
         "key": "TagNames",
@@ -1181,6 +1683,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "tags",
         "example": [
           "Wichtig",
           "Kunde",
@@ -1232,6 +1735,7 @@
           "mobile"
         ],
         "group": "school",
+        "page": "homework",
         "enum": [
           "full",
           "hints",
@@ -1250,6 +1754,8 @@
           "mobile"
         ],
         "group": "features",
+        "page": "general",
+        "pageIOS": "addressForm",
         "enum": [
           "du",
           "sie"
@@ -1257,6 +1763,27 @@
         "example": "sie",
         "de": "Anrede in deutschen Antworten: du (ab Werk) oder sie. Gesetzt: Auswahl gesperrt. Gilt nur, wenn das Modell auf Deutsch antwortet.",
         "en": "Form of address in German answers: du (informal, default) or sie (formal). If set: choice is locked. Applies only when the model answers in German."
+      },
+      {
+        "key": "OnboardingPurpose",
+        "type": "string",
+        "default": "personal",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "pageIOS": "addressForm",
+        "enum": [
+          "personal",
+          "family",
+          "team",
+          "school"
+        ],
+        "example": "team",
+        "de": "Wofür odAI genutzt wird: personal, family, team oder school. Bestimmt die Vorschläge im neuen Chat. Gesetzt: Auswahl gesperrt, die Frage beim ersten Start entfällt. Schulgeräte nutzen immer school.",
+        "en": "What odAI is used for: personal, family, team or school. Determines the suggestions in a new chat. If set: choice is locked and the question at first launch is skipped. School devices always use school."
       },
       {
         "key": "DocumentCreation",
@@ -1267,6 +1794,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "documents",
         "example": false,
         "de": "„Dokument erstellen“: odAI darf Word-, Excel-, PowerPoint-, PDF-, RTF-, HTML- und Markdown-Dateien erzeugen (auf dem Gerät, ohne Netz). false: Werkzeug aus. Gesetzt: Schalter gesperrt.",
         "en": "\"Create document\": odAI may create Word, Excel, PowerPoint, PDF, RTF, HTML and Markdown files (on the device, offline). false: tool off. If set: switch is locked."
@@ -1280,6 +1808,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "documents",
         "example": "Avenir Next",
         "de": "Schrift erzeugter Dokumente (Firmenvorlage). Muss auf den Geräten installiert sein, sonst nimmt das Zielprogramm eine Ersatzschrift. Gesetzt: Auswahl gesperrt.",
         "en": "Font of created documents (company template). Must be installed on the devices, otherwise the target app substitutes it. If set: choice is locked."
@@ -1293,6 +1822,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "documents",
         "example": "#0A5CA8",
         "de": "Farbe der Überschriften erzeugter Dokumente als #RRGGBB (Firmenvorlage). Gesetzt: Auswahl gesperrt.",
         "en": "Heading color of created documents as #RRGGBB (company template). If set: choice is locked."
@@ -1306,6 +1836,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "documents",
         "enum": [
           "a4",
           "letter"
@@ -1324,8 +1855,22 @@
         ],
         "group": "school",
         "example": "Gesamtschule Musterstadt",
-        "de": "Name der Schule für den KI-Hinweis beim ersten Start.",
-        "en": "School name for the AI notice at first launch."
+        "de": "Name der Schule für den KI-Hinweis beim ersten Start und die Kopfzeile der Einstellungen.",
+        "en": "School name for the AI notice at first launch and the settings header."
+      },
+      {
+        "key": "OrganizationName",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": "Musterfirma GmbH",
+        "de": "Name der Firma oder Einrichtung, oben in den Einstellungen. Ohne Wert steht dort auf Schulgeräten der Name der Schule, sonst nichts.",
+        "en": "Name of the company or institution, shown at the top of the settings. Without a value, school devices show the school name, others nothing."
       },
       {
         "key": "SchoolSharedDevice",
@@ -1347,6 +1892,7 @@
           "pro"
         ],
         "group": "features",
+        "page": "general",
         "example": false,
         "de": "Nur Mac. false: eingebauter Updater aus, Updates nur per MDM-Paket.",
         "en": "Mac only. false: built-in updater off, updates only via MDM package."
@@ -1360,6 +1906,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "airpods",
         "example": false,
         "de": "Nur iPhone, iPad, Vision Pro. true: Zugangscodes nach dem ersten Entsperren lesbar (Siri über AirPods bei gesperrtem Gerät). false: nur entsperrt.",
         "en": "iPhone, iPad, Vision Pro only. true: access codes readable after first unlock (Siri via AirPods while locked). false: only while unlocked."
@@ -1373,6 +1920,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "notifications",
         "example": false,
         "de": "Nur iPhone. false: Widgets „Node“ und „Aufgaben“ auf HomeView und in CarPlay aus (zeigen nur einen Hinweis). Andere im Haushalt sehen diese Widgets mit.",
         "en": "iPhone only. false: the Node and Tasks widgets on HomeView and in CarPlay are off (they only show a notice). Others in the household can see these widgets."
@@ -1386,6 +1934,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "notifications",
         "example": true,
         "de": "Nur iPhone. Widget „Node“ (Name, Stand, Zahl der Modelle) ein oder aus. Gilt nur, wenn HomeViewWidgetsEnabled nicht false ist.",
         "en": "iPhone only. Node widget (name, status, number of models) on or off. Applies only if HomeViewWidgetsEnabled is not false."
@@ -1399,6 +1948,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "notifications",
         "example": true,
         "de": "Nur iPhone. Widget „Aufgaben“ (erledigt, läuft, Rückfragen, nächster Termin) ein oder aus. Gilt nur, wenn HomeViewWidgetsEnabled nicht false ist.",
         "en": "iPhone only. Tasks widget (done, running, questions, next run) on or off. Applies only if HomeViewWidgetsEnabled is not false."
@@ -1413,6 +1963,7 @@
           "mobile"
         ],
         "group": "backup",
+        "page": "backup",
         "example": true,
         "de": "Einstellungen › Backup: automatische, verschlüsselte Backups (.odaibackup) an oder aus. Gesetzt: Schalter gesperrt. Ohne Ziel und Passwort (oder BackupRecoveryCertificate) läuft kein Backup.",
         "en": "Settings › Backup: automatic encrypted backups (.odaibackup) on or off. If set, the switch is locked. Without a destination and a password (or BackupRecoveryCertificate) no backup runs."
@@ -1432,6 +1983,7 @@
           "mobile"
         ],
         "group": "backup",
+        "page": "backup",
         "example": "daily",
         "de": "Wie oft automatisch gesichert wird: daily, weekly oder manual (nur von Hand). Auf iPhone und iPad im Hintergrund, wenn das Gerät lädt.",
         "en": "How often backups run: daily, weekly or manual. On iPhone and iPad in the background while charging."
@@ -1444,6 +1996,7 @@
           "pro"
         ],
         "group": "backup",
+        "page": "backup",
         "example": "/Volumes/Sicherung/odAI",
         "de": "Nur Mac. Ordner für die Backups (Pfad). Gesetzt: Ziel gesperrt. Auf iPhone und iPad wählt die Person den Ordner in der Dateien-App.",
         "en": "Mac only. Folder for backups (path). If set, the destination is locked. On iPhone and iPad the user picks a folder in the Files app."
@@ -1458,6 +2011,7 @@
           "mobile"
         ],
         "group": "backup",
+        "page": "backup",
         "example": "7,4,6",
         "de": "Aufbewahrung als „täglich,wöchentlich,monatlich“: so viele Backups je Stufe bleiben, ältere löscht odAI im Zielordner.",
         "en": "Retention as “daily,weekly,monthly”: how many backups of each tier are kept; odAI deletes older ones in the destination folder."
@@ -1472,6 +2026,7 @@
           "mobile"
         ],
         "group": "backup",
+        "page": "backup",
         "example": false,
         "de": "Eigene Cloud-Schlüssel, Anbindungen und Node-Kopplungen mitsichern (nur verschlüsselt, wie das ganze Backup).",
         "en": "Include own cloud keys, connections and node pairings (encrypted only, like the whole backup)."
@@ -1486,6 +2041,7 @@
           "mobile"
         ],
         "group": "backup",
+        "page": "backup",
         "example": true,
         "de": "Suchindex der Wissenssammlungen mitsichern. Ohne baut odAI ihn nach dem Wiederherstellen neu auf.",
         "en": "Include the knowledge search index. Without it, odAI rebuilds the index after a restore."
@@ -1499,6 +2055,7 @@
           "mobile"
         ],
         "group": "backup",
+        "page": "backup",
         "example": "MIIC…(Base64, DER)",
         "de": "Wiederherstellungs-Zertifikat der IT (Base64 oder PEM, nur öffentlicher Schlüssel, RSA oder P-256). Jedes Backup wird zusätzlich darauf verschlüsselt; die IT öffnet es mit dem privaten Schlüssel. Gesetzt: Backups laufen auch ohne Passwort.",
         "en": "IT recovery certificate (Base64 or PEM, public key only, RSA or P-256). Every backup is additionally encrypted to it; IT opens it with the private key. If set, backups also run without a password."
@@ -1513,6 +2070,7 @@
           "mobile"
         ],
         "group": "backup",
+        "page": "backup",
         "example": 30,
         "de": "Probe-Wiederherstellung alle so vielen Tage: odAI spielt das neueste Backup in eine Datenbank nur im Speicher und vergleicht die Anzahlen. 0: aus.",
         "en": "Test restore every this many days: odAI restores the newest backup into an in-memory database and compares the counts. 0: off."
@@ -1526,6 +2084,7 @@
           "mobile"
         ],
         "group": "backup",
+        "page": "backup",
         "example": true,
         "de": "Einstellungen › Backup: „Wiederherstellen …“. false: gesperrt, etwa wenn nur die IT zurückspielen soll.",
         "en": "Settings › Backup: “Restore …”. false: locked, for example if only IT should restore."
@@ -1544,6 +2103,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "memories",
         "example": "timeline",
         "de": "Nur Vision Pro. Ansicht für das Gedächtnis im Raum: constellations, timeline oder places.",
         "en": "Vision Pro only. Memory space view: constellations, timeline or places."
@@ -1556,6 +2116,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "memories",
         "example": true,
         "de": "Nur Vision Pro. true: MemorySpaceStyle gilt fest, kein Umschalter.",
         "en": "Vision Pro only. true: MemorySpaceStyle is fixed, no switcher."
@@ -1570,6 +2131,7 @@
           "mobile"
         ],
         "group": "projects",
+        "page": "cleanup",
         "example": 180,
         "de": "Einstellungen › Aufräumen: Projekte ohne Änderung seit so vielen Tagen automatisch archivieren. 0: nie. Gesetzt: Auswahl gesperrt.",
         "en": "Settings › Clean Up: automatically archive projects unchanged for this many days. 0: never. If set: choice is locked."
@@ -1584,6 +2146,7 @@
           "mobile"
         ],
         "group": "projects",
+        "page": "cleanup",
         "example": 90,
         "de": "Einstellungen › Aufräumen: Chats ohne Projekt nach so vielen Tagen ohne Aktivität archivieren. 0: nie. Chats mit Tag bleiben immer. Gesetzt: Auswahl gesperrt.",
         "en": "Settings › Clean Up: archive chats without a project after this many days without activity. 0: never. Chats with a tag always stay. If set: choice is locked."
@@ -1598,6 +2161,7 @@
           "mobile"
         ],
         "group": "projects",
+        "page": "cleanup",
         "example": 365,
         "de": "Archivierte Chats so viele Tage nach dem Archivieren löschen. 0: nie. Mit CleanupKeepDeleted liegen sie danach noch 30 Tage unter „Zuletzt gelöscht“. Gesetzt: Auswahl gesperrt.",
         "en": "Delete archived chats this many days after they were archived. 0: never. With CleanupKeepDeleted they then stay under “Recently Deleted” for 30 days. If set: choice is locked."
@@ -1612,6 +2176,7 @@
           "mobile"
         ],
         "group": "projects",
+        "page": "cleanup",
         "example": 365,
         "de": "Archivierte Projekte (mit Chats und Gedächtnis) so viele Tage nach dem Archivieren löschen. 0: nie. Wirkt nicht, wenn AllowProjectDeletion false ist. Gesetzt: Auswahl gesperrt.",
         "en": "Delete archived projects (with chats and memory) this many days after they were archived. 0: never. Has no effect if AllowProjectDeletion is false. If set: choice is locked."
@@ -1626,6 +2191,7 @@
           "mobile"
         ],
         "group": "projects",
+        "page": "cleanup",
         "example": true,
         "de": "7 Tage bevor etwas archiviert oder gelöscht wird, kommt eine Mitteilung. Gesetzt: Schalter gesperrt.",
         "en": "A notification arrives 7 days before something is archived or deleted. If set: switch is locked."
@@ -1640,6 +2206,7 @@
           "mobile"
         ],
         "group": "projects",
+        "page": "cleanup",
         "example": true,
         "de": "Gelöschte Chats (von Hand in der Liste oder beim Aufräumen) und automatisch gelöschte Projekte 30 Tage unter „Zuletzt gelöscht“ aufbewahren, dort lassen sie sich wiederherstellen. false: sofort endgültig löschen. Gesetzt: Schalter gesperrt.",
         "en": "Keep deleted chats (by hand in the list or by tidy-up) and automatically deleted projects under “Recently Deleted” for 30 days, where they can be restored. false: delete permanently right away. If set: switch is locked."
@@ -1653,6 +2220,7 @@
           "mobile"
         ],
         "group": "projects",
+        "page": "cleanup",
         "example": false,
         "de": "false: Projekte lassen sich nur archivieren, nicht löschen.",
         "en": "false: projects can only be archived, not deleted."
@@ -1666,6 +2234,7 @@
           "mobile"
         ],
         "group": "projects",
+        "page": "cleanup",
         "example": true,
         "de": "false: Chats und Projekte lassen sich nicht anheften, der Abschnitt „Angeheftet“ ist ausgeblendet.",
         "en": "false: chats and projects cannot be pinned, the “Pinned” section is hidden."
@@ -1680,6 +2249,7 @@
           "mobile"
         ],
         "group": "projects",
+        "page": "cleanup",
         "example": true,
         "de": "Angeheftete Chats und Projekte nie automatisch archivieren oder löschen. Gesetzt: Schalter unter Einstellungen › Aufräumen gesperrt.",
         "en": "Never archive or delete pinned chats and projects automatically. If set: switch under Settings › Clean Up is locked."
@@ -1693,6 +2263,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "skills",
         "example": true,
         "de": "false: Fähigkeiten ganz aus. Keine Einstellungsseite, keine „/“-Liste, keine Vorauswahl im Chat, keine Fähigkeiten in Projekten und Aufgaben.",
         "en": "false: skills are off entirely. No settings page, no “/” list, no preselection in chat, no skills in projects and tasks."
@@ -1706,6 +2277,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "skills",
         "example": true,
         "de": "false: keine Fähigkeiten aus Dateien importieren (.zip, .skill, Ordner mit SKILL.md). Selbst angelegte, eingebaute und Firmen-Fähigkeiten gehen weiter.",
         "en": "false: no importing skills from files (.zip, .skill, folder with SKILL.md). Own, built-in and company skills keep working."
@@ -1719,6 +2291,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "skills",
         "example": true,
         "de": "false: nur Fähigkeiten der Firma (Node oder SkillsDirectory) und eingebaute. Eigene lassen sich nicht anlegen; vorhandene bleiben auf dem Gerät, werden aber nicht genutzt.",
         "en": "false: only company skills (node or SkillsDirectory) and built-in ones. Own skills cannot be created; existing ones stay on the device but are not used."
@@ -1731,6 +2304,7 @@
           "mobile"
         ],
         "group": "features",
+        "page": "skills",
         "example": true,
         "de": "Erzwingt „Fähigkeiten automatisch wählen“ (Vorauswahl auf dem Gerät per Embedding). Gesetzt: Schalter unter Einstellungen › Fähigkeiten gesperrt.",
         "en": "Forces “Choose skills automatically” (on-device preselection by embedding). If set: switch under Settings › Skills is locked."
@@ -1742,6 +2316,7 @@
           "pro"
         ],
         "group": "features",
+        "page": "skills",
         "example": "/Library/Application Support/odAI/Skills",
         "de": "Ordner mit Firmen-Fähigkeiten auf dem Mac, etwa per Paket verteilt: je Unterordner eine SKILL.md mit Dateien. odAI liest ihn nur und prüft jede Fähigkeit wie beim Import. Firmen-Fähigkeiten gehen vor eigenen mit gleichem Namen.",
         "en": "Folder with company skills on the Mac, e.g. distributed by package: one SKILL.md with its files per subfolder. odAI only reads it and checks every skill like an import. Company skills win over own skills with the same name."
@@ -1754,6 +2329,7 @@
           "pro"
         ],
         "group": "features",
+        "page": "skills",
         "example": false,
         "de": "Skripte von Fähigkeiten in einer abgeschotteten Linux-VM ausführen (Apples „container“, muss installiert sein). Jeder Lauf braucht eine Freigabe. Gesetzt: Schalter unter Einstellungen › Fähigkeiten › Skripte gesperrt.",
         "en": "Run skill scripts in an isolated Linux VM (Apple's “container”, must be installed). Every run needs approval. If set: switch under Settings › Skills › Scripts is locked."
@@ -1766,6 +2342,7 @@
           "pro"
         ],
         "group": "features",
+        "page": "skills",
         "example": "registry.example.com/odai/scripts:1.0",
         "de": "Container-Image (OCI) für Skripte, etwa ein eigenes mit freigegebenen Bibliotheken. Braucht python3, sh und bei Bedarf node, ruby, perl, php.",
         "en": "Container image (OCI) for scripts, e.g. your own with approved libraries. Needs python3, sh and, if required, node, ruby, perl, php."
@@ -1778,6 +2355,7 @@
           "pro"
         ],
         "group": "features",
+        "page": "skills",
         "example": false,
         "de": "Netz im Container für Skripte. false: kein Internet und kein eigenes Netz (startet nur, wenn die installierte Version das Netz abschalten kann).",
         "en": "Network inside the script container. false: no internet and no local network (only starts if the installed version can turn the network off)."
@@ -1790,6 +2368,7 @@
           "pro"
         ],
         "group": "features",
+        "page": "skills",
         "example": 120,
         "de": "Höchstlaufzeit eines Skripts in Sekunden (5 bis 1800). Danach wird die VM beendet.",
         "en": "Maximum run time of a script in seconds (5 to 1800). The VM is stopped afterwards."
@@ -1802,6 +2381,7 @@
           "pro"
         ],
         "group": "features",
+        "page": "skills",
         "example": 2048,
         "de": "Arbeitsspeicher der Skript-VM in MB (256 bis 16384).",
         "en": "Memory of the script VM in MB (256 to 16384)."
@@ -1814,6 +2394,7 @@
           "pro"
         ],
         "group": "features",
+        "page": "skills",
         "example": false,
         "de": "odAI darf Apples „container“ selbst einrichten: signiertes Paket von GitHub laden, Signatur und Team-ID prüfen, den macOS-Installer öffnen (Admin-Passwort gibt die Person dort ein) und „container“ starten. false: Admins verteilen das Paket selbst; odAI zeigt dann nur den Zustand.",
         "en": "odAI may set up Apple's “container” itself: download the signed package from GitHub, check signature and Team ID, open the macOS installer (the person enters the admin password there) and start “container”. false: admins distribute the package themselves; odAI then only shows the status."
@@ -1826,6 +2407,7 @@
           "pro"
         ],
         "group": "features",
+        "page": "skills",
         "example": true,
         "de": "Ergebnisdateien eines Skripts (out/) im Projekt des Chats speichern: im Arbeitsordner des Projekts, sonst unter den Dateien des Projekts. false: nur im temporären Ordner. Gesetzt: Schalter gesperrt.",
         "en": "Save a script's result files (out/) in the chat's project: in the project's work folder, otherwise among the project's files. false: temporary folder only. If set: switch is locked."
@@ -1838,6 +2420,7 @@
           "pro"
         ],
         "group": "features",
+        "page": "skills",
         "example": false,
         "de": "Skripte von Fähigkeiten auch mit Cloud-Modellen ausführen, die Werkzeuge aufrufen können. Das Modell bekommt dann nur run_skill_script und read_skill_file; jeder Lauf braucht eine Freigabe, Ausgaben werden vor der Cloud bereinigt. Gesetzt: Schalter gesperrt.",
         "en": "Run skill scripts with cloud models that can call tools, too. The model then only gets run_skill_script and read_skill_file; every run needs approval, output is redacted before it reaches the cloud. If set: switch is locked."
@@ -1851,6 +2434,7 @@
           "mobile"
         ],
         "group": "sso",
+        "page": "nodes",
         "example": "https://login.microsoftonline.com/TENANT-ID/v2.0",
         "de": "OpenID-Connect-Aussteller für die Firmen-Anmeldung.",
         "en": "OpenID Connect issuer for company sign-in."
@@ -1864,6 +2448,7 @@
           "mobile"
         ],
         "group": "sso",
+        "page": "nodes",
         "example": "00000000-0000-0000-0000-000000000000",
         "de": "Client-ID der App-Registrierung (öffentlicher Client, ohne Geheimnis).",
         "en": "Client ID of the app registration (public client, no secret)."
@@ -1877,6 +2462,7 @@
           "mobile"
         ],
         "group": "sso",
+        "page": "nodes",
         "example": "groups",
         "de": "Claim mit den Gruppen.",
         "en": "Claim that holds the groups."
@@ -1890,6 +2476,7 @@
           "mobile"
         ],
         "group": "sso",
+        "page": "nodes",
         "example": [
           "Files.Read.All",
           "Sites.Read.All"
@@ -1906,6 +2493,7 @@
           "mobile"
         ],
         "group": "sso",
+        "page": "collections",
         "example": true,
         "de": "false: keine SharePoint/OneDrive-Quellen und keine Graph-Berechtigungen; vorhandene Quellen sind sofort nicht mehr durchsuchbar.",
         "en": "false: no SharePoint/OneDrive sources and no Graph permissions; existing sources stop being searchable at once."
@@ -1936,6 +2524,7 @@
           "mobile"
         ],
         "group": "knowledge",
+        "page": "collections",
         "example": [
           "mail",
           "photos"
@@ -1958,6 +2547,7 @@
           "mobile"
         ],
         "group": "knowledge",
+        "page": "collections",
         "example": "redacted",
         "de": "Mindest-Cloud-Stufe für Team-Wissen vom Node: localOnly (Treffer nie an Cloud-Modelle), redacted (nur bereinigt) oder allowed. Verschärft nur; gilt die strengere Stufe aus Node und Profil.",
         "en": "Minimum cloud tier for team knowledge from the node: localOnly (hits never go to cloud models), redacted (only redacted) or allowed. Can only tighten; the stricter of node and profile applies."
@@ -1971,6 +2561,7 @@
           "mobile"
         ],
         "group": "knowledge",
+        "page": "collections",
         "example": "CLIENT-ID",
         "de": "Client-ID der App-Registrierung bei Google Drive für die Anmeldung per OAuth. Sperrt das Feld in odAI.",
         "en": "Client ID of the Google Drive app registration for OAuth sign-in. Locks the field in odAI."
@@ -1984,6 +2575,7 @@
           "mobile"
         ],
         "group": "knowledge",
+        "page": "collections",
         "example": "CLIENT-ID",
         "de": "Client-ID der App-Registrierung bei Dropbox (App key) für die Anmeldung per OAuth. Sperrt das Feld in odAI.",
         "en": "Client ID of the Dropbox (App key) app registration for OAuth sign-in. Locks the field in odAI."
@@ -1997,6 +2589,7 @@
           "mobile"
         ],
         "group": "knowledge",
+        "page": "collections",
         "example": "CLIENT-ID",
         "de": "Client-ID der App-Registrierung bei Notion für die Anmeldung per OAuth. Sperrt das Feld in odAI.",
         "en": "Client ID of the Notion app registration for OAuth sign-in. Locks the field in odAI."
@@ -2010,6 +2603,7 @@
           "mobile"
         ],
         "group": "knowledge",
+        "page": "collections",
         "example": "CLIENT-ID",
         "de": "Client-ID der App-Registrierung bei Atlassian (Confluence) für die Anmeldung per OAuth. Sperrt das Feld in odAI.",
         "en": "Client ID of the Atlassian (Confluence) app registration for OAuth sign-in. Locks the field in odAI."
@@ -2023,6 +2617,7 @@
           "mobile"
         ],
         "group": "knowledge",
+        "page": "collections",
         "example": "CLIENT-ID",
         "de": "Client-ID der App-Registrierung bei GitHub für die Anmeldung per OAuth. Sperrt das Feld in odAI.",
         "en": "Client ID of the GitHub app registration for OAuth sign-in. Locks the field in odAI."
@@ -2036,6 +2631,7 @@
           "mobile"
         ],
         "group": "node",
+        "page": "nodes",
         "example": false,
         "de": "false: keine Kopplung mit einem Node ohne Code, auch wenn Gerät und Node denselben privaten Apple Account nutzen. Auf verwalteten Geräten ohnehin aus.",
         "en": "false: no code-free pairing with a node, even if device and node use the same private Apple Account. Always off on managed devices."
@@ -2049,6 +2645,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": false,
         "de": "false: Core AI (Vorschau) bleibt aus und lässt sich nicht einschalten; Core-AI-Modelle erscheinen nicht in der Modellauswahl und lassen sich nicht übernehmen. Standard: Die Person darf es selbst einschalten.",
         "en": "false: Core AI (Preview) stays off and cannot be turned on; Core AI models do not appear in the model picker and cannot be added. Default: people may turn it on themselves."
@@ -2063,6 +2660,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": true,
         "de": "Erzwingt Core AI (Vorschau) an (true) oder aus (false); der Schalter ist dann gesperrt. AllowCoreAI = false und NodeOnly gehen vor. Wirkt sofort, ohne Neustart. Ohne passendes System (27.2) oder genug Arbeitsspeicher bleibt Core AI trotzdem aus.",
         "en": "Forces Core AI (Preview) on (true) or off (false); the switch is then locked. AllowCoreAI = false and NodeOnly take precedence. Applies immediately, without a restart. Without a suitable system (27.2) or enough memory, Core AI stays off anyway."
@@ -2077,6 +2675,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": [
           "qwen3.5-2b",
           "qwen3.5-4b"
@@ -2093,6 +2692,7 @@
           "mobile"
         ],
         "group": "models",
+        "page": "local",
         "example": false,
         "de": "false: keine fertigen Core-AI-Bündel der Community von Hugging Face (nicht von Apple). Dann nur eigene Exporte (Ordner) und Bündel, die der Node mit Apples Rezepten baut und verteilt. Geladen wird sonst nur ein fest geprüfter Commit; ModelAllowList, ModelBlockList, CoreAIModels und der Firmen-Spiegel gelten auch hier.",
         "en": "false: no ready-made community Core AI bundles from Hugging Face (not from Apple). Then only own exports (folders) and bundles the node builds with Apple's recipes and distributes. Otherwise only a fixed, reviewed commit is downloaded; ModelAllowList, ModelBlockList, CoreAIModels and the company mirror apply here too."
@@ -2106,6 +2706,7 @@
           "mobile"
         ],
         "group": "troubleshooting",
+        "page": "diagnostics",
         "example": true,
         "de": "Ausführliche Protokolle (Debug/Info) in der Konsole. Fehler und Warnungen protokolliert odAI immer. Gesetzt: Schalter „Ausführliche Protokolle“ unter „Diagnose und Support“ gesperrt. Inhalte, Codes und Schlüssel stehen nie im Protokoll.",
         "en": "Verbose logging (debug/info) to the console. odAI always logs errors and warnings. When set, the \"Verbose Logging\" switch under \"Diagnostics & Support\" is locked. Content, codes and keys are never logged."
@@ -2119,6 +2720,7 @@
           "mobile"
         ],
         "group": "troubleshooting",
+        "page": "diagnostics",
         "example": false,
         "de": "false: „Diagnosedaten exportieren …“ ist ausgeblendet. Der Export ist geschwärzt (keine Inhalte, Codes, E-Mails) und geht nur an jemanden, wenn die Person ihn selbst teilt.",
         "en": "false: \"Export Diagnostic Data…\" is hidden. The export is redacted (no content, codes or emails) and only goes to someone if the person shares it."
@@ -2132,6 +2734,7 @@
           "mobile"
         ],
         "group": "errors",
+        "page": "errors",
         "example": 1,
         "de": "Fehler bei Antworten: Wie oft odAI nach einem Netz- oder Serverfehler (auch Limit 429) still wiederholt, bevor Text zu sehen ist: 0 (aus), 1 oder 2. Gesetzt: in den Einstellungen gesperrt.",
         "en": "Reply errors: how often odAI silently retries after a network or server error (including rate limit 429) before any text is shown: 0 (off), 1 or 2. When set, the setting is locked."
@@ -2145,6 +2748,7 @@
           "mobile"
         ],
         "group": "errors",
+        "page": "errors",
         "example": 2,
         "de": "Wartezeit vor dem stillen Wiederholen in Sekunden (1 bis 30). Verlangt der Anbieter mit Retry-After länger, gilt dessen Wert (bis 60 s).",
         "en": "Delay before a silent retry in seconds (1 to 30). If the provider asks for longer via Retry-After, that value applies (up to 60 s)."
@@ -2164,6 +2768,7 @@
           "mobile"
         ],
         "group": "errors",
+        "page": "errors",
         "example": "sameTier",
         "de": "Rückfall auf ein anderes Modell: off (aus), sameTier (lokal nur auf lokal, Cloud nur auf Cloud), localAllowed (zusätzlich Cloud auf lokal), cloudAllowed (auch lokal auf Cloud). Lokal auf Cloud nie, wenn Routing-Stufe, Fokus, Team-Wissen, fehlende Zustimmung oder MDM das verbieten.",
         "en": "Fall back to another model: off, sameTier (local only to local, cloud only to cloud), localAllowed (also cloud to local), cloudAllowed (also local to cloud). Never local to cloud when routing tier, Focus, team knowledge, missing consent or MDM forbid it."
@@ -2178,6 +2783,7 @@
           "mobile"
         ],
         "group": "errors",
+        "page": "errors",
         "example": [
           "node:auto",
           "apple.on-device"
@@ -2194,6 +2800,7 @@
           "mobile"
         ],
         "group": "errors",
+        "page": "errors",
         "example": true,
         "de": "Knopf „Nochmal senden“ unter der Fehlerzeile zeigen.",
         "en": "Show the “Send again” button below the error line."
@@ -2207,6 +2814,7 @@
           "mobile"
         ],
         "group": "errors",
+        "page": "errors",
         "example": true,
         "de": "Bricht eine Antwort mittendrin ab, bleibt der bisherige Text stehen. false: Die Teilantwort wird entfernt.",
         "en": "If a reply stops midway, the text so far stays. false: the partial reply is removed."
@@ -2225,6 +2833,7 @@
           "mobile"
         ],
         "group": "errors",
+        "page": "errors",
         "example": "countOnly",
         "de": "Fehler an den Admin des Nodes melden: off, countOnly (nur Zähler je Fehlerart) oder withText (zusätzlich die gekürzte Fehlermeldung, nie Frage oder Antwort). Der Node zeigt sie in der Live-Ansicht.",
         "en": "Report reply errors to the node admin: off, countOnly (counts per error kind) or withText (also the shortened error message, never question or answer). The node shows them in its Live view."
@@ -2240,6 +2849,7 @@
           "node"
         ],
         "group": "server",
+        "page": "general",
         "example": "KI-Server",
         "de": "Name im Netzwerk (Bonjour).",
         "en": "Name on the network (Bonjour)."
@@ -2252,6 +2862,7 @@
           "node"
         ],
         "group": "server",
+        "page": "access",
         "example": 52525,
         "de": "Port des Nodes.",
         "en": "Node port."
@@ -2264,6 +2875,7 @@
           "node"
         ],
         "group": "server",
+        "page": "startup",
         "example": true,
         "de": "Beim Start im Netzwerk anbieten.",
         "en": "Serve on the network at launch."
@@ -2276,6 +2888,7 @@
           "node"
         ],
         "group": "server",
+        "page": "startup",
         "example": true,
         "de": "Node läuft immer: kein Beenden, Schalter gesperrt, Start beim Anmelden (Anmeldeobjekt).",
         "en": "Node always runs: no quit, switch locked, starts at login (login item)."
@@ -2288,6 +2901,7 @@
           "node"
         ],
         "group": "server",
+        "page": "about",
         "example": false,
         "de": "false: eingebauter Updater aus, Updates nur per MDM-Paket.",
         "en": "false: built-in updater off, updates only via MDM package."
@@ -2300,6 +2914,7 @@
           "node"
         ],
         "group": "router",
+        "page": "router",
         "example": "{\"categories\":[]}",
         "de": "Router-Konfiguration wie im Export des Routers, als Dictionary oder JSON-Text. Unter autoRouting u. a.: minSimilarity, minMargin, usesCalibration (Schwellen je Einbettungsmodell aus der Statistik, Standard true), uncertainRoute (classifier oder standard: bei unsicherer Ähnlichkeit Einordnungsmodell oder gleich die Standardroute).",
         "en": "Router configuration as exported by the router, as dictionary or JSON text. Under autoRouting, among others: minSimilarity, minMargin, usesCalibration (thresholds per embedding model from the statistics, default true), uncertainRoute (classifier or standard: on uncertain similarity ask the classifier model or use the default route right away)."
@@ -2312,6 +2927,7 @@
           "node"
         ],
         "group": "router",
+        "page": "router",
         "example": "https://intern.firma.de/odai/router.json",
         "de": "Adresse einer zentralen Router-Konfiguration (JSON), wird stündlich geladen.",
         "en": "URL of a central router configuration (JSON), loaded hourly."
@@ -2324,6 +2940,7 @@
           "node"
         ],
         "group": "router",
+        "page": "users",
         "secret": true,
         "itemProperties": {
           "TokenHash": {
@@ -2384,6 +3001,7 @@
           "node"
         ],
         "group": "router",
+        "page": "youth",
         "itemProperties": {
           "Team": {
             "type": "string",
@@ -2446,6 +3064,7 @@
           "node"
         ],
         "group": "school",
+        "page": "teams",
         "example": true,
         "de": "Schulmodus des Nodes. Klassen sind Teams (mit YouthProtectionTeams oder als Klasse markiert). Für Schüler/innen: keine Routing-Statistik und keine Vektoren, im Protokoll und in Jugendschutz-Ereignissen nur eine pseudonyme Kennung, nie Texte blockierter Anfragen, ohne Klasse die strengste Altersstufe. Lehrkräfte (SchoolTeachers) schalten Websuche und Bilder für ihre Klassen eine Stunde frei und entscheiden über Aufgaben-Anfragen; sie sehen weder Protokoll noch Ereignisse noch Chats. Freischaltungen und Anfragen liegen nur im Speicher. Gesetzt: im Node-Fenster gesperrt.",
         "en": "School mode of the node. Classes are teams (with YouthProtectionTeams or marked as a class). For students: no routing statistics and no vectors, only a pseudonymous ID in the log and in youth protection events, never texts of blocked requests, the strictest age rating without a class. Teachers (SchoolTeachers) unlock web search and images for their classes for one hour and decide on task requests; they see neither the log nor events nor chats. Unlocks and requests are kept in memory only. If set: locked in the node window."
@@ -2458,6 +3077,7 @@
           "node"
         ],
         "group": "school",
+        "page": "teams",
         "example": "Gesamtschule Musterstadt",
         "de": "Name der Schule, den die Geräte anzeigen.",
         "en": "School name shown on devices."
@@ -2470,6 +3090,7 @@
           "node"
         ],
         "group": "school",
+        "page": "teams",
         "itemProperties": {
           "Email": {
             "type": "string",
@@ -2504,6 +3125,7 @@
           "node"
         ],
         "group": "router",
+        "page": "users",
         "example": false,
         "de": "false: Nutzer nur über Firmen-Tokens oder SSO, nicht von Hand.",
         "en": "false: users only via enrollment tokens or SSO, not manually."
@@ -2516,6 +3138,7 @@
           "node"
         ],
         "group": "router",
+        "page": "models",
         "example": true,
         "de": "Geladene Modelle für Geräte als Quelle bereitstellen.",
         "en": "Offer downloaded models to devices as a model source."
@@ -2529,6 +3152,7 @@
           "node"
         ],
         "group": "server",
+        "page": "models",
         "example": "/Volumes/Modelle/odAI Node",
         "de": "Speicherort für Modelle von App und Hintergrunddienst (Pfad, auch externe Laufwerke). Gesetzt: Auswahl auf der Seite „Modelle“ gesperrt. Nichts wird automatisch verschoben oder gelöscht. Fehlt der Ordner, sind die Modelle dort nicht verfügbar (Warnung im Menü). Der Dienst läuft als root und braucht auf Wechseldatenträgern ggf. Festplattenvollzugriff (PPPC-Profil für de.odAI.Node).",
         "en": "Model storage location for the app and the background service (path, external drives allowed). Set: the choice on the Models page is locked. Nothing is moved or deleted automatically. If the folder is missing, models there are unavailable (warning in the menu). The service runs as root and may need Full Disk Access on removable volumes (PPPC profile for de.odAI.Node)."
@@ -2541,6 +3165,7 @@
           "node"
         ],
         "group": "server",
+        "page": "models",
         "example": false,
         "de": "false: keine Modelle aus anderen Apps (LM Studio, Ollama, Hugging-Face-Cache) übernehmen. Schon übernommene Modelle sind dann nicht verfügbar; ihre Dateien bleiben unberührt. Mit NodeOnly immer aus.",
         "en": "false: do not use models from other apps (LM Studio, Ollama, Hugging Face cache). Models already added become unavailable; their files stay untouched. Always off with NodeOnly."
@@ -2559,6 +3184,7 @@
           "node"
         ],
         "group": "server",
+        "page": "models",
         "example": [
           "lmstudio",
           "huggingface"
@@ -2574,6 +3200,7 @@
           "node"
         ],
         "group": "server",
+        "page": "models",
         "example": false,
         "de": "false: Modelle anderer Apps nur als Verweis nutzen (sie bleiben an ihrem Ort), nicht in den Speicherort von odAI kopieren.",
         "en": "false: use models from other apps only by reference (they stay where they are), never copy them into odAI's model storage."
@@ -2586,6 +3213,7 @@
           "node"
         ],
         "group": "router",
+        "page": "routing",
         "example": true,
         "de": "Auto-Routing lernt aus Rückmeldungen (Stufe 3). Nie Wechsel von lokal zur Cloud.",
         "en": "Auto-routing learns from feedback (level 3). Never switches from local to cloud."
@@ -2598,6 +3226,7 @@
           "node"
         ],
         "group": "router",
+        "page": "routing",
         "example": 5,
         "de": "Anteil der Anfragen in Prozent, der probeweise an das nächstkleinere lokale Modell geht (0–50).",
         "en": "Share of requests in percent sent on trial to the next smaller local model (0–50)."
@@ -2610,6 +3239,7 @@
           "node"
         ],
         "group": "router",
+        "page": "routing",
         "example": 50,
         "de": "Bewertungen je Modell, bevor ein kleineres Modell Standard werden kann (mindestens 10).",
         "en": "Ratings per model before a smaller model can become the default (at least 10)."
@@ -2622,6 +3252,7 @@
           "node"
         ],
         "group": "router",
+        "page": "routing",
         "example": 5,
         "de": "Erlaubter Abstand in Prozentpunkten der vorsichtigen Schätzung des kleineren Modells (0–30).",
         "en": "Allowed gap in percentage points for the cautious estimate of the smaller model (0–30)."
@@ -2634,6 +3265,7 @@
           "node"
         ],
         "group": "router",
+        "page": "routing",
         "example": 5,
         "de": "So oft „Mit stärkerem Modell neu“, dann rückt die Kategorie ein lokales Modell höher.",
         "en": "After this many “Retry with stronger model”, the category moves up one local model."
@@ -2646,6 +3278,7 @@
           "node"
         ],
         "group": "router",
+        "page": "routing",
         "example": 3,
         "de": "So viele gleiche Kategorie-Korrekturen, dann werden sie als Beispiele übernommen.",
         "en": "After this many identical category corrections, they are adopted as examples."
@@ -2658,6 +3291,7 @@
           "node"
         ],
         "group": "router",
+        "page": "routing",
         "example": 30,
         "de": "Nur Rückmeldungen der letzten so vielen Tage zählen.",
         "en": "Only feedback from the last this many days counts."
@@ -2670,6 +3304,7 @@
           "node"
         ],
         "group": "audit",
+        "page": "log",
         "example": 90,
         "de": "Ältere Protokolleinträge werden gelöscht.",
         "en": "Older log entries are deleted."
@@ -2682,6 +3317,7 @@
           "node"
         ],
         "group": "audit",
+        "page": "log",
         "example": "/Users/Shared/odAI-Audit",
         "de": "Ordner für den täglichen CSV-Export.",
         "en": "Folder for the daily CSV export."
@@ -2694,9 +3330,352 @@
           "node"
         ],
         "group": "router",
+        "page": "access",
         "example": true,
         "de": "Beitritt per Firmen-Token nur aus echten odAI-Apps auf Apple-Geräten (App Attest). Geräte ohne App Attest (Simulator, ältere Macs) treten dann nur per Firmen-Anmeldung oder Zugangscode bei.",
         "en": "Enrollment with a team token only from genuine odAI apps on Apple devices (App Attest). Devices without App Attest (simulator, older Macs) then join only via company sign-in or access code."
+      },
+      {
+        "key": "NodeRedactionKinds",
+        "type": "array<string>",
+        "enum": [
+          "PERSON",
+          "ORT",
+          "FIRMA",
+          "EMAIL",
+          "TELEFON",
+          "ADRESSE",
+          "PLZ",
+          "GEBURTSDATUM",
+          "DATUM",
+          "IBAN",
+          "BIC",
+          "KONTONR",
+          "KARTE",
+          "STEUER_ID",
+          "KRYPTO",
+          "STEUERNR",
+          "USTID",
+          "HANDELSREGISTER",
+          "AUSWEIS",
+          "PASS",
+          "FUEHRERSCHEIN",
+          "SVNR",
+          "AHV",
+          "KVNR",
+          "IP",
+          "KFZ",
+          "GERAET",
+          "SCHUELER_ID",
+          "SCHULNR",
+          "KLASSE",
+          "KUNDENNR",
+          "VERTRAGSNR",
+          "BELEGNR",
+          "PERSONALNR",
+          "MITGLIEDSNR",
+          "AKTENZEICHEN",
+          "VORGANGSNR",
+          "CODE",
+          "GEHEIM",
+          "INTERN"
+        ],
+        "default": null,
+        "defaultNote": "alle außer DATUM, VORGANGSNR, CODE, SCHULNR, KFZ, KRYPTO, GERAET / all except DATUM, VORGANGSNR, CODE, SCHULNR, KFZ, KRYPTO, GERAET",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "privacy",
+        "example": [
+          "PERSON",
+          "EMAIL",
+          "TELEFON",
+          "IBAN",
+          "KUNDENNR",
+          "GEHEIM"
+        ],
+        "de": "Welche Angaben der Node vor der Cloud ersetzt, als feste Liste (Werte wie bei CloudRedactionKinds). Neue Arten späterer Versionen kommen damit nicht automatisch dazu; dafür NodeRedactionExcludedKinds nehmen. Gesetzt: Auswahl unter Datenschutz im Node-Fenster gesperrt.",
+        "en": "Which details the node replaces before the cloud, as a fixed list (values as in CloudRedactionKinds). New kinds of later versions are not added automatically; use NodeRedactionExcludedKinds for that. If set: selection in the node window is locked."
+      },
+      {
+        "key": "NodeRedactionExcludedKinds",
+        "type": "array<string>",
+        "enum": [
+          "PERSON",
+          "ORT",
+          "FIRMA",
+          "EMAIL",
+          "TELEFON",
+          "ADRESSE",
+          "PLZ",
+          "GEBURTSDATUM",
+          "DATUM",
+          "IBAN",
+          "BIC",
+          "KONTONR",
+          "KARTE",
+          "STEUER_ID",
+          "KRYPTO",
+          "STEUERNR",
+          "USTID",
+          "HANDELSREGISTER",
+          "AUSWEIS",
+          "PASS",
+          "FUEHRERSCHEIN",
+          "SVNR",
+          "AHV",
+          "KVNR",
+          "IP",
+          "KFZ",
+          "GERAET",
+          "SCHUELER_ID",
+          "SCHULNR",
+          "KLASSE",
+          "KUNDENNR",
+          "VERTRAGSNR",
+          "BELEGNR",
+          "PERSONALNR",
+          "MITGLIEDSNR",
+          "AKTENZEICHEN",
+          "VORGANGSNR",
+          "CODE",
+          "GEHEIM",
+          "INTERN"
+        ],
+        "default": null,
+        "defaultNote": "nicht gesetzt / not set",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "privacy",
+        "example": [
+          "ORT",
+          "FIRMA"
+        ],
+        "de": "Alles ersetzen außer diesen Arten. Anders als NodeRedactionKinds kommen neue Arten späterer Versionen mit ihrer Voreinstellung dazu. Werte wie bei CloudRedactionKinds. Gesetzt: Auswahl unter Datenschutz im Node-Fenster gesperrt; NodeRedactionKinds hat Vorrang.",
+        "en": "Replace everything except these kinds. Unlike NodeRedactionKinds, new kinds of later versions are added with their default. Values as in CloudRedactionKinds. If set: selection in the node window is locked; NodeRedactionKinds takes precedence."
+      },
+      {
+        "key": "NodeSensitiveTopicsAction",
+        "type": "string",
+        "enum": [
+          "localOnly",
+          "redact",
+          "off"
+        ],
+        "default": "localOnly",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "privacy",
+        "example": "redact",
+        "de": "Was der Node bei besonderen Inhalten tut (Gesundheit, Strafsachen, Förderbedarf …): localOnly beantwortet nur mit lokalen Modellen, redact erlaubt die Cloud nur mit Ersetzen persönlicher Angaben, off greift nicht ein. Gesetzt: Auswahl unter Datenschutz im Node-Fenster gesperrt.",
+        "en": "What the node does with special categories (health, criminal matters, special educational needs …): localOnly answers only with local models, redact allows the cloud only with personal details replaced, off does not intervene. If set: selection under Privacy in the node window is locked."
+      },
+      {
+        "key": "NodeSensitiveTopics",
+        "type": "array<string>",
+        "enum": [
+          "GESUNDHEIT",
+          "SEXUALITAET",
+          "BIOMETRIE",
+          "STRAFSACHEN",
+          "PERSONAL",
+          "SCHULE_FOERDER",
+          "SCHULE_KINDERSCHUTZ",
+          "RELIGION",
+          "HERKUNFT",
+          "POLITIK"
+        ],
+        "default": null,
+        "defaultNote": "alle außer RELIGION, HERKUNFT, POLITIK / all except RELIGION, HERKUNFT, POLITIK",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "privacy",
+        "example": [
+          "GESUNDHEIT",
+          "STRAFSACHEN",
+          "PERSONAL"
+        ],
+        "de": "Welche besonderen Inhalte der Node beachtet (Werte wie bei SensitiveTopics), als feste Liste. Gesetzt: Auswahl im Node-Fenster gesperrt.",
+        "en": "Which special categories the node observes (values as in SensitiveTopics), as a fixed list. If set: selection in the node window is locked."
+      },
+      {
+        "key": "RedactionProfile",
+        "type": "string",
+        "enum": [
+          "standard",
+          "business",
+          "school",
+          "strict"
+        ],
+        "default": "standard",
+        "defaultNote": "standard, im Schulmodus school / standard, school in school mode",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "privacy",
+        "example": "business",
+        "de": "Wie streng ersetzt wird. standard und business ersetzen ab mittlerer Sicherheit (Muster mit Prüfziffer oder Kontextwort); school und strict auch bei niedriger (z. B. 11 Ziffern ohne gültige Steuer-ID-Prüfziffer, Orte ohne Person in der Nähe, BIC ohne Kontextwort). Gesetzt: im Node-Fenster gesperrt.",
+        "en": "How strictly details are replaced. standard and business replace from medium confidence (pattern with check digit or context word); school and strict also at low confidence (e.g. 11 digits without a valid tax ID check digit, places without a person nearby, BIC without a context word). If set: locked in the node window."
+      },
+      {
+        "key": "RedactionPatterns",
+        "type": "array<object>",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "privacy",
+        "itemProperties": {
+          "name": {
+            "type": "string",
+            "de": "Name im Bericht, z. B. Mandantennummer",
+            "en": "Name in the report, e.g. client number"
+          },
+          "placeholder": {
+            "type": "string",
+            "required": true,
+            "de": "Eigener Platzhalter, nur A–Z, 0–9, Unterstrich",
+            "en": "Own placeholder, only A–Z, 0–9, underscore"
+          },
+          "pattern": {
+            "type": "string",
+            "de": "Einfache Schreibweise: # Ziffer, A Buchstabe, * beides, ? optionales Zeichen, sonst wörtlich (z. B. KD-######)",
+            "en": "Simple notation: # digit, A letter, * either, ? optional character, otherwise literal (e.g. KD-######)"
+          },
+          "regex": {
+            "type": "string",
+            "de": "Alternativ ein regulärer Ausdruck",
+            "en": "Alternatively a regular expression"
+          },
+          "context": {
+            "type": "array<string>",
+            "de": "Kontextwörter davor; bei Mustern unter 6 Zeichen Pflicht",
+            "en": "Context words before; required for patterns under 6 characters"
+          },
+          "checksum": {
+            "type": "string",
+            "enum": [
+              "none",
+              "luhn",
+              "mod97",
+              "mod11"
+            ],
+            "de": "Prüfziffer",
+            "en": "Check digit"
+          }
+        },
+        "example": [
+          {
+            "name": "Mandantennummer",
+            "placeholder": "MANDANT",
+            "pattern": "KD-######",
+            "context": [
+              "Mandant",
+              "Mdt.-Nr."
+            ]
+          }
+        ],
+        "de": "Eigene Muster für firmen- oder schuleigene Nummern. Kurze Muster brauchen Kontextwörter. Gesetzt: ersetzt die eigenen Muster im Node-Fenster.",
+        "en": "Own patterns for company or school numbers. Short patterns need context words. If set: replaces the own patterns in the node window."
+      },
+      {
+        "key": "RedactionContextWords",
+        "type": "dict-or-json-string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "privacy",
+        "example": {
+          "KUNDENNR": [
+            "Debitor-Nr.",
+            "Kundenkonto"
+          ],
+          "MANDANT": [
+            "Mandantenkennung"
+          ]
+        },
+        "de": "Zusätzliche Kontextwörter je Platzhalter (eingebaute wie KUNDENNR oder eigene). Die Zahl nach dem Wort wird ersetzt, auch in Tabellenspalten mit diesem Kopf.",
+        "en": "Additional context words per placeholder (built-in like KUNDENNR or own). The number after the word is replaced, also in table columns with this header."
+      },
+      {
+        "key": "RedactionTerms",
+        "type": "array<object>",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "privacy",
+        "itemProperties": {
+          "term": {
+            "type": "string",
+            "required": true,
+            "de": "Wort oder Name, z. B. Projekt Falke",
+            "en": "Word or name, e.g. project Falcon"
+          },
+          "placeholder": {
+            "type": "string",
+            "de": "Platzhalter, ohne Angabe INTERN",
+            "en": "Placeholder, INTERN if not given"
+          },
+          "localOnly": {
+            "type": "boolean",
+            "de": "Statt ersetzen: Anfrage nur lokal beantworten",
+            "en": "Instead of replacing: answer the request locally only"
+          }
+        },
+        "example": [
+          {
+            "term": "Falke",
+            "placeholder": "PROJEKT"
+          },
+          {
+            "term": "Übernahme Musterbau",
+            "localOnly": true
+          }
+        ],
+        "de": "Begriffsliste: Wörter oder Namen, die immer ersetzt werden, oder die eine Anfrage nur lokal beantworten lassen. Gesetzt: ersetzt die eigene Liste im Node-Fenster.",
+        "en": "Term list: words or names that are always replaced, or that make a request answered locally only. If set: replaces the own list in the node window."
+      },
+      {
+        "key": "RedactionAllowList",
+        "type": "array<string>",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "privacy",
+        "example": [
+          "Musterfirma GmbH",
+          "odAI"
+        ],
+        "de": "Begriffe, die nie ersetzt werden, etwa der eigene Firmenname, Produktnamen oder der Name der Schule.",
+        "en": "Terms that are never replaced, such as the own company name, product names or the school name."
+      },
+      {
+        "key": "RedactionLocalModel",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "privacy",
+        "example": true,
+        "de": "Das lokale Apple-Modell des Nodes sucht vor dem Senden an die Cloud zusätzlich Namen, die die Muster übersehen. Kostet pro Anfrage etwas Zeit, der Text bleibt dafür auf dem Node. Ab Werk aus.",
+        "en": "Before sending to the cloud, the node's local Apple model also looks for names the patterns miss. Takes a little time per request; the text stays on the node for this. Off by default."
       },
       {
         "key": "MemoryRetentionDays",
@@ -2706,6 +3685,7 @@
           "node"
         ],
         "group": "audit",
+        "page": "log",
         "example": 365,
         "de": "Löschfrist für Erinnerungen auf den Geräten, die diesen Node nutzen.",
         "en": "Retention period for memories on devices that use this node."
@@ -2718,6 +3698,7 @@
           "node"
         ],
         "group": "audit",
+        "page": "cloud",
         "example": true,
         "de": "Cloud-Schlüssel nur aus dem Schlüsselbund (Dienst de.odAI.Node, Account anthropic/openai, azure-openai, gemini, vertex, mistral, openrouter).",
         "en": "Cloud keys only from the keychain (service de.odAI.Node, account anthropic/openai, azure-openai, gemini, vertex, mistral, openrouter)."
@@ -2741,6 +3722,7 @@
           "node"
         ],
         "group": "router",
+        "page": "cloud",
         "example": [
           "anthropic",
           "vertex"
@@ -2756,6 +3738,7 @@
           "node"
         ],
         "group": "router",
+        "page": "cloud",
         "example": false,
         "de": "Scheitert ein Cloud-Modell, bevor Text kam (Ausfall, Fehler 5xx, Zeitüberschreitung), wiederholt der Node einmal und antwortet dann mit einem geladenen lokalen Modell, mit Hinweis in der Antwort. false: kein Rückfall, die Person bekommt den Fehler mit „Nochmal senden“. Gilt nie im Nur-Cloud-Modus. Gesetzt: im Node-Fenster gesperrt.",
         "en": "If a cloud model fails before any text arrives (outage, 5xx error, timeout), the node retries once and then answers with a loaded local model, with a note in the answer. false: no fallback, the person gets the error with \"Send again\". Never applies in cloud-only mode. If set: locked in the node window."
@@ -2768,6 +3751,7 @@
           "node"
         ],
         "group": "router",
+        "page": "models",
         "example": false,
         "de": "false: Nur-Cloud-Modus. Der Node antwortet nie mit eigenen Modellen, bietet Geräten keine an und springt bei leerem Cloud-Budget nicht lokal ein. Kategorien „nur lokal“ (z. B. Vertraulich) bekommen eine klare Absage, nie die Cloud. Die Einordnung bleibt bei Apple On-Device, außer ein Cloud-Modell ist dafür gewählt und CloudClassification erlaubt es. Gesetzt: im Node-Fenster gesperrt.",
         "en": "false: cloud-only mode. The node never answers with its own models, offers none to devices and does not fall back to a local model when the cloud budget is used up. \"Local only\" categories (e.g. Confidential) get a clear refusal, never the cloud. Classification stays on Apple On-Device unless a cloud model is chosen for it and CloudClassification allows it. If set: locked in the node window."
@@ -2780,6 +3764,7 @@
           "node"
         ],
         "group": "router",
+        "page": "knowledge",
         "example": "CLIENT-ID",
         "de": "Client-ID der Notion-Registrierung, mit der der Node für Geräte den Anmeldecode tauscht. Ohne Wert gilt die Registrierung von odAI. Gesetzt: im Node-Fenster gesperrt.",
         "en": "Client ID of the Notion registration the node uses to exchange sign-in codes for devices. Without a value, odAI's registration applies. If set: locked in the node window."
@@ -2792,6 +3777,7 @@
           "node"
         ],
         "group": "router",
+        "page": "knowledge",
         "example": "CLIENT-ID",
         "de": "Client-ID der Atlassian-Registrierung (Confluence), mit der der Node für Geräte den Anmeldecode tauscht. Ohne Wert gilt die Registrierung von odAI. Gesetzt: im Node-Fenster gesperrt.",
         "en": "Client ID of the Atlassian (Confluence) registration the node uses to exchange sign-in codes for devices. Without a value, odAI's registration applies. If set: locked in the node window."
@@ -2804,6 +3790,7 @@
           "node"
         ],
         "group": "router",
+        "page": "categories",
         "example": true,
         "de": "true: Ein Cloud-Modell darf Anfragen einordnen und Aufgaben planen, auch wenn es Kategorien „nur lokal“ oder Bereinigung gibt. Was Stichwörter und Ähnlichkeit nicht zuordnen, geht dann ungeprüft zur Einordnung in die Cloud. Gesetzt: im Node-Fenster gesperrt.",
         "en": "true: a cloud model may classify requests and plan tasks even when there are \"local only\" or redacted categories. Whatever keywords and similarity do not match goes unchecked to the cloud for classification. If set: locked in the node window."
@@ -2821,6 +3808,7 @@
           "node"
         ],
         "group": "router",
+        "page": "router",
         "example": "deviceData",
         "de": "Wann „Automatisch“ für Werkzeuge des Geräts (Kalender, Erinnerungen, Kontakte) ein lokales Modell nimmt, solange sie nicht an Cloud-Modelle dürfen. deviceData: nur, wenn die Frage nach Gerätedaten klingt (im Zweifel lokal). alwaysLocal: immer (wie bis Build 29). category: nie, die Kategorie entscheidet; ein Cloud-Modell antwortet dann ohne Werkzeuge. Gesetzt: im Node-Fenster gesperrt.",
         "en": "When “Automatic” uses a local model for device tools (calendar, reminders, contacts) while they may not go to cloud models. deviceData: only when the question sounds like device data (local when in doubt). alwaysLocal: always (as up to build 29). category: never, the category decides; a cloud model then answers without tools. If set: locked in the node window."
@@ -2833,6 +3821,7 @@
           "node"
         ],
         "group": "router",
+        "page": "webSearch",
         "example": true,
         "de": "Werkzeug „Im Web suchen“ für Chats über den Node, Aufgaben und Geräte ohne eigenen Key. Braucht WebSearchService und einen Key im Schlüsselbund (Dienst de.odAI.Node, Account websearch-brave oder websearch-mojeek) bzw. bei SearXNG WebSearchAddress. Gesetzt: im Node-Fenster gesperrt.",
         "en": "Tool “Search the web” for chats through the node, tasks and devices without their own key. Needs WebSearchService and a key in the keychain (service de.odAI.Node, account websearch-brave or websearch-mojeek), or WebSearchAddress for SearXNG. If set: locked in the node window."
@@ -2850,6 +3839,7 @@
           "node"
         ],
         "group": "router",
+        "page": "webSearch",
         "example": "brave",
         "de": "Suchdienst für die Websuche: brave (Brave Search, USA), mojeek (Mojeek, Großbritannien) oder searxng (eigener Server).",
         "en": "Search service for web search: brave (Brave Search, USA), mojeek (Mojeek, UK) or searxng (own server)."
@@ -2862,6 +3852,7 @@
           "node"
         ],
         "group": "router",
+        "page": "webSearch",
         "example": "https://search.example.com",
         "de": "Adresse der SearXNG-Instanz (https, oder http nur im eigenen Netz).",
         "en": "Address of the SearXNG instance (https, or http only on the local network)."
@@ -2874,6 +3865,7 @@
           "node"
         ],
         "group": "router",
+        "page": "webSearch",
         "example": true,
         "de": "Suchanfragen vor dem Senden bereinigen (Namen, Adressen, Nummern werden entfernt). Vertrauliche Anfragen werden immer bereinigt.",
         "en": "Clean search queries before sending (names, addresses, numbers are removed). Confidential requests are always cleaned."
@@ -2886,6 +3878,7 @@
           "node"
         ],
         "group": "router",
+        "page": "webSearch",
         "example": false,
         "de": "Auch bei vertraulichen Anfragen (nur lokal) im Web suchen, dann immer bereinigt. Standard: bei vertraulichen Anfragen nicht suchen.",
         "en": "Also search the web for confidential (local-only) requests, then always cleaned. Default: no search for confidential requests."
@@ -2898,6 +3891,7 @@
           "node"
         ],
         "group": "router",
+        "page": "webSearch",
         "example": 200,
         "de": "Websuchen je Person und Monat. Leer: unbegrenzt.",
         "en": "Web searches per person and month. Empty: unlimited."
@@ -2910,6 +3904,7 @@
           "node"
         ],
         "group": "router",
+        "page": "webSearch",
         "example": true,
         "de": "Links in Fragen abrufen und den Text der Seite mitgeben (nur öffentliche Adressen, ohne Suchdienst).",
         "en": "Fetch links in questions and pass the page text along (public addresses only, no search service needed)."
@@ -2922,6 +3917,7 @@
           "node"
         ],
         "group": "router",
+        "page": "webSearch",
         "example": true,
         "de": "Eigener Suchdienst: SearXNG mit Apples container auf dem Node-Mac einrichten und mit dem Node starten (nur 127.0.0.1, JSON, ohne Key). An: Suchdienst SearXNG mit dieser Adresse, sofern WebSearchService und WebSearchAddress nicht gesetzt sind. Braucht Apples container. Gesetzt: im Node-Fenster gesperrt.",
         "en": "Own search service: set up SearXNG with Apple's container on the node Mac and start it with the node (127.0.0.1 only, JSON, no key). On: search service SearXNG with this address unless WebSearchService and WebSearchAddress are set. Needs Apple's container. If set: locked in the node window."
@@ -2934,6 +3930,7 @@
           "node"
         ],
         "group": "router",
+        "page": "images",
         "example": true,
         "de": "Werkzeug „Bild erstellen“ für Geräte über den Node (/v1/images/generate). Braucht einen lokalen Generator (ImageGenerationLocal) oder einen Cloud-Dienst mit Key im Schlüsselbund (Dienst de.odAI.Node, Account imagegen-openai oder imagegen-gemini). Gesetzt: im Node-Fenster gesperrt.",
         "en": "Tool “Create image” for devices through the node (/v1/images/generate). Needs a local generator (ImageGenerationLocal) or a cloud service with a key in the keychain (service de.odAI.Node, account imagegen-openai or imagegen-gemini). If set: locked in the node window."
@@ -2951,6 +3948,7 @@
           "node"
         ],
         "group": "router",
+        "page": "images",
         "example": "mflux",
         "de": "Lokaler Bildgenerator auf dem Node-Mac: mflux (FLUX.1 schnell mit MLX, Befehl mflux-generate), drawThings (Bild-App mit lokaler Schnittstelle) oder none.",
         "en": "Local image generator on the node Mac: mflux (FLUX.1 schnell with MLX, command mflux-generate), drawThings (image app with local interface) or none."
@@ -2968,6 +3966,7 @@
           "node"
         ],
         "group": "router",
+        "page": "images",
         "example": "none",
         "de": "Cloud als Rückfall für Bilder: openai, gemini oder none. Nie bei vertraulichen Beschreibungen und nie für Kinder- und Jugendprofile.",
         "en": "Cloud fallback for images: openai, gemini or none. Never for confidential descriptions and never for child and youth profiles."
@@ -2980,6 +3979,7 @@
           "node"
         ],
         "group": "router",
+        "page": "images",
         "example": true,
         "de": "Bildbeschreibungen vor dem Senden an die Cloud bereinigen (Namen, Adressen, Nummern werden ersetzt).",
         "en": "Clean image descriptions before sending them to the cloud (names, addresses, numbers are replaced)."
@@ -2992,6 +3992,7 @@
           "node"
         ],
         "group": "router",
+        "page": "images",
         "example": 50,
         "de": "Bilder je Person und Monat. Leer: unbegrenzt.",
         "en": "Images per person and month. Empty: unlimited."
@@ -3004,6 +4005,7 @@
           "node"
         ],
         "group": "setup",
+        "page": "access",
         "example": false,
         "de": "„Für Xcode auf diesem Mac“: Xcode (Locally Hosted, Port 11500) spricht ohne Zugangscode über localhost mit dem Node. Andere Programme dieses Macs könnten das auch. Gesetzt: im Node-Fenster gesperrt.",
         "en": "“For Xcode on this Mac”: Xcode (Locally Hosted, port 11500) talks to the node over localhost without an access code. Other apps on this Mac could too. If set: locked in the node window."
@@ -3016,6 +4018,7 @@
           "node"
         ],
         "group": "setup",
+        "page": "access",
         "example": false,
         "de": "„Für Xcode im Netzwerk“: eigener Port 52526 mit einem Zertifikat der eigenen CA des Nodes (nur .local und private Adressen); Entwickler-Macs installieren dafür ein Profil. Zugangscode bleibt Pflicht. Mit eigenem Firmenzertifikat (NodeCertificateName) nicht nötig. Gesetzt: im Node-Fenster gesperrt.",
         "en": "“For Xcode on the network”: separate port 52526 with a certificate from the node’s own CA (.local and private addresses only); developer Macs install a profile for it. Access code still required. Not needed with your own company certificate (NodeCertificateName). If set: locked in the node window."
@@ -3028,6 +4031,7 @@
           "node"
         ],
         "group": "router",
+        "page": "cloud",
         "example": "https://firma.openai.azure.com/openai/v1/",
         "de": "Azure OpenAI / Microsoft Foundry: vorgegebene Ressource (OpenAI-v1-Endpunkt, nur https, Host auf .openai.azure.com, .services.ai.azure.com oder .cognitiveservices.azure.com). Gesetzt: im Node-Fenster gesperrt.",
         "en": "Azure OpenAI / Microsoft Foundry: preset resource (OpenAI v1 endpoint, https only, host ending in .openai.azure.com, .services.ai.azure.com or .cognitiveservices.azure.com). If set: locked in the node window."
@@ -3041,6 +4045,7 @@
           "node"
         ],
         "group": "router",
+        "page": "cloud",
         "example": [
           "chat-eu",
           "chat-klein-eu"
@@ -3061,6 +4066,7 @@
           "node"
         ],
         "group": "router",
+        "page": "cloud",
         "example": "eu",
         "de": "Data-Zone der Azure-Deployments für Routing-Etikett und Datenschutz-Angabe: eu oder global. Gesetzt: im Node-Fenster gesperrt.",
         "en": "Data zone of the Azure deployments for the routing label and privacy information: eu or global. If set: locked in the node window."
@@ -3073,6 +4079,7 @@
           "node"
         ],
         "group": "router",
+        "page": "cloud",
         "example": "firma-ki-eu",
         "de": "Vertex AI: vorgegebenes Google-Cloud-Projekt (Projekt-ID). Gesetzt: im Node-Fenster gesperrt.",
         "en": "Vertex AI: preset Google Cloud project (project ID). If set: locked in the node window."
@@ -3086,6 +4093,7 @@
           "node"
         ],
         "group": "router",
+        "page": "cloud",
         "example": "europe-west3",
         "de": "Vertex AI: vorgegebene Region, z. B. europe-west3 (Frankfurt) oder eu (EU-Multi-Region). Außerhalb der EU (auch global) gehen Anfragen nur bereinigt dorthin. Gesetzt: im Node-Fenster gesperrt.",
         "en": "Vertex AI: preset region, e.g. europe-west3 (Frankfurt) or eu (EU multi-region). Outside the EU (including global) requests are only sent redacted. If set: locked in the node window."
@@ -3103,6 +4111,7 @@
           "node"
         ],
         "group": "router",
+        "page": "cloud",
         "example": "eu",
         "de": "Mistral: eu (api.eu.mistral.ai, Verarbeitung in der EU) oder global (api.mistral.ai, ohne Zusage zum Ort; Anfragen über einen Node dann nur bereinigt). Gesetzt: im Node-Fenster gesperrt.",
         "en": "Mistral: eu (api.eu.mistral.ai, processed in the EU) or global (api.mistral.ai, no commitment on location; requests via a node are then only sent redacted). If set: locked in the node window."
@@ -3115,6 +4124,7 @@
           "node"
         ],
         "group": "router",
+        "page": "cloud",
         "example": true,
         "de": "OpenRouter: nur Anbieter ohne Datenspeicherung (provider.data_collection = deny, provider.zdr = true). Manche Modelle sind dann nicht erreichbar. Gesetzt: im Node-Fenster gesperrt.",
         "en": "OpenRouter: only providers without data retention (provider.data_collection = deny, provider.zdr = true). Some models are then unavailable. If set: locked in the node window."
@@ -3127,6 +4137,7 @@
           "node"
         ],
         "group": "router",
+        "page": "cloud",
         "example": "https://ki.firma.de/v1",
         "de": "Eigener OpenAI-kompatibler Endpunkt (Basis-URL mit /v1). Im Internet nur https; im eigenen Netz (private IP-Adressen, .local, .lan, .internal) auch http, dort gilt er als lokal und nicht als Cloud. Ersetzt den Endpunkt im Abschnitt „OpenAI und kompatible Anbieter“. Gesetzt: im Node-Fenster gesperrt.",
         "en": "Own OpenAI-compatible endpoint (base URL with /v1). On the internet https only; on the local network (private IP addresses, .local, .lan, .internal) http too, where it counts as local, not cloud. Replaces the endpoint in the section “OpenAI and compatible providers”. If set: locked in the node window."
@@ -3140,6 +4151,7 @@
           "node"
         ],
         "group": "router",
+        "page": "cloud",
         "example": "Firmen-KI",
         "de": "Name des eigenen Endpunkts für Modellnamen, Routing-Etikett und Zustimmung. Gesetzt: im Node-Fenster gesperrt.",
         "en": "Name of the own endpoint for model names, routing label and consent. If set: locked in the node window."
@@ -3158,6 +4170,7 @@
           "node"
         ],
         "group": "router",
+        "page": "cloud",
         "example": "eu",
         "de": "Wo der eigene Endpunkt rechnet: eu, non-eu oder unknown. Nur mit eu gilt er wie andere EU-Cloud-Anbieter, sonst gehen Anfragen über einen Node nur bereinigt dorthin. Gesetzt: im Node-Fenster gesperrt.",
         "en": "Where the own endpoint processes requests: eu, non-eu or unknown. Only with eu does it count like other EU cloud providers; otherwise requests via a node are only sent redacted. If set: locked in the node window."
@@ -3171,6 +4184,7 @@
           "node"
         ],
         "group": "router",
+        "page": "cloud",
         "example": [
           "llama-4-70b",
           "qwen3-32b"
@@ -3192,6 +4206,7 @@
           "node"
         ],
         "group": "router",
+        "page": "knowledge",
         "example": "localOnly",
         "de": "Cloud-Stufe für das gesamte Team-Wissen des Nodes: localOnly (Treffer nie an Cloud-Modelle), redacted (nur bereinigt) oder allowed. Überschreibt die Einstellung je Sammlung und sperrt sie im Node-Fenster.",
         "en": "Cloud tier for all team knowledge on the node: localOnly (hits never go to cloud models), redacted (only redacted) or allowed. Overrides the per-collection setting and locks it in the node window."
@@ -3204,6 +4219,7 @@
           "node"
         ],
         "group": "router",
+        "page": "router",
         "example": true,
         "de": "Modellstufen nach Schwierigkeit: einfache Anfragen an kleine lokale Modelle, schwere an große oder die Cloud. false: wie bisher Modell der Kategorie bzw. Standardmodell.",
         "en": "Model tiers by difficulty: easy requests go to small local models, hard ones to large models or the cloud. false: category model or default model as before."
@@ -3216,6 +4232,7 @@
           "node"
         ],
         "group": "router",
+        "page": "router",
         "example": "apple",
         "de": "Wer die Schwierigkeit einschätzt: heuristic (Regeln, ohne Modell), apple (Apple On-Device), decision (Router-Modell Decision 3.0, sobald geladen).",
         "en": "Who estimates difficulty: heuristic (rules, no model), apple (Apple on-device), decision (Decision 3.0 router model once loaded)."
@@ -3228,6 +4245,7 @@
           "node"
         ],
         "group": "router",
+        "page": "router",
         "example": "balanced",
         "de": "Regler Sparsam ↔ Qualität: saving (eine Stufe kleiner), balanced, quality (eine Stufe größer).",
         "en": "Saving ↔ quality slider: saving (one tier smaller), balanced, quality (one tier larger)."
@@ -3241,6 +4259,7 @@
           "node"
         ],
         "group": "router",
+        "page": "router",
         "example": "{\"easy\": \"small\", \"medium\": \"medium\", \"hard\": \"large\", \"reasoning\": \"cloud\"}",
         "de": "Schwierigkeit (easy, medium, hard, reasoning) → Modellstufe (small, medium, large, cloud). Cloud nur, wo die Kategorie Cloud erlaubt; sonst das größte lokale Modell.",
         "en": "Difficulty (easy, medium, hard, reasoning) → model tier (small, medium, large, cloud). Cloud only where the category allows it; otherwise the largest local model."
@@ -3253,6 +4272,7 @@
           "node"
         ],
         "group": "router",
+        "page": "router",
         "example": 80,
         "de": "Ab dieser Wahrscheinlichkeit (50–100) gilt eine Anfrage als Prompt-Injection-Versuch und bleibt lokal.",
         "en": "From this probability (50–100) a request counts as a prompt injection attempt and stays local."
@@ -3266,6 +4286,7 @@
           "node"
         ],
         "group": "router",
+        "page": "compute",
         "example": "{\"AgentCapPercent\": 40, \"InteractiveReservePercent\": 20, \"OffHoursStart\": \"22:00\", \"OffHoursEnd\": \"06:00\", \"Teams\": [{\"Team\": \"Vertrieb\", \"GuaranteePercent\": 30, \"MaxPercent\": 60, \"CanBorrow\": true, \"CloudOverflow\": true}], \"Locked\": false}",
         "de": "Vorrang und Anteile an der Leistung des Nodes (Router › Leistung), als Dictionary oder JSON-Text. Schlüssel: Enabled, TierOrder (Liste aus Interactive, Agent, Background), RouterReservePerMac, InteractiveReservePercent, AgentCapPercent, AgentCapSoft, OffHoursStart/OffHoursEnd (\"22:00\", leer = kein Fenster), BorrowThresholdPercent, MaxWaitSeconds (Interactive, Agent, Background; 0 = unbegrenzt), BackgroundAgingMinutes, QueueLimit, PausesBackground, PerUserMaxSlots, FairnessHalfLifeMinutes, InteractiveFallback (SmallerThenCloud, Cloud, Wait), CloudOverflowInteractive, CloudOverflowAgents, ManualAgentRunsAreInteractive, WaitsForOpenMac (Aufgaben warten auf einen Mac, der nicht „nur Interaktiv“ ist, statt abzubrechen), Teams (Liste: Team, GuaranteePercent, MaxPercent, CanBorrow, CloudOverflow, PerUserMaxSlots), OthersGuaranteePercent, OthersMaxPercent, AgentLimits (Agent → Plätze), SlotsPerMac (0 = automatisch), CloudMaxConcurrent (0 = ohne Grenze), CloudUsesTeamShares, Locked. Gesetzte Werte gelten und sind im Fenster gesperrt; Locked = true sperrt den ganzen Bereich.",
         "en": "Priority and shares of the node's compute (Router › Compute), as dictionary or JSON text. Keys: Enabled, TierOrder (list of Interactive, Agent, Background), RouterReservePerMac, InteractiveReservePercent, AgentCapPercent, AgentCapSoft, OffHoursStart/OffHoursEnd (\"22:00\", empty = no window), BorrowThresholdPercent, MaxWaitSeconds (Interactive, Agent, Background; 0 = unlimited), BackgroundAgingMinutes, QueueLimit, PausesBackground, PerUserMaxSlots, FairnessHalfLifeMinutes, InteractiveFallback (SmallerThenCloud, Cloud, Wait), CloudOverflowInteractive, CloudOverflowAgents, ManualAgentRunsAreInteractive, WaitsForOpenMac (tasks wait for a Mac that is not interactive-only instead of failing), Teams (list: Team, GuaranteePercent, MaxPercent, CanBorrow, CloudOverflow, PerUserMaxSlots), OthersGuaranteePercent, OthersMaxPercent, AgentLimits (task → slots), SlotsPerMac (0 = automatic), CloudMaxConcurrent (0 = no limit), CloudUsesTeamShares, Locked. Set values apply and are locked in the window; Locked = true locks the whole area."
@@ -3279,6 +4300,7 @@
           "node"
         ],
         "group": "router",
+        "page": "compute",
         "example": "{\"OnBattery\": \"PauseBackground\", \"ThermalSerious\": \"PauseBackgroundHalveAgents\", \"Workplace\": \"Auto\", \"WorkplaceIdleMinutes\": 3, \"Locked\": [\"OnBattery\"]}",
         "de": "Rücksicht auf diesen Mac (Node › Leistung › Rücksicht auf diesen Mac), als Dictionary oder JSON-Text. Gilt je Mac. Schlüssel: Enabled, BackgroundSliceMilliseconds (50 bis 2000, Vorgabe 250), ThermalSerious, ThermalCritical, OnBattery, LowPowerMode (je None, PauseBackground, PauseBackgroundHalveAgents, PauseBackgroundAndAgents, InteractiveOnly), MemoryPressure (None, FreeThenLimit), Workplace (Auto, Always, Never; Auto = MacBooks mit angemeldeter Person), WorkplaceIdleMinutes (1 bis 120), ResumeAfterSeconds (Dictionary Thermal, Power), Locked (true oder Liste von Schlüsseln). Laufende Antworten werden nie abgebrochen; gesetzte Werte gelten und sind im Fenster gesperrt.",
         "en": "Care for this Mac (Node › Compute › Care for this Mac), as dictionary or JSON text. Applies per Mac. Keys: Enabled, BackgroundSliceMilliseconds (50 to 2000, default 250), ThermalSerious, ThermalCritical, OnBattery, LowPowerMode (each None, PauseBackground, PauseBackgroundHalveAgents, PauseBackgroundAndAgents, InteractiveOnly), MemoryPressure (None, FreeThenLimit), Workplace (Auto, Always, Never; Auto = MacBooks with someone logged in), WorkplaceIdleMinutes (1 to 120), ResumeAfterSeconds (dictionary Thermal, Power), Locked (true or list of keys). Running answers are never aborted; set values apply and are locked in the window."
@@ -3292,9 +4314,10 @@
           "node"
         ],
         "group": "router",
+        "page": "costs",
         "example": "{\"Budgets\": [{\"Scope\": \"Team\", \"Value\": \"Vertrieb\", \"Window\": \"Month\", \"LimitEUR\": 200, \"Action\": \"LocalOnly\"}, {\"Scope\": \"User\", \"Value\": \"bea@example.com\", \"Window\": \"Day\", \"LimitEUR\": 5, \"Action\": \"CheaperCloud\"}], \"CloudRequestsPerMinutePerUser\": 20, \"ComparisonModel\": \"anbieter:modell\"}",
-        "de": "Kostenregeln in Euro (Router › Kosten), als Dictionary oder JSON-Text. Schlüssel: PriceSourceURL (Preisdatei im Format von LiteLLM, https; leer = keine laden, Vorgabe die Datei von LiteLLM auf GitHub), DollarsPerEuro (eigener Kurs; 0 = EZB-Referenzkurs), ComparisonModel (Modell des Nodes für „gespart durch lokal“, als anbieter:modell), WarnPercent (10 bis 99, Vorgabe 80), CloudRequestsPerMinutePerUser, CloudRequestsPerMinutePerTeam (0 = ohne Grenze), Budgets (Liste: Scope Node, Team, User, Model oder Provider; Value (Team, Person per E-Mail, Name oder ID, Modell anbieter:modell, Anbieter wie azure); Window Day oder Month; LimitEUR; Action LocalOnly, CheaperCloud, Block oder RequestMore), Prices (Dictionary Modell → Input, Output, CachedInput in US-Dollar je 1 Mio. Tokens), Locked (true oder Liste von Schlüsseln). Ohne Schlüssel zählt der Node nur, ohne Grenzen.",
-        "en": "Cost rules in euros (Router › Costs), as dictionary or JSON text. Keys: PriceSourceURL (price file in LiteLLM format, https; empty = load none, default LiteLLM's file on GitHub), DollarsPerEuro (own rate; 0 = ECB reference rate), ComparisonModel (node model for “saved by local”, as provider:model), WarnPercent (10 to 99, default 80), CloudRequestsPerMinutePerUser, CloudRequestsPerMinutePerTeam (0 = no limit), Budgets (list: Scope Node, Team, User, Model or Provider; Value (team, person by email, name or ID, model provider:model, provider such as azure); Window Day or Month; LimitEUR; Action LocalOnly, CheaperCloud, Block or RequestMore), Prices (dictionary model → Input, Output, CachedInput in US dollars per 1M tokens), Locked (true or list of keys). Without the key the node only counts, without limits."
+        "de": "Kostenregeln in Euro (Router › Kosten), als Dictionary oder JSON-Text. Schlüssel: PriceSourceURL (Preisdatei im Format von LiteLLM, https; leer = keine laden, Vorgabe die Datei von LiteLLM auf GitHub, dann ergänzt um OpenRouters öffentlichen Katalog), DollarsPerEuro (eigener Kurs; 0 = EZB-Referenzkurs), ComparisonModel (Modell des Nodes für „gespart durch lokal“, als anbieter:modell), WarnPercent (10 bis 99, Vorgabe 80), CloudRequestsPerMinutePerUser, CloudRequestsPerMinutePerTeam (0 = ohne Grenze), Budgets (Liste: Scope Node, Team, User, Model oder Provider; Value (Team, Person per E-Mail, Name oder ID, Modell anbieter:modell, Anbieter wie azure); Window Day oder Month; LimitEUR; Action LocalOnly, CheaperCloud, Block oder RequestMore), Prices (Dictionary Modell → Input, Output, CachedInput in US-Dollar je 1 Mio. Tokens), Locked (true oder Liste von Schlüsseln). Ohne Schlüssel zählt der Node nur, ohne Grenzen.",
+        "en": "Cost rules in euros (Router › Costs), as dictionary or JSON text. Keys: PriceSourceURL (price file in LiteLLM format, https; empty = load none, default LiteLLM's file on GitHub, then supplemented by OpenRouter's public catalog), DollarsPerEuro (own rate; 0 = ECB reference rate), ComparisonModel (node model for “saved by local”, as provider:model), WarnPercent (10 to 99, default 80), CloudRequestsPerMinutePerUser, CloudRequestsPerMinutePerTeam (0 = no limit), Budgets (list: Scope Node, Team, User, Model or Provider; Value (team, person by email, name or ID, model provider:model, provider such as azure); Window Day or Month; LimitEUR; Action LocalOnly, CheaperCloud, Block or RequestMore), Prices (dictionary model → Input, Output, CachedInput in US dollars per 1M tokens), Locked (true or list of keys). Without the key the node only counts, without limits."
       },
       {
         "key": "ClusterMaxMemoryGB",
@@ -3305,6 +4328,7 @@
           "node"
         ],
         "group": "cluster",
+        "page": "cluster",
         "example": 96,
         "de": "Arbeitsspeicher, den Modelle auf diesem Mac höchstens belegen.",
         "en": "Maximum memory models may use on this Mac."
@@ -3318,6 +4342,7 @@
           "node"
         ],
         "group": "cluster",
+        "page": "cluster",
         "example": 4,
         "de": "Gleichzeitige Anfragen auf diesem Mac.",
         "en": "Concurrent requests on this Mac."
@@ -3331,6 +4356,7 @@
           "node"
         ],
         "group": "cluster",
+        "page": "cluster",
         "example": "Mo-Fr 07-20",
         "de": "Zeitfenster, z. B. 08-18, Mo-Fr 08-18 oder 18-07.",
         "en": "Time window, e.g. 08-18, Mo-Fr 08-18 or 18-07."
@@ -3344,6 +4370,7 @@
           "node"
         ],
         "group": "cluster",
+        "page": "cluster",
         "example": 10,
         "de": "Nur rechnen, wenn seit so vielen Minuten niemand den Mac benutzt.",
         "en": "Only compute after this many minutes without user input."
@@ -3357,6 +4384,7 @@
           "node"
         ],
         "group": "cluster",
+        "page": "cluster",
         "example": [
           "mlx:mlx-community/Qwen3-8B-4bit"
         ],
@@ -3371,6 +4399,7 @@
           "node"
         ],
         "group": "cluster",
+        "page": "cluster",
         "example": true,
         "de": "Darf Teile aufgeteilter Modelle rechnen.",
         "en": "May compute parts of split models."
@@ -3383,6 +4412,7 @@
           "node"
         ],
         "group": "cluster",
+        "page": "cluster",
         "example": false,
         "de": "false: nicht einsetzen, wenn der Mac nur per WLAN erreichbar ist.",
         "en": "false: not used when the Mac is reachable over Wi-Fi only."
@@ -3395,6 +4425,7 @@
           "node"
         ],
         "group": "cluster",
+        "page": "cluster",
         "example": true,
         "de": "true: Dieser Mac rechnet im Cluster nur für Menschen (Chat, Sprache, CarPlay, Watch), keine Aufgaben und keine Hintergrundarbeit. Seine Plätze zählen zur Reserve für Interaktives.",
         "en": "true: in the cluster this Mac only computes for people (chat, voice, CarPlay, Watch), no tasks and no background work. Its slots count toward the interactive reserve."
@@ -3407,6 +4438,7 @@
           "node"
         ],
         "group": "cluster",
+        "page": "cluster",
         "example": true,
         "de": "Aufgeteilte Modelle: Fällt ein Mac aus, verteilt der Node das Modell ohne ihn neu, wenn der Speicher der übrigen Macs reicht. false: Das Modell bleibt stehen, bis alle Macs wieder da sind. Gesetzt: Schalter im Node-Fenster gesperrt.",
         "en": "Split models: if a Mac fails, the node redistributes the model without it if the remaining Macs have enough memory. false: the model stays stopped until all Macs are back. If set: switch in the node window is locked."
@@ -3418,6 +4450,7 @@
           "node"
         ],
         "group": "cluster",
+        "page": "cluster",
         "example": true,
         "de": "Sprecher für Macs an einem Standort: Ein Mitglied nimmt Anfragen des Haupt-Nodes an und verteilt sie selbst auf eigene Macs (etwa in einer Filiale). Gesetzt: Schalter im Node-Fenster gesperrt.",
         "en": "Speaker for the Macs at a site: a member takes requests from the main node and spreads them across its own Macs (for example in a branch office). If set: switch in the node window is locked."
@@ -3430,6 +4463,7 @@
           "node"
         ],
         "group": "cluster",
+        "page": "cluster",
         "example": true,
         "de": "Aufgeteilte Modelle: Läuft ein ausdrücklich gewähltes aufgeteiltes Modell gerade nicht, gehen Anfragen an „Automatisch“ (mit allen Regeln dort). false: solche Anfragen scheitern mit Meldung. Gesetzt: Schalter im Node-Fenster gesperrt.",
         "en": "Split models: if an explicitly chosen split model is not running, requests go to “Automatic” (with all its rules). false: such requests fail with a message. If set: switch in the node window is locked."
@@ -3442,6 +4476,7 @@
           "node"
         ],
         "group": "sso",
+        "page": "signIns",
         "example": "https://login.microsoftonline.com/TENANT-ID/v2.0",
         "de": "OpenID-Connect-Aussteller, wie auf den Geräten.",
         "en": "OpenID Connect issuer, same as on the devices."
@@ -3454,6 +4489,7 @@
           "node"
         ],
         "group": "sso",
+        "page": "signIns",
         "example": "00000000-0000-0000-0000-000000000000",
         "de": "Client-ID der App-Registrierung, wie auf den Geräten.",
         "en": "Client ID of the app registration, same as on the devices."
@@ -3466,6 +4502,7 @@
           "node"
         ],
         "group": "sso",
+        "page": "signIns",
         "example": "groups",
         "de": "Claim(s) mit den Gruppen; mehrere durch Leerzeichen oder Komma (z. B. „groups roles“ für Entra-Gruppen und App-Rollen), verschachtelte mit Punkt (z. B. „realm_access.roles“ für Keycloak). Okta: Gruppen-Claim im Autorisierungsserver anlegen und Scope groups anfordern.",
         "en": "Claim(s) holding the groups; several separated by space or comma (e.g. \"groups roles\" for Entra groups and app roles), nested ones with a dot (e.g. \"realm_access.roles\" for Keycloak). Okta: add a groups claim to the authorization server and request the groups scope."
@@ -3478,6 +4515,7 @@
           "node"
         ],
         "group": "sso",
+        "page": "signIns",
         "example": "{\"GRUPPEN-OBJEKT-ID\":\"Vertrieb\"}",
         "de": "Gruppe → Team, als Dictionary oder JSON-Text, z. B. {\"<Objekt-ID>\":\"Vertrieb\"}.",
         "en": "Group → team, as dictionary or JSON text, e.g. {\"<object id>\":\"Sales\"}."
@@ -3490,6 +4528,7 @@
           "node"
         ],
         "group": "sso",
+        "page": "signIns",
         "example": "Allgemein",
         "de": "Team für Personen ohne passende Gruppe; fehlt es, kein Zugang.",
         "en": "Team for people without a matching group; if missing, no access."
@@ -3502,6 +4541,7 @@
           "node"
         ],
         "group": "setup",
+        "page": "startup",
         "example": true,
         "de": "true: kein Einrichtungsfenster nach dem Start (keine Bluetooth-Werbung, keine Kopplung per Seriennummer oder QR). Kopplung dann nur per Code, Firmen-Token oder SSO.",
         "en": "true: no setup window after start (no Bluetooth advertising, no pairing via serial number or QR). Pairing then only via code, enrollment token or SSO."
@@ -3514,6 +4554,7 @@
           "node"
         ],
         "group": "setup",
+        "page": "adminDevices",
         "example": 90,
         "de": "Admin-Geräte (iPhones mit der App odAI Node), die sich so viele Tage nicht gemeldet haben, entfernt der Node selbst; ihr Code gilt dann nicht mehr. 0 = nie. Gesetzt ist die Wahl im Fenster gesperrt.",
         "en": "Admin devices (iPhones with the odAI Node app) that have not checked in for this many days are removed by the node; their code stops working. 0 = never. When set the choice in the window is locked."
@@ -3526,6 +4567,7 @@
           "node"
         ],
         "group": "setup",
+        "page": "adminDevices",
         "example": true,
         "de": "true: Admin-Geräte lassen sich in der Node-App nicht von Hand entfernen (nur Anzeige). Die automatische Bereinigung (AdminDeviceMaxIdleDays) gilt weiter.",
         "en": "true: admin devices cannot be removed by hand in the node app (display only). Automatic cleanup (AdminDeviceMaxIdleDays) still applies."
@@ -3538,6 +4580,7 @@
           "node"
         ],
         "group": "setup",
+        "page": "startup",
         "example": "background",
         "de": "Startart: background = immer im Hintergrund (LaunchDaemon, vor der Anmeldung, System-Schlüsselbund), userSession = nur wenn angemeldet (Anmeldeobjekt, Nutzer-Schlüsselbund). Gesetzt ist die Wahl gesperrt. Ohne Wert gilt: per MDM eingerichtet = background.",
         "en": "Launch mode: background = always in the background (LaunchDaemon, before login, System keychain), userSession = only while logged in (login item, user keychain). When set the choice is locked. Without a value: set up via MDM = background."
@@ -3550,6 +4593,7 @@
           "node"
         ],
         "group": "setup",
+        "page": "access",
         "example": "studio.firma.local:52525",
         "de": "Adresse, unter der Geräte den Node erreichen (DNS-Name oder IP, optional :Port). Steht in QR-Codes und im Kopplungsergebnis statt der automatisch gefundenen IPv4-Adresse.",
         "en": "Address devices use to reach the node (DNS name or IP, optional :port). Used in QR codes and pairing results instead of the auto-detected IPv4 address."
@@ -3562,6 +4606,7 @@
           "node"
         ],
         "group": "setup",
+        "page": "access",
         "example": "odai-node.firma.local",
         "de": "Common Name eines Zertifikats mit privatem Schlüssel, das per Zertifikats-Payload (PKCS#12) in den System-Schlüsselbund kommt. Der Node nutzt es statt des selbst signierten Zertifikats; Clients pinnen dessen Fingerabdruck (NodeCertificateFingerprint).",
         "en": "Common name of a certificate with private key delivered via certificate payload (PKCS#12) into the System keychain. The node uses it instead of its self-signed certificate; clients pin its fingerprint (NodeCertificateFingerprint)."
@@ -3574,6 +4619,7 @@
           "node"
         ],
         "group": "setup",
+        "page": "adminDevices",
         "example": false,
         "de": "false: keine Kopplung ohne Code bei gleichem privatem Apple Account. Verwaltete Macs bieten sie ohnehin nicht an.",
         "en": "false: no code-free pairing with the same private Apple Account. Managed Macs never offer it anyway."
@@ -3586,6 +4632,7 @@
           "node"
         ],
         "group": "sso",
+        "page": "signIns",
         "example": "GRUPPEN-OBJEKT-ID",
         "de": "Gruppe im Gruppen-Claim (Entra: Objekt-ID oder App-Rolle, Okta/Keycloak: Gruppenname), deren Mitglieder nach der Firmen-Anmeldung Admin des Nodes sind; mehrere als Liste. Gilt je Sitzung und wird bei jeder Anmeldung und stillen Erneuerung neu aus dem ID-Token bestimmt: Nur ganze Einträge im Claim zählen (nie Name oder E-Mail), nur vom eingerichteten Aussteller. Fehlt die Gruppe im Token, ist die nächste Sitzung ohne Admin; Entfernen des Schlüssels oder eine andere Gruppe stuft laufende Admin-Sitzungen sofort herab. Entra mit mehr als 200 Gruppen (Overage) gibt keine Admin-Rechte: Gruppen auf die App beschränken oder App-Rollen mit SSOGroupClaim „groups roles“ nutzen. Google Workspace liefert keine Gruppen im ID-Token.",
         "en": "Group in the group claim (Entra: object ID or app role, Okta/Keycloak: group name) whose members become node admins after company sign-in; several as a list. Applies per session and is re-evaluated from the ID token at every sign-in and silent renewal: only whole claim entries count (never name or email), only from the configured issuer. If the group is missing from the token, the next session has no admin rights; removing the key or changing the group downgrades running admin sessions immediately. Entra with more than 200 groups (overage) grants no admin rights: limit groups to the app or use app roles with SSOGroupClaim \"groups roles\". Google Workspace does not put groups in the ID token."
@@ -3598,6 +4645,7 @@
           "node"
         ],
         "group": "server",
+        "page": "models",
         "example": "https://modelle.firma.de",
         "de": "Firmen-Spiegel für Modelle. Gesetzt heißt: nie Hugging Face, auch nicht als Ersatz.",
         "en": "Company model mirror. If set, odAI never downloads from Hugging Face, not even as a fallback."
@@ -3616,6 +4664,7 @@
           "node"
         ],
         "group": "server",
+        "page": "models",
         "example": "s3",
         "de": "Art des Firmen-Spiegels: http (Webserver, auch vorsignierte oder öffentliche S3-/Azure-Adressen über ModelMirrorURL), s3 (Amazon S3 oder S3-kompatibel), azureBlob (Azure Blob Storage), sharePoint (SharePoint/OneDrive über Microsoft Graph). Fehlt der Schlüssel, gilt http bei gesetzter ModelMirrorURL, sonst die Art, deren Ziel gesetzt ist. Unvollständige Angaben: odAI lädt nichts aus dem Internet.",
         "en": "Kind of company mirror: http (web server, also pre-signed or public S3/Azure URLs via ModelMirrorURL), s3 (Amazon S3 or S3-compatible), azureBlob (Azure Blob Storage), sharePoint (SharePoint/OneDrive via Microsoft Graph). If missing: http when ModelMirrorURL is set, otherwise the kind whose target is set. Incomplete settings: odAI downloads nothing from the internet."
@@ -3628,6 +4677,7 @@
           "node"
         ],
         "group": "server",
+        "page": "models",
         "example": "odai-modelle",
         "de": "S3-Bucket des Spiegels (3–63 Zeichen: Kleinbuchstaben, Ziffern, Punkt, Bindestrich).",
         "en": "S3 bucket of the mirror (3–63 characters: lowercase letters, digits, dot, hyphen)."
@@ -3640,6 +4690,7 @@
           "node"
         ],
         "group": "server",
+        "page": "models",
         "example": "eu-central-1",
         "de": "Region des Buckets für die Signatur (SigV4). Standard: us-east-1.",
         "en": "Bucket region for the signature (SigV4). Default: us-east-1."
@@ -3652,6 +4703,7 @@
           "node"
         ],
         "group": "server",
+        "page": "models",
         "example": "https://fsn1.your-objectstorage.com",
         "de": "Eigener Endpunkt für S3-kompatible Speicher (MinIO, Wasabi, Hetzner …). Leer: AWS (https://s3.<Region>.amazonaws.com).",
         "en": "Own endpoint for S3-compatible storage (MinIO, Wasabi, Hetzner …). Empty: AWS (https://s3.<region>.amazonaws.com)."
@@ -3664,6 +4716,7 @@
           "node"
         ],
         "group": "server",
+        "page": "models",
         "example": "modelle",
         "de": "Ordner (Präfix) im Bucket, unter dem <org>/<name>/manifest.json liegt.",
         "en": "Folder (prefix) in the bucket that holds <org>/<name>/manifest.json."
@@ -3676,6 +4729,7 @@
           "node"
         ],
         "group": "server",
+        "page": "models",
         "example": true,
         "de": "true: path-style (Endpunkt/Bucket/Schlüssel), false: virtual-hosted-style (Bucket.Endpunkt/Schlüssel). Fehlt: AWS virtual-hosted, eigener Endpunkt oder Bucket mit Punkt path-style.",
         "en": "true: path-style (endpoint/bucket/key), false: virtual-hosted style (bucket.endpoint/key). Missing: AWS virtual-hosted, own endpoint or bucket with a dot path-style."
@@ -3688,6 +4742,7 @@
           "node"
         ],
         "group": "server",
+        "page": "models",
         "example": "AKIAIOSFODNN7EXAMPLE",
         "de": "Zugriffsschlüssel-ID (nur Lesen). Gesetzt: odAI signiert jede Anfrage mit SigV4. Leer: unsignierte Anfragen (öffentlicher Bucket).",
         "en": "Access key ID (read-only). If set: odAI signs every request with SigV4. Empty: unsigned requests (public bucket)."
@@ -3700,6 +4755,7 @@
           "node"
         ],
         "group": "server",
+        "page": "models",
         "example": "firmamodelle",
         "de": "Azure-Speicherkonto (Name; mit Punkt ein vollständiger Blob-Host, z. B. für andere Azure-Clouds).",
         "en": "Azure storage account (name; with a dot a full blob host, e.g. for other Azure clouds)."
@@ -3712,6 +4768,7 @@
           "node"
         ],
         "group": "server",
+        "page": "models",
         "example": "modelle",
         "de": "Container im Speicherkonto.",
         "en": "Container in the storage account."
@@ -3724,6 +4781,7 @@
           "node"
         ],
         "group": "server",
+        "page": "models",
         "example": "mlx",
         "de": "Ordner (Präfix) im Container, unter dem <org>/<name>/manifest.json liegt.",
         "en": "Folder (prefix) in the container that holds <org>/<name>/manifest.json."
@@ -3736,6 +4794,7 @@
           "node"
         ],
         "group": "server",
+        "page": "models",
         "example": false,
         "de": "false: Der Node nimmt keine Core-AI-Bündel an und gibt keine an Geräte weiter.",
         "en": "false: the node does not accept Core AI bundles and does not pass any on to devices."
@@ -3748,6 +4807,7 @@
           "node"
         ],
         "group": "server",
+        "page": "models",
         "example": false,
         "de": "false: Core AI auf dem Node aus (wie AllowCoreAI = false). true: an, auch ohne Einstellung am Node.",
         "en": "false: Core AI off on the node (like AllowCoreAI = false). true: on, even without the setting on the node."
@@ -3761,6 +4821,7 @@
           "node"
         ],
         "group": "server",
+        "page": "models",
         "example": [
           "qwen3.5-2b",
           "gemma-4-e2b"
@@ -3776,6 +4837,7 @@
           "node"
         ],
         "group": "troubleshooting",
+        "page": "about",
         "example": true,
         "de": "Ausführliche Protokolle (Debug/Info) in der Konsole, auch im Hintergrunddienst. Fehler und Warnungen protokolliert der Node immer. Gesetzt: Schalter unter „Diagnose und Support“ gesperrt. Prompts, Antworten, Codes und Schlüssel stehen nie im Protokoll.",
         "en": "Verbose logging (debug/info) to the console, including the background service. The node always logs errors and warnings. When set, the switch under \"Diagnostics & Support\" is locked. Prompts, replies, codes and keys are never logged."
@@ -3788,6 +4850,7 @@
           "node"
         ],
         "group": "troubleshooting",
+        "page": "about",
         "example": false,
         "de": "false: „Diagnosedaten exportieren …“ ist in „Über odAI Node“ › „Diagnose und Support“ ausgeblendet.",
         "en": "false: \"Export Diagnostic Data…\" is hidden in \"About odAI Node\" › \"Diagnostics & Support\"."
@@ -3800,6 +4863,7 @@
           "node"
         ],
         "group": "server",
+        "page": "alerts",
         "example": true,
         "de": "Node-Alarme an oder aus. Gesetzt: im Node-Fenster gesperrt.",
         "en": "Node alerts on or off. If set: locked in the node window."
@@ -3812,6 +4876,7 @@
           "node"
         ],
         "group": "server",
+        "page": "alerts",
         "itemProperties": {
           "Type": {
             "type": "string",
@@ -3873,6 +4938,7 @@
           "node"
         ],
         "group": "server",
+        "page": "alerts",
         "example": "smtp.firma.de",
         "de": "Mailserver der Firma für Alarm-Mails (nur mit TLS oder STARTTLS). Anmeldung einmalig im Node-Fenster (Schlüsselbund).",
         "en": "Company mail server for alert emails (TLS or STARTTLS only). Sign-in once in the node window (keychain)."
@@ -3885,6 +4951,7 @@
           "node"
         ],
         "group": "server",
+        "page": "alerts",
         "example": 587,
         "de": "Port des Mailservers (465 = TLS, 587 = STARTTLS).",
         "en": "Mail server port (465 = TLS, 587 = STARTTLS)."
@@ -3897,6 +4964,7 @@
           "node"
         ],
         "group": "server",
+        "page": "alerts",
         "example": "odai-node@firma.de",
         "de": "Absender der Alarm-Mails.",
         "en": "Sender address of alert emails."
@@ -3909,6 +4977,7 @@
           "node"
         ],
         "group": "server",
+        "page": "alerts",
         "example": 60,
         "de": "Wartezeit, bevor ein Mac im Cluster als ausgefallen gemeldet wird (0 bis 3600).",
         "en": "Delay before a cluster Mac is reported as down (0 to 3600)."
@@ -3921,6 +4990,7 @@
           "node"
         ],
         "group": "server",
+        "page": "alerts",
         "example": 30,
         "de": "Kritische Alarme so oft wiederholen, bis jemand bestätigt (0 = nie).",
         "en": "Repeat critical alerts this often until acknowledged (0 = never)."
@@ -3933,6 +5003,7 @@
           "node"
         ],
         "group": "server",
+        "page": "alerts",
         "example": 15,
         "de": "Kritisch und so lange unbestätigt: an Kanäle mit SecondStage (0 = nie).",
         "en": "Critical and unacknowledged this long: send to SecondStage channels (0 = never)."
@@ -3945,6 +5016,7 @@
           "node"
         ],
         "group": "server",
+        "page": "alerts",
         "example": "{\"Start\": 22, \"End\": 7}",
         "defaultNote": "22–7 Uhr / 10 pm–7 am",
         "de": "Ruhezeit (Stunden Start und End). Hinweise und Warnungen kommen am Ende gesammelt, Kritisches sofort.",
@@ -3958,6 +5030,7 @@
           "node"
         ],
         "group": "server",
+        "page": "alerts",
         "example": "{\"budget\": \"warning\", \"hardware.thermal\": \"off\"}",
         "de": "Stufe je Ereignis ändern (notice, warning, critical) oder abschalten (off). Ereignisse: cluster.memberDown, storage.disk, security.certificate, budget, hardware.thermal, service.crashRestart, service.restartLoop.",
         "en": "Change the level per event (notice, warning, critical) or turn it off (off). Events: cluster.memberDown, storage.disk, security.certificate, budget, hardware.thermal, service.crashRestart, service.restartLoop."
@@ -3970,6 +5043,7 @@
           "node"
         ],
         "group": "server",
+        "page": "alerts",
         "example": false,
         "de": "Namen von Personen auch in E-Mail und Webhooks zeigen (sonst „Nutzer 1“).",
         "en": "Show people's names in emails and webhooks too (otherwise “User 1”)."
@@ -3982,6 +5056,7 @@
           "node"
         ],
         "group": "server",
+        "page": "alerts",
         "example": false,
         "de": "Alarme unterwegs über iCloud an die App „odAI Node“ der Admins (ab Werk aus). Braucht einen bei iCloud angemeldeten Nutzer am Node-Mac; Inhalte sind verschlüsselt, die Mitteilung bleibt allgemein. Gesetzt: im Node-Fenster gesperrt.",
         "en": "Alerts on the go via iCloud to the admins' “odAI Node” app (off by default). Needs a user signed in to iCloud on the node Mac; contents are encrypted, the notification stays generic. If set: locked in the node window."
@@ -3995,6 +5070,7 @@
           "node"
         ],
         "group": "backup",
+        "page": "backup",
         "example": true,
         "de": "Node-Backup an oder aus, gesperrt im Fenster. Ab Werk an (täglich, sobald ein Ziel gesetzt ist).",
         "en": "Node backup on or off, locked in the window. On by default (daily, once a destination is set)."
@@ -4013,6 +5089,7 @@
           "node"
         ],
         "group": "backup",
+        "page": "backup",
         "example": "daily",
         "de": "Takt: daily, weekly oder manual. Vor Update, Wechsel der Startart und Regel-Import sichert der Node zusätzlich.",
         "en": "Schedule: daily, weekly or manual. The node also backs up before an update, a launch mode switch and a rules import."
@@ -4026,6 +5103,7 @@
           "node"
         ],
         "group": "backup",
+        "page": "backup",
         "example": "14,8,12",
         "de": "Aufbewahrung als „Tage,Wochen,Monate“: so viele tägliche, wöchentliche und monatliche Backups bleiben.",
         "en": "Retention as “days,weeks,months”: how many daily, weekly and monthly backups are kept."
@@ -4039,6 +5117,7 @@
           "node"
         ],
         "group": "backup",
+        "page": "backup",
         "example": true,
         "de": "Schlüsselbund (Admin-Code, Cloud-Schlüssel, Spiegel, SMTP, SSO, Cluster) und TLS-Identität mitsichern. Alles im Backup ist verschlüsselt.",
         "en": "Include the keychain (admin code, cloud keys, mirror, SMTP, SSO, cluster) and the TLS identity. Everything in the backup is encrypted."
@@ -4051,6 +5130,7 @@
           "node"
         ],
         "group": "backup",
+        "page": "backup",
         "example": "MIIB…",
         "de": "Zertifikat der IT (PEM oder Base64-DER, RSA oder P-256): jedes Backup lässt sich zusätzlich mit dem privaten Schlüssel der IT öffnen.",
         "en": "IT certificate (PEM or Base64 DER, RSA or P-256): every backup can also be opened with the IT's private key."
@@ -4069,6 +5149,7 @@
           "node"
         ],
         "group": "backup",
+        "page": "backup",
         "example": "s3",
         "de": "Ziel: folder (Ordner oder eingehängtes Laufwerk), smb (Freigabe mit eigenen Zugangsdaten), s3 (Amazon S3 oder S3-kompatibel), azureBlob (Azure Blob Storage).",
         "en": "Destination: folder (folder or mounted volume), smb (share with own credentials), s3 (Amazon S3 or S3-compatible), azureBlob (Azure Blob Storage)."
@@ -4081,6 +5162,7 @@
           "node"
         ],
         "group": "backup",
+        "page": "backup",
         "example": "/Volumes/Backup/odAI Node",
         "de": "Ordner für folder, z. B. /Volumes/Backup/odAI Node. Liegt er auf derselben Platte wie die Node-Daten, meldet der Node einen Alarm.",
         "en": "Folder for folder, e.g. /Volumes/Backup/odAI Node. If it is on the same disk as the node data, the node raises an alert."
@@ -4093,6 +5175,7 @@
           "node"
         ],
         "group": "backup",
+        "page": "backup",
         "example": "smb://backup@nas.local/odai/node",
         "de": "Freigabe für smb mit Benutzer und Unterordner, z. B. smb://backup@nas.local/odai/node. Der Node hängt sie nur für das Backup ein.",
         "en": "Share for smb with user and subfolder, e.g. smb://backup@nas.local/odai/node. The node mounts it only for the backup."
@@ -4105,6 +5188,7 @@
           "node"
         ],
         "group": "backup",
+        "page": "backup",
         "example": "odai-backups",
         "de": "S3-Bucket für s3.",
         "en": "S3 bucket for s3."
@@ -4117,6 +5201,7 @@
           "node"
         ],
         "group": "backup",
+        "page": "backup",
         "example": "eu-central-1",
         "de": "Region des Buckets (SigV4). Standard: us-east-1.",
         "en": "Bucket region (SigV4). Default: us-east-1."
@@ -4129,6 +5214,7 @@
           "node"
         ],
         "group": "backup",
+        "page": "backup",
         "example": "https://fsn1.your-objectstorage.com",
         "de": "Eigener Endpunkt für S3-kompatible Speicher (MinIO, Wasabi, Hetzner …). Leer: AWS.",
         "en": "Own endpoint for S3-compatible storage (MinIO, Wasabi, Hetzner …). Empty: AWS."
@@ -4141,6 +5227,7 @@
           "node"
         ],
         "group": "backup",
+        "page": "backup",
         "example": "node/mac-studio",
         "de": "Ordner (Präfix) im Bucket.",
         "en": "Folder (prefix) in the bucket."
@@ -4153,6 +5240,7 @@
           "node"
         ],
         "group": "backup",
+        "page": "backup",
         "example": "AKIA…",
         "de": "Zugriffsschlüssel-ID mit Rechten zum Lesen, Schreiben und Löschen unter dem Präfix.",
         "en": "Access key ID with read, write and delete rights under the prefix."
@@ -4165,6 +5253,7 @@
           "node"
         ],
         "group": "backup",
+        "page": "backup",
         "example": "firmabackup",
         "de": "Azure-Speicherkonto für azureBlob (Name; mit Punkt ein vollständiger Blob-Host).",
         "en": "Azure storage account for azureBlob (name; with a dot, a full blob host)."
@@ -4177,6 +5266,7 @@
           "node"
         ],
         "group": "backup",
+        "page": "backup",
         "example": "odai-node",
         "de": "Container im Speicherkonto.",
         "en": "Container in the storage account."
@@ -4189,6 +5279,7 @@
           "node"
         ],
         "group": "backup",
+        "page": "backup",
         "example": "mac-studio",
         "de": "Ordner (Präfix) im Container.",
         "en": "Folder (prefix) in the container."

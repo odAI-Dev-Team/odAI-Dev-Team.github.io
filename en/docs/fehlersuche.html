@@ -31,15 +31,15 @@
   <li><b>Local or network?</b> Briefly turn off <span class="nw">Wi-Fi</span> and ask with an <span class="nw">on-device</span> model. If that works, the problem is the connection to the node or the cloud.</li>
   <li><b>Local network allowed?</b> If odAI finds no node, check <b>System Settings › Privacy &amp; Security › Local Network</b> (Mac) or <b>Settings › Privacy &amp; Security › Local Network</b> (iPhone, iPad) and make sure odAI is on.</li>
   <li><b>Check the version</b> under <b>About odAI</b>. Many issues are fixed in newer versions.</li>
-  <li><b>Restart</b>: quit and reopen odAI. For local models, reloading the model in <b>Settings › Models on this device</b> (on the Mac <b>Models on This Mac</b>) helps.</li>
+  <li><b>Restart</b>: quit and reopen odAI. For local models, reloading the model in <b>Settings › Models › Models on This Device</b> (on the Mac <b>Models on This Mac</b>) helps.</li>
 </ol>
 
 <h2 id="diagnose">Diagnostics &amp; Support</h2>
 <p>Everything that helps with troubleshooting is in one place:</p>
 <ul>
-  <li>Mac: <b>Settings › Diagnostics</b></li>
-  <li>iPhone, iPad and Vision Pro: <b>Settings › About odAI › Diagnostics &amp; Support</b> (at the bottom)</li>
-  <li>odAI Node: <b>About odAI Node › Diagnostics &amp; Support</b></li>
+  <li>Mac: <b>Settings › Privacy &amp; Security › Analytics &amp; Diagnostics</b></li>
+  <li>iPhone, iPad and Vision Pro: <b>Settings › Privacy &amp; Security › Analytics &amp; Diagnostics</b></li>
+  <li>odAI Node: <b>Node › About › Diagnostics &amp; Support</b></li>
 </ul>
 <div class="scroll"><table>
 <tr><th>Item</th><th>What it does</th></tr>
@@ -68,16 +68,16 @@
 <h2 id="crashes">Crash reports</h2>
 <p>If odAI crashes, the system delivers a report on the next launch (via Apple's MetricKit). It stays on the device and only goes to someone if you share it yourself.</p>
 <ul>
-  <li>Mac: <b>Settings › Diagnostics</b></li>
-  <li>odAI Node: <b>About odAI Node › Diagnostics &amp; Support</b></li>
-  <li>iPhone and iPad: <b>Settings › About odAI › Diagnostics &amp; Support</b></li>
+  <li>Mac: <b>Settings › Privacy &amp; Security › Analytics &amp; Diagnostics</b></li>
+  <li>odAI Node: <b>Node › About › Diagnostics &amp; Support</b></li>
+  <li>iPhone and iPad: <b>Settings › Privacy &amp; Security › Analytics &amp; Diagnostics</b></li>
 </ul>
 <p>Use <b>Share Reports…</b> to email them to us, <b>Delete All…</b> to remove them.</p>
 
 <h2 id="node-connection">Connecting to the node</h2>
 <div class="scroll"><table>
 <tr><th>Message</th><th>Cause</th><th>What to do</th></tr>
-<tr><td>“Node Certificate Changed”</td><td>The node was set up again, or someone is in between.</td><td>Only if you really set up the node again: compare the fingerprint on the node under <b>Node › Access and Security</b>, then <b>Trust New Certificate</b>. Otherwise ask IT.</td></tr>
+<tr><td>“Node Certificate Changed”</td><td>The node was set up again, or someone is in between.</td><td>Only if you really set up the node again: compare the fingerprint on the node under <b>Node › Access &amp; Security</b>, then <b>Trust New Certificate</b>. Otherwise ask IT.</td></tr>
 <tr><td>Certificate doesn't match the pairing</td><td>The fingerprint didn't match during pairing.</td><td>Cancel and pair again on the same network. With MDM, check <code>NodeCertificateFingerprint</code>.</td></tr>
 <tr><td>Enrollment token missing, wrong or blocked for this team</td><td>Token mistyped, renewed, or wrong team.</td><td>Get the current token under <b>People › Teams</b>. With MDM, check <code>NodeEnrollmentToken</code> and <code>UserTeam</code>.</td></tr>
 <tr><td>Node not found</td><td>Different network, firewall, or Local Network not allowed.</td><td>Enter the address by hand. Port 52525 (TCP) must be open. On the go, use VPN.</td></tr>
@@ -88,7 +88,7 @@
 
 <h2 id="node-log">Node: log and background service</h2>
 <ul>
-  <li><b>Routing › Log</b> shows who used which model when and with how many tokens, without content. With <code>LogExportPath</code>, the node writes a CSV file every day, for audits for example.</li>
+  <li><b>Log</b> shows who used which model when and with how many tokens, without content. With <code>LogExportPath</code>, the node writes a CSV file every day, for audits for example.</li>
   <li><b>Launch mode</b>: if the node runs <b>Always in the Background</b>, it must be allowed under <b>System Settings › General › Login Items</b>. Its settings then live in <code>/Library/Application Support/odAI Node/</code>, its keys in the <b>System</b> keychain.</li>
   <li>A Mac with FileVault waits to be unlocked after a restart, see <a href="node.html#launch-mode">Launch mode</a>.</li>
 </ul>
@@ -115,7 +115,7 @@
 
 <h2 id="cluster">Cluster and large models</h2>
 <ul>
-  <li>The <b>live view</b> under <b>Resources › Cluster</b> shows which Macs are connected and how much each is computing. A Mac without values is unreachable or outside its hours (<code>ClusterHours</code>, <code>ClusterIdleMinutes</code>).</li>
+  <li>The <b>live view</b> under <b>Compute › Macs</b> shows which Macs are connected and how much each is computing. A Mac without values is unreachable or outside its hours (<code>ClusterHours</code>, <code>ClusterIdleMinutes</code>).</li>
   <li>A Mac “stopped responding” and the model was stopped on all Macs: check network and power of that Mac, then start <b>Split Model…</b> again.</li>
   <li>Thunderbolt 5: if RDMA isn't ready, odAI automatically uses network distribution. Check <code>rdma_ctl enable</code>, see <a href="cluster.html#one-model">Cluster</a>.</li>
 </ul>

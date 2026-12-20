@@ -31,7 +31,7 @@
 <tr><td>Apple <span class="nw">On-Device</span></td><td>dem Gerät, über Apple Intelligence</td><td>schnelle, kurze Aufgaben, Zusammenfassen, Umformulieren</td></tr>
 <tr><td>offene <span class="nw">MLX-Modelle</span></td><td>dem Mac, über Apples MLX</td><td>längere Texte, Wissensfragen, Agenten</td></tr>
 </table>
-<p>odAI schlägt Modelle passend zu deinem Mac vor, abhängig vom Arbeitsspeicher. Heruntergeladene Modelle verwaltest du unter <b>Einstellungen › Modelle auf diesem Mac</b>. Lokale Modelle funktionieren ohne Internet und verursachen keine Kosten pro Anfrage.</p>
+<p>odAI schlägt Modelle passend zu deinem Mac vor, abhängig vom Arbeitsspeicher. Heruntergeladene Modelle verwaltest du unter <b>Einstellungen › Modelle › Modelle auf diesem Mac</b>. Lokale Modelle funktionieren ohne Internet und verursachen keine Kosten pro Anfrage.</p>
 
 <h2><span class="nw">Cloud-Modelle</span> mit eigenem Schlüssel</h2>
 <p>odAI unterstützt Claude (Anthropic), OpenAI, Azure OpenAI, Google Gemini und Vertex AI, Mistral, OpenRouter und eigene Server, die wie OpenAI sprechen (siehe <a href="#cloud-anbieter">Weitere <span class="nw">Cloud-Anbieter</span></a>). Du bringst deinen eigenen <span class="nw">API-Schlüssel</span> mit („Bring Your Own Key“). Der Schlüssel wird im <span class="nw">macOS-Schlüsselbund</span> gespeichert und nur an den jeweiligen Anbieter gesendet. Die Abrechnung läuft direkt zwischen dir und dem Anbieter.</p>
@@ -68,7 +68,7 @@
 <h2 id="core-ai">Core AI (Vorschau)</h2>
 <p>Core AI ist Apples Laufzeit für eigene Modelle auf Prozessor, Grafikeinheit und Neural Engine, ab macOS 27.2 und iOS 27.2. odAI nutzt Core AI als dritten Weg für Modelle auf dem Gerät, neben Apple <span class="nw">On-Device</span> und MLX. Besonders auf iPhone und iPad kann das sparsamer laufen.</p>
 <ol>
-  <li>Öffne <b>Einstellungen › Modelle auf diesem Gerät</b> (am Mac <b>Modelle auf diesem Mac</b>) und schalte <b>Core AI (Vorschau)</b> ein. Standardmäßig ist es aus.</li>
+  <li>Öffne <b>Einstellungen › Modelle › Modelle auf diesem Gerät</b> (am Mac <b>Modelle auf diesem Mac</b>) und schalte <b>Core AI (Vorschau)</b> ein. Standardmäßig ist es aus.</li>
   <li>Hol ein Modell: <b>Vom Node laden</b>, wenn dein Node <span class="nw">Core-AI-Modelle</span> bereitstellt, oder <b><span class="nw">Core-AI-Modell</span> aus Dateien laden …</b> bzw. <b>Ordner importieren …</b> für ein Modell, das du schon hast.</li>
   <li>Das Modell erscheint danach in der Modellauswahl wie jedes andere.</li>
 </ol>
@@ -76,19 +76,19 @@
 <div class="note soon"><p>Core AI ist eine Vorschau und braucht macOS bzw. iOS 27.2. Auf älteren Systemen läuft odAI ganz normal, nur ohne Core AI, und der Schalter zeigt „braucht System 27.2“. Bei zu wenig Arbeitsspeicher bleibt Core AI ebenfalls aus. Im Unternehmen kann deine IT es per MDM erlauben, sperren oder fest einschalten, siehe <a href="verteilung.html">Verteilung per MDM</a>.</p></div>
 
 <h2 id="modellvergleich">Modellvergleich</h2>
-<p>Welches Modell ist auf deinem Gerät am besten? Unter <b>Einstellungen › Modelle auf diesem Gerät › Modellvergleich</b> (am Mac <b>Modellvergleich</b>) lässt odAI die Modelle auf deinem Gerät dieselben Aufgaben lösen und zeigt die <b>Ergebnisse</b> nebeneinander. Über <b>Messwert</b> wählst du, wonach du vergleichst.</p>
+<p>Welches Modell ist auf deinem Gerät am besten? Unter <b>Einstellungen › Modelle › Modelle vergleichen</b> lässt odAI die Modelle auf deinem Gerät dieselben Aufgaben lösen und zeigt die <b>Ergebnisse</b> nebeneinander. Über <b>Messwert</b> wählst du, wonach du vergleichst.</p>
 <p>Der <span class="nw">Modell-Berater</span> nutzt diese Messungen für seine Empfehlung und kennzeichnet sie mit <b>Gemessen auf diesem Gerät</b>. Die Messungen bleiben auf dem Gerät.</p>
 
 <h2 id="speicherort">Speicherort für Modelle</h2>
 <p>Modelle brauchen viel Platz. Du kannst sie deshalb auch auf einem anderen Laufwerk ablegen, etwa einer externen SSD.</p>
 <figure class="shot"><img src="../assets/img/b26/speicherort.jpg" alt="Speicherort für Modelle auf einem externen Laufwerk." decoding="async"><figcaption>Speicherort für Modelle auf einem externen Laufwerk.</figcaption></figure>
 <ol>
-  <li>Öffne <b>Einstellungen › Modelle auf diesem Mac</b> und klick bei <b>Speicherort für Modelle</b> auf <b>Ändern …</b>.</li>
+  <li>Öffne <b>Einstellungen › Modelle › Modelle auf diesem Mac</b> und klick bei <b>Speicherort für Modelle</b> auf <b>Ändern …</b>.</li>
   <li>Wähle einen Ordner.</li>
   <li>odAI fragt: <b>Vorhandene Modelle an den neuen Ort verschieben?</b> Mit <b>Verschieben</b> kopiert odAI die Modelle und löscht sie am alten Ort erst, wenn alles angekommen ist. <b>Nur neuen Ort nutzen</b> lässt sie, wo sie sind.</li>
 </ol>
 <p><b>Im Finder zeigen</b> öffnet den Ordner, <b>Standard wiederherstellen</b> nimmt wieder den Ordner in deiner Mediathek. Ist das Laufwerk nicht angeschlossen, zeigt odAI eine Warnung, und die Modelle dort sind nicht verfügbar, bis du es wieder anschließt. Während Modelle geladen werden, lässt sich der Ort nicht ändern.</p>
-<p>Im Node geht das genauso unter <b>Ressourcen › Modelle</b>. Per MDM gibst du den Ort mit <code>ModelsDirectory</code> vor.</p>
+<p>Im Node geht das genauso unter <b>Dienste › Modelle</b>. Per MDM gibst du den Ort mit <code>ModelsDirectory</code> vor.</p>
 
 <h2 id="cloud-anbieter">Weitere <span class="nw">Cloud-Anbieter</span></h2>
 <p>Neben Claude und OpenAI richtest du unter <b>Einstellungen › <span class="nw">Cloud-Anbieter</span></b> diese Anbieter ein. Bei jedem steht, wo er rechnet:</p>
@@ -113,7 +113,7 @@
 </ol><p class="expect"><b>Das sollte passieren:</b> Die Antwort kommt von LM Studio auf deinem Mac. odAI fragt nicht nach einer Zustimmung zur Cloud, weil der Server lokal läuft.</p></div>
 
 <h2 id="andere-apps">Modelle anderer Apps</h2>
-<p>Hast du schon Modelle in LM Studio, Ollama oder im <span class="nw">Hugging-Face-Cache</span>, nutzt odAI sie ohne neuen Download. Du findest sie in odAI Pro unter <b>Einstellungen › Modelle auf diesem Mac</b> und im Node unter <b>Ressourcen › Modelle</b>, jeweils im Abschnitt <b>Modelle anderer Apps</b>.</p>
+<p>Hast du schon Modelle in LM Studio, Ollama oder im <span class="nw">Hugging-Face-Cache</span>, nutzt odAI sie ohne neuen Download. Du findest sie in odAI Pro unter <b>Einstellungen › Modelle › Modelle auf diesem Mac</b> und im Node unter <b>Dienste › Modelle</b>, jeweils im Abschnitt <b>Modelle anderer Apps</b>.</p>
 <ul>
   <li><b>Übernehmen</b> nutzt das Modell an seinem Ort. Das spart Platz.</li>
   <li><b>Kopieren</b> legt eine eigene Kopie im <a href="#speicherort">Speicherort für Modelle</a> an. Die Kopie bleibt, auch wenn du die andere App löschst.</li>
@@ -137,14 +137,14 @@
 </ul>
 
 <h2 id="downloads-unterwegs">Modelle laden auf iPhone, iPad und Vision Pro</h2>
-<p><span class="nw">Modell-Downloads</span> laufen im Hintergrund weiter, auch wenn du die App verlässt, und setzen nach einem Abbruch fort. Ab Werk lädt odAI nur im WLAN oder per Kabel. Über Mobilfunk, einen persönlichen Hotspot oder im Datensparmodus lädt es erst, wenn du unter <b>Einstellungen › Modelle auf diesem Gerät</b> <b>Auch über Mobilfunk laden</b> einschaltest. Schiebst du odAI im <span class="nw">App-Umschalter</span> weg, bricht das laufende Downloads ab; fertige Teile bleiben erhalten. Per MDM: <code>ModelDownloadsOverCellular</code>.</p>
+<p><span class="nw">Modell-Downloads</span> laufen im Hintergrund weiter, auch wenn du die App verlässt, und setzen nach einem Abbruch fort. Ab Werk lädt odAI nur im WLAN oder per Kabel. Über Mobilfunk, einen persönlichen Hotspot oder im Datensparmodus lädt es erst, wenn du unter <b>Einstellungen › Modelle › Modelle auf diesem Gerät</b> <b>Auch über Mobilfunk laden</b> einschaltest. Schiebst du odAI im <span class="nw">App-Umschalter</span> weg, bricht das laufende Downloads ab; fertige Teile bleiben erhalten. Per MDM: <code>ModelDownloadsOverCellular</code>.</p>
 
 <h2 id="waerme">Wenn dein Gerät warm wird</h2>
 <p>Ein Modell auf dem Gerät rechnet mit voller Kraft. Wird dein Gerät dabei sehr warm, zeigt odAI über dem Eingabefeld: „Dein Gerät ist sehr warm. Antworten auf dem Gerät werden langsamer. Ein Node oder ein kleineres Modell schont es.“</p>
 <p>Ist der Stromsparmodus an, steht dort: „Der Stromsparmodus ist an. Antworten auf dem Gerät brauchen viel Energie. Ein Node oder ein kleineres Modell schont den Akku.“ Du entscheidest selbst, ob du wechselst.</p>
 <figure class="shot narrow"><img src="../assets/img/b39/waerme.jpg" alt="Der Hinweis über dem Eingabefeld, wenn das iPhone sehr warm ist." decoding="async"><figcaption>Der Hinweis über dem Eingabefeld, wenn das iPhone sehr warm ist.</figcaption></figure>
 <div class="try"><h2>Probier es aus</h2><ol>
-<li>Öffne <b>Einstellungen › Modelle auf diesem Mac</b> und klick bei einem empfohlenen <span class="nw">MLX-Modell</span> auf <b>Laden</b>.</li>
+<li>Öffne <b>Einstellungen › Modelle › Modelle auf diesem Mac</b> und klick bei einem empfohlenen <span class="nw">MLX-Modell</span> auf <b>Laden</b>.</li>
 <li>Wenn der Download fertig ist, wähle das Modell oben im Chat aus.</li>
 <li>Stell dieselbe Frage zweimal, einmal mit Apple <span class="nw">On-Device</span> und einmal mit dem <span class="nw">MLX-Modell</span>: <code>Schreib eine höfliche Absage für ein Meeting am Freitag, mit einem Alternativtermin.</code></li>
 <li>Für die Cloud: Füge unter <b>Einstellungen › <span class="nw">Cloud-Anbieter</span></b> einen Anbieter hinzu, trag deinen Schlüssel ein und wiederhole die Frage mit dem <span class="nw">Cloud-Modell</span>.</li></ol><p class="expect"><b>Das sollte passieren:</b> Unter jeder Antwort steht, welches Modell geantwortet hat. Lokale Antworten funktionieren auch ohne WLAN, probier es mit ausgeschaltetem WLAN.</p></div>

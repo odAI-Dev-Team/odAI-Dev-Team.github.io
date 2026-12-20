@@ -44,7 +44,7 @@
 </ul>
 
 <h2>Continue on iPhone and iPad</h2>
-<p>With iCloud sync, chats and projects appear on all devices with the same Apple Account. It's off by default; turn it on under <b>Settings › My Data › iCloud Sync</b>, on iPhone and on the Mac. Since Build 39, odAI also syncs its memory this way. In a company, devices connect to your odAI Node instead or in addition.</p>
+<p>With iCloud sync, chats and projects appear on all devices with the same Apple Account. It's off by default; turn it on under <b>Settings › Data &amp; Storage › Transfer or Reset › iCloud</b>, on iPhone and on the Mac. Since Build 39, odAI also syncs its memory this way. In a company, devices connect to your odAI Node instead or in addition.</p>
 
 <h2>Connect to your company node</h2>
 <p>If your IT has preconfigured odAI, the app connects automatically. Otherwise, enter the node address and the company token you got from your IT in Settings. After that, the <b>Automatic</b> model is available.</p>
@@ -62,7 +62,7 @@
 <p>If your device doesn't have Apple Intelligence, the second step is called <b>Choose Who Answers</b>: download a model, connect an odAI Node, or add a cloud key later.</p>
 
 <h2 id="model-advisor">Which model fits?</h2>
-<p>Under <b>Settings › Models on this device</b> (on the Mac <b>Models on This Mac</b>), odAI suggests up to three local models that suit your device's chip and memory:</p>
+<p>Under <b>Settings › Models › Models on This Device</b> (on the Mac <b>Models on This Mac</b>), odAI suggests up to three local models that suit your device's chip and memory:</p>
 <ul>
   <li><b>Fast</b>: answers quickly, good for short tasks.</li>
   <li><b>Balanced</b>: the everyday middle ground.</li>
@@ -72,14 +72,14 @@
 <h2 id="import">Import chats from ChatGPT or Claude</h2>
 <ol>
   <li>Export your data from the old service. In ChatGPT: <b>Settings › Data Controls › Export Data</b>. In Claude: <b>Settings › Privacy › Export data</b>. Either way you get a link to a ZIP file by email.</li>
-  <li>In odAI, open <b>Settings › My Data</b>, choose <b>Import Chats from ChatGPT or Claude…</b> and then the ZIP file.</li>
+  <li>In odAI, open <b>Settings › Data &amp; Storage › Transfer or Reset</b>, choose <b>Import Chats from ChatGPT or Claude…</b> and then the ZIP file.</li>
   <li>If you like, turn on <b>Create memory suggestions</b>.</li>
 </ol>
 <p>The chats go into the project “From ChatGPT” or “From Claude”. You'll find memory suggestions in the project under <b>Memory</b>. They only take effect once you confirm them. Importing again doesn't create duplicate chats.</p>
 
 <h2 id="about">About odAI and crash reports</h2>
-<p><b>About odAI</b> shows the version, license agreement, privacy policy, open source licenses and a link to this documentation. On the Mac it's in the <b>odAI</b> menu, in odAI Node under <b>About odAI Node</b>, on iPhone, iPad, Vision Pro and Apple TV under <b>Settings › About odAI</b>, and on the Watch as the last entry.</p>
-<p>odAI records crashes only on the device (using Apple's MetricKit) and never sends anything by itself. You'll find them under <b>Diagnostics &amp; Support</b>: on the Mac in <b>Settings › Diagnostics</b>, on iPhone and iPad under <b>Settings › About odAI</b>, in odAI Node under <b>About odAI Node</b>. You can view and delete them there. If you run into a problem, feel free to email us the report.</p>
+<p><b>About odAI</b> shows the version, license agreement, privacy policy, open source licenses and a link to this documentation. On the Mac it's in the <b>odAI</b> menu, in odAI Node under <b>Node › About</b>, on iPhone, iPad and Vision Pro under <b>Settings › General › About</b>, on Apple TV under <b>Settings › About odAI</b>, and on the Watch as the last entry.</p>
+<p>odAI records crashes only on the device (using Apple's MetricKit) and never sends anything by itself. You'll find them under <b>Diagnostics &amp; Support</b>: on the Mac in <b>Settings › Privacy &amp; Security › Analytics &amp; Diagnostics</b>, on iPhone and iPad likewise, in odAI Node under <b>Node › About</b>. You can view and delete them there. If you run into a problem, feel free to email us the report.</p>
 <div class="try"><h3>Try it: Move over from ChatGPT</h3><ol>
 <li>Request a data export from ChatGPT and download the ZIP file.</li>
 <li>In odAI, choose <b>Import Chats from ChatGPT or Claude…</b> and the ZIP file.</li>
@@ -114,8 +114,8 @@
 <tr><td><b>Choose a Model with Image Understanding</b></td><td>When the selected model can't read images.</td></tr>
 </table></div>
 <h3>Settings</h3>
-<p>Under <b>Settings › When Errors Occur</b> (Mac) or <b>Settings › Advanced › When Errors Occur</b> (iPhone and iPad) you choose:</p>
-<figure class="shot"><img src="../../assets/img/en/b26/bei-fehlern.jpg" alt="Settings › When Errors Occur on the Mac." decoding="async"><figcaption>Settings › When Errors Occur on the Mac.</figcaption></figure>
+<p>Under <b>Settings › Models › When Errors Occur</b> you choose:</p>
+<figure class="shot"><img src="../../assets/img/en/b26/bei-fehlern.jpg" alt="Settings › Models › When Errors Occur." decoding="async"><figcaption>Settings › Models › When Errors Occur.</figcaption></figure>
 <ul>
   <li><b>Retry Automatically</b>: off, once or twice, with a delay of 1 to 30 seconds.</li>
   <li><b>Fall Back to Another Model</b>: off, <b>Same Tier Only</b> (default: local only to local, cloud only to another cloud provider you have consented to), <b>Also to Local Models</b> or <b>Also to the Cloud</b>.</li>
@@ -128,27 +128,46 @@
 <p>When your device uses a node, odAI shows its state below the chat title, in the model menu and, on the Mac, in the toolbar: connected, <b>Connecting …</b> or <b>Not connected</b>. So you can see right away why node models are missing.</p>
 
 <h2 id="settings-mac">Settings at a glance</h2>
-<p>Since Build 39, settings are organized the same way on iPhone, iPad, Vision Pro and Mac. On the Mac, open them with <kbd>⌘,</kbd> and choose a page in the sidebar; on iPhone and iPad, tap through the list.</p>
+<p>Since build 61, settings are organized the same way on Mac, iPhone, iPad and Vision Pro, in rows as in Apple's Settings. On the Mac, open them with <kbd>⌘,</kbd>; on Vision Pro, with the <b>Settings</b> button in the bar below the window. Each row leads to its pages.</p>
 <div class="scroll"><table>
-<tr><th>Group</th><th>Pages</th></tr>
-<tr><td><b>Basics</b></td><td>Models on this device (on the Mac: Models on This Mac), Node, Cloud Provider, Privacy, Speech and Dictation, Notifications, My Data, Family and Sharing. On the Mac, <b>General</b> comes first. Teachers in school mode also see <b>My Classes</b>.</td></tr>
-<tr><td><b>Content</b></td><td>Knowledge, Skills, Connections, Microsoft 365, Weekly Review, Web Search, Images. On Vision Pro also <b>odAI's Memories</b>.</td></tr>
-<tr><td><b>Advanced</b></td><td>When Errors Occur and Developer. On the Mac also Model Comparison and Diagnostics.</td></tr>
-<tr><td><b>About odAI</b></td><td>Version, licenses and, on iPhone and iPad, <b>Diagnostics &amp; Support</b>.</td></tr>
+<tr><th>Row</th><th>What you find there</th></tr>
+<tr><td><b>Organization</b></td><td>Only on managed devices: <b>My Classes</b> for teachers, <b>My School</b> for students. On iPhone the row is named after its page.</td></tr>
+<tr><td><b>General</b></td><td><b>About</b> (version, licenses, help) and <b>Tags</b>. On the Mac also <b>Address &amp; Behavior</b> with form of address, menu bar, quick window, updates, Focus and Care for This Mac; on iPhone, iPad and Vision Pro <b>Form of Address</b>.</td></tr>
+<tr><td><b>Notifications</b></td><td>Live Activities, Lock Screen and widgets (iPhone, iPad, Vision Pro).</td></tr>
+<tr><td><b>Siri &amp; Voice Mode</b></td><td>Voice, voice mode, dictation and AirPods.</td></tr>
+<tr><td><b>Privacy &amp; Security</b></td><td><b>Replace Personal Details</b> (replace before the cloud, special categories, asking before web search and images from this device) and <b>Analytics &amp; Diagnostics</b>.</td></tr>
+<tr><td><b>Models</b></td><td><b>Models on This Mac</b> or <b>Models on This Device</b>, <b>When Errors Occur</b> and <b>Compare Models</b>.</td></tr>
+<tr><td><b>Nodes</b></td><td>Connection to the node, parental controls and, on the Mac, the bridge for Xcode.</td></tr>
+<tr><td><b>Cloud Providers</b></td><td>Your own keys and usage per provider.</td></tr>
+<tr><td><b>Features</b></td><td><b>Web Search</b>, <b>Create Images</b>, <b>Create Documents</b>, <b>Interactive Results</b>, <b>Knowledge</b>, <b>Study Help</b> and <b>Weekly Review</b>. On Vision Pro also <b>Memory Space</b>.</td></tr>
+<tr><td><b>Skills</b></td><td>Your own and <span class="nw">built-in</span> skills, scripts.</td></tr>
+<tr><td><b>Connections</b></td><td><b>Online Services &amp; Apps</b> (Apple apps, online services, servers (MCP), templates) and <b>Microsoft 365</b> if your organization provides it.</td></tr>
+<tr><td><b>Data &amp; Storage</b></td><td><b>Transfer or Reset</b> (iCloud, export, import chats from ChatGPT or Claude, delete everything), <b>Clean Up</b> and <b>Backup</b>.</td></tr>
+<tr><td><b>Family</b></td><td>Family Sharing and children.</td></tr>
+<tr><td><b>Developer</b></td><td>At the very bottom, for troubleshooting and tests.</td></tr>
 </table></div>
-<figure class="shot"><img src="../../assets/img/en/b39/einstellungen-iphone.jpg" alt="iPhone: Basics, Content and the Advanced page." decoding="async"><figcaption>iPhone: Basics, Content and the Advanced page.</figcaption></figure>
-<figure class="shot"><img src="../../assets/img/en/b39/einstellungen-mac.jpg" alt="Mac: the sidebar with Basics, Content and Advanced." decoding="async"><figcaption>Mac: the sidebar with Basics, Content and Advanced.</figcaption></figure>
-
-<p>Where things were until Build 38:</p>
+<ul>
+  <li><b>Finish Setting Up</b>: open items are listed at the top, such as a larger model, the connection to a node, a backup or search by meaning. You can hide each item.</li>
+  <li>If your device is managed, your company or school name is shown at the very top (via MDM <code>OrganizationName</code>).</li>
+  <li>The search field at the top finds pages by keywords too, such as “password” or “customer number”.</li>
+  <li>Straight there: in the model menu, <b>Manage Models…</b>, <b>Connect to Node</b> and <b>Add Cloud Provider</b> open the right page. Errors while answering have a button to the right setting. If web search or images are off, the plus menu in the chat shows <b>Turn On in Settings…</b>.</li>
+</ul>
+<p>Where things were until build 60:</p>
 <div class="scroll"><table>
-<tr><th>Until Build 38</th><th>From Build 39</th></tr>
-<tr><td>Assistant › Connections, Web Search, Images, Skills, Microsoft 365, Weekly Review</td><td>Content › same names</td></tr>
-<tr><td>Assistant › Focus</td><td>iPhone and iPad: Privacy › Focus. Mac: General, Focus section</td></tr>
-<tr><td>Assistant › AirPods and Siri</td><td>Speech and Dictation</td></tr>
-<tr><td>On the Go › Live Activities</td><td>Notifications</td></tr>
-<tr><td>Knowledge and Data or iCloud and Family (Mac: odAI Pro › iCloud Sync, Your Data)</td><td>My Data and Family and Sharing</td></tr>
-<tr><td>Assistant › When Errors Occur</td><td>Advanced › When Errors Occur</td></tr>
+<tr><th>Until build 60</th><th>From build 61</th></tr>
+<tr><td>About odAI</td><td>General › About</td></tr>
+<tr><td>General (Mac), Form of Address, Tags</td><td>General › Address &amp; Behavior, Form of Address, Tags</td></tr>
+<tr><td>Speech and Dictation</td><td>Siri &amp; Voice Mode</td></tr>
+<tr><td>Privacy, Diagnostics</td><td>Privacy &amp; Security › Replace Personal Details, Analytics &amp; Diagnostics</td></tr>
+<tr><td>Models on This Mac, When Errors Occur, Model Comparison</td><td>Models › Models on This Mac, When Errors Occur, Compare Models</td></tr>
+<tr><td>Web Search, Images, Documents, Interactive Results, Knowledge, Homework Help, Weekly Review</td><td>Features › Web Search, Create Images, Create Documents, Interactive Results, Knowledge, Study Help, Weekly Review</td></tr>
+<tr><td>odAI Memories (Vision Pro)</td><td>Features › Memory Space</td></tr>
+<tr><td>Connections, Microsoft 365</td><td>Connections › Online Services &amp; Apps, Microsoft 365</td></tr>
+<tr><td>My Data, Clean Up, Backup</td><td>Data &amp; Storage › Transfer or Reset, Clean Up, Backup</td></tr>
+<tr><td>Family and Sharing</td><td>Family</td></tr>
+<tr><td>My Classes, My School</td><td>Organization › My Classes, My School</td></tr>
 </table></div>
+<p>Teachers also find the <b>Classes</b> area in the sidebar, students the <b>School</b> area.</p>
 
 <h2 id="scroll-to-bottom">Read long answers at your own pace</h2>
 <p>If you scroll up while odAI is still writing, the text stays put. New words no longer pull you down. At the bottom, the <b>Scroll to Bottom</b> button takes you back to the end of the chat.</p>
@@ -165,7 +184,7 @@
 
 <h2 id="quick-window">Quick window and menu bar</h2>
 <ul>
-  <li><b>Quick Window:</b> Press <kbd>⌥ Space</kbd> anywhere to open a small window for a quick question, even when odAI is in the background. With <kbd>⌥⇧ Space</kbd> you include a screen region. You choose the region yourself each time. You change the shortcut under <b>Settings › General</b>.</li>
+  <li><b>Quick Window:</b> Press <kbd>⌥ Space</kbd> anywhere to open a small window for a quick question, even when odAI is in the background. With <kbd>⌥⇧ Space</kbd> you include a screen region. You choose the region yourself each time. You change the shortcut under <b>Settings › General › Address &amp; Behavior</b>.</li>
   <li><b>Menu Bar Icon:</b> New question, screen region, running agents, approvals and recent chats. odAI then keeps running when all windows are closed, so schedules start on time.</li>
   <li>With MDM you control both with <code>QuickWindowEnabled</code> and <code>MenuBarIcon</code>.</li>
 </ul>
@@ -193,7 +212,10 @@
 <div class="try"><h2>Try it</h2><ol>
 <li>On the Mac, click the arrow next to <b>New</b> at the top of the sidebar and choose <b>Project from Template…</b>.</li>
 <li>Pick a template and create the project.</li>
-<li>Set the <b>All Chats</b> menu to <b>No Project</b>.</li></ol><p class="expect"><b>What should happen:</b> The new project appears under Projects. With “No Project”, the sidebar only shows chats that don't belong to a project.</p></div><div class="try"><h2>Try it</h2><ol>
+<li>Set the <b>All Chats</b> menu to <b>No Project</b>.</li></ol><p class="expect"><b>What should happen:</b> The new project appears under Projects. With “No Project”, the sidebar only shows chats that don't belong to a project.</p></div>
+<h2 id="double-check"><span class="nw">Double-check</span> an answer</h2>
+<p>If you're unsure about an answer, choose <b><span class="nw">Double-check</span> answer</b> in its menu. A model reviews the statements in a fresh session, looks things up if needed and attaches a short review: confirmed, not supported or refuted. If the review goes to a cloud model, odAI replaces personal details as when sending. Organizations can hide it via MDM (<code>ChatReviewAllowed</code>).</p>
+<div class="try"><h2>Try it</h2><ol>
 <li>New chat with <kbd>⌘N</kbd>, model <b>Apple <span class="nw">On-Device</span></b>.</li>
 <li>Type: <code>Explain in three sentences what a home savings plan is.</code></li>
 <li>Then drag a PDF into the input field and ask: <code>Summarize this document in five bullet points.</code></li>

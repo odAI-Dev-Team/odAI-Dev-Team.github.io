@@ -636,10 +636,376 @@
         }
       ]
     },
+    "NodeRedactionKinds": {
+      "title": "NodeRedactionKinds",
+      "description": "Welche Angaben der Node vor der Cloud ersetzt, als feste Liste (Werte wie bei CloudRedactionKinds). Neue Arten späterer Versionen kommen damit nicht automatisch dazu; dafür NodeRedactionExcludedKinds nehmen. Gesetzt: Auswahl unter Datenschutz im Node-Fenster gesperrt. Standard: alle außer DATUM, VORGANGSNR, CODE, SCHULNR, KFZ, KRYPTO, GERAET.",
+      "property_order": 145,
+      "options": {
+        "infoText": "Key: NodeRedactionKinds"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "PERSON",
+              "ORT",
+              "FIRMA",
+              "EMAIL",
+              "TELEFON",
+              "ADRESSE",
+              "PLZ",
+              "GEBURTSDATUM",
+              "DATUM",
+              "IBAN",
+              "BIC",
+              "KONTONR",
+              "KARTE",
+              "STEUER_ID",
+              "KRYPTO",
+              "STEUERNR",
+              "USTID",
+              "HANDELSREGISTER",
+              "AUSWEIS",
+              "PASS",
+              "FUEHRERSCHEIN",
+              "SVNR",
+              "AHV",
+              "KVNR",
+              "IP",
+              "KFZ",
+              "GERAET",
+              "SCHUELER_ID",
+              "SCHULNR",
+              "KLASSE",
+              "KUNDENNR",
+              "VERTRAGSNR",
+              "BELEGNR",
+              "PERSONALNR",
+              "MITGLIEDSNR",
+              "AKTENZEICHEN",
+              "VORGANGSNR",
+              "CODE",
+              "GEHEIM",
+              "INTERN"
+            ]
+          }
+        }
+      ]
+    },
+    "NodeRedactionExcludedKinds": {
+      "title": "NodeRedactionExcludedKinds",
+      "description": "Alles ersetzen außer diesen Arten. Anders als NodeRedactionKinds kommen neue Arten späterer Versionen mit ihrer Voreinstellung dazu. Werte wie bei CloudRedactionKinds. Gesetzt: Auswahl unter Datenschutz im Node-Fenster gesperrt; NodeRedactionKinds hat Vorrang. Standard: nicht gesetzt.",
+      "property_order": 150,
+      "options": {
+        "infoText": "Key: NodeRedactionExcludedKinds"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "PERSON",
+              "ORT",
+              "FIRMA",
+              "EMAIL",
+              "TELEFON",
+              "ADRESSE",
+              "PLZ",
+              "GEBURTSDATUM",
+              "DATUM",
+              "IBAN",
+              "BIC",
+              "KONTONR",
+              "KARTE",
+              "STEUER_ID",
+              "KRYPTO",
+              "STEUERNR",
+              "USTID",
+              "HANDELSREGISTER",
+              "AUSWEIS",
+              "PASS",
+              "FUEHRERSCHEIN",
+              "SVNR",
+              "AHV",
+              "KVNR",
+              "IP",
+              "KFZ",
+              "GERAET",
+              "SCHUELER_ID",
+              "SCHULNR",
+              "KLASSE",
+              "KUNDENNR",
+              "VERTRAGSNR",
+              "BELEGNR",
+              "PERSONALNR",
+              "MITGLIEDSNR",
+              "AKTENZEICHEN",
+              "VORGANGSNR",
+              "CODE",
+              "GEHEIM",
+              "INTERN"
+            ]
+          }
+        }
+      ]
+    },
+    "NodeSensitiveTopicsAction": {
+      "title": "NodeSensitiveTopicsAction",
+      "description": "Was der Node bei besonderen Inhalten tut (Gesundheit, Strafsachen, Förderbedarf …): localOnly beantwortet nur mit lokalen Modellen, redact erlaubt die Cloud nur mit Ersetzen persönlicher Angaben, off greift nicht ein. Gesetzt: Auswahl unter Datenschutz im Node-Fenster gesperrt. Standard: localOnly.",
+      "property_order": 155,
+      "options": {
+        "infoText": "Key: NodeSensitiveTopicsAction"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string",
+          "enum": [
+            "localOnly",
+            "redact",
+            "off"
+          ],
+          "default": "localOnly"
+        }
+      ]
+    },
+    "NodeSensitiveTopics": {
+      "title": "NodeSensitiveTopics",
+      "description": "Welche besonderen Inhalte der Node beachtet (Werte wie bei SensitiveTopics), als feste Liste. Gesetzt: Auswahl im Node-Fenster gesperrt. Standard: alle außer RELIGION, HERKUNFT, POLITIK.",
+      "property_order": 160,
+      "options": {
+        "infoText": "Key: NodeSensitiveTopics"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "GESUNDHEIT",
+              "SEXUALITAET",
+              "BIOMETRIE",
+              "STRAFSACHEN",
+              "PERSONAL",
+              "SCHULE_FOERDER",
+              "SCHULE_KINDERSCHUTZ",
+              "RELIGION",
+              "HERKUNFT",
+              "POLITIK"
+            ]
+          }
+        }
+      ]
+    },
+    "RedactionProfile": {
+      "title": "RedactionProfile",
+      "description": "Wie streng ersetzt wird. standard und business ersetzen ab mittlerer Sicherheit (Muster mit Prüfziffer oder Kontextwort); school und strict auch bei niedriger (z. B. 11 Ziffern ohne gültige Steuer-ID-Prüfziffer, Orte ohne Person in der Nähe, BIC ohne Kontextwort). Gesetzt: im Node-Fenster gesperrt. Standard: standard, im Schulmodus school.",
+      "property_order": 165,
+      "options": {
+        "infoText": "Key: RedactionProfile"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "string",
+          "enum": [
+            "standard",
+            "business",
+            "school",
+            "strict"
+          ],
+          "default": "standard"
+        }
+      ]
+    },
+    "RedactionPatterns": {
+      "title": "RedactionPatterns",
+      "description": "Eigene Muster für firmen- oder schuleigene Nummern. Kurze Muster brauchen Kontextwörter. Gesetzt: ersetzt die eigenen Muster im Node-Fenster. Standard: –.",
+      "property_order": 170,
+      "options": {
+        "infoText": "Key: RedactionPatterns"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "title": "name",
+                "description": "Name im Bericht, z. B. Mandantennummer"
+              },
+              "placeholder": {
+                "type": "string",
+                "title": "placeholder",
+                "description": "Eigener Platzhalter, nur A–Z, 0–9, Unterstrich"
+              },
+              "pattern": {
+                "type": "string",
+                "title": "pattern",
+                "description": "Einfache Schreibweise: # Ziffer, A Buchstabe, * beides, ? optionales Zeichen, sonst wörtlich (z. B. KD-######)"
+              },
+              "regex": {
+                "type": "string",
+                "title": "regex",
+                "description": "Alternativ ein regulärer Ausdruck"
+              },
+              "context": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "title": "context",
+                "description": "Kontextwörter davor; bei Mustern unter 6 Zeichen Pflicht"
+              },
+              "checksum": {
+                "type": "string",
+                "title": "checksum",
+                "description": "Prüfziffer"
+              }
+            },
+            "required": [
+              "placeholder"
+            ]
+          }
+        }
+      ]
+    },
+    "RedactionContextWords": {
+      "title": "RedactionContextWords",
+      "description": "Zusätzliche Kontextwörter je Platzhalter (eingebaute wie KUNDENNR oder eigene). Die Zahl nach dem Wort wird ersetzt, auch in Tabellenspalten mit diesem Kopf. Standard: –.",
+      "property_order": 175,
+      "options": {
+        "infoText": "Key: RedactionContextWords"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert (JSON-Text)",
+          "type": "string"
+        }
+      ]
+    },
+    "RedactionTerms": {
+      "title": "RedactionTerms",
+      "description": "Begriffsliste: Wörter oder Namen, die immer ersetzt werden, oder die eine Anfrage nur lokal beantworten lassen. Gesetzt: ersetzt die eigene Liste im Node-Fenster. Standard: –.",
+      "property_order": 180,
+      "options": {
+        "infoText": "Key: RedactionTerms"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "term": {
+                "type": "string",
+                "title": "term",
+                "description": "Wort oder Name, z. B. Projekt Falke"
+              },
+              "placeholder": {
+                "type": "string",
+                "title": "placeholder",
+                "description": "Platzhalter, ohne Angabe INTERN"
+              },
+              "localOnly": {
+                "type": "boolean",
+                "title": "localOnly",
+                "description": "Statt ersetzen: Anfrage nur lokal beantworten"
+              }
+            },
+            "required": [
+              "term"
+            ]
+          }
+        }
+      ]
+    },
+    "RedactionAllowList": {
+      "title": "RedactionAllowList",
+      "description": "Begriffe, die nie ersetzt werden, etwa der eigene Firmenname, Produktnamen oder der Name der Schule. Standard: –.",
+      "property_order": 185,
+      "options": {
+        "infoText": "Key: RedactionAllowList"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "RedactionLocalModel": {
+      "title": "RedactionLocalModel",
+      "description": "Das lokale Apple-Modell des Nodes sucht vor dem Senden an die Cloud zusätzlich Namen, die die Muster übersehen. Kostet pro Anfrage etwas Zeit, der Text bleibt dafür auf dem Node. Ab Werk aus. Standard: false.",
+      "property_order": 190,
+      "options": {
+        "infoText": "Key: RedactionLocalModel"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
     "MemoryRetentionDays": {
       "title": "MemoryRetentionDays",
       "description": "Löschfrist für Erinnerungen auf den Geräten, die diesen Node nutzen. Standard: –.",
-      "property_order": 145,
+      "property_order": 195,
       "options": {
         "infoText": "Key: MemoryRetentionDays"
       },
@@ -657,7 +1023,7 @@
     "CloudKeysFromKeychain": {
       "title": "CloudKeysFromKeychain",
       "description": "Cloud-Schlüssel nur aus dem Schlüsselbund (Dienst de.odAI.Node, Account anthropic/openai, azure-openai, gemini, vertex, mistral, openrouter). Standard: false.",
-      "property_order": 150,
+      "property_order": 200,
       "options": {
         "infoText": "Key: CloudKeysFromKeychain"
       },
@@ -676,7 +1042,7 @@
     "AllowedCloudProviders": {
       "title": "AllowedCloudProviders",
       "description": "Cloud-Anbieter, die der Node nutzen und an Geräte weitergeben darf: anthropic, openai (nur api.openai.com), azure, gemini (Gemini Developer API), vertex, mistral, openrouter, custom (eigene OpenAI-kompatible Endpunkte im Internet). Leere Liste: keiner. OpenAI-kompatible Server auf dem Mac und im eigenen Netz bleiben erlaubt. Standard: alle.",
-      "property_order": 155,
+      "property_order": 205,
       "options": {
         "infoText": "Key: AllowedCloudProviders"
       },
@@ -707,7 +1073,7 @@
     "CloudFailureFallsBackLocal": {
       "title": "CloudFailureFallsBackLocal",
       "description": "Scheitert ein Cloud-Modell, bevor Text kam (Ausfall, Fehler 5xx, Zeitüberschreitung), wiederholt der Node einmal und antwortet dann mit einem geladenen lokalen Modell, mit Hinweis in der Antwort. false: kein Rückfall, die Person bekommt den Fehler mit „Nochmal senden“. Gilt nie im Nur-Cloud-Modus. Gesetzt: im Node-Fenster gesperrt. Standard: true.",
-      "property_order": 160,
+      "property_order": 210,
       "options": {
         "infoText": "Key: CloudFailureFallsBackLocal"
       },
@@ -726,7 +1092,7 @@
     "LocalModelsEnabled": {
       "title": "LocalModelsEnabled",
       "description": "false: Nur-Cloud-Modus. Der Node antwortet nie mit eigenen Modellen, bietet Geräten keine an und springt bei leerem Cloud-Budget nicht lokal ein. Kategorien „nur lokal“ (z. B. Vertraulich) bekommen eine klare Absage, nie die Cloud. Die Einordnung bleibt bei Apple On-Device, außer ein Cloud-Modell ist dafür gewählt und CloudClassification erlaubt es. Gesetzt: im Node-Fenster gesperrt. Standard: true.",
-      "property_order": 165,
+      "property_order": 215,
       "options": {
         "infoText": "Key: LocalModelsEnabled"
       },
@@ -745,7 +1111,7 @@
     "NotionClientID": {
       "title": "NotionClientID",
       "description": "Client-ID der Notion-Registrierung, mit der der Node für Geräte den Anmeldecode tauscht. Ohne Wert gilt die Registrierung von odAI. Gesetzt: im Node-Fenster gesperrt. Standard: –.",
-      "property_order": 170,
+      "property_order": 220,
       "options": {
         "infoText": "Key: NotionClientID"
       },
@@ -763,7 +1129,7 @@
     "ConfluenceClientID": {
       "title": "ConfluenceClientID",
       "description": "Client-ID der Atlassian-Registrierung (Confluence), mit der der Node für Geräte den Anmeldecode tauscht. Ohne Wert gilt die Registrierung von odAI. Gesetzt: im Node-Fenster gesperrt. Standard: –.",
-      "property_order": 175,
+      "property_order": 225,
       "options": {
         "infoText": "Key: ConfluenceClientID"
       },
@@ -781,7 +1147,7 @@
     "CloudClassification": {
       "title": "CloudClassification",
       "description": "true: Ein Cloud-Modell darf Anfragen einordnen und Aufgaben planen, auch wenn es Kategorien „nur lokal“ oder Bereinigung gibt. Was Stichwörter und Ähnlichkeit nicht zuordnen, geht dann ungeprüft zur Einordnung in die Cloud. Gesetzt: im Node-Fenster gesperrt. Standard: false.",
-      "property_order": 180,
+      "property_order": 230,
       "options": {
         "infoText": "Key: CloudClassification"
       },
@@ -800,7 +1166,7 @@
     "DeviceToolsRouting": {
       "title": "DeviceToolsRouting",
       "description": "Wann „Automatisch“ für Werkzeuge des Geräts (Kalender, Erinnerungen, Kontakte) ein lokales Modell nimmt, solange sie nicht an Cloud-Modelle dürfen. deviceData: nur, wenn die Frage nach Gerätedaten klingt (im Zweifel lokal). alwaysLocal: immer (wie bis Build 29). category: nie, die Kategorie entscheidet; ein Cloud-Modell antwortet dann ohne Werkzeuge. Gesetzt: im Node-Fenster gesperrt. Standard: deviceData.",
-      "property_order": 185,
+      "property_order": 235,
       "options": {
         "infoText": "Key: DeviceToolsRouting"
       },
@@ -824,7 +1190,7 @@
     "WebSearchEnabled": {
       "title": "WebSearchEnabled",
       "description": "Werkzeug „Im Web suchen“ für Chats über den Node, Aufgaben und Geräte ohne eigenen Key. Braucht WebSearchService und einen Key im Schlüsselbund (Dienst de.odAI.Node, Account websearch-brave oder websearch-mojeek) bzw. bei SearXNG WebSearchAddress. Gesetzt: im Node-Fenster gesperrt. Standard: false.",
-      "property_order": 190,
+      "property_order": 240,
       "options": {
         "infoText": "Key: WebSearchEnabled"
       },
@@ -843,7 +1209,7 @@
     "WebSearchService": {
       "title": "WebSearchService",
       "description": "Suchdienst für die Websuche: brave (Brave Search, USA), mojeek (Mojeek, Großbritannien) oder searxng (eigener Server). Standard: brave.",
-      "property_order": 195,
+      "property_order": 245,
       "options": {
         "infoText": "Key: WebSearchService"
       },
@@ -867,7 +1233,7 @@
     "WebSearchAddress": {
       "title": "WebSearchAddress",
       "description": "Adresse der SearXNG-Instanz (https, oder http nur im eigenen Netz). Standard: –.",
-      "property_order": 200,
+      "property_order": 250,
       "options": {
         "infoText": "Key: WebSearchAddress"
       },
@@ -885,7 +1251,7 @@
     "WebSearchRedact": {
       "title": "WebSearchRedact",
       "description": "Suchanfragen vor dem Senden bereinigen (Namen, Adressen, Nummern werden entfernt). Vertrauliche Anfragen werden immer bereinigt. Standard: true.",
-      "property_order": 205,
+      "property_order": 255,
       "options": {
         "infoText": "Key: WebSearchRedact"
       },
@@ -904,7 +1270,7 @@
     "WebSearchConfidential": {
       "title": "WebSearchConfidential",
       "description": "Auch bei vertraulichen Anfragen (nur lokal) im Web suchen, dann immer bereinigt. Standard: bei vertraulichen Anfragen nicht suchen. Standard: false.",
-      "property_order": 210,
+      "property_order": 260,
       "options": {
         "infoText": "Key: WebSearchConfidential"
       },
@@ -923,7 +1289,7 @@
     "WebSearchMonthlyLimit": {
       "title": "WebSearchMonthlyLimit",
       "description": "Websuchen je Person und Monat. Leer: unbegrenzt. Standard: –.",
-      "property_order": 215,
+      "property_order": 265,
       "options": {
         "infoText": "Key: WebSearchMonthlyLimit"
       },
@@ -941,7 +1307,7 @@
     "ReadLinksInChat": {
       "title": "ReadLinksInChat",
       "description": "Links in Fragen abrufen und den Text der Seite mitgeben (nur öffentliche Adressen, ohne Suchdienst). Standard: true.",
-      "property_order": 220,
+      "property_order": 270,
       "options": {
         "infoText": "Key: ReadLinksInChat"
       },
@@ -960,7 +1326,7 @@
     "WebSearchLocalService": {
       "title": "WebSearchLocalService",
       "description": "Eigener Suchdienst: SearXNG mit Apples container auf dem Node-Mac einrichten und mit dem Node starten (nur 127.0.0.1, JSON, ohne Key). An: Suchdienst SearXNG mit dieser Adresse, sofern WebSearchService und WebSearchAddress nicht gesetzt sind. Braucht Apples container. Gesetzt: im Node-Fenster gesperrt. Standard: false.",
-      "property_order": 225,
+      "property_order": 275,
       "options": {
         "infoText": "Key: WebSearchLocalService"
       },
@@ -979,7 +1345,7 @@
     "ImageGenerationEnabled": {
       "title": "ImageGenerationEnabled",
       "description": "Werkzeug „Bild erstellen“ für Geräte über den Node (/v1/images/generate). Braucht einen lokalen Generator (ImageGenerationLocal) oder einen Cloud-Dienst mit Key im Schlüsselbund (Dienst de.odAI.Node, Account imagegen-openai oder imagegen-gemini). Gesetzt: im Node-Fenster gesperrt. Standard: false.",
-      "property_order": 230,
+      "property_order": 280,
       "options": {
         "infoText": "Key: ImageGenerationEnabled"
       },
@@ -998,7 +1364,7 @@
     "ImageGenerationLocal": {
       "title": "ImageGenerationLocal",
       "description": "Lokaler Bildgenerator auf dem Node-Mac: mflux (FLUX.1 schnell mit MLX, Befehl mflux-generate), drawThings (Bild-App mit lokaler Schnittstelle) oder none. Standard: mflux.",
-      "property_order": 235,
+      "property_order": 285,
       "options": {
         "infoText": "Key: ImageGenerationLocal"
       },
@@ -1022,7 +1388,7 @@
     "ImageGenerationCloudProvider": {
       "title": "ImageGenerationCloudProvider",
       "description": "Cloud als Rückfall für Bilder: openai, gemini oder none. Nie bei vertraulichen Beschreibungen und nie für Kinder- und Jugendprofile. Standard: –.",
-      "property_order": 240,
+      "property_order": 290,
       "options": {
         "infoText": "Key: ImageGenerationCloudProvider"
       },
@@ -1045,7 +1411,7 @@
     "ImageGenerationRedact": {
       "title": "ImageGenerationRedact",
       "description": "Bildbeschreibungen vor dem Senden an die Cloud bereinigen (Namen, Adressen, Nummern werden ersetzt). Standard: true.",
-      "property_order": 245,
+      "property_order": 295,
       "options": {
         "infoText": "Key: ImageGenerationRedact"
       },
@@ -1064,7 +1430,7 @@
     "ImageGenerationMonthlyLimit": {
       "title": "ImageGenerationMonthlyLimit",
       "description": "Bilder je Person und Monat. Leer: unbegrenzt. Standard: 50.",
-      "property_order": 250,
+      "property_order": 300,
       "options": {
         "infoText": "Key: ImageGenerationMonthlyLimit"
       },
@@ -1083,7 +1449,7 @@
     "XcodeLocalAccess": {
       "title": "XcodeLocalAccess",
       "description": "„Für Xcode auf diesem Mac“: Xcode (Locally Hosted, Port 11500) spricht ohne Zugangscode über localhost mit dem Node. Andere Programme dieses Macs könnten das auch. Gesetzt: im Node-Fenster gesperrt. Standard: false.",
-      "property_order": 255,
+      "property_order": 305,
       "options": {
         "infoText": "Key: XcodeLocalAccess"
       },
@@ -1102,7 +1468,7 @@
     "XcodeNetworkAccess": {
       "title": "XcodeNetworkAccess",
       "description": "„Für Xcode im Netzwerk“: eigener Port 52526 mit einem Zertifikat der eigenen CA des Nodes (nur .local und private Adressen); Entwickler-Macs installieren dafür ein Profil. Zugangscode bleibt Pflicht. Mit eigenem Firmenzertifikat (NodeCertificateName) nicht nötig. Gesetzt: im Node-Fenster gesperrt. Standard: false.",
-      "property_order": 260,
+      "property_order": 310,
       "options": {
         "infoText": "Key: XcodeNetworkAccess"
       },
@@ -1121,7 +1487,7 @@
     "AzureOpenAIEndpoint": {
       "title": "AzureOpenAIEndpoint",
       "description": "Azure OpenAI / Microsoft Foundry: vorgegebene Ressource (OpenAI-v1-Endpunkt, nur https, Host auf .openai.azure.com, .services.ai.azure.com oder .cognitiveservices.azure.com). Gesetzt: im Node-Fenster gesperrt. Standard: –.",
-      "property_order": 265,
+      "property_order": 315,
       "options": {
         "infoText": "Key: AzureOpenAIEndpoint"
       },
@@ -1139,7 +1505,7 @@
     "AzureOpenAIDeployments": {
       "title": "AzureOpenAIDeployments",
       "description": "Deployments der Azure-Ressource, die als Modelle erscheinen. Gesetzt: im Node-Fenster gesperrt. Standard: die Person trägt sie ein.",
-      "property_order": 270,
+      "property_order": 320,
       "options": {
         "infoText": "Key: AzureOpenAIDeployments"
       },
@@ -1160,7 +1526,7 @@
     "AzureOpenAIDataZone": {
       "title": "AzureOpenAIDataZone",
       "description": "Data-Zone der Azure-Deployments für Routing-Etikett und Datenschutz-Angabe: eu oder global. Gesetzt: im Node-Fenster gesperrt. Standard: eu, die Person kann wechseln.",
-      "property_order": 275,
+      "property_order": 325,
       "options": {
         "infoText": "Key: AzureOpenAIDataZone"
       },
@@ -1182,7 +1548,7 @@
     "VertexProject": {
       "title": "VertexProject",
       "description": "Vertex AI: vorgegebenes Google-Cloud-Projekt (Projekt-ID). Gesetzt: im Node-Fenster gesperrt. Standard: –.",
-      "property_order": 280,
+      "property_order": 330,
       "options": {
         "infoText": "Key: VertexProject"
       },
@@ -1200,7 +1566,7 @@
     "VertexRegion": {
       "title": "VertexRegion",
       "description": "Vertex AI: vorgegebene Region, z. B. europe-west3 (Frankfurt) oder eu (EU-Multi-Region). Außerhalb der EU (auch global) gehen Anfragen nur bereinigt dorthin. Gesetzt: im Node-Fenster gesperrt. Standard: europe-west3.",
-      "property_order": 285,
+      "property_order": 335,
       "options": {
         "infoText": "Key: VertexRegion"
       },
@@ -1218,7 +1584,7 @@
     "MistralRegion": {
       "title": "MistralRegion",
       "description": "Mistral: eu (api.eu.mistral.ai, Verarbeitung in der EU) oder global (api.mistral.ai, ohne Zusage zum Ort; Anfragen über einen Node dann nur bereinigt). Gesetzt: im Node-Fenster gesperrt. Standard: eu, die Person kann wechseln.",
-      "property_order": 290,
+      "property_order": 340,
       "options": {
         "infoText": "Key: MistralRegion"
       },
@@ -1240,7 +1606,7 @@
     "OpenRouterZeroDataRetention": {
       "title": "OpenRouterZeroDataRetention",
       "description": "OpenRouter: nur Anbieter ohne Datenspeicherung (provider.data_collection = deny, provider.zdr = true). Manche Modelle sind dann nicht erreichbar. Gesetzt: im Node-Fenster gesperrt. Standard: true.",
-      "property_order": 295,
+      "property_order": 345,
       "options": {
         "infoText": "Key: OpenRouterZeroDataRetention"
       },
@@ -1259,7 +1625,7 @@
     "CustomEndpointURL": {
       "title": "CustomEndpointURL",
       "description": "Eigener OpenAI-kompatibler Endpunkt (Basis-URL mit /v1). Im Internet nur https; im eigenen Netz (private IP-Adressen, .local, .lan, .internal) auch http, dort gilt er als lokal und nicht als Cloud. Ersetzt den Endpunkt im Abschnitt „OpenAI und kompatible Anbieter“. Gesetzt: im Node-Fenster gesperrt. Standard: –.",
-      "property_order": 300,
+      "property_order": 350,
       "options": {
         "infoText": "Key: CustomEndpointURL"
       },
@@ -1277,7 +1643,7 @@
     "CustomEndpointName": {
       "title": "CustomEndpointName",
       "description": "Name des eigenen Endpunkts für Modellnamen, Routing-Etikett und Zustimmung. Gesetzt: im Node-Fenster gesperrt. Standard: Hostname.",
-      "property_order": 305,
+      "property_order": 355,
       "options": {
         "infoText": "Key: CustomEndpointName"
       },
@@ -1295,7 +1661,7 @@
     "CustomEndpointRegion": {
       "title": "CustomEndpointRegion",
       "description": "Wo der eigene Endpunkt rechnet: eu, non-eu oder unknown. Nur mit eu gilt er wie andere EU-Cloud-Anbieter, sonst gehen Anfragen über einen Node nur bereinigt dorthin. Gesetzt: im Node-Fenster gesperrt. Standard: unknown, die Person kann wechseln.",
-      "property_order": 310,
+      "property_order": 360,
       "options": {
         "infoText": "Key: CustomEndpointRegion"
       },
@@ -1318,7 +1684,7 @@
     "CustomEndpointModels": {
       "title": "CustomEndpointModels",
       "description": "Modelle des eigenen Endpunkts. Gesetzt: im Node-Fenster gesperrt. Standard: die Person trägt sie ein.",
-      "property_order": 315,
+      "property_order": 365,
       "options": {
         "infoText": "Key: CustomEndpointModels"
       },
@@ -1339,7 +1705,7 @@
     "KnowledgeCloudPolicy": {
       "title": "KnowledgeCloudPolicy",
       "description": "Cloud-Stufe für das gesamte Team-Wissen des Nodes: localOnly (Treffer nie an Cloud-Modelle), redacted (nur bereinigt) oder allowed. Überschreibt die Einstellung je Sammlung und sperrt sie im Node-Fenster. Standard: je Sammlung im Node-Fenster, sonst allowed.",
-      "property_order": 320,
+      "property_order": 370,
       "options": {
         "infoText": "Key: KnowledgeCloudPolicy"
       },
@@ -1362,7 +1728,7 @@
     "RouterTiers": {
       "title": "RouterTiers",
       "description": "Modellstufen nach Schwierigkeit: einfache Anfragen an kleine lokale Modelle, schwere an große oder die Cloud. false: wie bisher Modell der Kategorie bzw. Standardmodell. Standard: true.",
-      "property_order": 325,
+      "property_order": 375,
       "options": {
         "infoText": "Key: RouterTiers"
       },
@@ -1381,7 +1747,7 @@
     "RouterDecider": {
       "title": "RouterDecider",
       "description": "Wer die Schwierigkeit einschätzt: heuristic (Regeln, ohne Modell), apple (Apple On-Device), decision (Router-Modell Decision 3.0, sobald geladen). Standard: apple.",
-      "property_order": 330,
+      "property_order": 380,
       "options": {
         "infoText": "Key: RouterDecider"
       },
@@ -1400,7 +1766,7 @@
     "RouterQualityBias": {
       "title": "RouterQualityBias",
       "description": "Regler Sparsam ↔ Qualität: saving (eine Stufe kleiner), balanced, quality (eine Stufe größer). Standard: balanced.",
-      "property_order": 335,
+      "property_order": 385,
       "options": {
         "infoText": "Key: RouterQualityBias"
       },
@@ -1419,7 +1785,7 @@
     "RouterDifficultyTable": {
       "title": "RouterDifficultyTable",
       "description": "Schwierigkeit (easy, medium, hard, reasoning) → Modellstufe (small, medium, large, cloud). Cloud nur, wo die Kategorie Cloud erlaubt; sonst das größte lokale Modell. Standard: easy → small, medium → medium, hard → large, reasoning → cloud.",
-      "property_order": 340,
+      "property_order": 390,
       "options": {
         "infoText": "Key: RouterDifficultyTable"
       },
@@ -1437,7 +1803,7 @@
     "RouterInjectionThresholdPercent": {
       "title": "RouterInjectionThresholdPercent",
       "description": "Ab dieser Wahrscheinlichkeit (50–100) gilt eine Anfrage als Prompt-Injection-Versuch und bleibt lokal. Standard: 80.",
-      "property_order": 345,
+      "property_order": 395,
       "options": {
         "infoText": "Key: RouterInjectionThresholdPercent"
       },
@@ -1456,7 +1822,7 @@
     "ComputePolicy": {
       "title": "ComputePolicy",
       "description": "Vorrang und Anteile an der Leistung des Nodes (Router › Leistung), als Dictionary oder JSON-Text. Schlüssel: Enabled, TierOrder (Liste aus Interactive, Agent, Background), RouterReservePerMac, InteractiveReservePercent, AgentCapPercent, AgentCapSoft, OffHoursStart/OffHoursEnd (\"22:00\", leer = kein Fenster), BorrowThresholdPercent, MaxWaitSeconds (Interactive, Agent, Background; 0 = unbegrenzt), BackgroundAgingMinutes, QueueLimit, PausesBackground, PerUserMaxSlots, FairnessHalfLifeMinutes, InteractiveFallback (SmallerThenCloud, Cloud, Wait), CloudOverflowInteractive, CloudOverflowAgents, ManualAgentRunsAreInteractive, WaitsForOpenMac (Aufgaben warten auf einen Mac, der nicht „nur Interaktiv“ ist, statt abzubrechen), Teams (Liste: Team, GuaranteePercent, MaxPercent, CanBorrow, CloudOverflow, PerUserMaxSlots), OthersGuaranteePercent, OthersMaxPercent, AgentLimits (Agent → Plätze), SlotsPerMac (0 = automatisch), CloudMaxConcurrent (0 = ohne Grenze), CloudUsesTeamShares, Locked. Gesetzte Werte gelten und sind im Fenster gesperrt; Locked = true sperrt den ganzen Bereich. Standard: Empfehlung ab Werk.",
-      "property_order": 350,
+      "property_order": 400,
       "options": {
         "infoText": "Key: ComputePolicy"
       },
@@ -1474,7 +1840,7 @@
     "MacCarePolicy": {
       "title": "MacCarePolicy",
       "description": "Rücksicht auf diesen Mac (Node › Leistung › Rücksicht auf diesen Mac), als Dictionary oder JSON-Text. Gilt je Mac. Schlüssel: Enabled, BackgroundSliceMilliseconds (50 bis 2000, Vorgabe 250), ThermalSerious, ThermalCritical, OnBattery, LowPowerMode (je None, PauseBackground, PauseBackgroundHalveAgents, PauseBackgroundAndAgents, InteractiveOnly), MemoryPressure (None, FreeThenLimit), Workplace (Auto, Always, Never; Auto = MacBooks mit angemeldeter Person), WorkplaceIdleMinutes (1 bis 120), ResumeAfterSeconds (Dictionary Thermal, Power), Locked (true oder Liste von Schlüsseln). Laufende Antworten werden nie abgebrochen; gesetzte Werte gelten und sind im Fenster gesperrt. Standard: Empfehlung ab Werk.",
-      "property_order": 355,
+      "property_order": 405,
       "options": {
         "infoText": "Key: MacCarePolicy"
       },
@@ -1491,8 +1857,8 @@
     },
     "CostPolicy": {
       "title": "CostPolicy",
-      "description": "Kostenregeln in Euro (Router › Kosten), als Dictionary oder JSON-Text. Schlüssel: PriceSourceURL (Preisdatei im Format von LiteLLM, https; leer = keine laden, Vorgabe die Datei von LiteLLM auf GitHub), DollarsPerEuro (eigener Kurs; 0 = EZB-Referenzkurs), ComparisonModel (Modell des Nodes für „gespart durch lokal“, als anbieter:modell), WarnPercent (10 bis 99, Vorgabe 80), CloudRequestsPerMinutePerUser, CloudRequestsPerMinutePerTeam (0 = ohne Grenze), Budgets (Liste: Scope Node, Team, User, Model oder Provider; Value (Team, Person per E-Mail, Name oder ID, Modell anbieter:modell, Anbieter wie azure); Window Day oder Month; LimitEUR; Action LocalOnly, CheaperCloud, Block oder RequestMore), Prices (Dictionary Modell → Input, Output, CachedInput in US-Dollar je 1 Mio. Tokens), Locked (true oder Liste von Schlüsseln). Ohne Schlüssel zählt der Node nur, ohne Grenzen. Standard: Empfehlung ab Werk.",
-      "property_order": 360,
+      "description": "Kostenregeln in Euro (Router › Kosten), als Dictionary oder JSON-Text. Schlüssel: PriceSourceURL (Preisdatei im Format von LiteLLM, https; leer = keine laden, Vorgabe die Datei von LiteLLM auf GitHub, dann ergänzt um OpenRouters öffentlichen Katalog), DollarsPerEuro (eigener Kurs; 0 = EZB-Referenzkurs), ComparisonModel (Modell des Nodes für „gespart durch lokal“, als anbieter:modell), WarnPercent (10 bis 99, Vorgabe 80), CloudRequestsPerMinutePerUser, CloudRequestsPerMinutePerTeam (0 = ohne Grenze), Budgets (Liste: Scope Node, Team, User, Model oder Provider; Value (Team, Person per E-Mail, Name oder ID, Modell anbieter:modell, Anbieter wie azure); Window Day oder Month; LimitEUR; Action LocalOnly, CheaperCloud, Block oder RequestMore), Prices (Dictionary Modell → Input, Output, CachedInput in US-Dollar je 1 Mio. Tokens), Locked (true oder Liste von Schlüsseln). Ohne Schlüssel zählt der Node nur, ohne Grenzen. Standard: Empfehlung ab Werk.",
+      "property_order": 410,
       "options": {
         "infoText": "Key: CostPolicy"
       },
@@ -1510,7 +1876,7 @@
     "ClusterMaxMemoryGB": {
       "title": "ClusterMaxMemoryGB",
       "description": "Arbeitsspeicher, den Modelle auf diesem Mac höchstens belegen. Standard: ohne Grenze.",
-      "property_order": 365,
+      "property_order": 415,
       "options": {
         "infoText": "Key: ClusterMaxMemoryGB"
       },
@@ -1528,7 +1894,7 @@
     "ClusterMaxConcurrentRequests": {
       "title": "ClusterMaxConcurrentRequests",
       "description": "Gleichzeitige Anfragen auf diesem Mac. Standard: ohne Grenze.",
-      "property_order": 370,
+      "property_order": 420,
       "options": {
         "infoText": "Key: ClusterMaxConcurrentRequests"
       },
@@ -1546,7 +1912,7 @@
     "ClusterHours": {
       "title": "ClusterHours",
       "description": "Zeitfenster, z. B. 08-18, Mo-Fr 08-18 oder 18-07. Standard: immer.",
-      "property_order": 375,
+      "property_order": 425,
       "options": {
         "infoText": "Key: ClusterHours"
       },
@@ -1564,7 +1930,7 @@
     "ClusterIdleMinutes": {
       "title": "ClusterIdleMinutes",
       "description": "Nur rechnen, wenn seit so vielen Minuten niemand den Mac benutzt. Standard: aus.",
-      "property_order": 380,
+      "property_order": 430,
       "options": {
         "infoText": "Key: ClusterIdleMinutes"
       },
@@ -1582,7 +1948,7 @@
     "ClusterAllowedModels": {
       "title": "ClusterAllowedModels",
       "description": "Nur diese Modelle im Cluster anbieten. Standard: alle.",
-      "property_order": 385,
+      "property_order": 435,
       "options": {
         "infoText": "Key: ClusterAllowedModels"
       },
@@ -1603,7 +1969,7 @@
     "ClusterAllowSplitParts": {
       "title": "ClusterAllowSplitParts",
       "description": "Darf Teile aufgeteilter Modelle rechnen. Standard: true.",
-      "property_order": 390,
+      "property_order": 440,
       "options": {
         "infoText": "Key: ClusterAllowSplitParts"
       },
@@ -1622,7 +1988,7 @@
     "ClusterAllowWiFi": {
       "title": "ClusterAllowWiFi",
       "description": "false: nicht einsetzen, wenn der Mac nur per WLAN erreichbar ist. Standard: true.",
-      "property_order": 395,
+      "property_order": 445,
       "options": {
         "infoText": "Key: ClusterAllowWiFi"
       },
@@ -1641,7 +2007,7 @@
     "ClusterInteractiveOnly": {
       "title": "ClusterInteractiveOnly",
       "description": "true: Dieser Mac rechnet im Cluster nur für Menschen (Chat, Sprache, CarPlay, Watch), keine Aufgaben und keine Hintergrundarbeit. Seine Plätze zählen zur Reserve für Interaktives. Standard: false.",
-      "property_order": 400,
+      "property_order": 450,
       "options": {
         "infoText": "Key: ClusterInteractiveOnly"
       },
@@ -1660,7 +2026,7 @@
     "SplitRedistribute": {
       "title": "SplitRedistribute",
       "description": "Aufgeteilte Modelle: Fällt ein Mac aus, verteilt der Node das Modell ohne ihn neu, wenn der Speicher der übrigen Macs reicht. false: Das Modell bleibt stehen, bis alle Macs wieder da sind. Gesetzt: Schalter im Node-Fenster gesperrt. Standard: true.",
-      "property_order": 405,
+      "property_order": 455,
       "options": {
         "infoText": "Key: SplitRedistribute"
       },
@@ -1679,7 +2045,7 @@
     "ClusterSpeaker": {
       "title": "ClusterSpeaker",
       "description": "Sprecher für Macs an einem Standort: Ein Mitglied nimmt Anfragen des Haupt-Nodes an und verteilt sie selbst auf eigene Macs (etwa in einer Filiale). Gesetzt: Schalter im Node-Fenster gesperrt. Standard: –.",
-      "property_order": 410,
+      "property_order": 460,
       "options": {
         "infoText": "Key: ClusterSpeaker"
       },
@@ -1697,7 +2063,7 @@
     "SplitFallback": {
       "title": "SplitFallback",
       "description": "Aufgeteilte Modelle: Läuft ein ausdrücklich gewähltes aufgeteiltes Modell gerade nicht, gehen Anfragen an „Automatisch“ (mit allen Regeln dort). false: solche Anfragen scheitern mit Meldung. Gesetzt: Schalter im Node-Fenster gesperrt. Standard: true.",
-      "property_order": 415,
+      "property_order": 465,
       "options": {
         "infoText": "Key: SplitFallback"
       },
@@ -1716,7 +2082,7 @@
     "SSOIssuer": {
       "title": "SSOIssuer",
       "description": "OpenID-Connect-Aussteller, wie auf den Geräten. Standard: –.",
-      "property_order": 420,
+      "property_order": 470,
       "options": {
         "infoText": "Key: SSOIssuer"
       },
@@ -1734,7 +2100,7 @@
     "SSOClientID": {
       "title": "SSOClientID",
       "description": "Client-ID der App-Registrierung, wie auf den Geräten. Standard: –.",
-      "property_order": 425,
+      "property_order": 475,
       "options": {
         "infoText": "Key: SSOClientID"
       },
@@ -1752,7 +2118,7 @@
     "SSOGroupClaim": {
       "title": "SSOGroupClaim",
       "description": "Claim(s) mit den Gruppen; mehrere durch Leerzeichen oder Komma (z. B. „groups roles“ für Entra-Gruppen und App-Rollen), verschachtelte mit Punkt (z. B. „realm_access.roles“ für Keycloak). Okta: Gruppen-Claim im Autorisierungsserver anlegen und Scope groups anfordern. Standard: groups.",
-      "property_order": 430,
+      "property_order": 480,
       "options": {
         "infoText": "Key: SSOGroupClaim"
       },
@@ -1771,7 +2137,7 @@
     "SSOGroupTeams": {
       "title": "SSOGroupTeams",
       "description": "Gruppe → Team, als Dictionary oder JSON-Text, z. B. {\"<Objekt-ID>\":\"Vertrieb\"}. Standard: –.",
-      "property_order": 435,
+      "property_order": 485,
       "options": {
         "infoText": "Key: SSOGroupTeams"
       },
@@ -1789,7 +2155,7 @@
     "SSODefaultTeam": {
       "title": "SSODefaultTeam",
       "description": "Team für Personen ohne passende Gruppe; fehlt es, kein Zugang. Standard: –.",
-      "property_order": 440,
+      "property_order": 490,
       "options": {
         "infoText": "Key: SSODefaultTeam"
       },
@@ -1807,7 +2173,7 @@
     "SetupModeDisabled": {
       "title": "SetupModeDisabled",
       "description": "true: kein Einrichtungsfenster nach dem Start (keine Bluetooth-Werbung, keine Kopplung per Seriennummer oder QR). Kopplung dann nur per Code, Firmen-Token oder SSO. Standard: false.",
-      "property_order": 445,
+      "property_order": 495,
       "options": {
         "infoText": "Key: SetupModeDisabled"
       },
@@ -1826,7 +2192,7 @@
     "AdminDeviceMaxIdleDays": {
       "title": "AdminDeviceMaxIdleDays",
       "description": "Admin-Geräte (iPhones mit der App odAI Node), die sich so viele Tage nicht gemeldet haben, entfernt der Node selbst; ihr Code gilt dann nicht mehr. 0 = nie. Gesetzt ist die Wahl im Fenster gesperrt. Standard: 0.",
-      "property_order": 450,
+      "property_order": 500,
       "options": {
         "infoText": "Key: AdminDeviceMaxIdleDays"
       },
@@ -1845,7 +2211,7 @@
     "AdminDevicesLocked": {
       "title": "AdminDevicesLocked",
       "description": "true: Admin-Geräte lassen sich in der Node-App nicht von Hand entfernen (nur Anzeige). Die automatische Bereinigung (AdminDeviceMaxIdleDays) gilt weiter. Standard: false.",
-      "property_order": 455,
+      "property_order": 505,
       "options": {
         "infoText": "Key: AdminDevicesLocked"
       },
@@ -1864,7 +2230,7 @@
     "LaunchMode": {
       "title": "LaunchMode",
       "description": "Startart: background = immer im Hintergrund (LaunchDaemon, vor der Anmeldung, System-Schlüsselbund), userSession = nur wenn angemeldet (Anmeldeobjekt, Nutzer-Schlüsselbund). Gesetzt ist die Wahl gesperrt. Ohne Wert gilt: per MDM eingerichtet = background. Standard: –.",
-      "property_order": 460,
+      "property_order": 510,
       "options": {
         "infoText": "Key: LaunchMode"
       },
@@ -1882,7 +2248,7 @@
     "NodeAddress": {
       "title": "NodeAddress",
       "description": "Adresse, unter der Geräte den Node erreichen (DNS-Name oder IP, optional :Port). Steht in QR-Codes und im Kopplungsergebnis statt der automatisch gefundenen IPv4-Adresse. Standard: –.",
-      "property_order": 465,
+      "property_order": 515,
       "options": {
         "infoText": "Key: NodeAddress"
       },
@@ -1900,7 +2266,7 @@
     "NodeCertificateName": {
       "title": "NodeCertificateName",
       "description": "Common Name eines Zertifikats mit privatem Schlüssel, das per Zertifikats-Payload (PKCS#12) in den System-Schlüsselbund kommt. Der Node nutzt es statt des selbst signierten Zertifikats; Clients pinnen dessen Fingerabdruck (NodeCertificateFingerprint). Standard: –.",
-      "property_order": 470,
+      "property_order": 520,
       "options": {
         "infoText": "Key: NodeCertificateName"
       },
@@ -1918,7 +2284,7 @@
     "AllowSameAccountPairing": {
       "title": "AllowSameAccountPairing",
       "description": "false: keine Kopplung ohne Code bei gleichem privatem Apple Account. Verwaltete Macs bieten sie ohnehin nicht an. Standard: true.",
-      "property_order": 475,
+      "property_order": 525,
       "options": {
         "infoText": "Key: AllowSameAccountPairing"
       },
@@ -1937,7 +2303,7 @@
     "SSOAdminGroup": {
       "title": "SSOAdminGroup",
       "description": "Gruppe im Gruppen-Claim (Entra: Objekt-ID oder App-Rolle, Okta/Keycloak: Gruppenname), deren Mitglieder nach der Firmen-Anmeldung Admin des Nodes sind; mehrere als Liste. Gilt je Sitzung und wird bei jeder Anmeldung und stillen Erneuerung neu aus dem ID-Token bestimmt: Nur ganze Einträge im Claim zählen (nie Name oder E-Mail), nur vom eingerichteten Aussteller. Fehlt die Gruppe im Token, ist die nächste Sitzung ohne Admin; Entfernen des Schlüssels oder eine andere Gruppe stuft laufende Admin-Sitzungen sofort herab. Entra mit mehr als 200 Gruppen (Overage) gibt keine Admin-Rechte: Gruppen auf die App beschränken oder App-Rollen mit SSOGroupClaim „groups roles“ nutzen. Google Workspace liefert keine Gruppen im ID-Token. Standard: –.",
-      "property_order": 480,
+      "property_order": 530,
       "options": {
         "infoText": "Key: SSOAdminGroup"
       },
@@ -1955,7 +2321,7 @@
     "ModelMirrorURL": {
       "title": "ModelMirrorURL",
       "description": "Firmen-Spiegel für Modelle. Gesetzt heißt: nie Hugging Face, auch nicht als Ersatz. Standard: –.",
-      "property_order": 485,
+      "property_order": 535,
       "options": {
         "infoText": "Key: ModelMirrorURL"
       },
@@ -1973,7 +2339,7 @@
     "ModelMirrorType": {
       "title": "ModelMirrorType",
       "description": "Art des Firmen-Spiegels: http (Webserver, auch vorsignierte oder öffentliche S3-/Azure-Adressen über ModelMirrorURL), s3 (Amazon S3 oder S3-kompatibel), azureBlob (Azure Blob Storage), sharePoint (SharePoint/OneDrive über Microsoft Graph). Fehlt der Schlüssel, gilt http bei gesetzter ModelMirrorURL, sonst die Art, deren Ziel gesetzt ist. Unvollständige Angaben: odAI lädt nichts aus dem Internet. Standard: –.",
-      "property_order": 490,
+      "property_order": 540,
       "options": {
         "infoText": "Key: ModelMirrorType"
       },
@@ -1997,7 +2363,7 @@
     "ModelMirrorS3Bucket": {
       "title": "ModelMirrorS3Bucket",
       "description": "S3-Bucket des Spiegels (3–63 Zeichen: Kleinbuchstaben, Ziffern, Punkt, Bindestrich). Standard: –.",
-      "property_order": 495,
+      "property_order": 545,
       "options": {
         "infoText": "Key: ModelMirrorS3Bucket"
       },
@@ -2015,7 +2381,7 @@
     "ModelMirrorS3Region": {
       "title": "ModelMirrorS3Region",
       "description": "Region des Buckets für die Signatur (SigV4). Standard: us-east-1. Standard: –.",
-      "property_order": 500,
+      "property_order": 550,
       "options": {
         "infoText": "Key: ModelMirrorS3Region"
       },
@@ -2033,7 +2399,7 @@
     "ModelMirrorS3Endpoint": {
       "title": "ModelMirrorS3Endpoint",
       "description": "Eigener Endpunkt für S3-kompatible Speicher (MinIO, Wasabi, Hetzner …). Leer: AWS (https://s3.<Region>.amazonaws.com). Standard: –.",
-      "property_order": 505,
+      "property_order": 555,
       "options": {
         "infoText": "Key: ModelMirrorS3Endpoint"
       },
@@ -2051,7 +2417,7 @@
     "ModelMirrorS3Prefix": {
       "title": "ModelMirrorS3Prefix",
       "description": "Ordner (Präfix) im Bucket, unter dem <org>/<name>/manifest.json liegt. Standard: –.",
-      "property_order": 510,
+      "property_order": 560,
       "options": {
         "infoText": "Key: ModelMirrorS3Prefix"
       },
@@ -2069,7 +2435,7 @@
     "ModelMirrorS3PathStyle": {
       "title": "ModelMirrorS3PathStyle",
       "description": "true: path-style (Endpunkt/Bucket/Schlüssel), false: virtual-hosted-style (Bucket.Endpunkt/Schlüssel). Fehlt: AWS virtual-hosted, eigener Endpunkt oder Bucket mit Punkt path-style. Standard: –.",
-      "property_order": 515,
+      "property_order": 565,
       "options": {
         "infoText": "Key: ModelMirrorS3PathStyle"
       },
@@ -2087,7 +2453,7 @@
     "ModelMirrorS3AccessKeyID": {
       "title": "ModelMirrorS3AccessKeyID",
       "description": "Zugriffsschlüssel-ID (nur Lesen). Gesetzt: odAI signiert jede Anfrage mit SigV4. Leer: unsignierte Anfragen (öffentlicher Bucket). Standard: –.",
-      "property_order": 520,
+      "property_order": 570,
       "options": {
         "infoText": "Key: ModelMirrorS3AccessKeyID"
       },
@@ -2105,7 +2471,7 @@
     "ModelMirrorAzureAccount": {
       "title": "ModelMirrorAzureAccount",
       "description": "Azure-Speicherkonto (Name; mit Punkt ein vollständiger Blob-Host, z. B. für andere Azure-Clouds). Standard: –.",
-      "property_order": 525,
+      "property_order": 575,
       "options": {
         "infoText": "Key: ModelMirrorAzureAccount"
       },
@@ -2123,7 +2489,7 @@
     "ModelMirrorAzureContainer": {
       "title": "ModelMirrorAzureContainer",
       "description": "Container im Speicherkonto. Standard: –.",
-      "property_order": 530,
+      "property_order": 580,
       "options": {
         "infoText": "Key: ModelMirrorAzureContainer"
       },
@@ -2141,7 +2507,7 @@
     "ModelMirrorAzurePrefix": {
       "title": "ModelMirrorAzurePrefix",
       "description": "Ordner (Präfix) im Container, unter dem <org>/<name>/manifest.json liegt. Standard: –.",
-      "property_order": 535,
+      "property_order": 585,
       "options": {
         "infoText": "Key: ModelMirrorAzurePrefix"
       },
@@ -2159,7 +2525,7 @@
     "AllowCoreAI": {
       "title": "AllowCoreAI",
       "description": "false: Der Node nimmt keine Core-AI-Bündel an und gibt keine an Geräte weiter. Standard: true.",
-      "property_order": 540,
+      "property_order": 590,
       "options": {
         "infoText": "Key: AllowCoreAI"
       },
@@ -2178,7 +2544,7 @@
     "CoreAIEnabled": {
       "title": "CoreAIEnabled",
       "description": "false: Core AI auf dem Node aus (wie AllowCoreAI = false). true: an, auch ohne Einstellung am Node. Standard: –.",
-      "property_order": 545,
+      "property_order": 595,
       "options": {
         "infoText": "Key: CoreAIEnabled"
       },
@@ -2196,7 +2562,7 @@
     "CoreAIModels": {
       "title": "CoreAIModels",
       "description": "Nur diese Core-AI-Modelle (Katalog-IDs) nimmt der Node an und verteilt sie. Leere Liste: keines. Standard: alle.",
-      "property_order": 550,
+      "property_order": 600,
       "options": {
         "infoText": "Key: CoreAIModels"
       },
@@ -2217,7 +2583,7 @@
     "DebugLoggingEnabled": {
       "title": "DebugLoggingEnabled",
       "description": "Ausführliche Protokolle (Debug/Info) in der Konsole, auch im Hintergrunddienst. Fehler und Warnungen protokolliert der Node immer. Gesetzt: Schalter unter „Diagnose und Support“ gesperrt. Prompts, Antworten, Codes und Schlüssel stehen nie im Protokoll. Standard: false.",
-      "property_order": 555,
+      "property_order": 605,
       "options": {
         "infoText": "Key: DebugLoggingEnabled"
       },
@@ -2236,7 +2602,7 @@
     "AllowDiagnosticsExport": {
       "title": "AllowDiagnosticsExport",
       "description": "false: „Diagnosedaten exportieren …“ ist in „Über odAI Node“ › „Diagnose und Support“ ausgeblendet. Standard: true.",
-      "property_order": 560,
+      "property_order": 610,
       "options": {
         "infoText": "Key: AllowDiagnosticsExport"
       },
@@ -2255,7 +2621,7 @@
     "AlertsEnabled": {
       "title": "AlertsEnabled",
       "description": "Node-Alarme an oder aus. Gesetzt: im Node-Fenster gesperrt. Standard: true.",
-      "property_order": 565,
+      "property_order": 615,
       "options": {
         "infoText": "Key: AlertsEnabled"
       },
@@ -2274,7 +2640,7 @@
     "AlertChannels": {
       "title": "AlertChannels",
       "description": "Kanäle für Alarme: Liste mit Type (email oder webhook), Name, Target (E-Mail-Adressen oder https-Adresse), Template (json, teams, slack, mattermost, ntfy, pagerDuty, jiraServiceManagement), MinimumLevel (notice, warning, critical), SecondStage (nur Eskalationen). Geheimnisse (Webhook-Schlüssel, PagerDuty Routing Key) einmalig im Node-Fenster, nie im Profil. Ersetzt die verwalteten Kanäle; eigene bleiben. Standard: –.",
-      "property_order": 570,
+      "property_order": 620,
       "options": {
         "infoText": "Key: AlertChannels"
       },
@@ -2331,7 +2697,7 @@
     "AlertSMTPServer": {
       "title": "AlertSMTPServer",
       "description": "Mailserver der Firma für Alarm-Mails (nur mit TLS oder STARTTLS). Anmeldung einmalig im Node-Fenster (Schlüsselbund). Standard: –.",
-      "property_order": 575,
+      "property_order": 625,
       "options": {
         "infoText": "Key: AlertSMTPServer"
       },
@@ -2349,7 +2715,7 @@
     "AlertSMTPPort": {
       "title": "AlertSMTPPort",
       "description": "Port des Mailservers (465 = TLS, 587 = STARTTLS). Standard: 587.",
-      "property_order": 580,
+      "property_order": 630,
       "options": {
         "infoText": "Key: AlertSMTPPort"
       },
@@ -2368,7 +2734,7 @@
     "AlertSMTPSender": {
       "title": "AlertSMTPSender",
       "description": "Absender der Alarm-Mails. Standard: –.",
-      "property_order": 585,
+      "property_order": 635,
       "options": {
         "infoText": "Key: AlertSMTPSender"
       },
@@ -2386,7 +2752,7 @@
     "AlertDelaySeconds": {
       "title": "AlertDelaySeconds",
       "description": "Wartezeit, bevor ein Mac im Cluster als ausgefallen gemeldet wird (0 bis 3600). Standard: 60.",
-      "property_order": 590,
+      "property_order": 640,
       "options": {
         "infoText": "Key: AlertDelaySeconds"
       },
@@ -2405,7 +2771,7 @@
     "AlertRepeatMinutes": {
       "title": "AlertRepeatMinutes",
       "description": "Kritische Alarme so oft wiederholen, bis jemand bestätigt (0 = nie). Standard: 30.",
-      "property_order": 595,
+      "property_order": 645,
       "options": {
         "infoText": "Key: AlertRepeatMinutes"
       },
@@ -2424,7 +2790,7 @@
     "AlertEscalationMinutes": {
       "title": "AlertEscalationMinutes",
       "description": "Kritisch und so lange unbestätigt: an Kanäle mit SecondStage (0 = nie). Standard: 15.",
-      "property_order": 600,
+      "property_order": 650,
       "options": {
         "infoText": "Key: AlertEscalationMinutes"
       },
@@ -2443,7 +2809,7 @@
     "AlertQuietHours": {
       "title": "AlertQuietHours",
       "description": "Ruhezeit (Stunden Start und End). Hinweise und Warnungen kommen am Ende gesammelt, Kritisches sofort. Standard: 22–7 Uhr.",
-      "property_order": 605,
+      "property_order": 655,
       "options": {
         "infoText": "Key: AlertQuietHours"
       },
@@ -2461,7 +2827,7 @@
     "AlertEventOverrides": {
       "title": "AlertEventOverrides",
       "description": "Stufe je Ereignis ändern (notice, warning, critical) oder abschalten (off). Ereignisse: cluster.memberDown, storage.disk, security.certificate, budget, hardware.thermal, service.crashRestart, service.restartLoop. Standard: –.",
-      "property_order": 610,
+      "property_order": 660,
       "options": {
         "infoText": "Key: AlertEventOverrides"
       },
@@ -2479,7 +2845,7 @@
     "AlertExternalNames": {
       "title": "AlertExternalNames",
       "description": "Namen von Personen auch in E-Mail und Webhooks zeigen (sonst „Nutzer 1“). Standard: false.",
-      "property_order": 615,
+      "property_order": 665,
       "options": {
         "infoText": "Key: AlertExternalNames"
       },
@@ -2498,7 +2864,7 @@
     "AlertICloudRelay": {
       "title": "AlertICloudRelay",
       "description": "Alarme unterwegs über iCloud an die App „odAI Node“ der Admins (ab Werk aus). Braucht einen bei iCloud angemeldeten Nutzer am Node-Mac; Inhalte sind verschlüsselt, die Mitteilung bleibt allgemein. Gesetzt: im Node-Fenster gesperrt. Standard: false.",
-      "property_order": 620,
+      "property_order": 670,
       "options": {
         "infoText": "Key: AlertICloudRelay"
       },
@@ -2517,7 +2883,7 @@
     "BackupEnabled": {
       "title": "BackupEnabled",
       "description": "Node-Backup an oder aus, gesperrt im Fenster. Ab Werk an (täglich, sobald ein Ziel gesetzt ist). Standard: true.",
-      "property_order": 625,
+      "property_order": 675,
       "options": {
         "infoText": "Key: BackupEnabled"
       },
@@ -2535,7 +2901,7 @@
     "BackupSchedule": {
       "title": "BackupSchedule",
       "description": "Takt: daily, weekly oder manual. Vor Update, Wechsel der Startart und Regel-Import sichert der Node zusätzlich. Standard: daily.",
-      "property_order": 630,
+      "property_order": 680,
       "options": {
         "infoText": "Key: BackupSchedule"
       },
@@ -2558,7 +2924,7 @@
     "BackupRetention": {
       "title": "BackupRetention",
       "description": "Aufbewahrung als „Tage,Wochen,Monate“: so viele tägliche, wöchentliche und monatliche Backups bleiben. Standard: 14,8,12.",
-      "property_order": 635,
+      "property_order": 685,
       "options": {
         "infoText": "Key: BackupRetention"
       },
@@ -2576,7 +2942,7 @@
     "BackupIncludeSecrets": {
       "title": "BackupIncludeSecrets",
       "description": "Schlüsselbund (Admin-Code, Cloud-Schlüssel, Spiegel, SMTP, SSO, Cluster) und TLS-Identität mitsichern. Alles im Backup ist verschlüsselt. Standard: true.",
-      "property_order": 640,
+      "property_order": 690,
       "options": {
         "infoText": "Key: BackupIncludeSecrets"
       },
@@ -2594,7 +2960,7 @@
     "BackupRecoveryCertificate": {
       "title": "BackupRecoveryCertificate",
       "description": "Zertifikat der IT (PEM oder Base64-DER, RSA oder P-256): jedes Backup lässt sich zusätzlich mit dem privaten Schlüssel der IT öffnen. Standard: –.",
-      "property_order": 645,
+      "property_order": 695,
       "options": {
         "infoText": "Key: BackupRecoveryCertificate"
       },
@@ -2612,7 +2978,7 @@
     "BackupDestinationType": {
       "title": "BackupDestinationType",
       "description": "Ziel: folder (Ordner oder eingehängtes Laufwerk), smb (Freigabe mit eigenen Zugangsdaten), s3 (Amazon S3 oder S3-kompatibel), azureBlob (Azure Blob Storage). Standard: –.",
-      "property_order": 650,
+      "property_order": 700,
       "options": {
         "infoText": "Key: BackupDestinationType"
       },
@@ -2636,7 +3002,7 @@
     "BackupFolder": {
       "title": "BackupFolder",
       "description": "Ordner für folder, z. B. /Volumes/Backup/odAI Node. Liegt er auf derselben Platte wie die Node-Daten, meldet der Node einen Alarm. Standard: –.",
-      "property_order": 655,
+      "property_order": 705,
       "options": {
         "infoText": "Key: BackupFolder"
       },
@@ -2654,7 +3020,7 @@
     "BackupSMBURL": {
       "title": "BackupSMBURL",
       "description": "Freigabe für smb mit Benutzer und Unterordner, z. B. smb://backup@nas.local/odai/node. Der Node hängt sie nur für das Backup ein. Standard: –.",
-      "property_order": 660,
+      "property_order": 710,
       "options": {
         "infoText": "Key: BackupSMBURL"
       },
@@ -2672,7 +3038,7 @@
     "BackupS3Bucket": {
       "title": "BackupS3Bucket",
       "description": "S3-Bucket für s3. Standard: –.",
-      "property_order": 665,
+      "property_order": 715,
       "options": {
         "infoText": "Key: BackupS3Bucket"
       },
@@ -2690,7 +3056,7 @@
     "BackupS3Region": {
       "title": "BackupS3Region",
       "description": "Region des Buckets (SigV4). Standard: us-east-1. Standard: –.",
-      "property_order": 670,
+      "property_order": 720,
       "options": {
         "infoText": "Key: BackupS3Region"
       },
@@ -2708,7 +3074,7 @@
     "BackupS3Endpoint": {
       "title": "BackupS3Endpoint",
       "description": "Eigener Endpunkt für S3-kompatible Speicher (MinIO, Wasabi, Hetzner …). Leer: AWS. Standard: –.",
-      "property_order": 675,
+      "property_order": 725,
       "options": {
         "infoText": "Key: BackupS3Endpoint"
       },
@@ -2726,7 +3092,7 @@
     "BackupS3Prefix": {
       "title": "BackupS3Prefix",
       "description": "Ordner (Präfix) im Bucket. Standard: –.",
-      "property_order": 680,
+      "property_order": 730,
       "options": {
         "infoText": "Key: BackupS3Prefix"
       },
@@ -2744,7 +3110,7 @@
     "BackupS3AccessKeyID": {
       "title": "BackupS3AccessKeyID",
       "description": "Zugriffsschlüssel-ID mit Rechten zum Lesen, Schreiben und Löschen unter dem Präfix. Standard: –.",
-      "property_order": 685,
+      "property_order": 735,
       "options": {
         "infoText": "Key: BackupS3AccessKeyID"
       },
@@ -2762,7 +3128,7 @@
     "BackupAzureAccount": {
       "title": "BackupAzureAccount",
       "description": "Azure-Speicherkonto für azureBlob (Name; mit Punkt ein vollständiger Blob-Host). Standard: –.",
-      "property_order": 690,
+      "property_order": 740,
       "options": {
         "infoText": "Key: BackupAzureAccount"
       },
@@ -2780,7 +3146,7 @@
     "BackupAzureContainer": {
       "title": "BackupAzureContainer",
       "description": "Container im Speicherkonto. Standard: –.",
-      "property_order": 695,
+      "property_order": 745,
       "options": {
         "infoText": "Key: BackupAzureContainer"
       },
@@ -2798,7 +3164,7 @@
     "BackupAzurePrefix": {
       "title": "BackupAzurePrefix",
       "description": "Ordner (Präfix) im Container. Standard: –.",
-      "property_order": 700,
+      "property_order": 750,
       "options": {
         "infoText": "Key: BackupAzurePrefix"
       },

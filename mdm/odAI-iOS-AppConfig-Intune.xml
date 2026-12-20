@@ -103,6 +103,59 @@
     <string>STEUER_ID</string>
     <string>ADRESSE</string>
   </array>
+  <key>CloudRedactionExcludedKinds</key>
+  <array>
+    <string>ORT</string>
+    <string>FIRMA</string>
+  </array>
+  <key>SensitiveTopicsAction</key>
+  <string>localOnly</string>
+  <key>SensitiveTopics</key>
+  <array>
+    <string>GESUNDHEIT</string>
+    <string>STRAFSACHEN</string>
+    <string>SCHULE_FOERDER</string>
+  </array>
+  <key>RedactionProfile</key>
+  <string>business</string>
+  <key>RedactionPatterns</key>
+  <array>
+    <dict>
+      <key>name</key>
+      <string>Mandantennummer</string>
+      <key>placeholder</key>
+      <string>MANDANT</string>
+      <key>pattern</key>
+      <string>KD-######</string>
+      <key>context</key>
+      <array>
+        <string>Mandant</string>
+        <string>Mdt.-Nr.</string>
+      </array>
+    </dict>
+  </array>
+  <key>RedactionContextWords</key>
+  <string>{"KUNDENNR": ["Debitor-Nr.", "Kundenkonto"], "MANDANT": ["Mandantenkennung"]}</string>
+  <key>RedactionTerms</key>
+  <array>
+    <dict>
+      <key>term</key>
+      <string>Falke</string>
+      <key>placeholder</key>
+      <string>PROJEKT</string>
+    </dict>
+    <dict>
+      <key>term</key>
+      <string>Übernahme Musterbau</string>
+      <key>localOnly</key>
+      <true/>
+    </dict>
+  </array>
+  <key>RedactionAllowList</key>
+  <array>
+    <string>Musterfirma GmbH</string>
+    <string>odAI</string>
+  </array>
   <key>CloudPreviewRequired</key>
   <true/>
   <key>AllowOwnAPIKeys</key>
@@ -151,6 +204,12 @@
   <true/>
   <key>AgentReviewModel</key>
   <string>node:auto</string>
+  <key>AgentReviewMode</key>
+  <string>thorough</string>
+  <key>AgentReviewTools</key>
+  <false/>
+  <key>ChatReviewAllowed</key>
+  <false/>
   <key>AllowedMCPServers</key>
   <array>
     <string>mcp.atlassian.com</string>
@@ -165,6 +224,14 @@
   <key>AllowDataDeletion</key>
   <true/>
   <key>TagsEnabled</key>
+  <true/>
+  <key>SpeechVoice</key>
+  <string>com.apple.voice.premium.de-DE.Anna</string>
+  <key>ProjectFolderAccess</key>
+  <string>read</string>
+  <key>ProjectFolderStudentAccess</key>
+  <string>readWrite</string>
+  <key>ProjectFolderTeacherMayChange</key>
   <true/>
   <key>TagNames</key>
   <array>
@@ -184,6 +251,8 @@
   <string>hints</string>
   <key>AddressForm</key>
   <string>sie</string>
+  <key>OnboardingPurpose</key>
+  <string>team</string>
   <key>DocumentCreation</key>
   <false/>
   <key>DocumentFont</key>
@@ -194,6 +263,8 @@
   <string>letter</string>
   <key>SchoolName</key>
   <string>Gesamtschule Musterstadt</string>
+  <key>OrganizationName</key>
+  <string>Musterfirma GmbH</string>
   <key>SchoolSharedDevice</key>
   <true/>
   <key>KeychainReadableWhenLocked</key>

@@ -28,8 +28,8 @@
 <div class="note"><p><b>First things first:</b> In a normal chat, odAI only uses <b>Calendar</b>, <b>Reminders</b> and <b>Contacts</b> on its own, plus the tools a project template brings along and, if turned on, <b>Search the Web</b> and <b>Create Image</b>. You choose what applies in a chat with <b>“+” › Connections</b> (see <a href="#per-chat">Connections per chat</a>). All other tools, including every MCP server, you use through an <a href="agenten.html">agent</a>: under <b>Tools</b> you turn on what it may use.</p></div>
 
 <h2>Where to find tools</h2>
-<p>Open <b>odAI › Settings › Connections</b> (<kbd>⌘,</kbd>). There you find these sections:</p>
-<figure class="shot narrow"><img src="../../assets/img/en/b31/anbindungen.jpg" alt="Settings › Connections with Apple apps and online services." decoding="async"><figcaption>Settings › Connections with Apple apps and online services.</figcaption></figure>
+<p>Open <b>odAI › Settings › Connections › Online Services &amp; Apps</b> (<kbd>⌘,</kbd>). There you find these sections:</p>
+<figure class="shot narrow"><img src="../../assets/img/en/b31/anbindungen.jpg" alt="Settings › Connections › Online Services &amp; Apps with Apple apps and online services." decoding="async"><figcaption>Settings › Connections › Online Services &amp; Apps with Apple apps and online services.</figcaption></figure>
 
 <div class="scroll"><table>
 <tr><th>Section</th><th>What's in it</th><th>Setup</th></tr>
@@ -65,7 +65,7 @@
 <p>The file is in the results folder. In Finder: <b>Go › Go to Folder…</b> and enter <code>~/Library/Application Support/odAI/Ergebnisse</code>.</p>
 
 <h2>Set up <span class="nw">ready-made</span> templates</h2>
-<p>You find all templates under <b>Settings › Connections › Templates</b>. Once set up, they appear under <b>Servers (MCP)</b> with “<i>n</i> tools”. Then they're ready for your agents.</p>
+<p>You find all templates under <b>Settings › Connections › Online Services &amp; Apps › Templates</b>. Once set up, they appear under <b>Servers (MCP)</b> with “<i>n</i> tools”. Then they're ready for your agents.</p>
 
 <h3>Folder</h3>
 <p>An agent may read, search and write files in exactly one folder. Only that folder is reachable.</p>
@@ -111,7 +111,7 @@
 <p>Keynote and Numbers work the same way.</p>
 
 <h2>Add your own MCP server</h2>
-<p>Under <b>Settings › Connections › Servers (MCP)</b>, click <b>Add Server…</b>. There are two kinds:</p>
+<p>Under <b>Settings › Connections › Online Services &amp; Apps › Servers (MCP)</b>, click <b>Add Server…</b>. There are two kinds:</p>
 
 <h3>Local program (stdio)</h3>
 <p>The server runs as a program on your Mac. odAI Pro only. The MCP project's test server is good for trying it out:</p>
@@ -172,8 +172,8 @@
 <p>Moving something to the Trash always asks. For an MCP server you can turn on <b>Trust <span class="nw">read-only</span> tools without asking</b>. Agents also have levels per task, see <a href="agenten.html#approval-levels">Agents</a>. With MDM, <code>AllowAutomaticApproval</code> locks “Always Allow” and “Without Asking”; then everything that changes something asks.</p>
 
 <h2 id="web-search">Search the web</h2>
-<p>With <b>Search the Web</b>, the model can look up current information and open results. The chat then shows a line <b>Searched the web</b> with the sources. You find the switch under <b>Settings › Web Search</b>.</p>
-<figure class="shot narrow"><img src="../../assets/img/en/b31/websuche.jpg" alt="Settings › Web Search: search via the node or this device." decoding="async"><figcaption>Settings › Web Search: search via the node or this device.</figcaption></figure>
+<p>With <b>Search the Web</b>, the model can look up current information and open results. The chat then shows a line <b>Searched the web</b> with the sources. You find the switch under <b>Settings › Features › Web Search</b>.</p>
+<figure class="shot narrow"><img src="../../assets/img/en/b31/websuche.jpg" alt="Settings › Features › Web Search: search via the node or this device." decoding="async"><figcaption>Settings › Features › Web Search: search via the node or this device.</figcaption></figure>
 <ul>
   <li><b>Search Via: Node:</b> Your node's search service, redaction and budget apply. You don't need your own key.</li>
   <li><b>Search Via: This Device:</b> You choose the search service yourself and enter your own key. You can pick Brave Search, Mojeek or your own SearXNG server. <b>Redact Search Queries</b> removes names, addresses and numbers before sending. <b>Test Search</b> checks the access.</li>
@@ -188,8 +188,8 @@
 
 <h2 id="images">Create images</h2>
 <p>In a chat you create images with <b>“+” › Create Image …</b> or with a request like <i>“Paint me a lighthouse in a storm.”</i> The image stays in the chat on your devices. Below it you find <b>Save…</b>, <b>Share…</b>, <b>Again</b> and <b>Different Style</b>.</p>
-<figure class="shot narrow"><img src="../../assets/img/en/b31/bilder.jpg" alt="Settings › Images: the route for images and the cloud." decoding="async"><figcaption>Settings › Images: the route for images and the cloud.</figcaption></figure>
-<p>Under <b>Settings › Images</b> you choose the route:</p>
+<figure class="shot narrow"><img src="../../assets/img/en/b31/bilder.jpg" alt="Settings › Features › Create Images: the route for images and the cloud." decoding="async"><figcaption>Settings › Features › Create Images: the route for images and the cloud.</figcaption></figure>
+<p>Under <b>Settings › Features › Create Images</b> you choose the route:</p>
 <div class="scroll"><table>
 <tr><th>Route</th><th>What happens</th></tr>
 <tr><td><b>Automatic</b></td><td>Illustrations, animations and sketches with Image Playground. Photos and realistic images through the node, otherwise through the cloud.</td></tr>
@@ -202,8 +202,8 @@
 
 <h2 id="microsoft-365">Microsoft 365</h2>
 <div class="note"><p>Microsoft 365 is new and ready to test. It hasn't been tried with a real company tenant yet. Send us your feedback at <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>.</p></div>
-<p>If your company works with Microsoft 365, odAI can look things up there for you. You find it under <b>Settings › Microsoft 365</b>. Both options are off by default.</p>
-<figure class="shot narrow"><img src="../../assets/img/b34/microsoft-365.jpg" alt="Settings › Microsoft 365: Search Microsoft 365 and Ask Work IQ." decoding="async"><figcaption>Settings › Microsoft 365: Search Microsoft 365 and Ask Work IQ.</figcaption></figure>
+<p>If your company works with Microsoft 365, odAI can look things up there for you. You find it under <b>Settings › Connections › Microsoft 365</b>. Both options are off by default.</p>
+<figure class="shot narrow"><img src="../../assets/img/b34/microsoft-365.jpg" alt="Settings › Connections › Microsoft 365: Search Microsoft 365 and Ask Work IQ." decoding="async"><figcaption>Settings › Connections › Microsoft 365: Search Microsoft 365 and Ask Work IQ.</figcaption></figure>
 <div class="scroll"><table>
 <tr><th>Switch</th><th>What happens</th></tr>
 <tr><td><b>Search Microsoft 365</b></td><td>odAI finds matching passages in SharePoint and OneDrive, only what you're allowed to see. The model of your chat writes the answer.</td></tr>
@@ -216,7 +216,7 @@
   <li>If odAI classifies a question as <b>Confidential</b>, a local model with tools may still search SharePoint and OneDrive. The question itself doesn't go to the cloud.</li>
 </ul>
 <h3 id="kalender-quellen">Calendars for appointment questions</h3>
-<p>On the Mac, in odAI Pro under <b>Settings › Microsoft 365</b>, you choose which calendars odAI looks at for questions like “What's on tomorrow?”: <b>Apple Calendar</b>, <b>Microsoft 365 (Outlook)</b> or both. With both on, odAI asks both and shows the source of each event, for example personal in Apple Calendar and work in Outlook.</p>
+<p>On the Mac, in odAI Pro under <b>Settings › Connections › Microsoft 365</b>, you choose which calendars odAI looks at for questions like “What's on tomorrow?”: <b>Apple Calendar</b>, <b>Microsoft 365 (Outlook)</b> or both. With both on, odAI asks both and shows the source of each event, for example personal in Apple Calendar and work in Outlook.</p>
 <ul>
   <li>Outlook needs the delegated permission <code>Calendars.Read</code> in the Entra app. Without it, Work IQ helps if it is on.</li>
   <li>With MDM: <code>CalendarSources</code> with <code>apple</code> and/or <code>m365</code>. If set, the choice is locked.</li>
@@ -235,13 +235,16 @@
   <li>With MDM: <code>M365RetrievalEnabled</code> and <code>M365WorkIQEnabled</code>. When set, the switches are locked.</li>
   <li>Connections go to <code>graph.microsoft.com</code> (search) and <code>workiq.svc.cloud.microsoft</code> (Work IQ).</li>
 </ul>
-<p>Under <b>Settings › Microsoft 365</b>, <b>Check Connection</b> tests both with a harmless request.</p>
+<p>Under <b>Settings › Connections › Microsoft 365</b>, <b>Check Connection</b> tests both with a harmless request.</p>
 <div class="scroll"><table>
 <tr><th>Message</th><th>Cause</th></tr>
 <tr><td>“Please sign in with your company account first”</td><td>No Microsoft company <span class="nw">sign-in</span> set up, or you're signed out.</td></tr>
 <tr><td>“Microsoft 365 refuses access” (403)</td><td>Copilot license or admin consent missing.</td></tr>
 <tr><td>“<span class="nw">Sign-in</span> expired” (401)</td><td>Sign in again.</td></tr>
 </table></div>
+
+<h2 id="plus-menu">Turn web search and images back on</h2>
+<p>Web search and images are on by default. If you turned one of them off, the plus menu in the chat shows <b>Turn On in Settings…</b> in its place and takes you straight to <b>Settings › Features › Web Search</b> or <b>Create Images</b>.</p>
 
 <div class="pager"><a href="agenten.html">← Agents and schedules</a><a href="vorlagen.html">Template gallery →</a></div>
 </article>

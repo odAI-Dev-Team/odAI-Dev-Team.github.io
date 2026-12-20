@@ -55,7 +55,7 @@
   <li><b>Tidy Up Memory</b>: odAI shows which memories are fading. You decide: keep them or let them go.</li>
   <li><b>Forget…</b> deletes a memory for good, including from the search index. Only a note that something was forgotten remains, without content.</li>
 </ul>
-<p>With <b>iCloud Sync</b> on under <b>Settings › My Data</b>, odAI also syncs memory across your devices, including suggestions, pinned and fading memories. There is no separate switch for it.</p>
+<p>With <b>iCloud Sync</b> on under <b>Settings › Data &amp; Storage › Transfer or Reset</b>, odAI also syncs memory across your devices, including suggestions, pinned and fading memories. There is no separate switch for it.</p>
 <p>In a company, the node can set a retention period (<a href="verteilung.html#node-keys">MemoryRetentionDays</a>). On Vision Pro you experience memory in space, see <a href="plattformen.html#vision">Platforms</a>.</p>
 
 <h2 id="archive">Archive</h2>
@@ -69,7 +69,7 @@
 <h2 id="weekly-review">Weekly review</h2>
 <p>If you like, odAI sums up once a week what happened in your projects: new chats, decisions, tasks, files, minutes and next week's deadlines. It's off by default.</p>
 <ol>
-  <li>Open <b>Settings › Weekly Review</b> and turn on <b>Weekly Review</b>.</li>
+  <li>Open <b>Settings › Features › Weekly Review</b> and turn on <b>Weekly Review</b>.</li>
   <li>Choose day and time, the projects (or <b>All Projects</b>) and a model.</li>
   <li>With <b>Even when odAI is closed</b>, the review runs in the background.</li>
 </ol>
@@ -79,7 +79,7 @@
 <li>Open the memory (<kbd>⌥⌘I</kbd>) and tap <b>Remember</b> on the suggestion.</li>
 <li>Start a new chat in the project and ask: <code>In which format do I send Miller the quote?</code></li>
 <li>Then choose <b>Forget…</b> on the memory and ask again.</li></ol><p class="expect"><b>What should happen:</b> First odAI answers “as PDF”. After forgetting, it no longer knows, and the memory only shows a note without content.</p></div><div class="try"><h3>Try it: Weekly review right now</h3><ol>
-<li>Turn on the review under <b>Settings › Weekly Review</b>.</li>
+<li>Turn on the review under <b>Settings › Features › Weekly Review</b>.</li>
 <li>Tap <b>Create Now</b>.</li></ol><p class="expect"><b>What should happen:</b> Shortly after, the notification “Your weekly review is ready” arrives. Tapping it opens the chat with the summary.</p></div>
 <h2 id="working-folder">Working folder</h2>
 <p>In odAI Pro you link a project in its info (<kbd>⌥⌘I</kbd>) to a <b>Working Folder</b> on your Mac. odAI may freely read, search and open files in it. Creating, replacing, moving files or moving them to the Trash only happens with your approval. Nothing is ever deleted permanently.</p>
@@ -93,7 +93,26 @@
 </ul>
 
 <h2 id="recently-deleted">Recently Deleted</h2>
-<p>When you delete a chat in the list, it stays under <b>Settings › Tidy Up › Recently Deleted</b> for 30 days and can be restored there. The same goes for chats and projects that tidying up deletes. Only after that is it gone for good. With MDM: <code>CleanupKeepDeleted</code>; with <code>false</code>, odAI deletes permanently right away.</p>
+<p>When you delete a chat in the list, it stays under <b>Settings › Data &amp; Storage › Clean Up › Recently Deleted</b> for 30 days and can be restored there. The same goes for chats and projects that tidying up deletes. Only after that is it gone for good. With MDM: <code>CleanupKeepDeleted</code>; with <code>false</code>, odAI deletes permanently right away.</p>
+
+<h2 id="tags">Custom tags</h2>
+<p>Mark chats, projects and tasks with tags like in Finder: as many as you like, each with a name and one of the seven colors or no color. Create one via <b>Tags…</b> › <b>New Tag</b>. Manage them under <b>Settings › General › Tags</b>; you can also rename or delete them right in the sidebar. They reach your other devices through iCloud.</p>
+<ul>
+  <li>On the Mac, files odAI writes to a project's working folder get the project's tags as Finder tags. This only works in that direction; existing Finder tags stay. Turn it off under <b>Settings › General › Tags</b>, via MDM <code>ProjectFolderFinderTags</code>.</li>
+  <li>Update all your devices to at least build 57. If you change a chat's tags on an older build, its custom tags are dropped there.</li>
+</ul>
+
+<h2 id="view-folder">View the working folder and set access</h2>
+<p>You find a project's working folder in the project's info under <b>Working Folder</b>.</p>
+<ul>
+  <li><b>View Contents…</b> shows the folder <span class="nw">read-only</span>, with search and preview. On the Mac you drag files from there into the chat; on iPhone and iPad you choose <b>…</b> › <b>Use in Chat</b>. Files odAI has changed are marked.</li>
+  <li><b>Open in Files</b> jumps to the Files app on iPhone and iPad.</li>
+  <li><b>odAI May</b>: for each project, choose <b>Read Only</b> or <b>Read and Write</b>. Writing still needs your approval each time.</li>
+  <li><b>Results</b> finds files even after you renamed or moved them in the folder.</li>
+</ul>
+<p>Organizations and schools set access by profile (<code>ProjectFolderAccess</code>, for student devices <code>ProjectFolderStudentAccess</code>). If the school allows it with <code>ProjectFolderTeacherMayChange</code>, teachers set it per class under <b>My Classes › Working Folder</b>.</p>
+<div class="try"><h3>Try it</h3><p>Choose a working folder in a project, open <b>View Contents…</b> and bring a file into the chat. Then rename the file in Finder and check <b>Results</b>.</p>
+<p class="expect"><b>What should happen:</b> The file shows up under <b>Results</b> with its new name.</p></div>
 <div class="try"><h2>Try it</h2><ol>
 <li>Choose <b>New Project</b> from the <b>New</b> menu at the top of the sidebar, name <code>Move</code>.</li>
 <li>Instructions: <code>We're moving from Berlin to Hamburg on March 1. Answer briefly and with checklists.</code></li>

@@ -55,7 +55,7 @@
   <li><b>Gedächtnis aufräumen</b>: odAI zeigt, welche Erinnerungen verblassen. Du entscheidest: behalten oder loslassen.</li>
   <li><b>Vergessen …</b> löscht eine Erinnerung endgültig, auch aus dem Suchindex. Übrig bleibt nur ein Vermerk, dass etwas vergessen wurde, ohne Inhalt.</li>
 </ul>
-<p>Ist unter <b>Einstellungen › Meine Daten</b> der <b><span class="nw">iCloud-Sync</span></b> an, gleicht odAI auch das Gedächtnis zwischen deinen Geräten ab, mit Vorschlägen, angehefteten und verblassenden Erinnerungen. Einen eigenen Schalter dafür gibt es nicht.</p>
+<p>Ist unter <b>Einstellungen › Daten &amp; Speicher › Übertragen oder zurücksetzen</b> der <b><span class="nw">iCloud-Sync</span></b> an, gleicht odAI auch das Gedächtnis zwischen deinen Geräten ab, mit Vorschlägen, angehefteten und verblassenden Erinnerungen. Einen eigenen Schalter dafür gibt es nicht.</p>
 <p>Im Unternehmen kann der Node eine Löschfrist vorgeben (<a href="verteilung.html#node-schluessel">MemoryRetentionDays</a>). Auf der Vision Pro erlebst du das Gedächtnis im Raum, siehe <a href="plattformen.html#vision">Plattformen</a>.</p>
 
 <h2 id="archiv">Archiv</h2>
@@ -69,7 +69,7 @@
 <h2 id="wochenrueckblick">Wochenrückblick</h2>
 <p>Auf Wunsch fasst odAI einmal pro Woche zusammen, was in deinen Projekten passiert ist: neue Chats, Entscheidungen, Aufgaben, Dateien, Protokolle und die Fristen der nächsten Woche. Das ist standardmäßig aus.</p>
 <ol>
-  <li>Öffne <b>Einstellungen › Wochenrückblick</b> und schalte <b>Wochenrückblick</b> ein.</li>
+  <li>Öffne <b>Einstellungen › Funktionen › Wochenrückblick</b> und schalte <b>Wochenrückblick</b> ein.</li>
   <li>Wähle Tag und Uhrzeit, die Projekte (oder <b>Alle Projekte</b>) und ein Modell.</li>
   <li>Mit <b>Auch wenn odAI geschlossen ist</b> läuft der Rückblick im Hintergrund.</li>
 </ol>
@@ -79,7 +79,7 @@
 <li>Öffne das Gedächtnis (<kbd>⌥⌘I</kbd>) und tippe beim Vorschlag auf <b>Merken</b>.</li>
 <li>Starte im Projekt einen neuen Chat und frag: <code>In welchem Format schicke ich Müller das Angebot?</code></li>
 <li>Wähle danach bei der Erinnerung <b>Vergessen …</b> und frag noch einmal.</li></ol><p class="expect"><b>Das sollte passieren:</b> Zuerst antwortet odAI „als PDF“. Nach dem Vergessen weiß es das nicht mehr, und im Gedächtnis steht nur noch ein Vermerk ohne Inhalt.</p></div><div class="try"><h3>Probier es aus: Wochenrückblick sofort</h3><ol>
-<li>Schalte unter <b>Einstellungen › Wochenrückblick</b> den Rückblick ein.</li>
+<li>Schalte unter <b>Einstellungen › Funktionen › Wochenrückblick</b> den Rückblick ein.</li>
 <li>Tippe auf <b>Jetzt erstellen</b>.</li></ol><p class="expect"><b>Das sollte passieren:</b> Nach kurzer Zeit kommt die Mitteilung „Dein Wochenrückblick ist da“. Ein Tipp darauf öffnet den Chat mit der Zusammenfassung.</p></div>
 <h2 id="arbeitsordner">Arbeitsordner</h2>
 <p>In odAI Pro verknüpfst du ein Projekt in den Informationen (<kbd>⌥⌘I</kbd>) mit einem <b>Arbeitsordner</b> auf deinem Mac. odAI darf darin frei lesen, suchen und Dateien öffnen. Neue Dateien anlegen, ersetzen, verschieben oder in den Papierkorb legen geht nur mit deiner Freigabe. Endgültig gelöscht wird nie.</p>
@@ -93,7 +93,26 @@
 </ul>
 
 <h2 id="zuletzt-geloescht">Zuletzt gelöscht</h2>
-<p>Löschst du einen Chat in der Liste, liegt er 30 Tage unter <b>Einstellungen › Aufräumen › Zuletzt gelöscht</b> und lässt sich dort zurückholen. Dasselbe gilt für Chats und Projekte, die das Aufräumen löscht. Erst danach ist er endgültig weg. Per MDM: <code>CleanupKeepDeleted</code>, mit <code>false</code> löscht odAI sofort endgültig.</p>
+<p>Löschst du einen Chat in der Liste, liegt er 30 Tage unter <b>Einstellungen › Daten &amp; Speicher › Aufräumen › Zuletzt gelöscht</b> und lässt sich dort zurückholen. Dasselbe gilt für Chats und Projekte, die das Aufräumen löscht. Erst danach ist er endgültig weg. Per MDM: <code>CleanupKeepDeleted</code>, mit <code>false</code> löscht odAI sofort endgültig.</p>
+
+<h2 id="tags">Eigene Tags</h2>
+<p>Chats, Projekte und Aufgaben markierst du mit Tags wie im Finder: beliebig viele, jeder mit Namen und einer der sieben Farben oder ohne Farbe. Einen neuen legst du über <b>Tags …</b> › <b>Neuer Tag</b> an. Verwalten kannst du sie unter <b>Einstellungen › Allgemein › Tags</b>, umbenennen oder löschen auch direkt in der Seitenleiste. Über iCloud kommen sie auf deinen anderen Geräten an.</p>
+<ul>
+  <li>Am Mac bekommen Dateien, die odAI in den Arbeitsordner eines Projekts schreibt, die Tags des Projekts als <span class="nw">Finder-Tags</span>. Das geht nur in diese Richtung, vorhandene <span class="nw">Finder-Tags</span> bleiben. Abschalten kannst du es unter <b>Einstellungen › Allgemein › Tags</b>, per MDM <code>ProjectFolderFinderTags</code>.</li>
+  <li>Bring alle deine Geräte mindestens auf Build 57. Änderst du die Tags eines Chats auf einem älteren Build, fallen dort seine eigenen Tags weg.</li>
+</ul>
+
+<h2 id="ordner-ansehen">Arbeitsordner ansehen und Zugriff festlegen</h2>
+<p>Den Arbeitsordner eines Projekts findest du in den Informationen des Projekts unter <b>Arbeitsordner</b>.</p>
+<ul>
+  <li><b>Inhalt ansehen …</b> zeigt den Ordner zum Lesen, mit Suche und Vorschau. Am Mac ziehst du Dateien von dort in den Chat, auf iPhone und iPad wählst du <b>…</b> › <b>Im Chat verwenden</b>. Dateien, die odAI geändert hat, sind markiert.</li>
+  <li><b>In Dateien öffnen</b> springt auf iPhone und iPad in die <span class="nw">Dateien-App</span>.</li>
+  <li><b>odAI darf</b>: Pro Projekt wählst du <b>Nur lesen</b> oder <b>Lesen und schreiben</b>. Schreiben braucht weiterhin jedes Mal deine Freigabe.</li>
+  <li><b>Ergebnisse</b> findet Dateien auch, nachdem du sie im Ordner umbenannt oder verschoben hast.</li>
+</ul>
+<p>Organisationen und Schulen legen den Zugriff per Profil fest (<code>ProjectFolderAccess</code>, für Schülergeräte <code>ProjectFolderStudentAccess</code>). Erlaubt die Schule es mit <code>ProjectFolderTeacherMayChange</code>, stellen Lehrkräfte ihn je Klasse unter <b>Meine Klassen › Arbeitsordner</b> ein.</p>
+<div class="try"><h3>Probier es aus</h3><p>Wähl in einem Projekt einen Arbeitsordner, öffne <b>Inhalt ansehen …</b> und hol eine Datei in den Chat. Benenne die Datei danach im Finder um und sieh unter <b>Ergebnisse</b> nach.</p>
+<p class="expect"><b>Das sollte passieren:</b> Die Datei steht unter <b>Ergebnisse</b> mit ihrem neuen Namen.</p></div>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Wähle oben in der Seitenleiste im Menü <b>Neu</b> den Eintrag <b>Neues Projekt</b>, Name <code>Umzug</code>.</li>
 <li>Anweisungen: <code>Wir ziehen am 1. März von Berlin nach Hamburg. Antworte knapp und mit Checklisten.</code></li>

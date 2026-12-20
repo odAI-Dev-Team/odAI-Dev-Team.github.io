@@ -26,7 +26,7 @@
 <p class="intro">Mit „Automatisch“ entscheidet der Node für jede Anfrage, welches Modell antwortet.</p>
 
 <h2>Kategorien</h2>
-<p>Unter <b>Routing › Kategorien</b> legst du fest, welche Art von Anfrage an welches Modell geht. Beispiele:</p>
+<p>Unter <b>Modellwahl › Kategorien</b> legst du fest, welche Art von Anfrage an welches Modell geht. Beispiele:</p>
 <table>
 <tr><th>Kategorie</th><th>Modell</th><th>Cloud</th></tr>
 <tr><td>Personal und Gehalt</td><td>lokales <span class="nw">MLX-Modell</span></td><td>nur lokal</td></tr>
@@ -57,7 +57,7 @@
 <p>Für die Statistik speichert der Node standardmäßig keine Anfragetexte. Das Speichern von Texten lässt sich nur per <span class="nw">Firmen-Schalter</span> einschalten, mit Löschfrist und Hinweis an die Nutzer.</p>
 
 <h2 id="einordnung">Wer die Anfragen einordnet</h2>
-<p>Der Node ordnet jede Anfrage einer Kategorie zu. Meist reichen Stichwörter und die Ähnlichkeit zu Beispielen. Was so nicht klar wird, ordnet ein Modell ein. Welches, stellst du unter <b>Routing › Router</b> im Abschnitt <b>Lokal oder Cloud</b> bei <b>Einordnung durch</b> ein:</p>
+<p>Der Node ordnet jede Anfrage einer Kategorie zu. Meist reichen Stichwörter und die Ähnlichkeit zu Beispielen. Was so nicht klar wird, ordnet ein Modell ein. Welches, stellst du unter <b>Modellwahl › Automatisch</b> im Abschnitt <b>Lokal oder Cloud</b> bei <b>Einordnung durch</b> ein:</p>
 <div class="scroll"><table>
 <tr><th>Einordnung durch</th><th>Was passiert</th></tr>
 <tr><td><b>Apple <span class="nw">On-Device</span></b></td><td>Apples Modell auf dem <span class="nw">Node-Mac</span> ordnet ein. Nichts verlässt den Mac. Das ist die Vorgabe.</td></tr>
@@ -82,7 +82,7 @@
 </ul>
 
 <h2 id="leistung">Leistung verteilen</h2>
-<p>Ein Node teilt seine Rechenleistung zwischen Menschen, Agenten und Hintergrundarbeit. Ist er voll, weist er Anfragen nicht ab, sondern stellt sie in eine Schlange. Wer Vorrang hat und wie viel jedes Team bekommt, stellst du unter <b>Routing › Leistung</b> ein. Alle Werte sind eine Empfehlung ab Werk. <b>Auf Empfehlung zurücksetzen</b> holt sie zurück.</p>
+<p>Ein Node teilt seine Rechenleistung zwischen Menschen, Agenten und Hintergrundarbeit. Ist er voll, weist er Anfragen nicht ab, sondern stellt sie in eine Schlange. Wer Vorrang hat und wie viel jedes Team bekommt, stellst du unter <b>Rechenleistung › Vorrang und Anteile</b> ein. Alle Werte sind eine Empfehlung ab Werk. <b>Auf Empfehlung zurücksetzen</b> holt sie zurück.</p>
 <figure class="shot"><img src="../assets/img/b29/leistung-ablauf.de.svg" alt="Ablauf einer Anfrage: Stufe, Team, Platz, sonst warten oder ausweichen." decoding="async"><figcaption>So kommt eine Anfrage an die Reihe.</figcaption></figure>
 <h3>Plätze</h3>
 <p>Ein <b>Platz</b> ist eine Antwort, die gerade läuft. Ein Mac hat ab Werk einen Platz je 8 GB Arbeitsspeicher, mindestens 2. Große Modelle belegen mehr Plätze. Ein Platz je Mac bleibt immer für den Router frei, damit die Wahl des Modells nie wartet. <span class="nw">Cloud-Anfragen</span> belegen keinen Platz auf dem Mac.</p>
@@ -132,9 +132,9 @@
 <p>Eigene Programme können dem Node sagen, was sie sind: <code>odai_kind</code> mit <code>interactive</code>, <code>agent</code> oder <code>background</code> im <span class="nw">Anfrage-JSON</span>. Ohne Angabe gilt eine Anfrage als interaktiv.</p>
 
 <h2 id="freier-mac">Auf einen freien Mac warten</h2>
-<p>Im Cluster kannst du einzelne Macs nur für Menschen reservieren: unter <b>Ressourcen › Cluster › Grenzen</b> mit <b>Nur für Menschen</b> (per MDM <code>ClusterInteractiveOnly</code>). So ein Mac rechnet Chats, Sprache, CarPlay und Watch, aber keine Agenten und keine Hintergrundarbeit, auch nachts nicht.</p>
-<figure class="shot"><img src="../assets/img/b34/warten-freier-mac.jpg" alt="Routing › Leistung › Agenten: Auf einen freien Mac warten." decoding="async"><figcaption>Routing › Leistung › Agenten: Auf einen freien Mac warten.</figcaption></figure>
-<p>Hat nur so ein Mac das passende Modell, entscheidet unter <b>Routing › Leistung › Agenten</b> der Schalter <b>Auf einen freien Mac warten, wenn alle „nur für Menschen“ sind</b>:</p>
+<p>Im Cluster kannst du einzelne Macs nur für Menschen reservieren: unter <b>Rechenleistung › Macs › Grenzen</b> mit <b>Nur für Menschen</b> (per MDM <code>ClusterInteractiveOnly</code>). So ein Mac rechnet Chats, Sprache, CarPlay und Watch, aber keine Agenten und keine Hintergrundarbeit, auch nachts nicht.</p>
+<figure class="shot"><img src="../assets/img/b34/warten-freier-mac.jpg" alt="Rechenleistung › Vorrang und Anteile › Agenten: Auf einen freien Mac warten." decoding="async"><figcaption>Rechenleistung › Vorrang und Anteile › Agenten: Auf einen freien Mac warten.</figcaption></figure>
+<p>Hat nur so ein Mac das passende Modell, entscheidet unter <b>Rechenleistung › Vorrang und Anteile › Agenten</b> der Schalter <b>Auf einen freien Mac warten, wenn alle „nur für Menschen“ sind</b>:</p>
 <ul>
   <li><b>An:</b> Agenten und Hintergrundarbeit warten, ohne einen Platz zu belegen, bis ein anderer Mac das Modell anbietet. Geplante Aufgaben gelten dann nicht als fehlgeschlagen, sondern laufen beim nächsten Durchgang wieder.</li>
   <li><b>Aus:</b> Sie bekommen sofort einen klaren Fehler.</li>
@@ -142,19 +142,19 @@
 <p>Auf dem Node zeigen solche Aufgaben „wartet auf freie Leistung“. Per MDM: <code>ComputePolicy</code> mit <code>WaitsForOpenMac</code>.</p>
 
 <h2 id="kalibrierung">Kalibrierung</h2>
-<p>Jedes Einbettungsmodell verteilt seine Ähnlichkeitswerte anders. 60 % Ähnlichkeit kann bei einem Modell sicher sein und bei einem anderen nur geraten. Deshalb kann der Node die Schwellen selbst finden. Du schaltest das in odAI Node unter <b>Routing › Automatik</b> im Abschnitt <b>Kalibrierung</b> mit <b>Schwellen aus der Statistik anpassen</b> ein.</p>
+<p>Jedes Einbettungsmodell verteilt seine Ähnlichkeitswerte anders. 60 % Ähnlichkeit kann bei einem Modell sicher sein und bei einem anderen nur geraten. Deshalb kann der Node die Schwellen selbst finden. Du schaltest das in odAI Node unter <b>Modellwahl › Lernen</b> im Abschnitt <b>Kalibrierung</b> mit <b>Schwellen aus der Statistik anpassen</b> ein.</p>
 <ul>
   <li>Ab 40 ausgewerteten Anfragen sucht der Node je Einbettungsmodell die Schwellen für Ähnlichkeit und Abstand, bei denen höchstens 10 % der Zuordnungen falsch sind.</li>
   <li>Gelingt das nicht, steht dort <b>Nicht verlässlich, Einordnungsmodell entscheidet</b>. Für dieses Einbettungsmodell ordnet dann das Einordnungsmodell ein.</li>
   <li>Der Bericht zeigt je Modell den Stand, etwa <b>Zu wenige Anfragen</b>, <b>Kalibriert</b> mit den gefundenen Schwellen und wie viele Anfragen falsch zugeordnet waren.</li>
 </ul>
 <p>Im Abschnitt <b>Ähnlichkeit</b> legst du außerdem fest, was passiert, <b>Wenn die Ähnlichkeit unsicher ist</b>: <b>Einordnungsmodell fragen</b> oder <b>Gleich das Standardmodell nehmen</b>. Das zweite ist schneller, das erste trifft öfter die richtige Kategorie.</p>
-<figure class="shot"><img src="../assets/img/b39/kalibrierung.jpg" alt="odAI Node › Routing › Automatik: Ähnlichkeit und Kalibrierung." decoding="async"><figcaption>odAI Node › Routing › Automatik: Ähnlichkeit und Kalibrierung.</figcaption></figure>
+<figure class="shot"><img src="../assets/img/b39/kalibrierung.jpg" alt="odAI Node › Modellwahl › Lernen: Ähnlichkeit und Kalibrierung." decoding="async"><figcaption>odAI Node › Modellwahl › Lernen: Ähnlichkeit und Kalibrierung.</figcaption></figure>
 
 <p>Per MDM legst du beides im <span class="nw">Node-Schlüssel</span> <code>RouterConfig</code> unter <code>autoRouting</code> fest: <code>usesCalibration</code> (<code>true</code> oder <code>false</code>) und <code>uncertainRoute</code> (<code>classifier</code> oder <code>standard</code>).</p>
 
 <h2 id="ruecksicht">Rücksicht auf diesen Mac</h2>
-<p>Ein Node läuft oft auf einem Mac, an dem auch jemand arbeitet, oder auf einem MacBook. Unter <b>Routing › Leistung › Rücksicht auf diesen Mac</b> legst du fest, wann der Node sich zurücknimmt: wenn der Mac warm wird, vom Akku läuft, im Stromsparmodus ist, der Speicher knapp wird oder jemand am Mac arbeitet. Ab Werk ist das an. Die Zeile <b>Gerade</b> zeigt, ob und warum der Node gerade bremst, zum Beispiel „Läuft ohne Bremse“.</p>
+<p>Ein Node läuft oft auf einem Mac, an dem auch jemand arbeitet, oder auf einem MacBook. Unter <b>Rechenleistung › Vorrang und Anteile › Rücksicht auf diesen Mac</b> legst du fest, wann der Node sich zurücknimmt: wenn der Mac warm wird, vom Akku läuft, im Stromsparmodus ist, der Speicher knapp wird oder jemand am Mac arbeitet. Ab Werk ist das an. Die Zeile <b>Gerade</b> zeigt, ob und warum der Node gerade bremst, zum Beispiel „Läuft ohne Bremse“.</p>
 <div class="scroll"><table>
 <tr><th>Wenn</th><th>Was der Node ab Werk tut</th></tr>
 <tr><td><b>Mac ist warm</b></td><td>Hintergrund pausieren, Aufgaben halbieren</td></tr>
@@ -176,7 +176,7 @@
 </ul>
 
 <h2 id="kosten">Kosten in Euro</h2>
-<p>Unter <b>Routing › Kosten</b> siehst du, was <span class="nw">Cloud-Modelle</span> im Monat kosten und wie viel lokale Antworten gespart haben. Dort setzt du auch Grenzen in Euro.</p>
+<p>Unter <b>Kosten</b> siehst du, was <span class="nw">Cloud-Modelle</span> im Monat kosten und wie viel lokale Antworten gespart haben. Dort setzt du auch Grenzen in Euro.</p>
 <ul>
   <li><b>Übersicht</b>: <span class="nw">Cloud-Kosten</span> und Zahl der Anfragen je Monat. Wählst du unter <b>Vergleich für „gespart“</b> ein <span class="nw">Cloud-Modell</span>, zeigt der Node, was lokale Antworten bei diesem Modell gekostet hätten.</li>
   <li><b>Aufteilung</b>: nach Person, Team, Modell, Anbieter oder Kategorie. <b>Als CSV sichern …</b> schreibt dieselben Zahlen für Numbers oder Excel.</li>
@@ -201,18 +201,18 @@
   <li>Ohne Grenzen zählt der Node nur. Per MDM: <code>CostPolicy</code>.</li>
 </ul>
 <div class="try"><h3>Probier es aus: Monatsgrenze für ein Team</h3><ol>
-<li>Öffne im Node <b>Routing › Kosten</b> und wähle <b>Grenze hinzufügen …</b></li>
+<li>Öffne im Node <b>Kosten</b> und wähle <b>Grenze hinzufügen …</b></li>
 <li>Wähle bei <b>Für</b> ein Team, dann <b>Je Monat</b> und 50 €. Stell als Folge <b>Lokal weiter</b> ein und sichere.</li>
 <li>Stell eine Frage aus diesem Team, die in die Cloud geht.</li></ol>
 <p class="expect"><b>Das sollte passieren:</b> Die Grenze zeigt den verbrauchten Betrag in Euro. Ab 80 % steht ein Hinweis unter <b>Alarme</b>, ab 100 % antworten lokale Modelle.</p></div>
 
 <h2 id="kategorie-entfernen">Kategorie entfernen</h2>
-<p>Unter <b>Routing › Kategorien</b> entfernst du eine Kategorie mit Rechtsklick › <b>Kategorie entfernen …</b>, mit der Taste ⌫ oder mit <b>−</b>. Anfragen dieser Art ordnet der Node dann einer anderen Kategorie oder dem Standardmodell zu. Mitgelieferte Kategorien holst du über <b>＋ › Vorlagen</b> zurück.</p>
+<p>Unter <b>Modellwahl › Kategorien</b> entfernst du eine Kategorie mit Rechtsklick › <b>Kategorie entfernen …</b>, mit der Taste ⌫ oder mit <b>−</b>. Anfragen dieser Art ordnet der Node dann einer anderen Kategorie oder dem Standardmodell zu. Mitgelieferte Kategorien holst du über <b>＋ › Vorlagen</b> zurück.</p>
 
 <h2 id="cloud-ausfall">Wenn die Cloud nicht antwortet</h2>
-<p>Unter <b>Routing › Automatik</b> ist <b>Bei <span class="nw">Cloud-Ausfall</span> lokal antworten</b> ab Werk an. Scheitert ein <span class="nw">Cloud-Modell</span>, bevor Text kam, etwa bei einem Ausfall oder einer Zeitüberschreitung, versucht der Node es einmal neu und antwortet dann mit einem geladenen lokalen Modell. In der Antwort steht „lokales Modell, weil die Cloud nicht antwortete“. Ist der Schalter aus, bekommt die Person den Fehler mit <b>Nochmal senden</b>. Im <span class="nw">Nur-Cloud-Modus</span> gilt das nie. Per MDM: <code>CloudFailureFallsBackLocal</code>.</p>
+<p>Unter <b>Modellwahl › Lernen</b> ist <b>Bei <span class="nw">Cloud-Ausfall</span> lokal antworten</b> ab Werk an. Scheitert ein <span class="nw">Cloud-Modell</span>, bevor Text kam, etwa bei einem Ausfall oder einer Zeitüberschreitung, versucht der Node es einmal neu und antwortet dann mit einem geladenen lokalen Modell. In der Antwort steht „lokales Modell, weil die Cloud nicht antwortete“. Ist der Schalter aus, bekommt die Person den Fehler mit <b>Nochmal senden</b>. Im <span class="nw">Nur-Cloud-Modus</span> gilt das nie. Per MDM: <code>CloudFailureFallsBackLocal</code>.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
-<li>Leg im Node unter <b>Routing › Kategorien</b> die Kategorie <code>Personal</code> an, Stichwörter <code>Gehalt, Kündigung, Krankmeldung</code>, Modell: ein lokales Modell, Stufe <b>nur lokal</b>.</li>
+<li>Leg im Node unter <b>Modellwahl › Kategorien</b> die Kategorie <code>Personal</code> an, Stichwörter <code>Gehalt, Kündigung, Krankmeldung</code>, Modell: ein lokales Modell, Stufe <b>nur lokal</b>.</li>
 <li>Frag in odAI mit dem Modell <b>Automatisch</b>: <code>Wie hoch ist das Gehalt von Max laut Liste?</code></li>
 <li>Frag danach: <code>Was ist die Hauptstadt von Kanada?</code></li></ol><p class="expect"><b>Das sollte passieren:</b> Unter der ersten Antwort steht das Etikett „Personal“ mit dem lokalen Modell, unter der zweiten eine andere Kategorie. Mit dem Daumen unter der Antwort korrigierst du eine falsche Einordnung.</p></div>
 <div class="pager"><a href="node.html">← odAI Node einrichten</a><a href="datenschutz-funktionen.html">Freigaben, Jugendschutz und Pseudonymisierung →</a></div>

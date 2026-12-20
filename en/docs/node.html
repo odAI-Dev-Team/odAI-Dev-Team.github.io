@@ -26,15 +26,17 @@
 <p class="intro">odAI Node turns a Mac into your team's central AI: with teams, budgets and a log without content.</p>
 
 <h2>The “odAI Node” window</h2>
-<p>odAI Node runs in the menu bar. The menu shows the <b>Offer on the network</b> switch, the access code, the loaded models and the month's numbers. Everything else you control in the <b>odAI Node</b> window: choose <b>Manage Node…</b> in the menu or press <kbd>⌘,</kbd>. The sidebar has five sections:</p>
+<p>odAI Node runs in the menu bar. The menu shows the <b>Offer on the network</b> switch, the access code, the loaded models and the month's numbers. Everything else you control in the <b>odAI Node</b> window: choose <b>Manage Node…</b> in the menu or press <kbd>⌘,</kbd>. The sidebar is organized like this (since build 61):</p>
 <div class="scroll"><table>
-<tr><th>Section</th><th>What you set there</th></tr>
-<tr><td><b>Overview</b></td><td>Status, connected devices and usage at a glance.</td></tr>
-<tr><td><b>Routing</b></td><td>Router, categories, model profiles, Automatic and log.</td></tr>
-<tr><td><b>People</b></td><td>Users, teams with company tokens and budgets, Parental Controls.</td></tr>
-<tr><td><b>Resources</b></td><td>Models, cloud keys, knowledge (team collections), cluster and company templates.</td></tr>
-<tr><td><b>Node</b></td><td>Access and Security (certificate and fingerprint), General including updates.</td></tr>
+<tr><th>Group</th><th>Pages</th></tr>
+<tr><td><i>at the top, no heading</i></td><td><b>Overview</b>, <b>Live</b>, <b>Alerts</b>, <b>Log</b> and <b>Costs</b>: what the node is doing and what it costs.</td></tr>
+<tr><td><b>Model Selection</b></td><td><b>Automatic</b> (router, local or cloud, classification), <b>Categories</b>, <b>Model Profiles</b> and <b>Learning</b> (learn from feedback, calibration).</td></tr>
+<tr><td><b>People</b></td><td><b>Users</b>, <b>Teams</b> with company tokens and budgets, <b>Youth Protection</b>.</td></tr>
+<tr><td><b>Services</b></td><td><b>Models</b>, <b>Cloud Providers</b>, <b>Web Search</b>, <b>Images</b>, <b>Knowledge</b> (team collections), <b>Online Services</b> and <b>Company Templates</b>.</td></tr>
+<tr><td><b>Compute</b></td><td><b>Macs</b> (cluster) and <b>Priority and Shares</b>.</td></tr>
+<tr><td><b>Node</b></td><td><b>General</b>, <b>Startup and Setup</b>, <b>About</b>, <b>Access &amp; Security</b> (certificate and fingerprint), <b>Admin Devices</b>, <b>Privacy</b>, <b>Notifications</b> and <b>Backup</b>.</td></tr>
 </table></div>
+<p>Export and import the router rules from the <b>File</b> menu. Start the router test with the <b>Test…</b> button in the toolbar.</p>
 
 <h2>Teams and company tokens</h2>
 <ol>
@@ -48,10 +50,10 @@
 <p>You can decide which models and model profiles a team or a single person may use, for example local models only for certain groups.</p>
 
 <h2>Cloud</h2>
-<p>Under <b>Resources › Cloud</b>, add your organization's keys, for example for Claude, OpenAI, Azure OpenAI, Vertex AI or Mistral. The keys stay on the node; devices never see them.</p>
+<p>Under <b>Services › Cloud Providers</b>, add your organization's keys, for example for Claude, OpenAI, Azure OpenAI, Vertex AI or Mistral. The keys stay on the node; devices never see them.</p>
 
 <h2>Log</h2>
-<p>Under <b>Routing › Log</b> you see who used which model when and with how many tokens, without the content of requests or answers.</p>
+<p>Under <b>Log</b> you see who used which model when and with how many tokens, without the content of requests or answers.</p>
 
 <h2>Apple TV as an office display</h2>
 <p>An Apple TV with the odAI app shows the node's status on the big screen: overview, loaded models, cluster and log. It's <span class="nw">read-only</span>, can't change anything and sees neither people nor content.</p>
@@ -60,7 +62,7 @@
   <li>In the node's menu, choose <b>Connect Apple TV…</b>. A <span class="nw">4-digit</span> code appears; it's valid for 10 minutes.</li>
   <li>Enter the code on the Apple TV.</li>
 </ol>
-<p>To remove an Apple TV, go to <b>Node › Access and Security › Displays</b> on the Mac.</p>
+<p>To remove an Apple TV, go to <b>Node › Access &amp; Security › Displays</b> on the Mac.</p>
 
 <h2>Always on</h2>
 <p>With the MDM key <code>AlwaysOn</code>, the node runs permanently: it starts at login, “Quit” is missing from the menu, and the “Offer on the network” switch is locked. See <a href="verteilung.html#node-keys">Keys for the node</a>.</p>
@@ -99,14 +101,14 @@
 <p>The node can hold Core AI models for iPhone, iPad and Mac, so each device doesn't have to get them itself.</p>
 <ol>
   <li>Under <b>Node › General</b>, turn on <b>Provide models to devices</b>.</li>
-  <li>Open <b>Resources › Models</b>, section <b>Core AI Models for Devices</b>, and choose <b>Add Core AI Model…</b>. Pick the model's folder and confirm model and platform. The node checks the model, keeps its own copy and computes a checksum for every file.</li>
-  <li>On the devices, people choose <b>Download from Node</b> in <b>Settings › Models on this device</b>. Each device only sees models for its platform. If a download breaks off, the next attempt picks up where it stopped.</li>
+  <li>Open <b>Services › Models</b>, section <b>Core AI Models for Devices</b>, and choose <b>Add Core AI Model…</b>. Pick the model's folder and confirm model and platform. The node checks the model, keeps its own copy and computes a checksum for every file.</li>
+  <li>On the devices, people choose <b>Download from Node</b> in <b>Settings › Models › Models on This Device</b>. Each device only sees models for its platform. If a download breaks off, the next attempt picks up where it stopped.</li>
 </ol>
 <p>If a team has model permissions, Core AI models need their own entry there. Via MDM you decide whether the node accepts Core AI at all and which models, see <a href="verteilung.html#node-keys">Keys for the node</a>.</p>
 <p>If the node runs <b>Always in the background</b>, the window only lists the models. You then hand new models to the service through an inbox folder, and the service picks them up within a minute.</p>
 
 <h2 id="live">Live view</h2>
-<p>Under <b>Routing › Live</b> you see what your node is doing right now. At the top you choose the view:</p>
+<p>Under <b>Live</b> you see what your node is doing right now. At the top you choose the view:</p>
 <figure class="shot"><img src="../../assets/img/en/b26/live-uebersicht.jpg" alt="Live › Overview: categories, the last hour by route and the Macs." decoding="async"><figcaption>Live › Overview: categories, the last hour by route and the Macs.</figcaption></figure>
 <div class="scroll"><table>
 <tr><th>View</th><th>What it shows</th></tr>
@@ -119,14 +121,14 @@
 <p>The view only shows counts and routes, never questions or answers. With Reduce Motion turned on, the dots stand still. A connected Apple TV has the same view in its <b>Live</b> tab, dark for the big screen.</p>
 
 <h2 id="errors">Rules for errors</h2>
-<p>Under <b>Routing › Automatic › When Errors Occur</b> you set how your team's devices handle errors: retry automatically, fall back to another model, the “Send Again” button, partial answers and whether devices report errors. With <b>Applies To</b> you choose <b>All Devices</b> or a team. Values for a team replace the defaults for all devices; <b>Same as All Devices</b> keeps them.</p>
+<p>Under <b>Model Selection › Learning › When Errors Occur</b> you set how your team's devices handle errors: retry automatically, fall back to another model, the “Send Again” button, partial answers and whether devices report errors. With <b>Applies To</b> you choose <b>All Devices</b> or a team. Values for a team replace the defaults for all devices; <b>Same as All Devices</b> keeps them.</p>
 <p>Devices only report counts and, if set, the shortened error message, never the question or the answer. MDM settings take precedence, see <a href="mdm-einstellungen.html">All MDM settings</a>.</p>
 
 <h2 id="team-collections-cloud">Team collections and the cloud</h2>
-<p>Under <b>Resources › Knowledge</b> you set <b>Results to Cloud Models</b> for each collection: local only, redacted or allowed. Devices follow it even when a cloud model is selected there. Via MDM you set the tier for all collections with <code>KnowledgeCloudPolicy</code>.</p>
+<p>Under <b>Services › Knowledge</b> you set <b>Results to Cloud Models</b> for each collection: local only, redacted or allowed. Devices follow it even when a cloud model is selected there. Via MDM you set the tier for all collections with <code>KnowledgeCloudPolicy</code>.</p>
 
 <h2 id="storage">Model storage location</h2>
-<p>Under <b>Resources › Models</b> you choose with <b>Change…</b> where the node keeps its models, including on an external drive. This applies to the app and the background service. If the service runs before <span class="nw">sign-in</span>, it may need Full Disk Access for removable drives (PPPC profile for <code>de.odAI.Node</code>).</p>
+<p>Under <b>Services › Models</b> you choose with <b>Change…</b> where the node keeps its models, including on an external drive. This applies to the app and the background service. If the service runs before <span class="nw">sign-in</span>, it may need Full Disk Access for removable drives (PPPC profile for <code>de.odAI.Node</code>).</p>
 
 <h2 id="users-teams">Add users and teams</h2>
 <p>Under <b>People › Users</b> and <b>People › Teams</b>, you see the list on the left and the details of the selected person or team on the right: budget, allowed models, access and this month's usage. <b>Show in Log</b> jumps to their entries.</p>
@@ -146,14 +148,14 @@
 </ol><p class="expect"><b>What should happen:</b> The team appears in the list on the left. In the last step, the new person gets a QR code to connect in odAI under <b>Settings › Nodes</b>.</p></div>
 
 <h2 id="log-filters">Filter and export the log</h2>
-<p>Under <b>Routing › Log</b>, filter by <b>Period</b>, <b>Users</b>, <b>Team</b>, <b>Category</b> and target. <b>Reset Filters</b> shows everything again. The bottom shows how many entries match. The node never stores the content of requests.</p>
+<p>Under <b>Log</b>, filter by <b>Period</b>, <b>Users</b>, <b>Team</b>, <b>Category</b> and target. <b>Reset Filters</b> shows everything again. The bottom shows how many entries match. The node never stores the content of requests.</p>
 <ul>
   <li><b>Export…</b> saves the filtered entries as a CSV file.</li>
   <li>At the top, <b>View</b> switches between <b>Requests</b> and <b>System Logs</b>. System logs show the node's messages by level and category. <b>Open in Console</b> opens them in the macOS Console app, see <a href="fehlersuche.html">Troubleshooting</a>.</li>
 </ul>
 
 <h2 id="device-cloud">Device data for cloud models</h2>
-<p>Out of the box, only a local model uses a device's calendar, reminders and contacts. Under <b>Routing › Router</b>, you can turn on <b>Calendar, Reminders and Contacts for Cloud Models Too</b>.</p>
+<p>Out of the box, only a local model uses a device's calendar, reminders and contacts. Under <b>Model Selection › Automatic</b>, you can turn on <b>Calendar, Reminders and Contacts for Cloud Models Too</b>.</p>
 <ul>
   <li>A cloud model may then look up and create events, reminders and contacts on the device. What it looks up goes to the cloud provider.</li>
   <li>This never happens for confidential or redacted requests.</li>
@@ -167,10 +169,10 @@
 </table></div>
 
 <h2 id="live-details">Live: numbers with a list behind them</h2>
-<p>The dots in <b>Routing › Live</b> only move when requests are actually running. The numbers count from midnight. Click a number to see the list behind it, for example which devices had errors today and how often a retry helped. Cluster members now also show <b>Live</b> and <b>Updates</b>.</p>
+<p>The dots in <b>Live</b> only move when requests are actually running. The numbers count from midnight. Click a number to see the list behind it, for example which devices had errors today and how often a retry helped. Cluster members now also show <b>Live</b> and <b>Updates</b>.</p>
 
 <h2 id="xcode">Use your node in Xcode</h2>
-<p>Xcode can ask your node for coding help. For this, there's the model <b>odAI Code</b>. It runs through your node's <b>Code</b> category, with budget, priority, cluster and log like any other request. You choose the model behind it under <b>Routing › Categories</b>. “odAI Code” doesn't appear in odAI itself, only in Xcode.</p>
+<p>Xcode can ask your node for coding help. For this, there's the model <b>odAI Code</b>. It runs through your node's <b>Code</b> category, with budget, priority, cluster and log like any other request. You choose the model behind it under <b>Model Selection › Categories</b>. “odAI Code” doesn't appear in odAI itself, only in Xcode.</p>
 
 <h3 id="xcode-why">Why there are four ways</h3>
 <p>Xcode knows two kinds of providers, and both set strict conditions:</p>
@@ -198,7 +200,7 @@
 
 <h3>2. For Xcode on This Mac</h3>
 <ol>
-  <li>On the node, under <b>Node › Access and Security</b>, turn on the switch <b>For Xcode on This Mac</b> in the <b>Xcode</b> section.</li>
+  <li>On the node, under <b>Node › Access &amp; Security</b>, turn on the switch <b>For Xcode on This Mac</b> in the <b>Xcode</b> section.</li>
   <li>Set up Xcode as in way 1 with <b>Locally Hosted</b> and port <code>11500</code>, then turn on <b>odAI Code</b>.</li>
 </ol>
 <p>“Locally Hosted” can't send an access code. Requests therefore count as the node's admin. The node only accepts connections from this Mac, rejects requests from a browser and only opens the model list and chat. Other programs on this Mac could still use the port. That's why the switch is off by default and can be locked via MDM (<code>XcodeLocalAccess</code>).</p>
@@ -206,7 +208,7 @@
 <h3 id="xcode-network">3. For Xcode on the Network</h3>
 <p>For this, the node creates its own small certificate authority and issues itself a certificate. A developer Mac that trusts it once then accepts the node in Xcode.</p>
 <ol>
-  <li>On the node, under <b>Node › Access and Security</b>, turn on the switch <b>For Xcode on the Network</b> in the <b>Xcode</b> section.</li>
+  <li>On the node, under <b>Node › Access &amp; Security</b>, turn on the switch <b>For Xcode on the Network</b> in the <b>Xcode</b> section.</li>
   <li>Pass on the <b>Profile for Developer Macs</b> with <b>Share…</b> via AirDrop or Mail, or save it with <b>Save…</b>.</li>
   <li>Open the profile on the developer Mac and install it under <b>System Settings › General › Device Management</b>. Compare the fingerprint with the one shown on the node.</li>
   <li>In Xcode, under <b>Settings › Intelligence</b>, choose <b>Internet Hosted</b> in <b>Add a Model Provider…</b>. Enter the address the node shows, for example <code>https://mac-studio.local:52526</code>, without <code>/v1</code>. Use your access code as the API key. Leave <b>API Key Header</b> empty.</li>
@@ -241,10 +243,10 @@
 </table></div>
 
 <h2 id="cloud-page">Cloud providers on the node</h2>
-<p>Under <b>Resources › Cloud</b>, the providers you've already <b>Set Up</b> are at the top. Below come <b>Data Stays in the EU</b>, <b>More Providers</b> and <b>Own Server</b>. Each provider has its own page with access and privacy. <b>Remove Provider…</b> deletes its key from the keychain. Categories that use one of its models then use their fallback model.</p>
+<p>Under <b>Services › Cloud Providers</b>, the providers you've already <b>Set Up</b> are at the top. Below come <b>Data Stays in the EU</b>, <b>More Providers</b> and <b>Own Server</b>. Each provider has its own page with access and privacy. <b>Remove Provider…</b> deletes its key from the keychain. Categories that use one of its models then use their fallback model.</p>
 
 <h2 id="port">Change the port</h2>
-<p>Out of the box, the node is reachable on port <code>52525</code>. Under <b>Node › Access and Security</b>, change it in the <b>Network</b> section with <b>Change…</b>.</p>
+<p>Out of the box, the node is reachable on port <code>52525</code>. Under <b>Node › Access &amp; Security</b>, change it in the <b>Network</b> section with <b>Change…</b>.</p>
 <ul>
   <li>The node restarts on the new port. Running requests are cut off.</li>
   <li>Devices and other Macs in the cluster find the node again on the local network by themselves. Addresses entered by hand and firewall rules need the new port.</li>
@@ -255,7 +257,7 @@
 <p>As long as a node has no admin yet, setup via iPhone is open for 15 minutes after each start. Three wrong attempts lock it. Under <b>Launch Mode</b>, <b>Reopen Setup</b> gives you another 15 minutes and three attempts without restarting the Mac (see <a href="#setup">Set up a node with your iPhone</a>).</p>
 
 <h2 id="node-web-search">Web search on the node</h2>
-<p>Under <b>Resources › Web Search</b> you offer the <b>Search the Web</b> tool to everyone who works through the node: chats, agents and devices without their own key.</p>
+<p>Under <b>Services › Web Search</b> you offer the <b>Search the Web</b> tool to everyone who works through the node: chats, agents and devices without their own key.</p>
 <ul>
   <li><b>Search Service:</b> Brave Search (USA), Mojeek (UK) or your own SearXNG server. The key is stored in the keychain of the node Mac.</li>
   <li><b>Redact Search Queries</b> removes names, addresses and numbers before sending, as with the cloud.</li>
@@ -266,7 +268,7 @@
 <p>With MDM: <code>WebSearchEnabled</code>, <code>WebSearchService</code>, <code>WebSearchRedact</code>, <code>WebSearchConfidential</code>, <code>WebSearchMonthlyLimit</code>, <code>ReadLinksInChat</code>.</p>
 
 <h2 id="node-images">Images on the node</h2>
-<p>Under <b>Resources › Images</b> you offer <b>Create Image</b> to devices that chose “Through the Node” or “Automatic”. The images go back to the device, the node doesn't store them.</p>
+<p>Under <b>Services › Images</b> you offer <b>Create Image</b> to devices that chose “Through the Node” or “Automatic”. The images go back to the device, the node doesn't store them.</p>
 <ul>
   <li><b>Local Image Model:</b> mflux computes with MLX on the node Mac. Alternatively, an image app like Draw Things works through its local interface.</li>
   <li><b>Cloud (Fallback):</b> OpenAI or Google when no local generator is running. Never for confidential descriptions and never for child and teen profiles. They only get images with Image Playground on their device.</li>
@@ -275,7 +277,7 @@
 </ul>
 
 <h2 id="alerts">Alerts</h2>
-<p>The node checks on its own whether everything is running and reports when it isn't. Under <b>Routing › Alerts</b> you see open alerts and the history.</p>
+<p>The node checks on its own whether everything is running and reports when it isn't. Under <b>Alerts</b> you see open alerts and the history.</p>
 <div class="scroll"><table>
 <tr><th>What the node checks</th><th>Example</th></tr>
 <tr><td>Cluster</td><td>A Mac in the cluster has failed.</td></tr>
@@ -314,7 +316,7 @@
 <h2 id="node-name">The node's name</h2>
 <p>Wherever you connect to a node, its name is shown: in <b>Settings › Nodes</b>, during setup, on Apple TV and in the <b>odAI Node</b> app. Tap the name to see the IP address, tap again to get the name back.</p>
 <p>Messages also use the node's name, such as “Found: …”, “Connecting to … ” or “… isn't responding. Is “Offer on Network” turned on?”. When you connect for the first time, compare the fingerprint with the odAI Node menu on that Mac (<b>Certificate</b>). Only then does the Mac get the code.</p>
-<figure class="shot narrow"><img src="../../assets/img/en/b39/node-name.jpg" alt="Settings › Node: the node found, shown by its name." decoding="async"><figcaption>Settings › Node: the node found, shown by its name.</figcaption></figure>
+<figure class="shot narrow"><img src="../../assets/img/en/b39/node-name.jpg" alt="Settings › Nodes: the node found, shown by its name." decoding="async"><figcaption>Settings › Nodes: the node found, shown by its name.</figcaption></figure>
 
 <h2 id="view-example">View Example</h2>
 <p>On Apple TV and in the <b>odAI Node</b> app, <b>View Example</b> shows what it looks like with a node, using <span class="nw">made-up</span> values. A note at the top says that no real Mac is connected. <b>End Example</b> takes you back; on Apple TV, you can connect right from there with <b>Connect to Node</b>.</p>
@@ -364,12 +366,15 @@
 <tr><td>Ollama apps</td><td>Base URL <code>http://localhost:11500</code> on the node Mac. On the network, only apps that send an API key.</td></tr>
 </table></div>
 <p>The addresses are the same as for <a href="#xcode">Xcode</a>. The bridge in odAI Pro only passes on Chat Completions. The programs' own tools, such as reading files or running commands, keep running in the program. Images are passed on, files and “thinking” blocks are not.</p>
+
+<h2 id="no-setup">Online services without setup on the node</h2>
+<p>Under <b>Services › Online Services</b>, the <b>No Setup on the Node</b> section lists the services each person signs in to on their own device.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on a second Mac (or, for testing, the same one) and choose <b>Manage Node…</b> from the menu bar icon.</li>
 <li>Under <b>People › Teams</b>, create the team <code>Test</code> and copy its company token.</li>
 <li>In odAI Pro, enter the token in the access code field under <b>Settings › Nodes</b>.</li>
 <li>Pick the model <b>Automatic</b> in a chat and ask something.</li>
-<li>Look at <b>People › Users</b> and <b>Routing › Log</b> in the node.</li></ol><p class="expect"><b>What should happen:</b> Your device appears under Users, and the log shows the request with model and tokens, but without content.</p></div>
+<li>Look at <b>People › Users</b> and <b>Log</b> in the node.</li></ol><p class="expect"><b>What should happen:</b> Your device appears under Users, and the log shows the request with model and tokens, but without content.</p></div>
 <div class="pager"><a href="mdm-einstellungen.html">← All MDM settings</a><a href="routing.html">Router and <span class="nw">auto-routing</span> →</a></div>
 </article>
 </div>

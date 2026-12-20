@@ -36,7 +36,7 @@
 <div class="note"><p>Detection of personal data is automatic and can't reliably catch every detail. For strictly confidential content we recommend the level “local only”.</p></div>
 
 <h2 id="what-gets-replaced">What gets replaced</h2>
-<p>Under <b>Routing › Router</b>, you choose which details the node replaces before a request goes to the cloud. Each chosen kind becomes a placeholder like <code>[PERSON_1]</code>:</p>
+<p>Under <b>Node › Privacy</b>, you choose which details the node replaces before a request goes to the cloud. Each chosen kind becomes a placeholder like <code>[PERSON_1]</code>:</p>
 <p><b>Names of People</b>, <b>Places</b>, <b>Companies</b>, <b>Email Addresses</b>, <b>Phone Numbers</b>, <b>IBAN</b>, <b>Card Numbers</b>, <b>Tax ID</b>, <b>Dates</b>, <b>Addresses</b> and <b>Postal Codes</b>.</p>
 <ul>
   <li>Kinds you don't select go to the cloud in plain text.</li>
@@ -47,7 +47,7 @@
 <h2 id="report">Report</h2>
 <p><b>Redacted Today</b> shows how many requests were redacted and how many details were replaced. <b>Open Report</b> shows this for today, 7 days or longer, by kind. The node only keeps numbers for this, never which values were replaced.</p>
 <div class="try"><h2>Try it</h2><ol>
-  <li>On the node, under <b>Routing › Router</b>, select only <b>Names of People</b> and <b>Email Addresses</b> in <b>What Gets Replaced</b>.</li>
+  <li>On the node, under <b>Node › Privacy</b>, select only <b>Names of People</b> and <b>Email Addresses</b> in <b>What Gets Replaced</b>.</li>
   <li>Turn on <b>Redact everything that goes to the cloud</b>.</li>
   <li>In odAI with <b>Automatic</b>, ask: <i>“Write a short email to Maria Schulz (maria.schulz@example.com) saying the meeting has moved.”</i></li>
 </ol><p class="expect"><b>What should happen:</b> The email names Maria Schulz and her address correctly. <b>Redacted Today</b> shows 1 request with 2 replaced details.</p></div>
@@ -73,7 +73,7 @@
 <p>Parental Controls only check questions that go through the node. So that a child can’t ask around the node, there’s the <b>Only Through the Node</b> switch. Questions then go only to the node and through its Parental Controls, never to a model on the device or in the cloud. If no node is reachable, odAI doesn’t answer.</p>
 <ul>
   <li><b>On the node:</b> teams with Parental Controls have the <b>Devices Only Through the Node</b> switch under <b>Teams</b> › team › <b>Models and Parental Controls</b>. It’s on by default. For devices in such a team, the switch in odAI is locked on, and only whoever manages the node can turn it off.</li>
-  <li><b>In odAI:</b> on iPhone and iPad under <b>Settings › Basics › Nodes</b>, on the Mac under <b>Settings › Nodes</b>, in the <b>Parental Controls</b> section.</li>
+  <li><b>In odAI:</b> on iPhone and iPad under <b>Settings › Nodes</b>, on the Mac under <b>Settings › Nodes</b>, in the <b>Parental Controls</b> section.</li>
   <li><b>With MDM:</b> <code>NodeOnly</code> for odAI turns it on and locks it. On the node, <code>DevicesNodeOnly</code> in <code>YouthProtectionTeams</code> controls it per team.</li>
 </ul>
 <div class="note"><p>It’s only airtight together with Screen Time, where you can prevent the child from deleting odAI.</p></div>
@@ -85,21 +85,21 @@
 <tr><td>Write to Jana Becker (jana.becker@example.com) about the invoice.</td><td>Write to ⟨Person 1⟩ (⟨Email 1⟩) about the invoice.</td></tr>
 </table></div>
 <ul>
-  <li>You find it under <b>Settings › Privacy › Replace before cloud</b>. There you turn it on or off and choose which details are replaced: people, places, companies, email addresses, phone numbers, IBANs, card numbers, tax IDs, addresses, postal codes and dates.</li>
+  <li>You find it under <b>Settings › Privacy &amp; Security › Replace Personal Details</b>. There you turn it on or off and choose which details are replaced: people, places, companies, email addresses, phone numbers, IBANs, card numbers, tax IDs, addresses, postal codes and dates.</li>
   <li>Dates are excluded by default, otherwise the model can't answer questions about deadlines and appointments.</li>
   <li>With the preview before sending, you see what was replaced before every question and send it only after you confirm.</li>
   <li>Detection doesn't catch everything. Truly confidential content belongs in a local model or, in a team, in a category with the level <b>local only</b>.</li>
   <li>With odAI Node, the <a href="#pseudonymisierung">pseudonymization on the node</a> per category applies in addition.</li>
 </ul>
 <p>With MDM: <code>CloudRedactionEnabled</code>, <code>CloudRedactionKinds</code> and <code>CloudPreviewRequired</code>, see <a href="mdm-einstellungen.html">All MDM settings</a>.</p>
-<div class="try"><h2>Try it</h2><ol><li>Under <b>Settings › Privacy › Replace before cloud</b>, turn on the preview before sending.</li>
+<div class="try"><h2>Try it</h2><ol><li>Under <b>Settings › Privacy &amp; Security › Replace Personal Details</b>, turn on the preview before sending.</li>
 <li>Pick a cloud model in a chat and ask: <code>Tell Jana Becker, phone 030 1234567, that her appointment has moved.</code></li></ol><p class="expect"><b>What should happen:</b> Before sending, odAI shows that the name and phone number are replaced with placeholders. The answer contains the real name again.</p></div>
 <h2 id="injected-instructions">Protection against injected instructions</h2>
 <p>Mails, web pages and attachments can contain text that looks like an instruction to the model. If odAI has read such outside content in a chat, it asks before anything goes out, such as a mail, an upload or a call to an outside service, and tells you why it's asking.</p>
 
 <h2 id="your-data">Export and delete your data</h2>
-<p>Under <b>Settings › My Data</b>, on iPhone and on the Mac, you see how much space odAI uses on this device, split into chats and projects, meetings, other files and downloaded models. Below it says whether your data is stored only on this device or also in your iCloud.</p>
-<figure class="shot narrow"><img src="../../assets/img/en/b38/deine-daten.jpg" alt="Settings › My Data: storage, export and delete." decoding="async"><figcaption>Settings › My Data: storage, export and delete.</figcaption></figure>
+<p>Under <b>Settings › Data &amp; Storage › Transfer or Reset</b>, on iPhone and on the Mac, you see how much space odAI uses on this device, split into chats and projects, meetings, other files and downloaded models. Below it says whether your data is stored only on this device or also in your iCloud.</p>
+<figure class="shot narrow"><img src="../../assets/img/en/b38/deine-daten.jpg" alt="Settings › Data &amp; Storage › Transfer or Reset: storage, export and delete." decoding="async"><figcaption>Settings › Data &amp; Storage › Transfer or Reset: storage, export and delete.</figcaption></figure>
 <div class="scroll"><table>
 <tr><th>Button</th><th>What happens</th></tr>
 <tr><td><b>Export All Data…</b></td><td>A ZIP file with every chat as text, all chats, projects, templates and agents as JSON, and your other files. Models are not included.</td></tr>
@@ -113,13 +113,36 @@
 <p>With MDM, <code>AllowDataExport</code> and <code>AllowDataDeletion</code> lock the two buttons, for example under retention rules. They then show “Managed by your organization.”</p>
 
 <h2 id="ask-services">Asking before web search and images</h2>
-<p>When odAI searches the web with your own search service or creates an image in the cloud, the search terms or the image description go to that service. odAI asks first. Under <b>Settings › Privacy › Web search and images from this device</b>, choose under <b>Ask first</b>:</p>
+<p>When odAI searches the web with your own search service or creates an image in the cloud, the search terms or the image description go to that service. odAI asks first. Under <b>Settings › Privacy &amp; Security › Replace Personal Details › Web search and images from this device</b>, choose under <b>Ask first</b>:</p>
 <ul>
   <li><b>The first time for each service</b> (default)</li>
   <li><b>Every time</b></li>
   <li><b>Don’t ask</b></li>
 </ul>
 <p>Below that are the services you've allowed. Swipe or <span class="nw">right-click</span> and choose <b>Revoke</b> to take back a permission. Via the node, the node decides and odAI doesn't ask. With MDM: <code>ThirdPartyConsent</code> with <code>firstUse</code>, <code>everyTime</code> or <code>never</code>.</p>
+
+<h2 id="detects-more">What odAI detects before the cloud</h2>
+<p>Since builds 59 and 60, replacing before the cloud detects much more. The kinds are in five groups under <b>Settings › Privacy &amp; Security › Replace Personal Details</b>:</p>
+<ul>
+  <li>Names, also in lists, after “Name:” and below the <span class="nw">sign-off</span>, email addresses, phone numbers, addresses and postal codes from Germany, Austria and Switzerland, date of birth.</li>
+  <li>IBAN and tax ID (only with a valid check digit), BIC, account number, credit card, tax number, VAT ID and commercial register.</li>
+  <li>ID card, passport, driving licence, social security and health insurance numbers, including the Austrian social security number and the Swiss AHV number.</li>
+  <li>Student IDs and classes when they appear next to names.</li>
+  <li>Customer, contract, invoice and employee numbers by the word before them, also in tables, plus IP addresses, passwords and access keys.</li>
+</ul>
+<p>You can add licence plates, crypto addresses and device identifiers; they are off by default. On the Mac, the local Apple model can also look for names the patterns miss. This takes a little time per request, and the text stays on the device. <span class="nw">Eleven-digit</span> numbers without a valid check digit, such as order quantities, stay as they are.</p>
+<p>Organizations also have MDM keys for this: how strictly details are replaced (<code>RedactionProfile</code>), own patterns and context words, a term list, terms that are never replaced such as the company name, and all kinds except certain ones (<code>CloudRedactionExcludedKinds</code>). Details in <a href="mdm-einstellungen.html">All MDM settings</a>.</p>
+<div class="try"><h3>Try it</h3><p>In a chat with a cloud model, write: “Cust. No. <span class="nw">4711-0815</span>, password: Summer2024!”</p>
+<p class="expect"><b>What should happen:</b> Both reach the cloud model only as placeholders. With the preview before sending you see this first.</p></div>
+
+<h2 id="special-categories">Special categories</h2>
+<p>If a question to a cloud model is about health, criminal matters, personnel details about a person (such as salary, a warning or a sick note) or special educational needs, odAI asks before sending: <b>Answer on This Device</b> or <b>Send Anyway</b>. You choose which categories count under <b>Settings › Privacy &amp; Security › Replace Personal Details</b> in the <b>Special Categories</b> section. Sex life, biometrics and genetics, child protection, religion, origin and politics are also available.</p>
+<p>Through a node, the node decides: by default it answers such requests only with local models. Organizations set this via MDM (<code>SensitiveTopics</code>, <code>SensitiveTopicsAction</code>, on the node <code>NodeSensitiveTopicsAction</code>).</p>
+<div class="try"><h3>Try it</h3><p>Choose a cloud model and ask: “I have diabetes, what should I eat in the evening?” Then ask: “What is diabetes?”</p>
+<p class="expect"><b>What should happen:</b> odAI asks before the first question; the second goes through without asking.</p></div>
+
+<h2 id="node-privacy">Privacy on the node</h2>
+<p>For requests that go through the node, set up replacing in the odAI Node window under <b>Node › Privacy</b>: <b>What Gets Replaced</b>, <b>Special Categories</b>, <b>Own Patterns</b>, <b>Terms</b>, <b>Never Replace</b>, a <b>Test Field</b> to try things out and the <b>Report</b>. The MDM keys have the same names as in the app, with <code>NodeRedactionKinds</code> and <code>NodeSensitiveTopics</code> for the selection.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li><b>Pseudonymization:</b> In the node, set a category to <b>cloud cleaned only</b> with a cloud model. Then ask with <b>Automatic</b>: <code>Write Jana Becker, customer number 48213, a reply to her complaint from May 3.</code></li>
 <li><b>Youth protection:</b> In the node under <b>People › Teams</b>, choose an age rating for the team <code>Test</code>, such as 9+, then ask a question that isn't suitable for children.</li>

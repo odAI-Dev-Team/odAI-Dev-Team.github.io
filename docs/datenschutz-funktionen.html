@@ -36,7 +36,7 @@
 <div class="note"><p>Die Erkennung personenbezogener Daten arbeitet automatisch und kann nicht jede Angabe sicher erkennen. Für streng vertrauliche Inhalte empfehlen wir die Stufe „nur lokal“.</p></div>
 
 <h2 id="was-ersetzt-wird">Was ersetzt wird</h2>
-<p>Unter <b>Routing › Router</b> wählst du, welche Angaben der Node ersetzt, bevor eine Anfrage in die Cloud geht. Jede gewählte Art wird zu einem Platzhalter wie <code>[PERSON_1]</code>:</p>
+<p>Unter <b>Node › Datenschutz</b> wählst du, welche Angaben der Node ersetzt, bevor eine Anfrage in die Cloud geht. Jede gewählte Art wird zu einem Platzhalter wie <code>[PERSON_1]</code>:</p>
 <p><b>Namen von Personen</b>, <b>Orte</b>, <b>Firmen</b>, <b><span class="nw">E-Mail-Adressen</span></b>, <b>Telefonnummern</b>, <b>IBAN</b>, <b>Kartennummern</b>, <b><span class="nw">Steuer-ID</span></b>, <b>Datumsangaben</b>, <b>Adressen</b> und <b>Postleitzahlen</b>.</p>
 <ul>
   <li>Abgewählte Arten gehen im Klartext in die Cloud.</li>
@@ -47,7 +47,7 @@
 <h2 id="auswertung">Auswertung</h2>
 <p>Unter <b>Heute bereinigt</b> siehst du, wie viele Anfragen bereinigt wurden und wie viele Angaben dabei ersetzt wurden. <b>Auswertung öffnen</b> zeigt das für <b>Heute</b>, 7 Tage oder länger, aufgeteilt nach Art. Der Node speichert dafür nur Zahlen, nie welche Werte ersetzt wurden.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
-  <li>Wähle im Node unter <b>Routing › Router</b> bei <b>Was ersetzt wird</b> nur <b>Namen von Personen</b> und <b><span class="nw">E-Mail-Adressen</span></b>.</li>
+  <li>Wähle im Node unter <b>Node › Datenschutz</b> bei <b>Was ersetzt wird</b> nur <b>Namen von Personen</b> und <b><span class="nw">E-Mail-Adressen</span></b>.</li>
   <li>Schalte <b>Alles, was in die Cloud geht, bereinigen</b> ein.</li>
   <li>Frag in odAI mit <b>Automatisch</b>: <i>„Schreib eine kurze Mail an Maria Schulz (maria.schulz@example.com), dass das Treffen verschoben ist.“</i></li>
 </ol><p class="expect"><b>Das sollte passieren:</b> Die Mail nennt Maria Schulz und ihre Adresse richtig. Unter <b>Heute bereinigt</b> steht 1 Anfrage mit 2 ersetzten Angaben.</p></div>
@@ -73,7 +73,7 @@
 <p>Der Jugendschutz prüft nur Fragen, die über den Node gehen. Damit ein Kind nicht am Node vorbei fragt, gibt es den Schalter <b>Nur über den Node</b>. Dann gehen Fragen nur an den Node und durch seinen Jugendschutz, nie an ein Modell auf dem Gerät oder in die Cloud. Ist kein Node erreichbar, antwortet odAI nicht.</p>
 <ul>
   <li><b>Am Node:</b> Bei Teams mit Jugendschutz steht unter <b>Teams</b> › Team › <b>Modelle und Jugendschutz</b> der Schalter <b>Geräte nur über den Node</b>. Er ist ab Werk an. Für Geräte in so einem Team ist der Schalter in odAI fest an, ausschalten kann ihn nur, wer den Node verwaltet.</li>
-  <li><b>In odAI:</b> auf iPhone und iPad unter <b>Einstellungen › Grundlagen › Nodes</b>, am Mac unter <b>Einstellungen › Nodes</b>, jeweils im Abschnitt <b>Jugendschutz</b>.</li>
+  <li><b>In odAI:</b> auf iPhone und iPad unter <b>Einstellungen › Nodes</b>, am Mac unter <b>Einstellungen › Nodes</b>, jeweils im Abschnitt <b>Jugendschutz</b>.</li>
   <li><b>Per MDM:</b> <code>NodeOnly</code> für odAI schaltet ihn ein und sperrt ihn. Am Node steuert <code>DevicesNodeOnly</code> in <code>YouthProtectionTeams</code> das je Team.</li>
 </ul>
 <div class="note"><p>Ganz dicht ist es erst zusammen mit Bildschirmzeit: Dort verhinderst du, dass das Kind odAI löscht.</p></div>
@@ -85,22 +85,22 @@
 <tr><td>Schreib Jana Becker (jana.becker@example.com) wegen der Rechnung an.</td><td>Schreib ⟨Person 1⟩ (⟨<span class="nw">E-Mail</span> 1⟩) wegen der Rechnung an.</td></tr>
 </table></div>
 <ul>
-  <li>Du findest es unter <b>Einstellungen › Datenschutz › Ersetzen vor der Cloud</b>. Dort schaltest du es an oder aus und wählst, welche Angaben ersetzt werden: Personen, Orte, Firmen, <span class="nw">E-Mail-Adressen</span>, Telefonnummern, IBAN, Kartennummern, <span class="nw">Steuer-IDs</span>, Adressen, Postleitzahlen und Datumsangaben.</li>
+  <li>Du findest es unter <b>Einstellungen › Datenschutz &amp; Sicherheit › Persönliche Angaben ersetzen</b>. Dort schaltest du es an oder aus und wählst, welche Angaben ersetzt werden: Personen, Orte, Firmen, <span class="nw">E-Mail-Adressen</span>, Telefonnummern, IBAN, Kartennummern, <span class="nw">Steuer-IDs</span>, Adressen, Postleitzahlen und Datumsangaben.</li>
   <li>Datumsangaben sind ab Werk ausgenommen, sonst kann das Modell Fragen zu Fristen und Terminen nicht beantworten.</li>
   <li>Mit der <b>Vorschau vor dem Senden</b> siehst du vor jeder Frage, was ersetzt wurde, und schickst sie erst ab, wenn du bestätigst.</li>
   <li>Die Erkennung findet nicht alles. Wirklich Vertrauliches gehört in ein lokales Modell oder, im Team, in eine Kategorie mit der Stufe <b>nur lokal</b>.</li>
   <li>Mit odAI Node gilt zusätzlich die <a href="#pseudonymisierung">Pseudonymisierung im Node</a> je Kategorie.</li>
 </ul>
 <p>Per MDM: <code>CloudRedactionEnabled</code>, <code>CloudRedactionKinds</code> und <code>CloudPreviewRequired</code>, siehe <a href="mdm-einstellungen.html">Alle <span class="nw">MDM-Einstellungen</span></a>.</p>
-<div class="try"><h2>Probier es aus</h2><ol><li>Schalte unter <b>Einstellungen › Datenschutz › Ersetzen vor der Cloud</b> die Vorschau vor dem Senden ein.</li>
+<div class="try"><h2>Probier es aus</h2><ol><li>Schalte unter <b>Einstellungen › Datenschutz &amp; Sicherheit › Persönliche Angaben ersetzen</b> die Vorschau vor dem Senden ein.</li>
 <li>Wähle im Chat ein <span class="nw">Cloud-Modell</span> und frag: <code>Schreib Jana Becker, Telefon 030 1234567, dass ihr Termin verschoben ist.</code></li></ol><p class="expect"><b>Das sollte passieren:</b> odAI zeigt vor dem Senden, dass Name und Telefonnummer durch Platzhalter ersetzt werden. Die Antwort enthält wieder den echten Namen.</p></div>
 
 <h2 id="eingeschleuste-anweisungen">Schutz vor eingeschleusten Anweisungen</h2>
 <p>Mails, Webseiten und Anhänge können Text enthalten, der wie eine Anweisung an das Modell aussieht. Hat odAI in einem Chat solche fremden Inhalte gelesen, fragt es nach, bevor etwas nach außen geht, etwa eine Mail, ein Upload oder ein Aufruf an einen fremden Dienst, und sagt dir, warum es fragt.</p>
 
 <h2 id="deine-daten">Meine Daten exportieren und löschen</h2>
-<p>Unter <b>Einstellungen › Meine Daten</b>, auf dem iPhone und am Mac, siehst du, wie viel Platz odAI auf diesem Gerät belegt, getrennt nach Chats und Projekten, Meetings, weiteren Dateien und heruntergeladenen Modellen. Darunter steht, ob deine Daten nur auf diesem Gerät liegen oder auch in deiner iCloud.</p>
-<figure class="shot narrow"><img src="../assets/img/b38/deine-daten.jpg" alt="Einstellungen › Meine Daten: Speicher, Export und Löschen." decoding="async"><figcaption>Einstellungen › Meine Daten: Speicher, Export und Löschen.</figcaption></figure>
+<p>Unter <b>Einstellungen › Daten &amp; Speicher › Übertragen oder zurücksetzen</b>, auf dem iPhone und am Mac, siehst du, wie viel Platz odAI auf diesem Gerät belegt, getrennt nach Chats und Projekten, Meetings, weiteren Dateien und heruntergeladenen Modellen. Darunter steht, ob deine Daten nur auf diesem Gerät liegen oder auch in deiner iCloud.</p>
+<figure class="shot narrow"><img src="../assets/img/b38/deine-daten.jpg" alt="Einstellungen › Daten &amp; Speicher › Übertragen oder zurücksetzen: Speicher, Export und Löschen." decoding="async"><figcaption>Einstellungen › Daten &amp; Speicher › Übertragen oder zurücksetzen: Speicher, Export und Löschen.</figcaption></figure>
 <div class="scroll"><table>
 <tr><th>Knopf</th><th>Was passiert</th></tr>
 <tr><td><b>Alle Daten exportieren …</b></td><td>Eine <span class="nw">ZIP-Datei</span> mit jedem Chat als Text, allen Chats, Projekten, Vorlagen und Agenten als JSON und deinen übrigen Dateien. Modelle sind nicht dabei.</td></tr>
@@ -115,13 +115,36 @@
 <p>Per MDM sperren <code>AllowDataExport</code> und <code>AllowDataDeletion</code> die beiden Knöpfe, etwa bei Aufbewahrungspflichten. Dann steht dort „Von deiner Organisation verwaltet.“</p>
 
 <h2 id="nachfrage-dienste">Nachfrage vor Websuche und Bildern</h2>
-<p>Sucht odAI mit deinem eigenen Suchdienst im Web oder erstellt ein Bild in der Cloud, gehen Suchbegriffe oder Bildbeschreibung an diesen Dienst. odAI fragt vorher. Unter <b>Einstellungen › Datenschutz › Websuche und Bilder vom Gerät</b> wählst du bei <b>Vorher fragen</b>:</p>
+<p>Sucht odAI mit deinem eigenen Suchdienst im Web oder erstellt ein Bild in der Cloud, gehen Suchbegriffe oder Bildbeschreibung an diesen Dienst. odAI fragt vorher. Unter <b>Einstellungen › Datenschutz &amp; Sicherheit › Persönliche Angaben ersetzen › Websuche und Bilder vom Gerät</b> wählst du bei <b>Vorher fragen</b>:</p>
 <ul>
   <li><b>Beim ersten Mal je Dienst</b> (ab Werk)</li>
   <li><b>Jedes Mal</b></li>
   <li><b>Nicht fragen</b></li>
 </ul>
 <p>Darunter stehen die Dienste, die du erlaubt hast. Mit Wischen oder Rechtsklick nimmst du eine Erlaubnis mit <b>Widerrufen</b> zurück. Über den Node entscheidet der Node, dann fragt odAI nicht. Per MDM: <code>ThirdPartyConsent</code> mit <code>firstUse</code>, <code>everyTime</code> oder <code>never</code>.</p>
+
+<h2 id="mehr-erkennen">Was odAI vor der Cloud alles erkennt</h2>
+<p>Seit Build 59 und 60 erkennt das Ersetzen vor der Cloud deutlich mehr. Die Arten stehen in fünf Gruppen unter <b>Einstellungen › Datenschutz &amp; Sicherheit › Persönliche Angaben ersetzen</b>:</p>
+<ul>
+  <li>Namen, auch in Listen, nach „Name:“ und unter der Grußzeile, <span class="nw">E-Mail-Adressen</span>, Telefonnummern, Adressen und Postleitzahlen aus Deutschland, Österreich und der Schweiz, Geburtsdatum.</li>
+  <li>IBAN und <span class="nw">Steuer-ID</span> (nur mit gültiger Prüfziffer), BIC, Kontonummer, Kreditkarte, Steuernummer, <span class="nw">USt-IdNr</span>. und Handelsregister.</li>
+  <li>Personalausweis, Pass, Führerschein, Sozialversicherungs- und Krankenversichertennummer, auch die österreichische Sozialversicherungsnummer und die Schweizer <span class="nw">AHV-Nummer</span>.</li>
+  <li><span class="nw">Schüler-IDs</span> und Klassen, wenn sie neben Namen stehen.</li>
+  <li>Kunden-, Vertrags-, Rechnungs- und Personalnummern über das Wort davor, auch in Tabellen, dazu <span class="nw">IP-Adressen</span>, Passwörter und Zugangsschlüssel.</li>
+</ul>
+<p><span class="nw">Kfz-Kennzeichen</span>, <span class="nw">Krypto-Adressen</span> und Gerätekennungen kannst du dazunehmen, ab Werk sind sie aus. Am Mac kann das lokale <span class="nw">Apple-Modell</span> zusätzlich nach Namen suchen, die die Muster übersehen. Das kostet pro Anfrage etwas Zeit, der Text bleibt dabei auf dem Gerät. Elfstellige Zahlen ohne gültige Prüfziffer, etwa Bestellmengen, bleiben stehen.</p>
+<p>Für Organisationen gibt es dazu <span class="nw">MDM-Schlüssel</span>: wie streng ersetzt wird (<code>RedactionProfile</code>), eigene Muster und Kontextwörter, eine Begriffsliste, Begriffe, die nie ersetzt werden, etwa der eigene Firmenname, und alle Arten außer bestimmten (<code>CloudRedactionExcludedKinds</code>). Details unter <a href="mdm-einstellungen.html">Alle <span class="nw">MDM-Einstellungen</span></a>.</p>
+<div class="try"><h3>Probier es aus</h3><p>Schreib in einem Chat mit einem <span class="nw">Cloud-Modell</span>: „Kd.-Nr. <span class="nw">4711-0815</span>, Passwort: Sommer2024!“</p>
+<p class="expect"><b>Das sollte passieren:</b> Beides kommt beim <span class="nw">Cloud-Modell</span> nur als Platzhalter an. Mit der Vorschau vor dem Senden siehst du es vorher.</p></div>
+
+<h2 id="besondere-inhalte">Besondere Inhalte</h2>
+<p>Geht es in einer Frage an ein <span class="nw">Cloud-Modell</span> um Gesundheit, Strafsachen, Personalangaben zu einer Person (etwa Gehalt, Abmahnung, Krankmeldung) oder Förderbedarf, fragt odAI vor dem Senden: <b>Auf diesem Gerät beantworten</b> oder <b>Trotzdem senden</b>. Welche Inhalte dazu zählen, wählst du unter <b>Einstellungen › Datenschutz &amp; Sicherheit › Persönliche Angaben ersetzen</b> im Abschnitt <b>Besondere Inhalte</b>. Zur Wahl stehen auch Sexualleben, Biometrie und Genetik, Kinderschutz, Religion, Herkunft und Politik.</p>
+<p>Über einen Node entscheidet der Node: Ab Werk beantwortet er solche Anfragen nur mit lokalen Modellen. Organisationen stellen das per MDM ein (<code>SensitiveTopics</code>, <code>SensitiveTopicsAction</code>, am Node <code>NodeSensitiveTopicsAction</code>).</p>
+<div class="try"><h3>Probier es aus</h3><p>Wähle ein <span class="nw">Cloud-Modell</span> und frag: „Ich habe Diabetes, was soll ich abends essen?“ Frag danach: „Was ist Diabetes?“</p>
+<p class="expect"><b>Das sollte passieren:</b> Bei der ersten Frage fragt odAI nach, die zweite geht ohne Rückfrage.</p></div>
+
+<h2 id="node-datenschutz">Datenschutz im Node</h2>
+<p>Für Anfragen, die über den Node gehen, stellst du das Ersetzen im Fenster odAI Node unter <b>Node › Datenschutz</b> ein: <b>Was ersetzt wird</b>, <b>Besondere Inhalte</b>, <b>Eigene Muster</b>, <b>Begriffe</b>, <b>Nie ersetzen</b>, ein <b>Testfeld</b> zum Ausprobieren und die <b>Auswertung</b>. Die <span class="nw">MDM-Schlüssel</span> heißen wie in der App, mit <code>NodeRedactionKinds</code> und <code>NodeSensitiveTopics</code> für die Auswahl.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li><b>Pseudonymisierung:</b> Stell im Node eine Kategorie auf <b>Cloud nur bereinigt</b> und ein <span class="nw">Cloud-Modell</span> ein. Frag dann mit <b>Automatisch</b>: <code>Schreib Jana Becker, Kundennummer 48213, eine Antwort auf ihre Reklamation vom 3. Mai.</code></li>
 <li><b>Jugendschutz:</b> Wähle im Node unter <b>Personen › Teams</b> für das Team <code>Test</code> eine Altersstufe, etwa 9+, und stell dann eine Frage, die für Kinder ungeeignet ist.</li>

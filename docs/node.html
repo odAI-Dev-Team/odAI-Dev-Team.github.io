@@ -26,15 +26,17 @@
 <p class="intro">odAI Node macht einen Mac zur zentralen KI für dein Team: mit Teams, Budgets und einem Protokoll ohne Inhalte.</p>
 
 <h2>Das Fenster „odAI Node“</h2>
-<p>odAI Node läuft in der Menüleiste. Das Menü zeigt den Schalter <b>Im Netzwerk anbieten</b>, den Zugangscode, die geladenen Modelle und die Zahlen des Monats. Alles andere steuerst du im Fenster <b>odAI Node</b>: im Menü <b>Node verwalten …</b> oder mit <kbd>⌘,</kbd>. Die Seitenleiste hat fünf Bereiche:</p>
+<p>odAI Node läuft in der Menüleiste. Das Menü zeigt den Schalter <b>Im Netzwerk anbieten</b>, den Zugangscode, die geladenen Modelle und die Zahlen des Monats. Alles andere steuerst du im Fenster <b>odAI Node</b>: im Menü <b>Node verwalten …</b> oder mit <kbd>⌘,</kbd>. Die Seitenleiste ist so gegliedert (seit Build 61):</p>
 <div class="scroll"><table>
-<tr><th>Bereich</th><th>Was du dort einstellst</th></tr>
-<tr><td><b>Übersicht</b></td><td>Status, verbundene Geräte und Verbrauch auf einen Blick.</td></tr>
-<tr><td><b>Routing</b></td><td>Router, Kategorien, Modellprofile, Automatik und Protokoll.</td></tr>
-<tr><td><b>Personen</b></td><td>Nutzer, Teams mit <span class="nw">Firmen-Token</span> und Budgets, Jugendschutz.</td></tr>
-<tr><td><b>Ressourcen</b></td><td>Modelle, <span class="nw">Cloud-Schlüssel</span>, Wissen (<span class="nw">Team-Sammlungen</span>), Cluster und <span class="nw">Firmen-Vorlagen</span>.</td></tr>
-<tr><td><b>Node</b></td><td>Zugang und Sicherheit (Zertifikat und Fingerabdruck), Allgemein mit Updates.</td></tr>
+<tr><th>Gruppe</th><th>Seiten</th></tr>
+<tr><td><i>oben, ohne Überschrift</i></td><td><b>Übersicht</b>, <b>Live</b>, <b>Alarme</b>, <b>Protokoll</b> und <b>Kosten</b>: was der Node gerade tut und was er kostet.</td></tr>
+<tr><td><b>Modellwahl</b></td><td><b>Automatisch</b> (Router, Lokal oder Cloud, Einordnung), <b>Kategorien</b>, <b>Modellprofile</b> und <b>Lernen</b> (Aus Rückmeldungen lernen, Kalibrierung).</td></tr>
+<tr><td><b>Personen</b></td><td><b>Nutzer</b>, <b>Teams</b> mit <span class="nw">Firmen-Token</span> und Budgets, <b>Jugendschutz</b>.</td></tr>
+<tr><td><b>Dienste</b></td><td><b>Modelle</b>, <b><span class="nw">Cloud-Anbieter</span></b>, <b>Websuche</b>, <b>Bilder</b>, <b>Wissen</b> (<span class="nw">Team-Sammlungen</span>), <b><span class="nw">Online-Dienste</span></b> und <b><span class="nw">Firmen-Vorlagen</span></b>.</td></tr>
+<tr><td><b>Rechenleistung</b></td><td><b>Macs</b> (Cluster) und <b>Vorrang und Anteile</b>.</td></tr>
+<tr><td><b>Node</b></td><td><b>Allgemein</b>, <b>Startart und Einrichtung</b>, <b>Info</b>, <b>Zugang &amp; Sicherheit</b> (Zertifikat und Fingerabdruck), <b><span class="nw">Admin-Geräte</span></b>, <b>Datenschutz</b>, <b>Mitteilungen</b> und <b>Backup</b>.</td></tr>
 </table></div>
+<p>Die <span class="nw">Router-Regeln</span> exportierst und importierst du im Menü <b>Ablage</b>. Den <span class="nw">Router-Test</span> startest du mit dem Knopf <b>Testen …</b> in der Symbolleiste.</p>
 
 <h2>Teams und <span class="nw">Firmen-Token</span></h2>
 <ol>
@@ -48,10 +50,10 @@
 <p>Du kannst festlegen, welche Modelle und Modellprofile ein Team oder eine einzelne Person verwenden darf, etwa nur lokale Modelle für bestimmte Gruppen.</p>
 
 <h2>Cloud</h2>
-<p>Unter <b>Ressourcen › Cloud</b> hinterlegst du die Schlüssel deiner Organisation, etwa für Claude, OpenAI, Azure OpenAI, Vertex AI oder Mistral. Die Schlüssel bleiben auf dem Node, die Geräte sehen sie nie.</p>
+<p>Unter <b>Dienste › <span class="nw">Cloud-Anbieter</span></b> hinterlegst du die Schlüssel deiner Organisation, etwa für Claude, OpenAI, Azure OpenAI, Vertex AI oder Mistral. Die Schlüssel bleiben auf dem Node, die Geräte sehen sie nie.</p>
 
 <h2>Protokoll</h2>
-<p>Unter <b>Routing › Protokoll</b> siehst du, wer wann welches Modell mit wie vielen Tokens genutzt hat, ohne Inhalte von Anfragen oder Antworten.</p>
+<p>Unter <b>Protokoll</b> siehst du, wer wann welches Modell mit wie vielen Tokens genutzt hat, ohne Inhalte von Anfragen oder Antworten.</p>
 
 <h2>Apple TV als <span class="nw">Büro-Bildschirm</span></h2>
 <p>Ein Apple TV mit der App odAI zeigt den Zustand des Node auf dem großen Bildschirm: Übersicht, geladene Modelle, Cluster und Protokoll. Es liest nur mit, kann nichts ändern und sieht weder Personen noch Inhalte.</p>
@@ -60,7 +62,7 @@
   <li>Wähle im Menü des Node <b>Apple TV verbinden …</b>. Ein Code mit 4 Ziffern erscheint, er gilt 10 Minuten.</li>
   <li>Gib den Code auf dem Apple TV ein.</li>
 </ol>
-<p>Entfernen kannst du ein Apple TV am Mac unter <b>Node › Zugang und Sicherheit › Bildschirme</b>.</p>
+<p>Entfernen kannst du ein Apple TV am Mac unter <b>Node › Zugang &amp; Sicherheit › Bildschirme</b>.</p>
 
 <h2>Immer an</h2>
 <p>Per <span class="nw">MDM-Schlüssel</span> <code>AlwaysOn</code> läuft der Node dauerhaft: Er startet beim Anmelden, „Beenden“ fehlt im Menü, und der Schalter „Im Netzwerk anbieten“ ist gesperrt. Siehe <a href="verteilung.html#node-schluessel">Schlüssel für den Node</a>.</p>
@@ -99,14 +101,14 @@
 <p>Der Node kann <span class="nw">Core-AI-Modelle</span> für iPhone, iPad und Mac bereithalten, so dass nicht jedes Gerät sie selbst holen muss.</p>
 <ol>
   <li>Schalte unter <b>Node › Allgemein</b> <b>Modelle für Geräte bereitstellen</b> ein.</li>
-  <li>Öffne <b>Ressourcen › Modelle</b>, Abschnitt <b><span class="nw">Core-AI-Modelle</span> für Geräte</b>, und wähle <b><span class="nw">Core-AI-Modell</span> hinzufügen …</b>. Wähle den Ordner des Modells und bestätige Modell und Plattform. Der Node prüft das Modell, legt eine eigene Kopie an und berechnet für jede Datei eine Prüfsumme.</li>
-  <li>Auf den Geräten wählen Personen unter <b>Einstellungen › Modelle auf diesem Gerät</b> <b>Vom Node laden</b>. Jedes Gerät sieht nur Modelle seiner Plattform. Bricht ein Download ab, macht der nächste Versuch dort weiter.</li>
+  <li>Öffne <b>Dienste › Modelle</b>, Abschnitt <b><span class="nw">Core-AI-Modelle</span> für Geräte</b>, und wähle <b><span class="nw">Core-AI-Modell</span> hinzufügen …</b>. Wähle den Ordner des Modells und bestätige Modell und Plattform. Der Node prüft das Modell, legt eine eigene Kopie an und berechnet für jede Datei eine Prüfsumme.</li>
+  <li>Auf den Geräten wählen Personen unter <b>Einstellungen › Modelle › Modelle auf diesem Gerät</b> <b>Vom Node laden</b>. Jedes Gerät sieht nur Modelle seiner Plattform. Bricht ein Download ab, macht der nächste Versuch dort weiter.</li>
 </ol>
 <p>Gibt es für ein Team <span class="nw">Modell-Freigaben</span>, brauchen <span class="nw">Core-AI-Modelle</span> dort einen eigenen Eintrag. Per MDM legst du fest, ob der Node Core AI überhaupt annimmt und welche Modelle, siehe <a href="verteilung.html#node-schluessel">Schlüssel für den Node</a>.</p>
 <p>Läuft der Node <b>Immer im Hintergrund</b>, zeigt das Fenster die Modelle nur an. Neue Modelle übergibst du dem Dienst dann über einen Eingangsordner, der Dienst übernimmt sie innerhalb einer Minute.</p>
 
 <h2 id="live"><span class="nw">Live-Ansicht</span></h2>
-<p>Unter <b>Routing › Live</b> siehst du, was dein Node gerade tut. Oben wählst du die Ansicht:</p>
+<p>Unter <b>Live</b> siehst du, was dein Node gerade tut. Oben wählst du die Ansicht:</p>
 <figure class="shot"><img src="../assets/img/b26/live-uebersicht.jpg" alt="Live › Übersicht: Kategorien, die letzte Stunde nach Weg und die Macs." decoding="async"><figcaption>Live › Übersicht: Kategorien, die letzte Stunde nach Weg und die Macs.</figcaption></figure>
 <div class="scroll"><table>
 <tr><th>Ansicht</th><th>Was sie zeigt</th></tr>
@@ -119,14 +121,14 @@
 <p>Die Ansicht zeigt nur Zähler und Wege, nie Fragen oder Antworten. Ist „Bewegung reduzieren“ eingeschaltet, stehen die Punkte still. Ein verbundenes Apple TV hat die gleiche Ansicht im Tab <b>Live</b>, dunkel für den großen Bildschirm.</p>
 
 <h2 id="bei-fehlern">Regeln bei Fehlern</h2>
-<p>Unter <b>Routing › Automatik › Bei Fehlern</b> legst du fest, wie die Geräte deines Teams mit Fehlern umgehen: automatisch wiederholen, auf ein anderes Modell ausweichen, der Knopf „Nochmal senden“, Teilantworten und ob Geräte Fehler melden. Mit <b>Gilt für</b> wählst du <b>Alle Geräte</b> oder ein Team. Werte für ein Team ersetzen die Vorgaben für alle Geräte, <b>Wie für alle Geräte</b> übernimmt sie.</p>
+<p>Unter <b>Modellwahl › Lernen › Bei Fehlern</b> legst du fest, wie die Geräte deines Teams mit Fehlern umgehen: automatisch wiederholen, auf ein anderes Modell ausweichen, der Knopf „Nochmal senden“, Teilantworten und ob Geräte Fehler melden. Mit <b>Gilt für</b> wählst du <b>Alle Geräte</b> oder ein Team. Werte für ein Team ersetzen die Vorgaben für alle Geräte, <b>Wie für alle Geräte</b> übernimmt sie.</p>
 <p>Geräte melden nur Zähler und, wenn so eingestellt, die gekürzte Fehlermeldung, nie Frage oder Antwort. Vorgaben per MDM gehen vor, siehe <a href="mdm-einstellungen.html">Alle <span class="nw">MDM-Einstellungen</span></a>.</p>
 
 <h2 id="team-sammlungen-cloud"><span class="nw">Team-Sammlungen</span> und die Cloud</h2>
-<p>Unter <b>Ressourcen › Wissen</b> stellst du je Sammlung <b>Treffer an <span class="nw">Cloud-Modelle</span></b> ein: nur lokal, bereinigt oder erlaubt. Die Geräte halten sich daran, auch wenn dort ein <span class="nw">Cloud-Modell</span> gewählt ist. Per MDM legst du die Stufe mit <code>KnowledgeCloudPolicy</code> für alle Sammlungen fest.</p>
+<p>Unter <b>Dienste › Wissen</b> stellst du je Sammlung <b>Treffer an <span class="nw">Cloud-Modelle</span></b> ein: nur lokal, bereinigt oder erlaubt. Die Geräte halten sich daran, auch wenn dort ein <span class="nw">Cloud-Modell</span> gewählt ist. Per MDM legst du die Stufe mit <code>KnowledgeCloudPolicy</code> für alle Sammlungen fest.</p>
 
 <h2 id="speicherort">Speicherort für Modelle</h2>
-<p>Unter <b>Ressourcen › Modelle</b> wählst du mit <b>Ändern …</b>, wo der Node seine Modelle ablegt, auch auf einem externen Laufwerk. Das gilt für die App und den Hintergrunddienst. Läuft der Dienst vor der Anmeldung, braucht er für Wechseldatenträger eventuell den Festplattenvollzugriff (<span class="nw">PPPC-Profil</span> für <code>de.odAI.Node</code>).</p>
+<p>Unter <b>Dienste › Modelle</b> wählst du mit <b>Ändern …</b>, wo der Node seine Modelle ablegt, auch auf einem externen Laufwerk. Das gilt für die App und den Hintergrunddienst. Läuft der Dienst vor der Anmeldung, braucht er für Wechseldatenträger eventuell den Festplattenvollzugriff (<span class="nw">PPPC-Profil</span> für <code>de.odAI.Node</code>).</p>
 
 <h2 id="nutzer-teams">Nutzer und Teams anlegen</h2>
 <p>Unter <b>Personen › Nutzer</b> und <b>Personen › Teams</b> siehst du links die Liste und rechts die Details der gewählten Person oder des Teams: Budget, erlaubte Modelle, Zugang und den Verbrauch des Monats. <b>Im Protokoll zeigen</b> springt zu ihren Einträgen.</p>
@@ -146,14 +148,14 @@
 </ol><p class="expect"><b>Das sollte passieren:</b> Das Team erscheint links in der Liste. Die neue Person zeigt im letzten Schritt einen <span class="nw">QR-Code</span>, mit dem sie sich in odAI unter <b>Einstellungen › Nodes</b> verbindet.</p></div>
 
 <h2 id="protokoll-filter">Protokoll filtern und exportieren</h2>
-<p>Unter <b>Routing › Protokoll</b> filterst du nach <b>Zeitraum</b>, <b>Nutzer</b>, <b>Team</b>, <b>Kategorie</b> und <b>Ziel</b>. <b>Filter zurücksetzen</b> zeigt wieder alles. Unten steht, wie viele Einträge passen. Inhalte von Anfragen speichert der Node nie.</p>
+<p>Unter <b>Protokoll</b> filterst du nach <b>Zeitraum</b>, <b>Nutzer</b>, <b>Team</b>, <b>Kategorie</b> und <b>Ziel</b>. <b>Filter zurücksetzen</b> zeigt wieder alles. Unten steht, wie viele Einträge passen. Inhalte von Anfragen speichert der Node nie.</p>
 <ul>
   <li><b>Exportieren …</b> speichert die gefilterten Einträge als <span class="nw">CSV-Datei</span>.</li>
   <li>Oben wechselst du mit <b>Ansicht</b> zwischen <b>Anfragen</b> und <b><span class="nw">System-Logs</span></b>. Die <span class="nw">System-Logs</span> zeigen Meldungen des Node nach Stufe und Bereich. <b>In Konsole öffnen</b> öffnet sie in der Konsole von macOS, siehe <a href="fehlersuche.html">Fehlersuche</a>.</li>
 </ul>
 
 <h2 id="geraete-cloud">Gerätedaten für <span class="nw">Cloud-Modelle</span></h2>
-<p>Ab Werk nutzt nur ein lokales Modell die Termine, Erinnerungen und Kontakte eines Geräts. Unter <b>Routing › Router</b> kannst du <b>Kalender, Erinnerungen und Kontakte auch an <span class="nw">Cloud-Modelle</span></b> einschalten.</p>
+<p>Ab Werk nutzt nur ein lokales Modell die Termine, Erinnerungen und Kontakte eines Geräts. Unter <b>Modellwahl › Automatisch</b> kannst du <b>Kalender, Erinnerungen und Kontakte auch an <span class="nw">Cloud-Modelle</span></b> einschalten.</p>
 <ul>
   <li>Ein <span class="nw">Cloud-Modell</span> darf dann Termine, Erinnerungen und Kontakte vom Gerät abfragen und anlegen. Was es abfragt, geht an den <span class="nw">Cloud-Anbieter</span>.</li>
   <li>Bei vertraulichen oder bereinigten Anfragen passiert das nie.</li>
@@ -167,10 +169,10 @@
 </table></div>
 
 <h2 id="live-details">Live: Zahlen mit Liste dahinter</h2>
-<p>Die Punkte in <b>Routing › Live</b> bewegen sich nur, wenn wirklich Anfragen laufen. Die Zahlen gelten ab 0 Uhr. Ein Klick auf eine Zahl zeigt die Liste dazu, etwa welche Geräte heute Fehler hatten und wie oft Wiederholen geholfen hat. Auch Mitglieder eines Clusters zeigen jetzt <b>Live</b> und <b>Updates</b>.</p>
+<p>Die Punkte in <b>Live</b> bewegen sich nur, wenn wirklich Anfragen laufen. Die Zahlen gelten ab 0 Uhr. Ein Klick auf eine Zahl zeigt die Liste dazu, etwa welche Geräte heute Fehler hatten und wie oft Wiederholen geholfen hat. Auch Mitglieder eines Clusters zeigen jetzt <b>Live</b> und <b>Updates</b>.</p>
 
 <h2 id="xcode">Deinen Node in Xcode nutzen</h2>
-<p>Xcode kann deinen Node für <span class="nw">Code-Vorschläge</span> fragen. Dafür gibt es das Modell <b>odAI Code</b>. Es läuft über die Kategorie <b>Code</b> deines Node, mit Budget, Vorrang, Cluster und Protokoll wie jede andere Anfrage. Welches Modell dahinter antwortet, legst du unter <b>Routing › Kategorien</b> fest. In odAI selbst erscheint „odAI Code“ nicht, nur in Xcode.</p>
+<p>Xcode kann deinen Node für <span class="nw">Code-Vorschläge</span> fragen. Dafür gibt es das Modell <b>odAI Code</b>. Es läuft über die Kategorie <b>Code</b> deines Node, mit Budget, Vorrang, Cluster und Protokoll wie jede andere Anfrage. Welches Modell dahinter antwortet, legst du unter <b>Modellwahl › Kategorien</b> fest. In odAI selbst erscheint „odAI Code“ nicht, nur in Xcode.</p>
 
 <h3 id="xcode-warum">Warum es vier Wege gibt</h3>
 <p>Xcode kennt zwei Arten von Anbietern, und beide stellen harte Bedingungen:</p>
@@ -198,7 +200,7 @@
 
 <h3>2. Für Xcode auf diesem Mac</h3>
 <ol>
-  <li>Schalte im Node unter <b>Node › Zugang und Sicherheit</b> im Abschnitt <b>Xcode</b> den Schalter <b>Für Xcode auf diesem Mac</b> ein.</li>
+  <li>Schalte im Node unter <b>Node › Zugang &amp; Sicherheit</b> im Abschnitt <b>Xcode</b> den Schalter <b>Für Xcode auf diesem Mac</b> ein.</li>
   <li>Richte Xcode wie bei Weg 1 mit <b>Locally Hosted</b> und Port <code>11500</code> ein und schalte <b>odAI Code</b> ein.</li>
 </ol>
 <p>„Locally Hosted“ kann keinen Zugangscode schicken. Anfragen zählen deshalb als Admin des Node. Der Node nimmt nur Verbindungen von diesem Mac an, lehnt Anfragen aus dem Browser ab und gibt nur die Modellliste und den Chat frei. Andere Programme auf diesem Mac könnten den Port trotzdem nutzen. Deshalb ist der Schalter ab Werk aus und per MDM sperrbar (<code>XcodeLocalAccess</code>).</p>
@@ -206,7 +208,7 @@
 <h3 id="xcode-netzwerk">3. Für Xcode im Netzwerk</h3>
 <p>Dafür legt der Node eine eigene kleine Zertifizierungsstelle an und stellt sich damit ein Zertifikat aus. Ein <span class="nw">Entwickler-Mac</span>, der ihr einmal vertraut, akzeptiert den Node danach in Xcode.</p>
 <ol>
-  <li>Schalte im Node unter <b>Node › Zugang und Sicherheit</b> im Abschnitt <b>Xcode</b> den Schalter <b>Für Xcode im Netzwerk</b> ein.</li>
+  <li>Schalte im Node unter <b>Node › Zugang &amp; Sicherheit</b> im Abschnitt <b>Xcode</b> den Schalter <b>Für Xcode im Netzwerk</b> ein.</li>
   <li>Gib das <b>Profil für <span class="nw">Entwickler-Macs</span></b> mit <b>Teilen …</b> per AirDrop oder Mail weiter, oder speichere es mit <b>Sichern …</b>.</li>
   <li>Öffne das Profil auf dem <span class="nw">Entwickler-Mac</span> und installiere es unter <b>Systemeinstellungen › Allgemein › Geräteverwaltung</b>. Vergleiche dabei den Fingerabdruck mit dem im Node.</li>
   <li>Wähle in Xcode unter <b>Einstellungen › Intelligence</b> bei <b>Add a Model Provider …</b> den Typ <b>Internet Hosted</b>. Trag die Adresse ein, die der Node anzeigt, etwa <code>https://mac-studio.local:52526</code>, ohne <code>/v1</code>. Als <span class="nw">API-Key</span> nimmst du deinen Zugangscode. Lass <b>API Key Header</b> leer.</li>
@@ -241,10 +243,10 @@
 </table></div>
 
 <h2 id="cloud-seite"><span class="nw">Cloud-Anbieter</span> im Node</h2>
-<p>Unter <b>Ressourcen › Cloud</b> stehen oben die Anbieter, die schon <b>Eingerichtet</b> sind. Darunter folgen <b>Daten bleiben in der EU</b>, <b>Weitere Anbieter</b> und <b>Eigener Server</b>. Jeder Anbieter hat eine eigene Seite mit Zugang und Datenschutz. Mit <b>Anbieter entfernen …</b> löschst du seinen Key aus dem Schlüsselbund. Kategorien, die eines seiner Modelle nutzen, nehmen dann ihr Ersatzmodell.</p>
+<p>Unter <b>Dienste › <span class="nw">Cloud-Anbieter</span></b> stehen oben die Anbieter, die schon <b>Eingerichtet</b> sind. Darunter folgen <b>Daten bleiben in der EU</b>, <b>Weitere Anbieter</b> und <b>Eigener Server</b>. Jeder Anbieter hat eine eigene Seite mit Zugang und Datenschutz. Mit <b>Anbieter entfernen …</b> löschst du seinen Key aus dem Schlüsselbund. Kategorien, die eines seiner Modelle nutzen, nehmen dann ihr Ersatzmodell.</p>
 
 <h2 id="port">Port ändern</h2>
-<p>Der Node ist ab Werk auf Port <code>52525</code> erreichbar. Unter <b>Node › Zugang und Sicherheit</b> änderst du ihn im Abschnitt <b>Netzwerk</b> mit <b>Ändern …</b>.</p>
+<p>Der Node ist ab Werk auf Port <code>52525</code> erreichbar. Unter <b>Node › Zugang &amp; Sicherheit</b> änderst du ihn im Abschnitt <b>Netzwerk</b> mit <b>Ändern …</b>.</p>
 <ul>
   <li>Der Node startet auf dem neuen Port neu. Laufende Anfragen brechen dabei ab.</li>
   <li>Geräte und andere Macs im Cluster finden den Node über das lokale Netz von selbst wieder. Von Hand eingetragene Adressen und <span class="nw">Firewall-Regeln</span> brauchen den neuen Port.</li>
@@ -255,7 +257,7 @@
 <p>Solange ein Node noch keinen Admin hat, ist die Einrichtung per iPhone nach jedem Start 15 Minuten lang offen. Drei falsche Versuche sperren sie. Unter <b>Startart</b> gibt <b>Einrichtung erneut öffnen</b> wieder 15 Minuten und drei Versuche, ohne den Mac neu zu starten (siehe <a href="#einrichten">Node per iPhone einrichten</a>).</p>
 
 <h2 id="node-websuche">Websuche im Node</h2>
-<p>Unter <b>Ressourcen › Websuche</b> bietest du das Werkzeug <b>Im Web suchen</b> für alle an, die über den Node arbeiten: Chats, Agenten und Geräte ohne eigenen Key.</p>
+<p>Unter <b>Dienste › Websuche</b> bietest du das Werkzeug <b>Im Web suchen</b> für alle an, die über den Node arbeiten: Chats, Agenten und Geräte ohne eigenen Key.</p>
 <ul>
   <li><b>Suchdienst:</b> Brave Search (USA), Mojeek (Großbritannien) oder ein eigener <span class="nw">SearXNG-Server</span>. Der Key liegt im Schlüsselbund des <span class="nw">Node-Macs</span>.</li>
   <li><b>Suchanfragen bereinigen</b> entfernt Namen, Adressen und Nummern vor dem Senden, wie bei der Cloud.</li>
@@ -266,7 +268,7 @@
 <p>Per MDM: <code>WebSearchEnabled</code>, <code>WebSearchService</code>, <code>WebSearchRedact</code>, <code>WebSearchConfidential</code>, <code>WebSearchMonthlyLimit</code>, <code>ReadLinksInChat</code>.</p>
 
 <h2 id="node-bilder">Bilder im Node</h2>
-<p>Unter <b>Ressourcen › Bilder</b> bietest du <b>Bild erstellen</b> für Geräte an, die „Über den Node“ oder „Automatisch“ gewählt haben. Die Bilder gehen an das Gerät zurück, der Node speichert sie nicht.</p>
+<p>Unter <b>Dienste › Bilder</b> bietest du <b>Bild erstellen</b> für Geräte an, die „Über den Node“ oder „Automatisch“ gewählt haben. Die Bilder gehen an das Gerät zurück, der Node speichert sie nicht.</p>
 <ul>
   <li><b>Lokales Bildmodell:</b> mflux rechnet mit MLX auf dem <span class="nw">Node-Mac</span>. Alternativ geht eine <span class="nw">Bild-App</span> wie Draw Things über ihre lokale Schnittstelle.</li>
   <li><b>Cloud (Rückfall):</b> OpenAI oder Google, wenn kein lokaler Generator läuft. Nie bei vertraulichen Beschreibungen und nie für Kinder- und Jugendprofile. Die bekommen Bilder nur mit Image Playground auf ihrem Gerät.</li>
@@ -275,7 +277,7 @@
 </ul>
 
 <h2 id="alarme">Alarme</h2>
-<p>Der Node prüft selbst, ob alles läuft, und meldet sich, wenn nicht. Unter <b>Routing › Alarme</b> siehst du offene Alarme und den Verlauf.</p>
+<p>Der Node prüft selbst, ob alles läuft, und meldet sich, wenn nicht. Unter <b>Alarme</b> siehst du offene Alarme und den Verlauf.</p>
 <div class="scroll"><table>
 <tr><th>Was der Node prüft</th><th>Beispiel</th></tr>
 <tr><td>Cluster</td><td>Ein Mac im Cluster ist ausgefallen.</td></tr>
@@ -291,7 +293,7 @@
   <li>Nach 5 Minuten ohne Ursache meldet der Node den Alarm als <b>Behoben</b>.</li>
 </ul>
 <h3>Wohin Alarme gehen</h3>
-<p>Unter <b>Node › Benachrichtigungen</b> legst du fest, wer was erfährt:</p>
+<p>Unter <b>Node › Mitteilungen</b> legst du fest, wer was erfährt:</p>
 <ul>
   <li><b>Mitteilungen am Mac:</b> <b>Alle</b>, <b>Ab Warnung</b> oder <b>Nur kritische</b>. Kritische Alarme kommen als „Dringlich“, auch im Fokus, wenn du das in den Systemeinstellungen erlaubst.</li>
   <li><b>Kanäle:</b> <span class="nw">E-Mail</span> über den Mailserver deiner Firma (nur mit Verschlüsselung) und Webhooks mit Vorlagen für Microsoft Teams, Slack, Mattermost, ntfy, PagerDuty und Jira Service Management. Ein Test schickt eine Meldung über jeden aktiven Kanal.</li>
@@ -314,7 +316,7 @@
 <h2 id="node-name">Name des Node</h2>
 <p>Überall, wo du dich mit einem Node verbindest, steht sein Name: in <b>Einstellungen › Nodes</b>, bei der Einrichtung, auf dem Apple TV und in der App <b>odAI Node</b>. Tippst du auf den Namen, zeigt odAI die <span class="nw">IP-Adresse</span>, ein zweites Tippen wieder den Namen.</p>
 <p>Auch Meldungen nennen den Node beim Namen, etwa „Gefunden: …“, „Verbinde mit … “ oder „… antwortet nicht. Ist „Im Netzwerk anbieten“ an?“. Beim ersten Verbinden vergleichst du den Fingerabdruck mit dem Menü von odAI Node auf diesem Mac (<b>Zertifikat</b>). Erst dann bekommt der Mac den Code.</p>
-<figure class="shot narrow"><img src="../assets/img/b39/node-name.jpg" alt="Einstellungen › Node: der gefundene Node mit seinem Namen." decoding="async"><figcaption>Einstellungen › Node: der gefundene Node mit seinem Namen.</figcaption></figure>
+<figure class="shot narrow"><img src="../assets/img/b39/node-name.jpg" alt="Einstellungen › Nodes: der gefundene Node mit seinem Namen." decoding="async"><figcaption>Einstellungen › Nodes: der gefundene Node mit seinem Namen.</figcaption></figure>
 
 <h2 id="beispiel-ansehen">Beispiel ansehen</h2>
 <p>Auf dem Apple TV und in der App <b>odAI Node</b> zeigt <b>Beispiel ansehen</b>, wie es mit einem Node aussieht, mit erfundenen Werten. Ein Hinweis oben sagt, dass kein echter Mac verbunden ist. Mit <b>Beispiel beenden</b> gehst du zurück, auf dem Apple TV verbindest du dich von dort direkt mit <b>Mit Node verbinden</b>.</p>
@@ -352,7 +354,7 @@
 <p>Setzt dein MDM die Tokens (<code>EnrollmentTokens</code>), gib besser nur den Hash an (<code>TokenHash</code>), dann steht kein Geheimnis im Profil. Dasselbe Profil erneut anzuwenden hebt eine Sperre nicht auf und setzt den Zähler nicht zurück. Beispiel unter <a href="verteilung.html">Verteilung per MDM</a>.</p>
 
 <h2 id="alarme-icloud">Alarme unterwegs über iCloud</h2>
-<p>Unter <b>Node › Benachrichtigungen</b> schaltest du <b>Unterwegs über iCloud</b> ein. Dann bekommen Admins mit der App odAI Node Alarme auch, wenn ihr iPhone nicht im Netz des Node ist. Der Inhalt ist verschlüsselt, Apple stellt nur die allgemeine Mitteilung „Neuer Alarm an einem Node“ zu. Das braucht einen bei iCloud angemeldeten Nutzer am <span class="nw">Node-Mac</span>, als Hintergrunddienst ohne Anmeldung geht es nicht. <span class="nw">E-Mail</span> und Webhook gehen immer. Ab Werk ist es aus, per MDM: <code>AlertICloudRelay</code>.</p>
+<p>Unter <b>Node › Mitteilungen</b> schaltest du <b>Unterwegs über iCloud</b> ein. Dann bekommen Admins mit der App odAI Node Alarme auch, wenn ihr iPhone nicht im Netz des Node ist. Der Inhalt ist verschlüsselt, Apple stellt nur die allgemeine Mitteilung „Neuer Alarm an einem Node“ zu. Das braucht einen bei iCloud angemeldeten Nutzer am <span class="nw">Node-Mac</span>, als Hintergrunddienst ohne Anmeldung geht es nicht. <span class="nw">E-Mail</span> und Webhook gehen immer. Ab Werk ist es aus, per MDM: <code>AlertICloudRelay</code>.</p>
 
 <h2 id="programmier-werkzeuge">Claude Code, Codex und <span class="nw">Ollama-Apps</span></h2>
 <p>Neben Xcode verstehen sich auch andere <span class="nw">Programmier-Werkzeuge</span> mit deinem Node. Er spricht zusätzlich die Schnittstellen von Claude (<code>/v1/messages</code>), OpenAI Responses (<code>/v1/responses</code>) und Ollama (<code>/api/chat</code>, <code>/api/generate</code>, <code>/api/tags</code>). Für jede Anfrage gelten dieselben Regeln wie im Chat: Zugangscode oder <span class="nw">Firmen-Anmeldung</span>, Router, Budget, Ersetzen vor der Cloud und Protokoll.</p>
@@ -364,12 +366,15 @@
 <tr><td><span class="nw">Ollama-Apps</span></td><td><span class="nw">Basis-URL</span> <code>http://localhost:11500</code> auf dem <span class="nw">Node-Mac</span>. Im Netzwerk nur Apps, die einen <span class="nw">API-Key</span> mitschicken.</td></tr>
 </table></div>
 <p>Die Adressen sind dieselben wie für <a href="#xcode">Xcode</a>. Die Brücke in odAI Pro reicht nur Chat Completions weiter. Werkzeuge der Programme, etwa Dateien lesen oder Befehle ausführen, laufen weiter im Programm selbst. Bilder gehen mit, Dateien und „Denken“-Blöcke nicht.</p>
+
+<h2 id="ohne-einrichtung"><span class="nw">Online-Dienste</span> ohne Einrichtung am Node</h2>
+<p>Unter <b>Dienste › <span class="nw">Online-Dienste</span></b> zeigt der Abschnitt <b>Ohne Einrichtung am Node</b> die Dienste, für die sich jede Person selbst auf ihrem Gerät anmeldet.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Installiere odAI Node auf einem zweiten Mac (oder zum Testen auf demselben) und öffne über das <span class="nw">Menüleisten-Symbol</span> <b>Node verwalten …</b>.</li>
 <li>Leg unter <b>Personen › Teams</b> das Team <code>Test</code> an und kopiere sein <span class="nw">Firmen-Token</span>.</li>
 <li>Trag in odAI Pro unter <b>Einstellungen › Nodes</b> das Token ins Feld für den Zugangscode ein.</li>
 <li>Wähle im Chat das Modell <b>Automatisch</b> und frag etwas.</li>
-<li>Sieh im Node unter <b>Personen › Nutzer</b> und <b>Routing › Protokoll</b> nach.</li></ol><p class="expect"><b>Das sollte passieren:</b> Unter Nutzer erscheint dein Gerät, im Protokoll die Anfrage mit Modell und Tokens, aber ohne Inhalt.</p></div>
+<li>Sieh im Node unter <b>Personen › Nutzer</b> und <b>Protokoll</b> nach.</li></ol><p class="expect"><b>Das sollte passieren:</b> Unter Nutzer erscheint dein Gerät, im Protokoll die Anfrage mit Modell und Tokens, aber ohne Inhalt.</p></div>
 <div class="pager"><a href="mdm-einstellungen.html">← Alle <span class="nw">MDM-Einstellungen</span></a><a href="routing.html">Router und <span class="nw">Auto-Routing</span> →</a></div>
 </article>
 </div>

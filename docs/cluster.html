@@ -29,7 +29,7 @@
 <h2>Lastverteilung</h2>
 <p>Mehrere Nodes arbeiten zusammen. Jede Anfrage geht an den Mac, der das Modell geladen hat und gerade am wenigsten zu tun hat. Einen weiteren Mac verbindest du mit einem Code aus 4 Ziffern. Fällt ein Mac aus, übernehmen die anderen. Mit mehreren echten Macs ist das noch nicht erprobt.</p>
 <h2>Was jeder Mac beisteuert</h2>
-<p>Unter <b>Ressourcen › Cluster</b> hat jeder Mac den Knopf <b>Ressourcen …</b>. Dort legst du für diesen Mac fest:</p>
+<p>Unter <b>Rechenleistung › Macs</b> hat jeder Mac den Knopf <b>Ressourcen …</b>. Dort legst du für diesen Mac fest:</p>
 <ul>
   <li><b>Arbeitsspeicher</b> für Modelle in GB. Angeboten werden nur Modelle, die zusammen hineinpassen.</li>
   <li><b>Gleichzeitige Anfragen</b>. Weitere gehen an andere Macs.</li>
@@ -39,7 +39,7 @@
 </ul>
 <p>Prozessorkerne teilst du nicht zu, weil die Modelle auf der Grafikeinheit rechnen. Per MDM lassen sich alle Grenzen vorgeben, siehe <a href="verteilung.html#cluster-schluessel"><span class="nw">Cluster-Schlüssel</span></a>.</p>
 <h2><span class="nw">Live-Ansicht</span></h2>
-<p>Unter <b>Ressourcen › Cluster</b> siehst du, welche Macs verbunden sind. Live verfolgst du sie unter <b>Routing › Live › Cluster</b>, mit Last und Speicher je Mac (siehe <a href="node.html#live"><span class="nw">Live-Ansicht</span></a>).</p>
+<p>Unter <b>Rechenleistung › Macs</b> siehst du, welche Macs verbunden sind. Live verfolgst du sie unter <b>Live › Cluster</b>, mit Last und Speicher je Mac (siehe <a href="node.html#live"><span class="nw">Live-Ansicht</span></a>).</p>
 <h2 id="ein-modell">Ein Modell auf mehreren Macs</h2>
 <p>odAI Node kann ein Modell auf mehrere Macs verteilen und startet die Teile selbst. Wie das geschieht, hängt von der Verbindung ab:</p>
 <ul>
@@ -55,13 +55,13 @@
   <li>Eingeben: <code>rdma_ctl enable</code></li>
   <li>Mac neu starten. Danach die Macs per <span class="nw">Thunderbolt-5-Kabel</span> verbinden.</li>
 </ol>
-<p>Unter <b>Ressourcen › Cluster</b> siehst du dann für das verteilte Modell die Verbindungsart und die Aufteilung auf die Macs.</p>
+<p>Unter <b>Rechenleistung › Macs</b> siehst du dann für das verteilte Modell die Verbindungsart und die Aufteilung auf die Macs.</p>
 <div class="note"><p>Wie schnell ein verteiltes Modell auf deinen Macs läuft, hängt von Modell, Macs und Verbindung ab. Verlässliche Zahlen veröffentlichen wir erst nach Tests mit echter <span class="nw">Thunderbolt-5-Hardware</span>.</p></div>
 
 <h2 id="aufteilen">Sehr große Modelle aufteilen</h2>
 <p>So verteilst du ein Modell, das auf keinen einzelnen Mac passt:</p>
 <ol>
-  <li>Öffne im Fenster <b>odAI Node</b> den Bereich <b>Ressourcen › Cluster</b> und wähle <b>Modell aufteilen …</b>.</li>
+  <li>Öffne im Fenster <b>odAI Node</b> den Bereich <b>Rechenleistung › Macs</b> und wähle <b>Modell aufteilen …</b>.</li>
   <li>Wähle ein Modell oder gib einen Namen von Hugging Face ein.</li>
   <li>Hake die Macs an, die mitrechnen sollen, und klick auf <b>Aufteilung prüfen</b>.</li>
   <li>Die Vorschau zeigt, wie groß das Modell ist und wie viele Schichten und Gigabyte jeder Mac übernimmt. Passt alles, starte die Aufteilung.</li>
@@ -76,7 +76,7 @@
 <h2 id="mitglied">Einen Mac als Mitglied hinzufügen</h2>
 <p>Ein Cluster hat einen <span class="nw">Haupt-Node</span>. Mit ihm verbinden sich alle Geräte. Die anderen Macs sind Mitglieder: Sie rechnen für den <span class="nw">Haupt-Node</span> mit, haben aber keine eigenen Nutzer, Chats oder Sammlungen.</p>
 <ol>
-  <li>Öffne am <span class="nw">Haupt-Node</span> <b>Ressourcen › Cluster</b> und klick auf <b>Mac hinzufügen …</b>.</li>
+  <li>Öffne am <span class="nw">Haupt-Node</span> <b>Rechenleistung › Macs</b> und klick auf <b>Mac hinzufügen …</b>.</li>
   <li>Öffne am anderen Mac odAI Node, dort <b>Cluster</b> und <b>Einem Cluster beitreten …</b>.</li>
   <li>Der Mac erscheint am <span class="nw">Haupt-Node</span>. Gib dort den Code mit 4 Ziffern ein, den der andere Mac zeigt.</li>
 </ol>
@@ -105,18 +105,18 @@
 <p>Aktualisiere einen Cluster in dieser Reihenfolge:</p>
 <ol>
   <li>Halte die aufgeteilten Modelle an.</li>
-  <li>Aktualisiere die Mitglieder nacheinander. Warte jeweils, bis der Mac unter <b>Ressourcen › Cluster</b> wieder grün ist.</li>
+  <li>Aktualisiere die Mitglieder nacheinander. Warte jeweils, bis der Mac unter <b>Rechenleistung › Macs</b> wieder grün ist.</li>
   <li>Aktualisiere zum Schluss den <span class="nw">Haupt-Node</span>.</li>
   <li>Starte die aufgeteilten Modelle wieder.</li>
 </ol>
 <p>Der Grund: Neuere Mitglieder verstehen einen älteren <span class="nw">Haupt-Node</span>, umgekehrt nicht immer, etwa bei „Verbünde kombiniert“. Normale Anfragen laufen während des Updates weiter.</p>
-<p>Unter <b>Ressourcen › Cluster</b> steht bei jedem Mac seine Version von odAI Node. Weicht ein Mac vom <span class="nw">Haupt-Node</span> ab, steht dort <b>Andere Version</b>. Normale Anfragen gehen weiter an ihn, aufgeteilte Modelle brauchen aber auf allen Macs dieselbe Version. Macs mit einer Version vor 0.1.0 (30) zeigen noch keine Versionsnummer.</p>
+<p>Unter <b>Rechenleistung › Macs</b> steht bei jedem Mac seine Version von odAI Node. Weicht ein Mac vom <span class="nw">Haupt-Node</span> ab, steht dort <b>Andere Version</b>. Normale Anfragen gehen weiter an ihn, aufgeteilte Modelle brauchen aber auf allen Macs dieselbe Version. Macs mit einer Version vor 0.1.0 (30) zeigen noch keine Versionsnummer.</p>
 
 <h2 id="autostart">Nach einem Neustart</h2>
 <p>Aufgeteilte Modelle, die liefen, starten nach einem Neustart von selbst, sobald alle beteiligten Macs erreichbar sind. Fehlt ein Mac, zeigt odAI, auf wen es wartet. Passt das Modell auf die übrigen Macs, startest du es mit <b>Ohne … starten</b> gleich. Sonst startet es, sobald alle wieder da sind. Im Kontextmenü eines Modells schaltest du <b>Nach Neustart automatisch starten</b> je Modell aus.</p>
 
 <h2 id="reserve-node"><span class="nw">Reserve-Node</span></h2>
-<p>Fällt der <span class="nw">Haupt-Node</span> selbst aus, kann ein anderer Mac des Clusters für ihn einspringen. Wähle ihn unter <b>Ressourcen › Cluster › Ausfall</b> als <b><span class="nw">Reserve-Node</span></b>.</p>
+<p>Fällt der <span class="nw">Haupt-Node</span> selbst aus, kann ein anderer Mac des Clusters für ihn einspringen. Wähle ihn unter <b>Rechenleistung › Macs › Ausfall</b> als <b><span class="nw">Reserve-Node</span></b>.</p>
 <ul>
   <li>Der <span class="nw">Haupt-Node</span> schickt der Reserve regelmäßig seine Regeln und die Zugänge der Geräte, über den gesicherten Weg im Cluster. <span class="nw">Cloud-Schlüssel</span> bleiben auf dem <span class="nw">Haupt-Node</span>.</li>
   <li>Meldet sich der <span class="nw">Haupt-Node</span> 30 Sekunden nicht, übernimmt die Reserve. Die Geräte melden sich mit ihrem gewohnten Code an, du musst nichts tun.</li>
@@ -127,7 +127,7 @@
 <p>Der <span class="nw">Reserve-Node</span> ist bereit zum Testen, mit zwei echten Macs aber noch nicht erprobt. Schick uns deine Rückmeldung an <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>.</p>
 
 <h2 id="instanzen">Mehrere Instanzen eines Modells</h2>
-<p>Unter <b>Ressourcen › Cluster</b> legst du bei einem aufgeteilten Modell mit <b>Weitere Instanz …</b> eine zweite Kopie an, auch ganz auf anderen Macs. Alle Instanzen stehen als ein Modell zur Wahl. Der Node schickt jede Anfrage an eine freie Instanz, fällt eine aus, rechnen die anderen weiter. Außerdem laufen mehrere Anfragen gleichzeitig durch ein nach Schichten aufgeteiltes Modell, und gleiche Anfänge von Gesprächen rechnet der Node nur einmal.</p>
+<p>Unter <b>Rechenleistung › Macs</b> legst du bei einem aufgeteilten Modell mit <b>Weitere Instanz …</b> eine zweite Kopie an, auch ganz auf anderen Macs. Alle Instanzen stehen als ein Modell zur Wahl. Der Node schickt jede Anfrage an eine freie Instanz, fällt eine aus, rechnen die anderen weiter. Außerdem laufen mehrere Anfragen gleichzeitig durch ein nach Schichten aufgeteiltes Modell, und gleiche Anfänge von Gesprächen rechnet der Node nur einmal.</p>
 
 <h2 id="messen">Verbindungen messen und Kabel prüfen</h2>
 <ul>
@@ -141,8 +141,8 @@
 <p>Mit <b>Sprecher für Macs an diesem Standort</b> nimmt ein Mitglied die Anfragen des <span class="nw">Haupt-Nodes</span> an und verteilt sie selbst auf weitere Macs vor Ort, etwa in einer Filiale. Der <span class="nw">Haupt-Node</span> sieht den Standort wie einen Mac mit allen Modellen dieser Macs. Per MDM: <code>ClusterSpeaker</code>.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Installiere odAI Node auf zwei Macs im selben Netz.</li>
-<li>Öffne auf dem zweiten Mac im Fenster „odAI Node“ <b>Ressourcen › Cluster</b> und klick auf <b>Einem Cluster beitreten …</b>. Der Mac zeigt einen Code mit 4 Ziffern.</li>
-<li>Klick auf dem ersten Mac (<span class="nw">Haupt-Node</span>) unter <b>Ressourcen › Cluster</b> auf <b>Mac hinzufügen …</b> und gib den Code ein.</li>
+<li>Öffne auf dem zweiten Mac im Fenster „odAI Node“ <b>Rechenleistung › Macs</b> und klick auf <b>Einem Cluster beitreten …</b>. Der Mac zeigt einen Code mit 4 Ziffern.</li>
+<li>Klick auf dem ersten Mac (<span class="nw">Haupt-Node</span>) unter <b>Rechenleistung › Macs</b> auf <b>Mac hinzufügen …</b> und gib den Code ein.</li>
 <li>Klick beim zweiten Mac auf <b>Ressourcen …</b> und setz „Höchstens gleichzeitig“ auf 1.</li>
 <li>Stell von mehreren Geräten gleichzeitig Fragen.</li></ol><p class="expect"><b>Das sollte passieren:</b> Unter „Macs im Cluster“ stehen beide Macs. Der Verlauf zeigt live die Tokens pro Sekunde je Mac, so siehst du, wie sich die Anfragen verteilen.</p></div>
 <div class="pager"><a href="datenschutz-funktionen.html">← Freigaben, Jugendschutz und Pseudonymisierung</a><span></span></div>

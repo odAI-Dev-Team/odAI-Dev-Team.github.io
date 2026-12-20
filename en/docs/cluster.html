@@ -29,7 +29,7 @@
 <h2>Load balancing</h2>
 <p>Several nodes work together. Each request goes to the Mac that has the model loaded and is least busy at the moment. You connect another Mac with a <span class="nw">4-digit</span> code. If one Mac fails, the others take over. This hasn't been tried with several real Macs yet.</p>
 <h2>What each Mac contributes</h2>
-<p>Under <b>Resources › Cluster</b>, each Mac has a <b>Resources…</b> button. There you set for that Mac:</p>
+<p>Under <b>Compute › Macs</b>, each Mac has a <b>Resources…</b> button. There you set for that Mac:</p>
 <ul>
   <li><b>Memory</b> for models in GB. Only models that fit together are offered.</li>
   <li><b>Concurrent requests</b>. More go to other Macs.</li>
@@ -39,7 +39,7 @@
 </ul>
 <p>CPU cores aren't assigned, because models run on the GPU. All limits can be set via MDM, see <a href="verteilung.html#cluster-keys">cluster keys</a>.</p>
 <h2>Live view</h2>
-<p>Under <b>Resources › Cluster</b> you see which Macs are connected. You follow them live under <b>Routing › Live › Cluster</b>, with load and memory per Mac (see <a href="node.html#live">Live view</a>).</p>
+<p>Under <b>Compute › Macs</b> you see which Macs are connected. You follow them live under <b>Live › Cluster</b>, with load and memory per Mac (see <a href="node.html#live">Live view</a>).</p>
 <h2 id="one-model">One model across several Macs</h2>
 <p>odAI Node can spread one model across several Macs and starts the parts itself. How depends on the connection:</p>
 <ul>
@@ -55,13 +55,13 @@
   <li>Enter: <code>rdma_ctl enable</code></li>
   <li>Restart the Mac. Then connect the Macs with Thunderbolt 5 cables.</li>
 </ol>
-<p>Under <b>Resources › Cluster</b> you then see the connection type for the distributed model and how it's split across the Macs.</p>
+<p>Under <b>Compute › Macs</b> you then see the connection type for the distributed model and how it's split across the Macs.</p>
 <div class="note"><p>How fast a distributed model runs on your Macs depends on the model, the Macs and the connection. We'll publish reliable numbers only after testing with real Thunderbolt 5 hardware.</p></div>
 
 <h2 id="split">Split very large models</h2>
 <p>Here's how to spread a model that doesn't fit on any single Mac:</p>
 <ol>
-  <li>In the <b>odAI Node</b> window, open <b>Resources › Cluster</b> and choose <b>Split Model…</b>.</li>
+  <li>In the <b>odAI Node</b> window, open <b>Compute › Macs</b> and choose <b>Split Model…</b>.</li>
   <li>Pick a model or enter a Hugging Face name.</li>
   <li>Tick the Macs that should take part and click <b>Check Split</b>.</li>
   <li>The preview shows the model's size and how many layers and gigabytes each Mac takes. If everything fits, start the split.</li>
@@ -76,7 +76,7 @@
 <h2 id="member">Adding a Mac as a member</h2>
 <p>A cluster has one main node. All devices connect to it. The other Macs are members: they compute for the main node but have no users, chats or collections of their own.</p>
 <ol>
-  <li>On the main node, open <b>Resources › Cluster</b> and click <b>Add Mac…</b>.</li>
+  <li>On the main node, open <b>Compute › Macs</b> and click <b>Add Mac…</b>.</li>
   <li>On the other Mac, open odAI Node, then <b>Cluster</b> and <b>Join a Cluster…</b>.</li>
   <li>The Mac appears on the main node. Enter the <span class="nw">4-digit</span> code that the other Mac shows.</li>
 </ol>
@@ -105,18 +105,18 @@
 <p>Update a cluster in this order:</p>
 <ol>
   <li>Stop the split models.</li>
-  <li>Update the members one after another. Each time, wait until the Mac is green again under <b>Resources › Cluster</b>.</li>
+  <li>Update the members one after another. Each time, wait until the Mac is green again under <b>Compute › Macs</b>.</li>
   <li>Update the main node last.</li>
   <li>Start the split models again.</li>
 </ol>
 <p>The reason: newer members understand an older main node, but not always the other way round, for example with “Combined Clusters”. Normal requests keep running during the update.</p>
-<p>Under <b>Resources › Cluster</b>, each Mac shows its version of odAI Node. If a Mac differs from the main node, it shows <b>Different version</b>. Normal requests still go to it, but split models need the same version on every Mac. Macs with a version before 0.1.0 (30) don't show a version number yet.</p>
+<p>Under <b>Compute › Macs</b>, each Mac shows its version of odAI Node. If a Mac differs from the main node, it shows <b>Different version</b>. Normal requests still go to it, but split models need the same version on every Mac. Macs with a version before 0.1.0 (30) don't show a version number yet.</p>
 
 <h2 id="autostart">After a restart</h2>
 <p>Split models that were running start again by themselves after a restart, as soon as all Macs involved are reachable. If a Mac is missing, odAI shows which one it's waiting for. If the model fits on the remaining Macs, start it right away with <b>Start Without …</b>. Otherwise it starts once all Macs are back. In a model's context menu, turn off <b>Start Automatically After Restart</b> per model.</p>
 
 <h2 id="standby-node">Standby node</h2>
-<p>If the main node itself fails, another Mac in the cluster can step in. Choose it under <b>Resources › Cluster › Failover</b> as the <b>standby node</b>.</p>
+<p>If the main node itself fails, another Mac in the cluster can step in. Choose it under <b>Compute › Macs › Failover</b> as the <b>standby node</b>.</p>
 <ul>
   <li>The main node regularly sends the standby its rules and the devices' access, over the secured cluster connection. Cloud keys stay on the main node.</li>
   <li>If the main node doesn't respond for 30 seconds, the standby takes over. Devices sign in with their usual code, you don't have to do anything.</li>
@@ -127,7 +127,7 @@
 <p>The standby node is ready to test but hasn't been tried with two real Macs yet. Send us your feedback at <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>.</p>
 
 <h2 id="instances">Several instances of a model</h2>
-<p>Under <b>Resources › Cluster</b>, <b>Another Instance …</b> adds a second copy of a split model, even entirely on other Macs. All instances appear as one model. The node sends each request to a free instance; if one fails, the others keep computing. Several requests also run through a model split by layers at the same time, and the node computes identical conversation beginnings only once.</p>
+<p>Under <b>Compute › Macs</b>, <b>Another Instance …</b> adds a second copy of a split model, even entirely on other Macs. All instances appear as one model. The node sends each request to a free instance; if one fails, the others keep computing. Several requests also run through a model split by layers at the same time, and the node computes identical conversation beginnings only once.</p>
 
 <h2 id="measure">Measure connections and check cables</h2>
 <ul>
@@ -141,8 +141,8 @@
 <p>With <b>Speaker for the Macs at this site</b>, a member takes the main node's requests and spreads them across more Macs on site, for example in a branch office. The main node sees the site as one Mac with all the models of those Macs. With MDM: <code>ClusterSpeaker</code>.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on two Macs on the same network.</li>
-<li>On the second Mac, open <b>Resources › Cluster</b> in the “odAI Node” window and click <b>Join a Cluster…</b>. The Mac shows a <span class="nw">4-digit</span> code.</li>
-<li>On the first Mac (main node), click <b>Add Mac…</b> under <b>Resources › Cluster</b> and enter the code.</li>
+<li>On the second Mac, open <b>Compute › Macs</b> in the “odAI Node” window and click <b>Join a Cluster…</b>. The Mac shows a <span class="nw">4-digit</span> code.</li>
+<li>On the first Mac (main node), click <b>Add Mac…</b> under <b>Compute › Macs</b> and enter the code.</li>
 <li>Click <b>Resources…</b> next to the second Mac and set the maximum concurrent requests to 1.</li>
 <li>Ask questions from several devices at the same time.</li></ol><p class="expect"><b>What should happen:</b> Both Macs are listed under “Macs in the Cluster”. The chart shows tokens per second per Mac live, so you can see how requests are shared.</p></div>
 <div class="pager"><a href="datenschutz-funktionen.html">← Approvals, youth protection and pseudonymization</a><span></span></div>

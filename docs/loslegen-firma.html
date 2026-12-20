@@ -33,7 +33,7 @@
 </ul>
 <h2 id="schritte">In vier Schritten startklar</h2>
 <h3 id="schritt-1">1. Den Node verteilen</h3>
-<p>Verteile <code>odAI-Node-&lt;Version&gt;.pkg</code> und ein Profil auf Basis von <code>odAI-Node-Beispiel.mobileconfig</code> an den <span class="nw">Node-Mac</span>. Darin setzt du Name, <code>AlwaysOn</code>, die Teams mit ihren <span class="nw">Firmen-Tokens</span> unter <code>EnrollmentTokens</code> und, wie lange das Protokoll bleibt. Kopiere danach im Node unter <b>Node › Zugang und Sicherheit</b> den Fingerabdruck des Zertifikats.</p>
+<p>Verteile <code>odAI-Node-&lt;Version&gt;.pkg</code> und ein Profil auf Basis von <code>odAI-Node-Beispiel.mobileconfig</code> an den <span class="nw">Node-Mac</span>. Darin setzt du Name, <code>AlwaysOn</code>, die Teams mit ihren <span class="nw">Firmen-Tokens</span> unter <code>EnrollmentTokens</code> und, wie lange das Protokoll bleibt. Kopiere danach im Node unter <b>Node › Zugang &amp; Sicherheit</b> den Fingerabdruck des Zertifikats.</p>
 <div class="note"><p><b>Geklappt, wenn:</b> Der Node läuft nach der Installation von selbst, und unter <b>Teams</b> stehen die Teams aus dem Profil.</p></div>
 <h3 id="schritt-2">2. Das Profil für die Geräte bauen</h3>
 <p>Nimm <code>odAI-Pro-Beispiel.mobileconfig</code> für Macs und die <span class="nw">App-Konfiguration</span> für Jamf oder Intune für iPhone und iPad. Trag <span class="nw">Node-Adresse</span>, Fingerabdruck, <span class="nw">Firmen-Token</span> und die <span class="nw">E-Mail-Variable</span> deines MDM ein. Verteile dazu das <span class="nw">Datenschutz-Profil</span> und die Anmeldeobjekte aus den Vorlagen.</p>
@@ -67,7 +67,7 @@
 <h2 id="stolpersteine">Typische Stolpersteine</h2>
 <div class="scroll"><table>
 <tr><th>Du merkst</th><th>Das hilft</th></tr>
-<tr><td>Geräte verbinden sich nicht mit dem Node.</td><td>Meist stimmt der Fingerabdruck im Profil nicht mit dem Node überein. Vergleiche ihn mit dem unter <b>Node › Zugang und Sicherheit</b>.</td></tr>
+<tr><td>Geräte verbinden sich nicht mit dem Node.</td><td>Meist stimmt der Fingerabdruck im Profil nicht mit dem Node überein. Vergleiche ihn mit dem unter <b>Node › Zugang &amp; Sicherheit</b>.</td></tr>
 <tr><td>Personen landen im falschen Team.</td><td>Das <span class="nw">Firmen-Token</span> im Profil gehört zu einem anderen Team. Prüfe <code>EnrollmentTokens</code> im <span class="nw">Node-Profil</span>.</td></tr>
 <tr><td>Eine Einstellung lässt sich in der App nicht ändern.</td><td>So soll es sein: Was das Profil setzt, ist gesperrt. Ändere es im MDM.</td></tr>
 <tr><td>Du willst wissen, welche Werte ankommen.</td><td>Siehe <a href="fehlersuche.html">Fehlersuche</a>, Abschnitt Diagnose und Support.</td></tr>
