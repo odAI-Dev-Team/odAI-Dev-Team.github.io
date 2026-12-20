@@ -1485,6 +1485,35 @@
         "en": "false: no “Double-check answer” below chat answers. By default the model that answered reviews the answer in a fresh session and attaches a review report (confirmed, not supported, refuted); before the cloud, data is replaced as when sending."
       },
       {
+        "key": "ResearchDepthAllowed",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "errors",
+        "page": "errors",
+        "example": true,
+        "de": "false: im Recherche-Modus nur „Schnell“. Ab Werk gibt es zusätzlich „Gründlich“: Teilfragen, Beleg je Aussage, Abschnitt „Nicht bestätigt“ und danach ein Prüfbericht.",
+        "en": "false: research mode offers only “Quick”. By default there is also “Thorough”: sub-questions, a source for every claim, a “Not Confirmed” section and a review report afterwards."
+      },
+      {
+        "key": "ResearchMaxSources",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "20",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "errors",
+        "page": "errors",
+        "example": 20,
+        "de": "Höchstens so viele Seiten liest eine gründliche Recherche (5 bis 60). Gesetzt: Auswahl gesperrt.",
+        "en": "A thorough research reads at most this many pages (5 to 60). If set, the choice is locked."
+      },
+      {
         "key": "AllowedMCPServers",
         "type": "array<string>",
         "default": null,
@@ -5134,6 +5163,33 @@
         "example": "MIIB…",
         "de": "Zertifikat der IT (PEM oder Base64-DER, RSA oder P-256): jedes Backup lässt sich zusätzlich mit dem privaten Schlüssel der IT öffnen.",
         "en": "IT certificate (PEM or Base64 DER, RSA or P-256): every backup can also be opened with the IT's private key."
+      },
+      {
+        "key": "BackupTestRestoreInterval",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "7",
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "page": "backup",
+        "example": 7,
+        "de": "Probe alle so vielen Tage: Der Node holt das neueste Backup vom Ziel, entschlüsselt es und prüft jede Datei. Fehlschlag als Alarm. 0: aus. Gesetzt: Auswahl gesperrt.",
+        "en": "Test restore every this many days: the node fetches the newest backup from the destination, decrypts it and checks every file. A failure raises an alert. 0: off. If set, the choice is locked."
+      },
+      {
+        "key": "AllowBackupRestore",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "page": "backup",
+        "example": true,
+        "de": "Backup › „Wiederherstellen …“ (auch Umzug von einem anderen Node). false: gesperrt, etwa wenn nur die IT zurückspielen soll.",
+        "en": "Backup › “Restore…” (including moving from another node). false: locked, for example if only IT should restore."
       },
       {
         "key": "BackupDestinationType",

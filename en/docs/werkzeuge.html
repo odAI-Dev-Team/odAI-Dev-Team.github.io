@@ -246,6 +246,17 @@
 <h2 id="plus-menu">Turn web search and images back on</h2>
 <p>Web search and images are on by default. If you turned one of them off, the plus menu in the chat shows <b>Turn On in Settings…</b> in its place and takes you straight to <b>Settings › Features › Web Search</b> or <b>Create Images</b>.</p>
 
+<h2 id="research">Research</h2>
+<p>For questions that need more than one source, turn on research mode in a chat under <b>“+” › Research</b>. odAI then searches several times, first in the chat's knowledge and then on the web, reads the best sources and writes a report with sources. Under <b>Research Depth</b> you choose:</p>
+<ul>
+  <li><b>Fast</b>: one pass, good for a quick overview.</li>
+  <li><b>Thorough</b>: odAI splits the question into <span class="nw">sub-questions</span>, supports every claim, lists what is open or contradictory under <b>Not Confirmed</b> and <span class="nw">double-checks</span> the report afterwards. A claim counts as confirmed if two independent sources or one primary source support it. While it works, odAI shows the steps <b>Angles</b>, <b>Search and Read</b>, <b>Collect Claims</b>, <b><span class="nw">Double-check</span></b> and <b>Report</b>.</li>
+</ul>
+<p>If web search is off in the chat, the research relies only on your own knowledge. “Thorough” works best with a large model on the Mac, through your node or in the cloud.</p>
+<p>Under <b>Settings › Models › When Errors Occur</b>, in the <b>Thorough Research</b> section, you set whether “Thorough” is offered and how many sources a thorough research reads at most (5 to 60, 20 by default). With MDM: <code>ResearchDepthAllowed</code> and <code>ResearchMaxSources</code>.</p>
+<div class="try"><h3>Try it</h3><p>Open a new chat, turn on research under “+”, choose <b>Thorough</b> and ask, for example: “Which funding programs for heat pumps are there in Germany in 2027?”</p>
+<p class="expect"><b>What should happen:</b> odAI shows the five steps one after another. The report starts with a summary, supports the findings with sources and ends with what is not confirmed and which questions remain open.</p></div>
+
 <div class="pager"><a href="agenten.html">← Agents and schedules</a><a href="vorlagen.html">Template gallery →</a></div>
 </article>
 </div>

@@ -369,6 +369,28 @@
 
 <h2 id="ohne-einrichtung"><span class="nw">Online-Dienste</span> ohne Einrichtung am Node</h2>
 <p>Unter <b>Dienste › <span class="nw">Online-Dienste</span></b> zeigt der Abschnitt <b>Ohne Einrichtung am Node</b> die Dienste, für die sich jede Person selbst auf ihrem Gerät anmeldet.</p>
+
+<h2 id="node-backup">Backup des Node</h2>
+<p>Der Node sichert sich selbst, ab Werk täglich, sobald ein Speicherort gesetzt ist. Du findest alles im <span class="nw">Node-Fenster</span> unter <b>Node › Backup</b>.</p>
+<ul>
+  <li><b>Was gesichert wird</b>: Regeln, Nutzer, Teams, <span class="nw">Admin-Geräte</span>, Alarme, Cluster, <span class="nw">Team-Wissen</span>, Aufgaben und Einstellungen. Mit <b>Schlüssel und <span class="nw">TLS-Identität</span> mitsichern</b> kommt der Schlüsselbund des Nodes dazu. Modelle lädt der Node neu.</li>
+  <li><b>Wann</b>: nach Plan oder nur von Hand mit <b>Jetzt sichern</b>. Zusätzlich sichert der Node vor einem Update, vor dem Wechsel der Startart und vor einem <span class="nw">Regel-Import</span>.</li>
+  <li><b>Speicherort</b>: ein Ordner oder eingehängtes Laufwerk, eine <span class="nw">SMB-Freigabe</span>, Amazon S3 oder ein <span class="nw">S3-kompatibler</span> Speicher oder Azure Blob Storage. Am besten ein anderes Gerät. Liegt das Ziel auf derselben Platte wie die <span class="nw">Node-Daten</span>, warnt der Node. Zugangsdaten liegen im Schlüsselbund des Nodes.</li>
+  <li><b>Aufbewahrung</b>: Es bleibt das neueste Backup je Tag, Woche und Monat in der gewählten Zahl. Das neueste bleibt immer.</li>
+  <li><b>Verschlüsselung</b>: Jedes Backup ist verschlüsselt. Bewahre den Wiederherstellungsschlüssel außerhalb dieses Macs auf, etwa im <span class="nw">Passwort-Manager</span> der IT. Ohne ihn lässt sich ein Backup auf einem neuen Mac nicht öffnen.</li>
+</ul>
+<figure class="shot"><img src="../assets/img/b62/node-backup.jpg" alt="odAI Node: Node › Backup mit Zeitplan, Status, Speicherort und Aufbewahrung." decoding="async"><figcaption>odAI Node: Node › Backup mit Zeitplan, Status, Speicherort und Aufbewahrung.</figcaption></figure>
+
+<h3 id="node-backup-probe">Probe und Wiederherstellen</h3>
+<ul>
+  <li><b>Probe</b>: Ab Werk jede Woche holt der Node das neueste Backup vom Ziel, entschlüsselt es und prüft jede Datei. Schlägt das fehl, meldet er den Alarm <b>Probe des <span class="nw">Node-Backups</span> fehlgeschlagen</b>. Mit <b>Jetzt prüfen</b> startest du die Probe sofort.</li>
+  <li><b>Wiederherstellen …</b> spielt ein Backup vom Ziel zurück. Regeln, Nutzer, Teams, Einstellungen und Schlüssel werden durch den Stand im Backup ersetzt. Den jetzigen Stand sichert der Node vorher, danach startet er neu.</li>
+  <li><b>Umzug auf einen neuen Mac</b>: Installier odAI Node auf dem neuen Mac, wähle denselben Speicherort wie beim alten Node und öffne <b>Wiederherstellen …</b>: Gib den Namen des alten Nodes ein, klick auf <b>Backups suchen</b>, wähle ein Backup und gib den Wiederherstellungsschlüssel ein. Den zeigt der alte Node unter <b>Backup › Verschlüsselung</b>.</li>
+</ul>
+<p>Unterwegs siehst du in der App <b>odAI Node</b> unter <b>Nodes › dein Node › Backup</b> das letzte Backup und die letzte Probe und startest <b>Jetzt sichern</b> oder <b>Jetzt prüfen</b>. Speicherort und Wiederherstellen stellst du am <span class="nw">Node-Mac</span> ein.</p>
+<p>Per MDM: <code>BackupEnabled</code>, <code>BackupSchedule</code>, <code>BackupRetention</code>, <code>BackupIncludeSecrets</code>, <code>BackupDestinationType</code> mit den Angaben zum Ziel, <code>BackupRecoveryCertificate</code>, <code>BackupTestRestoreInterval</code> (Tage, 0 = aus) und <code>AllowBackupRestore</code> (false sperrt das Wiederherstellen, etwa wenn nur die IT zurückspielen soll). Alle Schlüssel stehen unter <a href="mdm-einstellungen.html#node-backup"><span class="nw">MDM-Einstellungen</span></a>.</p>
+<div class="try"><h3>Probier es aus</h3><p>Setz unter <b>Node › Backup</b> einen Speicherort, klick auf <b>Jetzt sichern</b> und danach unter <b>Probe und Wiederherstellen</b> auf <b>Jetzt prüfen</b>.</p>
+<p class="expect"><b>Das sollte passieren:</b> Unter <b>Status</b> steht das neue Backup mit Anlass „Von Hand“, kurz danach bei <b>Letzte Probe</b> „Bestanden“ mit Datum und Uhrzeit.</p></div>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Installiere odAI Node auf einem zweiten Mac (oder zum Testen auf demselben) und öffne über das <span class="nw">Menüleisten-Symbol</span> <b>Node verwalten …</b>.</li>
 <li>Leg unter <b>Personen › Teams</b> das Team <code>Test</code> an und kopiere sein <span class="nw">Firmen-Token</span>.</li>

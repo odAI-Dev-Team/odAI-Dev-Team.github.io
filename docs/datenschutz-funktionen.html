@@ -134,6 +134,7 @@
 </ul>
 <p><span class="nw">Kfz-Kennzeichen</span>, <span class="nw">Krypto-Adressen</span> und Gerätekennungen kannst du dazunehmen, ab Werk sind sie aus. Am Mac kann das lokale <span class="nw">Apple-Modell</span> zusätzlich nach Namen suchen, die die Muster übersehen. Das kostet pro Anfrage etwas Zeit, der Text bleibt dabei auf dem Gerät. Elfstellige Zahlen ohne gültige Prüfziffer, etwa Bestellmengen, bleiben stehen.</p>
 <p>Für Organisationen gibt es dazu <span class="nw">MDM-Schlüssel</span>: wie streng ersetzt wird (<code>RedactionProfile</code>), eigene Muster und Kontextwörter, eine Begriffsliste, Begriffe, die nie ersetzt werden, etwa der eigene Firmenname, und alle Arten außer bestimmten (<code>CloudRedactionExcludedKinds</code>). Details unter <a href="mdm-einstellungen.html">Alle <span class="nw">MDM-Einstellungen</span></a>.</p>
+<figure class="shot"><img src="../assets/img/b62/ersetzen-mac.jpg" alt="Mac: Persönliche Angaben ersetzen, oben die Schalter, darunter die erste Gruppe." decoding="async"><figcaption>Mac: Persönliche Angaben ersetzen, oben die Schalter, darunter die erste Gruppe.</figcaption></figure>
 <div class="try"><h3>Probier es aus</h3><p>Schreib in einem Chat mit einem <span class="nw">Cloud-Modell</span>: „Kd.-Nr. <span class="nw">4711-0815</span>, Passwort: Sommer2024!“</p>
 <p class="expect"><b>Das sollte passieren:</b> Beides kommt beim <span class="nw">Cloud-Modell</span> nur als Platzhalter an. Mit der Vorschau vor dem Senden siehst du es vorher.</p></div>
 
@@ -145,6 +146,7 @@
 
 <h2 id="node-datenschutz">Datenschutz im Node</h2>
 <p>Für Anfragen, die über den Node gehen, stellst du das Ersetzen im Fenster odAI Node unter <b>Node › Datenschutz</b> ein: <b>Was ersetzt wird</b>, <b>Besondere Inhalte</b>, <b>Eigene Muster</b>, <b>Begriffe</b>, <b>Nie ersetzen</b>, ein <b>Testfeld</b> zum Ausprobieren und die <b>Auswertung</b>. Die <span class="nw">MDM-Schlüssel</span> heißen wie in der App, mit <code>NodeRedactionKinds</code> und <code>NodeSensitiveTopics</code> für die Auswahl.</p>
+<figure class="shot"><img src="../assets/img/b62/node-datenschutz.jpg" alt="odAI Node: die Seite Datenschutz mit Profil und den Gruppen, was ersetzt wird." decoding="async"><figcaption>odAI Node: die Seite Datenschutz mit Profil und den Gruppen, was ersetzt wird.</figcaption></figure>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li><b>Pseudonymisierung:</b> Stell im Node eine Kategorie auf <b>Cloud nur bereinigt</b> und ein <span class="nw">Cloud-Modell</span> ein. Frag dann mit <b>Automatisch</b>: <code>Schreib Jana Becker, Kundennummer 48213, eine Antwort auf ihre Reklamation vom 3. Mai.</code></li>
 <li><b>Jugendschutz:</b> Wähle im Node unter <b>Personen › Teams</b> für das Team <code>Test</code> eine Altersstufe, etwa 9+, und stell dann eine Frage, die für Kinder ungeeignet ist.</li>

@@ -418,6 +418,10 @@
 <true/>
 <key>BackupRecoveryCertificate</key>
 <string>MIIB…</string>
+<key>BackupTestRestoreInterval</key>
+<integer>7</integer>
+<key>AllowBackupRestore</key>
+<true/>
 <key>BackupDestinationType</key>
 <string>s3</string>
 <key>BackupFolder</key>

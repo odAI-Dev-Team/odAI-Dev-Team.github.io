@@ -210,6 +210,10 @@
   <false/>
   <key>ChatReviewAllowed</key>
   <false/>
+  <key>ResearchDepthAllowed</key>
+  <true/>
+  <key>ResearchMaxSources</key>
+  <integer>20</integer>
   <key>AllowedMCPServers</key>
   <array>
     <string>mcp.atlassian.com</string>

@@ -132,6 +132,7 @@
 </ul>
 <p>You can add licence plates, crypto addresses and device identifiers; they are off by default. On the Mac, the local Apple model can also look for names the patterns miss. This takes a little time per request, and the text stays on the device. <span class="nw">Eleven-digit</span> numbers without a valid check digit, such as order quantities, stay as they are.</p>
 <p>Organizations also have MDM keys for this: how strictly details are replaced (<code>RedactionProfile</code>), own patterns and context words, a term list, terms that are never replaced such as the company name, and all kinds except certain ones (<code>CloudRedactionExcludedKinds</code>). Details in <a href="mdm-einstellungen.html">All MDM settings</a>.</p>
+<figure class="shot"><img src="../../assets/img/en/b62/ersetzen-mac.jpg" alt="Mac: Replace Personal Details, switches at the top, the first group below." decoding="async"><figcaption>Mac: Replace Personal Details, switches at the top, the first group below.</figcaption></figure>
 <div class="try"><h3>Try it</h3><p>In a chat with a cloud model, write: “Cust. No. <span class="nw">4711-0815</span>, password: Summer2024!”</p>
 <p class="expect"><b>What should happen:</b> Both reach the cloud model only as placeholders. With the preview before sending you see this first.</p></div>
 
@@ -143,6 +144,7 @@
 
 <h2 id="node-privacy">Privacy on the node</h2>
 <p>For requests that go through the node, set up replacing in the odAI Node window under <b>Node › Privacy</b>: <b>What Gets Replaced</b>, <b>Special Categories</b>, <b>Own Patterns</b>, <b>Terms</b>, <b>Never Replace</b>, a <b>Test Field</b> to try things out and the <b>Report</b>. The MDM keys have the same names as in the app, with <code>NodeRedactionKinds</code> and <code>NodeSensitiveTopics</code> for the selection.</p>
+<figure class="shot"><img src="../../assets/img/en/b62/node-datenschutz.jpg" alt="odAI Node: the Privacy page with the profile and the groups of what gets replaced." decoding="async"><figcaption>odAI Node: the Privacy page with the profile and the groups of what gets replaced.</figcaption></figure>
 <div class="try"><h2>Try it</h2><ol>
 <li><b>Pseudonymization:</b> In the node, set a category to <b>cloud cleaned only</b> with a cloud model. Then ask with <b>Automatic</b>: <code>Write Jana Becker, customer number 48213, a reply to her complaint from May 3.</code></li>
 <li><b>Youth protection:</b> In the node under <b>People › Teams</b>, choose an age rating for the team <code>Test</code>, such as 9+, then ask a question that isn't suitable for children.</li>

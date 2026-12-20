@@ -2975,10 +2975,47 @@
         }
       ]
     },
+    "BackupTestRestoreInterval": {
+      "title": "BackupTestRestoreInterval",
+      "description": "Probe alle so vielen Tage: Der Node holt das neueste Backup vom Ziel, entschlüsselt es und prüft jede Datei. Fehlschlag als Alarm. 0: aus. Gesetzt: Auswahl gesperrt. Standard: 7.",
+      "property_order": 700,
+      "options": {
+        "infoText": "Key: BackupTestRestoreInterval"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer"
+        }
+      ]
+    },
+    "AllowBackupRestore": {
+      "title": "AllowBackupRestore",
+      "description": "Backup › „Wiederherstellen …“ (auch Umzug von einem anderen Node). false: gesperrt, etwa wenn nur die IT zurückspielen soll. Standard: true.",
+      "property_order": 705,
+      "options": {
+        "infoText": "Key: AllowBackupRestore"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
     "BackupDestinationType": {
       "title": "BackupDestinationType",
       "description": "Ziel: folder (Ordner oder eingehängtes Laufwerk), smb (Freigabe mit eigenen Zugangsdaten), s3 (Amazon S3 oder S3-kompatibel), azureBlob (Azure Blob Storage). Standard: –.",
-      "property_order": 700,
+      "property_order": 710,
       "options": {
         "infoText": "Key: BackupDestinationType"
       },
@@ -3002,7 +3039,7 @@
     "BackupFolder": {
       "title": "BackupFolder",
       "description": "Ordner für folder, z. B. /Volumes/Backup/odAI Node. Liegt er auf derselben Platte wie die Node-Daten, meldet der Node einen Alarm. Standard: –.",
-      "property_order": 705,
+      "property_order": 715,
       "options": {
         "infoText": "Key: BackupFolder"
       },
@@ -3020,7 +3057,7 @@
     "BackupSMBURL": {
       "title": "BackupSMBURL",
       "description": "Freigabe für smb mit Benutzer und Unterordner, z. B. smb://backup@nas.local/odai/node. Der Node hängt sie nur für das Backup ein. Standard: –.",
-      "property_order": 710,
+      "property_order": 720,
       "options": {
         "infoText": "Key: BackupSMBURL"
       },
@@ -3038,7 +3075,7 @@
     "BackupS3Bucket": {
       "title": "BackupS3Bucket",
       "description": "S3-Bucket für s3. Standard: –.",
-      "property_order": 715,
+      "property_order": 725,
       "options": {
         "infoText": "Key: BackupS3Bucket"
       },
@@ -3056,7 +3093,7 @@
     "BackupS3Region": {
       "title": "BackupS3Region",
       "description": "Region des Buckets (SigV4). Standard: us-east-1. Standard: –.",
-      "property_order": 720,
+      "property_order": 730,
       "options": {
         "infoText": "Key: BackupS3Region"
       },
@@ -3074,7 +3111,7 @@
     "BackupS3Endpoint": {
       "title": "BackupS3Endpoint",
       "description": "Eigener Endpunkt für S3-kompatible Speicher (MinIO, Wasabi, Hetzner …). Leer: AWS. Standard: –.",
-      "property_order": 725,
+      "property_order": 735,
       "options": {
         "infoText": "Key: BackupS3Endpoint"
       },
@@ -3092,7 +3129,7 @@
     "BackupS3Prefix": {
       "title": "BackupS3Prefix",
       "description": "Ordner (Präfix) im Bucket. Standard: –.",
-      "property_order": 730,
+      "property_order": 740,
       "options": {
         "infoText": "Key: BackupS3Prefix"
       },
@@ -3110,7 +3147,7 @@
     "BackupS3AccessKeyID": {
       "title": "BackupS3AccessKeyID",
       "description": "Zugriffsschlüssel-ID mit Rechten zum Lesen, Schreiben und Löschen unter dem Präfix. Standard: –.",
-      "property_order": 735,
+      "property_order": 745,
       "options": {
         "infoText": "Key: BackupS3AccessKeyID"
       },
@@ -3128,7 +3165,7 @@
     "BackupAzureAccount": {
       "title": "BackupAzureAccount",
       "description": "Azure-Speicherkonto für azureBlob (Name; mit Punkt ein vollständiger Blob-Host). Standard: –.",
-      "property_order": 740,
+      "property_order": 750,
       "options": {
         "infoText": "Key: BackupAzureAccount"
       },
@@ -3146,7 +3183,7 @@
     "BackupAzureContainer": {
       "title": "BackupAzureContainer",
       "description": "Container im Speicherkonto. Standard: –.",
-      "property_order": 745,
+      "property_order": 755,
       "options": {
         "infoText": "Key: BackupAzureContainer"
       },
@@ -3164,7 +3201,7 @@
     "BackupAzurePrefix": {
       "title": "BackupAzurePrefix",
       "description": "Ordner (Präfix) im Container. Standard: –.",
-      "property_order": 750,
+      "property_order": 760,
       "options": {
         "infoText": "Key: BackupAzurePrefix"
       },
