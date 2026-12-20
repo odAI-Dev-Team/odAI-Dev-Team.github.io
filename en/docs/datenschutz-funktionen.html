@@ -145,6 +145,58 @@
 <h2 id="node-privacy">Privacy on the node</h2>
 <p>For requests that go through the node, set up replacing in the odAI Node window under <b>Node › Privacy</b>: <b>What Gets Replaced</b>, <b>Special Categories</b>, <b>Own Patterns</b>, <b>Terms</b>, <b>Never Replace</b>, a <b>Test Field</b> to try things out and the <b>Report</b>. The MDM keys have the same names as in the app, with <code>NodeRedactionKinds</code> and <code>NodeSensitiveTopics</code> for the selection.</p>
 <figure class="shot"><img src="../../assets/img/en/b62/node-datenschutz.jpg" alt="odAI Node: the Privacy page with the profile and the groups of what gets replaced." decoding="async"><figcaption>odAI Node: the Privacy page with the profile and the groups of what gets replaced.</figcaption></figure>
+
+<h2 id="placeholders">Placeholders when replacing</h2>
+<p>What odAI replaces before sending appears in the request as a placeholder with a code and a running number, such as <code>[PERSON_1]</code> or <code>[TELEFON_2]</code>. When the answer comes back, odAI puts the real details back in. The codes are German in every language on purpose, because MDM settings, the log and putting details back depend on them.</p>
+<div class="scroll"><table>
+<tr><th>Code</th><th>Meaning</th></tr>
+<tr><td colspan="2"><b>People and contact</b></td></tr>
+<tr><td><code>PERSON</code></td><td>Person's name</td></tr>
+<tr><td><code>ORT</code></td><td>Place</td></tr>
+<tr><td><code>FIRMA</code></td><td>Company or organization</td></tr>
+<tr><td><code>EMAIL</code></td><td>Email address</td></tr>
+<tr><td><code>TELEFON</code></td><td>Phone number</td></tr>
+<tr><td><code>ADRESSE</code></td><td>Address</td></tr>
+<tr><td><code>PLZ</code></td><td>Postal code</td></tr>
+<tr><td><code>GEBURTSDATUM</code></td><td>Date of birth</td></tr>
+<tr><td><code>DATUM</code></td><td>Date</td></tr>
+<tr><td colspan="2"><b>Finance and tax</b></td></tr>
+<tr><td><code>IBAN</code></td><td>IBAN</td></tr>
+<tr><td><code>BIC</code></td><td>BIC</td></tr>
+<tr><td><code>KONTONR</code></td><td>Account number</td></tr>
+<tr><td><code>KARTE</code></td><td>Credit card number</td></tr>
+<tr><td><code>STEUER_ID</code></td><td>Tax ID</td></tr>
+<tr><td><code>KRYPTO</code></td><td>Crypto address</td></tr>
+<tr><td><code>STEUERNR</code></td><td>Tax number</td></tr>
+<tr><td><code>USTID</code></td><td>VAT ID</td></tr>
+<tr><td><code>HANDELSREGISTER</code></td><td>Commercial register number</td></tr>
+<tr><td colspan="2"><b>IDs, insurance and technology</b></td></tr>
+<tr><td><code>AUSWEIS</code></td><td>ID card</td></tr>
+<tr><td><code>PASS</code></td><td>Passport</td></tr>
+<tr><td><code>FUEHRERSCHEIN</code></td><td>Driving licence</td></tr>
+<tr><td><code>SVNR</code></td><td>Social security number</td></tr>
+<tr><td><code>AHV</code></td><td>AHV number (Switzerland)</td></tr>
+<tr><td><code>KVNR</code></td><td>Health insurance number</td></tr>
+<tr><td><code>IP</code></td><td>IP address</td></tr>
+<tr><td><code>KFZ</code></td><td>Licence plate</td></tr>
+<tr><td><code>GERAET</code></td><td>Device ID</td></tr>
+<tr><td colspan="2"><b>School</b></td></tr>
+<tr><td><code>SCHUELER_ID</code></td><td>Student ID</td></tr>
+<tr><td><code>SCHULNR</code></td><td>School number</td></tr>
+<tr><td><code>KLASSE</code></td><td>Class</td></tr>
+<tr><td colspan="2"><b>Company numbers</b></td></tr>
+<tr><td><code>KUNDENNR</code></td><td>Customer number</td></tr>
+<tr><td><code>VERTRAGSNR</code></td><td>Contract number</td></tr>
+<tr><td><code>BELEGNR</code></td><td>Document number</td></tr>
+<tr><td><code>PERSONALNR</code></td><td>Personnel number</td></tr>
+<tr><td><code>MITGLIEDSNR</code></td><td>Membership number</td></tr>
+<tr><td><code>AKTENZEICHEN</code></td><td>Case reference</td></tr>
+<tr><td><code>VORGANGSNR</code></td><td>Ticket number</td></tr>
+<tr><td><code>CODE</code></td><td>Code or identifier</td></tr>
+<tr><td colspan="2"><b>Credentials and own terms</b></td></tr>
+<tr><td><code>GEHEIM</code></td><td>Password or credentials</td></tr>
+<tr><td><code>INTERN</code></td><td>Internal company term</td></tr>
+</table></div>
 <div class="try"><h2>Try it</h2><ol>
 <li><b>Pseudonymization:</b> In the node, set a category to <b>cloud cleaned only</b> with a cloud model. Then ask with <b>Automatic</b>: <code>Write Jana Becker, customer number 48213, a reply to her complaint from May 3.</code></li>
 <li><b>Youth protection:</b> In the node under <b>People › Teams</b>, choose an age rating for the team <code>Test</code>, such as 9+, then ask a question that isn't suitable for children.</li>

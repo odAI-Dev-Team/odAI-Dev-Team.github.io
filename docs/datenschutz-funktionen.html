@@ -147,6 +147,58 @@
 <h2 id="node-datenschutz">Datenschutz im Node</h2>
 <p>Für Anfragen, die über den Node gehen, stellst du das Ersetzen im Fenster odAI Node unter <b>Node › Datenschutz</b> ein: <b>Was ersetzt wird</b>, <b>Besondere Inhalte</b>, <b>Eigene Muster</b>, <b>Begriffe</b>, <b>Nie ersetzen</b>, ein <b>Testfeld</b> zum Ausprobieren und die <b>Auswertung</b>. Die <span class="nw">MDM-Schlüssel</span> heißen wie in der App, mit <code>NodeRedactionKinds</code> und <code>NodeSensitiveTopics</code> für die Auswahl.</p>
 <figure class="shot"><img src="../assets/img/b62/node-datenschutz.jpg" alt="odAI Node: die Seite Datenschutz mit Profil und den Gruppen, was ersetzt wird." decoding="async"><figcaption>odAI Node: die Seite Datenschutz mit Profil und den Gruppen, was ersetzt wird.</figcaption></figure>
+
+<h2 id="platzhalter">Platzhalter beim Ersetzen</h2>
+<p>Was odAI vor dem Senden ersetzt, steht in der Anfrage als Platzhalter mit Code und laufender Nummer, etwa <code>[PERSON_1]</code> oder <code>[TELEFON_2]</code>. Kommt die Antwort zurück, setzt odAI die echten Angaben wieder ein. Die Codes sind in jeder Sprache gleich, weil <span class="nw">MDM-Einstellungen</span>, Protokoll und das Zurücksetzen daran hängen.</p>
+<div class="scroll"><table>
+<tr><th>Code</th><th>Bedeutung</th></tr>
+<tr><td colspan="2"><b>Personen und Kontakt</b></td></tr>
+<tr><td><code>PERSON</code></td><td>Name einer Person</td></tr>
+<tr><td><code>ORT</code></td><td>Ort</td></tr>
+<tr><td><code>FIRMA</code></td><td>Firma oder Organisation</td></tr>
+<tr><td><code>EMAIL</code></td><td><span class="nw">E-Mail-Adresse</span></td></tr>
+<tr><td><code>TELEFON</code></td><td>Telefonnummer</td></tr>
+<tr><td><code>ADRESSE</code></td><td>Adresse</td></tr>
+<tr><td><code>PLZ</code></td><td>Postleitzahl</td></tr>
+<tr><td><code>GEBURTSDATUM</code></td><td>Geburtsdatum</td></tr>
+<tr><td><code>DATUM</code></td><td>Datum</td></tr>
+<tr><td colspan="2"><b>Finanzen und Steuern</b></td></tr>
+<tr><td><code>IBAN</code></td><td>IBAN</td></tr>
+<tr><td><code>BIC</code></td><td>BIC</td></tr>
+<tr><td><code>KONTONR</code></td><td>Kontonummer</td></tr>
+<tr><td><code>KARTE</code></td><td>Kreditkartennummer</td></tr>
+<tr><td><code>STEUER_ID</code></td><td><span class="nw">Steuer-ID</span></td></tr>
+<tr><td><code>KRYPTO</code></td><td><span class="nw">Krypto-Adresse</span></td></tr>
+<tr><td><code>STEUERNR</code></td><td>Steuernummer</td></tr>
+<tr><td><code>USTID</code></td><td><span class="nw">Umsatzsteuer-ID</span></td></tr>
+<tr><td><code>HANDELSREGISTER</code></td><td>Handelsregisternummer</td></tr>
+<tr><td colspan="2"><b>Ausweise, Versicherung und Technik</b></td></tr>
+<tr><td><code>AUSWEIS</code></td><td>Personalausweis</td></tr>
+<tr><td><code>PASS</code></td><td>Reisepass</td></tr>
+<tr><td><code>FUEHRERSCHEIN</code></td><td>Führerschein</td></tr>
+<tr><td><code>SVNR</code></td><td>Sozialversicherungsnummer</td></tr>
+<tr><td><code>AHV</code></td><td><span class="nw">AHV-Nummer</span> (Schweiz)</td></tr>
+<tr><td><code>KVNR</code></td><td>Krankenversichertennummer</td></tr>
+<tr><td><code>IP</code></td><td><span class="nw">IP-Adresse</span></td></tr>
+<tr><td><code>KFZ</code></td><td><span class="nw">Kfz-Kennzeichen</span></td></tr>
+<tr><td><code>GERAET</code></td><td>Gerätekennung</td></tr>
+<tr><td colspan="2"><b>Schule</b></td></tr>
+<tr><td><code>SCHUELER_ID</code></td><td><span class="nw">Schüler-ID</span></td></tr>
+<tr><td><code>SCHULNR</code></td><td>Schulnummer</td></tr>
+<tr><td><code>KLASSE</code></td><td>Klasse</td></tr>
+<tr><td colspan="2"><b><span class="nw">Firmen-Nummern</span></b></td></tr>
+<tr><td><code>KUNDENNR</code></td><td>Kundennummer</td></tr>
+<tr><td><code>VERTRAGSNR</code></td><td>Vertragsnummer</td></tr>
+<tr><td><code>BELEGNR</code></td><td>Belegnummer</td></tr>
+<tr><td><code>PERSONALNR</code></td><td>Personalnummer</td></tr>
+<tr><td><code>MITGLIEDSNR</code></td><td>Mitgliedsnummer</td></tr>
+<tr><td><code>AKTENZEICHEN</code></td><td>Aktenzeichen</td></tr>
+<tr><td><code>VORGANGSNR</code></td><td>Vorgangsnummer</td></tr>
+<tr><td><code>CODE</code></td><td>Code oder Kennung</td></tr>
+<tr><td colspan="2"><b>Zugangsdaten und eigene Begriffe</b></td></tr>
+<tr><td><code>GEHEIM</code></td><td>Passwort oder Zugangsdaten</td></tr>
+<tr><td><code>INTERN</code></td><td>Firmeneigener Begriff</td></tr>
+</table></div>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li><b>Pseudonymisierung:</b> Stell im Node eine Kategorie auf <b>Cloud nur bereinigt</b> und ein <span class="nw">Cloud-Modell</span> ein. Frag dann mit <b>Automatisch</b>: <code>Schreib Jana Becker, Kundennummer 48213, eine Antwort auf ihre Reklamation vom 3. Mai.</code></li>
 <li><b>Jugendschutz:</b> Wähle im Node unter <b>Personen › Teams</b> für das Team <code>Test</code> eine Altersstufe, etwa 9+, und stell dann eine Frage, die für Kinder ungeeignet ist.</li>
