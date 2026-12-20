@@ -37,7 +37,7 @@
 
 <h2 id="was-ersetzt-wird">Was ersetzt wird</h2>
 <p>Unter <b>Node › Datenschutz</b> wählst du, welche Angaben der Node ersetzt, bevor eine Anfrage in die Cloud geht. Jede gewählte Art wird zu einem Platzhalter wie <code>[PERSON_1]</code>:</p>
-<p><b>Namen von Personen</b>, <b>Orte</b>, <b>Firmen</b>, <b><span class="nw">E-Mail-Adressen</span></b>, <b>Telefonnummern</b>, <b>IBAN</b>, <b>Kartennummern</b>, <b><span class="nw">Steuer-ID</span></b>, <b>Datumsangaben</b>, <b>Adressen</b> und <b>Postleitzahlen</b>.</p>
+<p>Die Arten stehen in sechs Gruppen, von Personen und Kontakt bis Zugangsdaten und eigenen Begriffen. Alle mit ihren Codes findest du unter <a href="datenschutz-funktionen.html#platzhalter">Platzhalter beim Ersetzen</a>.</p>
 <ul>
   <li>Abgewählte Arten gehen im Klartext in die Cloud.</li>
   <li>Namen, Orte und Firmen erkennt Apples Sprachanalyse auf dem Mac, der Rest folgt festen Mustern.</li>
@@ -85,9 +85,11 @@
 <tr><td>Schreib Jana Becker (jana.becker@example.com) wegen der Rechnung an.</td><td>Schreib ⟨Person 1⟩ (⟨<span class="nw">E-Mail</span> 1⟩) wegen der Rechnung an.</td></tr>
 </table></div>
 <ul>
-  <li>Du findest es unter <b>Einstellungen › Datenschutz &amp; Sicherheit › Persönliche Angaben ersetzen</b>. Dort schaltest du es an oder aus und wählst, welche Angaben ersetzt werden: Personen, Orte, Firmen, <span class="nw">E-Mail-Adressen</span>, Telefonnummern, IBAN, Kartennummern, <span class="nw">Steuer-IDs</span>, Adressen, Postleitzahlen und Datumsangaben.</li>
-  <li>Datumsangaben sind ab Werk ausgenommen, sonst kann das Modell Fragen zu Fristen und Terminen nicht beantworten.</li>
+  <li>Du findest es unter <b>Einstellungen › Datenschutz &amp; Sicherheit › Persönliche Angaben ersetzen</b>. Dort schaltest du es an oder aus und wählst, welche Angaben ersetzt werden, in sechs Gruppen. Alle Arten mit ihren Codes stehen unter <a href="datenschutz-funktionen.html#platzhalter">Platzhalter beim Ersetzen</a>.</li>
+  <li>Ab Werk ausgenommen sind Datumsangaben, sonst kann das Modell Fragen zu Fristen und Terminen nicht beantworten, dazu Vorgangsnummern, Codes, Schulnummern, <span class="nw">Kfz-Kennzeichen</span>, <span class="nw">Krypto-Adressen</span> und Gerätekennungen.</li>
   <li>Mit der <b>Vorschau vor dem Senden</b> siehst du vor jeder Frage, was ersetzt wurde, und schickst sie erst ab, wenn du bestätigst.</li>
+  <li>Ersetzt wird, was du schreibst, der Verlauf, angehängte Dokumente und eigene Anweisungen. Bilder kann odAI nicht ersetzen, sie gehen unverändert mit. Das steht dann auch unter der Antwort.</li>
+  <li>Agenten und Aufgaben mit einem <span class="nw">Cloud-Modell</span> ersetzen ohne Node nichts. Über einen Node gilt dort dessen Pseudonymisierung.</li>
   <li>Die Erkennung findet nicht alles. Wirklich Vertrauliches gehört in ein lokales Modell oder, im Team, in eine Kategorie mit der Stufe <b>nur lokal</b>.</li>
   <li>Mit odAI Node gilt zusätzlich die <a href="#pseudonymisierung">Pseudonymisierung im Node</a> je Kategorie.</li>
 </ul>
