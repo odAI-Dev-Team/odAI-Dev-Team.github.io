@@ -1704,7 +1704,7 @@
     },
     "KnowledgeCloudPolicy": {
       "title": "KnowledgeCloudPolicy",
-      "description": "Cloud-Stufe für das gesamte Team-Wissen des Nodes: localOnly (Treffer nie an Cloud-Modelle), redacted (nur bereinigt) oder allowed. Überschreibt die Einstellung je Sammlung und sperrt sie im Node-Fenster. Standard: je Sammlung im Node-Fenster, sonst allowed.",
+      "description": "Cloud-Stufe für das gesamte Team-Wissen des Nodes: localOnly (Treffer nie an Cloud-Modelle), redacted (Cloud mit Ersetzen) oder allowed. Überschreibt die Einstellung je Sammlung und sperrt sie im Node-Fenster. Standard: je Sammlung im Node-Fenster, sonst allowed.",
       "property_order": 370,
       "options": {
         "infoText": "Key: KnowledgeCloudPolicy"
@@ -1839,7 +1839,7 @@
     },
     "MacCarePolicy": {
       "title": "MacCarePolicy",
-      "description": "Rücksicht auf diesen Mac (Node › Leistung › Rücksicht auf diesen Mac), als Dictionary oder JSON-Text. Gilt je Mac. Schlüssel: Enabled, BackgroundSliceMilliseconds (50 bis 2000, Vorgabe 250), ThermalSerious, ThermalCritical, OnBattery, LowPowerMode (je None, PauseBackground, PauseBackgroundHalveAgents, PauseBackgroundAndAgents, InteractiveOnly), MemoryPressure (None, FreeThenLimit), Workplace (Auto, Always, Never; Auto = MacBooks mit angemeldeter Person), WorkplaceIdleMinutes (1 bis 120), ResumeAfterSeconds (Dictionary Thermal, Power), Locked (true oder Liste von Schlüsseln). Laufende Antworten werden nie abgebrochen; gesetzte Werte gelten und sind im Fenster gesperrt. Standard: Empfehlung ab Werk.",
+      "description": "Rücksicht auf diesen Mac (Node › Rechenleistung › Vorrang und Anteile › Rücksicht auf diesen Mac), als Dictionary oder JSON-Text. Gilt je Mac. Schlüssel: Enabled, BackgroundSliceMilliseconds (50 bis 2000, Vorgabe 250), ThermalSerious, ThermalCritical, OnBattery, LowPowerMode (je None, PauseBackground, PauseBackgroundHalveAgents, PauseBackgroundAndAgents, InteractiveOnly), MemoryPressure (None, FreeThenLimit), Workplace (Auto, Always, Never; Auto = MacBooks mit angemeldeter Person), WorkplaceIdleMinutes (1 bis 120), ResumeAfterSeconds (Dictionary Thermal, Power), Locked (true oder Liste von Schlüsseln). Laufende Antworten werden nie abgebrochen; gesetzte Werte gelten und sind im Fenster gesperrt. Standard: Empfehlung ab Werk.",
       "property_order": 405,
       "options": {
         "infoText": "Key: MacCarePolicy"

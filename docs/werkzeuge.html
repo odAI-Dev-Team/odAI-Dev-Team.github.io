@@ -252,10 +252,19 @@
   <li><b>Schnell</b>: ein Durchgang, gut für einen raschen Überblick.</li>
   <li><b>Gründlich</b>: odAI zerlegt die Frage in Teilfragen, belegt jede Aussage, nennt unter <b>Nicht bestätigt</b>, was offen oder widersprüchlich ist, und prüft den Bericht danach gegen. Eine Aussage gilt als bestätigt, wenn zwei unabhängige Quellen oder eine Originalquelle sie tragen. Während der Arbeit zeigt odAI die Schritte <b>Blickwinkel</b>, <b>Suchen und lesen</b>, <b>Aussagen sammeln</b>, <b>Gegenprüfen</b> und <b>Bericht</b>.</li>
 </ul>
-<p>Ist die Websuche im Chat aus, stützt sich die Recherche nur auf dein eigenes Wissen. „Gründlich“ gelingt am besten mit einem großen Modell auf dem Mac, über deinen Node oder in der Cloud.</p>
+<p>So läuft „Gründlich“ ab:</p>
+<ol>
+  <li>odAI schlägt zuerst Teilfragen vor. Du kannst sie ändern, löschen oder ergänzen und tippst dann auf <b>Recherche starten</b>. <b>Abbrechen</b> legt deine Frage zurück ins Eingabefeld.</li>
+  <li>Jede Teilfrage wird einzeln recherchiert. Über einen Node oder mit einem <span class="nw">Cloud-Modell</span> laufen mehrere gleichzeitig, mit einem Modell auf dem Gerät eine nach der anderen.</li>
+  <li><b>Pausieren</b> hält nach den gerade laufenden Teilfragen an. <b>Fortsetzen</b> macht mit den offenen weiter, <b>Verwerfen</b> beendet die Recherche. Eine Pause übersteht keinen Neustart der App.</li>
+  <li>Aus den Notizen entsteht der Bericht. Danach prüft das Modell ihn in einer neuen Sitzung und hängt einen Prüfbericht an.</li>
+  <li>Gehört der Chat zu einem Projekt, liegt der Bericht zusätzlich unter <b>Ergebnisse</b> des Projekts.</li>
+</ol>
+<p>Teilfragen, Suchen und Bericht gehen durch dieselben Regeln wie jede Frage: Ersetzen vor der Cloud, Freigaben für Werkzeuge und das Routing deines Nodes. Was nur lokal beantwortet werden darf, bleibt lokal, auch beim Gegenprüfen.</p>
+<p>Ist die Websuche im Chat aus, stützt sich die Recherche nur auf dein eigenes Wissen. „Gründlich“ gelingt am besten mit einem großen Modell auf dem Mac, über deinen Node oder in der Cloud. Mit einem kleinen Modell auf dem Gerät sagt odAI dir, dass der Bericht schwächer wird, und bietet <b>Über den Node recherchieren</b> an, wenn ein Node verbunden ist.</p>
 <p>Unter <b>Einstellungen › Modelle › Bei Fehlern</b> im Abschnitt <b>Gründliche Recherche</b> legst du fest, ob „Gründlich“ angeboten wird und wie viele Quellen eine gründliche Recherche höchstens liest (5 bis 60, ab Werk 20). Per MDM: <code>ResearchDepthAllowed</code> und <code>ResearchMaxSources</code>.</p>
 <div class="try"><h3>Probier es aus</h3><p>Öffne einen neuen Chat, schalte unter „+“ die Recherche ein, wähle <b>Gründlich</b> und frag etwa: „Welche Förderprogramme gibt es 2027 für Wärmepumpen in Deutschland?“</p>
-<p class="expect"><b>Das sollte passieren:</b> odAI zeigt die fünf Schritte nacheinander. Der Bericht beginnt mit einer Kurzfassung, belegt die Ergebnisse mit Quellen und nennt am Ende, was nicht bestätigt ist und welche Fragen offen bleiben.</p></div>
+<p class="expect"><b>Das sollte passieren:</b> odAI schlägt zuerst Teilfragen vor. Änder eine davon und tippe auf <b>Recherche starten</b>. Danach zeigt odAI die Schritte nacheinander. Der Bericht beginnt mit einer Kurzfassung, belegt die Ergebnisse mit Quellen und nennt am Ende, was nicht bestätigt ist und welche Fragen offen bleiben.</p></div>
 
 <div class="pager"><a href="agenten.html">← Agenten und Zeitplan</a><a href="vorlagen.html"><span class="nw">Vorlagen-Galerie</span> →</a></div>
 </article>

@@ -155,7 +155,7 @@
     },
     "AllowModelComparison": {
       "title": "AllowModelComparison",
-      "description": "false: hide Settings › Model Comparison. The model advisor then ignores stored measurements. Default: true.",
+      "description": "false: hide Settings › Models › Compare Models. The model advisor then ignores stored measurements. Default: true.",
       "property_order": 45,
       "options": {
         "infoText": "Key: AllowModelComparison"
@@ -398,7 +398,7 @@
     },
     "ImageGenerationEnabled": {
       "title": "ImageGenerationEnabled",
-      "description": "“Create image” in chat (plus menu and tool for the model). If set: switch under Settings › Images is locked. Default: true.",
+      "description": "“Create image” in chat (plus menu and tool for the model). If set: switch under Settings › Features › Create Images is locked. Default: true.",
       "property_order": 105,
       "options": {
         "infoText": "Key: ImageGenerationEnabled"
@@ -417,7 +417,7 @@
     },
     "M365RetrievalEnabled": {
       "title": "M365RetrievalEnabled",
-      "description": "“Search Microsoft 365” in chat: permission-trimmed passages from SharePoint and OneDrive via the Copilot Retrieval API. Needs company sign-in with Microsoft (Files.Read.All, Sites.Read.All) and Copilot licenses. If set: switch under Settings › Microsoft 365 is locked. Default: false.",
+      "description": "“Search Microsoft 365” in chat: permission-trimmed passages from SharePoint and OneDrive via the Copilot Retrieval API. Needs company sign-in with Microsoft (Files.Read.All, Sites.Read.All) and Copilot licenses. If set: switch under Settings › Connections › Microsoft 365 is locked. Default: false.",
       "property_order": 110,
       "options": {
         "infoText": "Key: M365RetrievalEnabled"
@@ -912,7 +912,7 @@
     },
     "CloudRedactionEnabled": {
       "title": "CloudRedactionEnabled",
-      "description": "Before sending to a cloud model, replace names, email addresses, phone numbers, IBANs and similar with placeholders and put them back into the reply. If set: switch under Settings › Privacy › Replace before cloud is locked. Default: true.",
+      "description": "Before sending to a cloud model, replace names, email addresses, phone numbers, IBANs and similar with placeholders and put them back into the reply. If set: switch under Settings › Privacy & Security › Replace Personal Details is locked. Default: true.",
       "property_order": 235,
       "options": {
         "infoText": "Key: CloudRedactionEnabled"
@@ -1905,7 +1905,7 @@
     },
     "AllowDataExport": {
       "title": "AllowDataExport",
-      "description": "Settings › My Data: “Export All Data” (ZIP with all chats, projects and files). false: button locked, for example when data must not leave the device. Default: true.",
+      "description": "Settings › Data & Storage › Transfer or Reset: “Export All Data” (ZIP with all chats, projects and files). false: button locked, for example when data must not leave the device. Default: true.",
       "property_order": 440,
       "options": {
         "infoText": "Key: AllowDataExport"
@@ -1924,7 +1924,7 @@
     },
     "AllowDataDeletion": {
       "title": "AllowDataDeletion",
-      "description": "Settings › My Data: “Delete All Data” (on this device and, if chosen, in iCloud). false: button locked, for example under retention rules. Default: true.",
+      "description": "Settings › Data & Storage › Transfer or Reset: “Delete All Data” (on this device and, if chosen, in iCloud). false: button locked, for example under retention rules. Default: true.",
       "property_order": 445,
       "options": {
         "infoText": "Key: AllowDataDeletion"
@@ -1943,7 +1943,7 @@
     },
     "TagsEnabled": {
       "title": "TagsEnabled",
-      "description": "Tags (color tags and custom ones) for chats, projects and tasks (context menu, filter bar, sidebar “Tags”, Settings › Tags). false: tags hidden; assigned tags stay stored. Default: true.",
+      "description": "Tags (color tags and custom ones) for chats, projects and tasks (context menu, filter bar, sidebar “Tags”, Settings › General › Tags). false: tags hidden; assigned tags stay stored. Default: true.",
       "property_order": 450,
       "options": {
         "infoText": "Key: TagsEnabled"
@@ -1962,7 +1962,7 @@
     },
     "ProjectFolderFinderTags": {
       "title": "ProjectFolderFinderTags",
-      "description": "Mac: files odAI writes to a project's working folder get the project's tags as Finder tags (Settings › Tags). One direction only; existing Finder tags stay. Default: true.",
+      "description": "Mac: files odAI writes to a project's working folder get the project's tags as Finder tags (Settings › General › Tags). One direction only; existing Finder tags stay. Default: true.",
       "property_order": 455,
       "options": {
         "infoText": "Key: ProjectFolderFinderTags"
@@ -1981,7 +1981,7 @@
     },
     "SpeechVoice": {
       "title": "SpeechVoice",
-      "description": "Voice for voice mode, CarPlay and announcements in AirPods (identifier of an AVSpeechSynthesisVoice). If it is missing on the device, odAI uses the best installed one. If set: the “Voice” picker under Settings › Speech and Dictation is locked. Default: best installed voice.",
+      "description": "Voice for voice mode, CarPlay and announcements in AirPods (identifier of an AVSpeechSynthesisVoice). If it is missing on the device, odAI uses the best installed one. If set: the “Voice” picker under Settings › Siri & Voice Mode is locked. Default: best installed voice.",
       "property_order": 460,
       "options": {
         "infoText": "Key: SpeechVoice"
@@ -2065,7 +2065,7 @@
     },
     "TagNames": {
       "title": "TagNames",
-      "description": "Names of the seven tag colors in fixed order: red, orange, yellow, green, blue, purple, gray. An empty entry leaves that name free. Names set here are locked under Settings › Tags. Default: –.",
+      "description": "Names of the seven tag colors in fixed order: red, orange, yellow, green, blue, purple, gray. An empty entry leaves that name free. Names set here are locked under Settings › General › Tags. Default: –.",
       "property_order": 480,
       "options": {
         "infoText": "Key: TagNames"
@@ -2335,7 +2335,7 @@
     },
     "BackupEnabled": {
       "title": "BackupEnabled",
-      "description": "Settings › Backup: automatic encrypted backups (.odaibackup) on or off. If set, the switch is locked. Without a destination and a password (or BackupRecoveryCertificate) no backup runs. Default: false, user can switch on.",
+      "description": "Settings › Data & Storage › Backup: automatic encrypted backups (.odaibackup) on or off. If set, the switch is locked. Without a destination and a password (or BackupRecoveryCertificate) no backup runs. Default: false, user can switch on.",
       "property_order": 545,
       "options": {
         "infoText": "Key: BackupEnabled"
@@ -2484,7 +2484,7 @@
     },
     "AllowBackupRestore": {
       "title": "AllowBackupRestore",
-      "description": "Settings › Backup: “Restore …”. false: locked, for example if only IT should restore. Default: true.",
+      "description": "Settings › Data & Storage › Backup: “Restore …”. false: locked, for example if only IT should restore. Default: true.",
       "property_order": 585,
       "options": {
         "infoText": "Key: AllowBackupRestore"
@@ -2503,7 +2503,7 @@
     },
     "AutoArchiveProjectsAfterDays": {
       "title": "AutoArchiveProjectsAfterDays",
-      "description": "Settings › Clean Up: automatically archive projects unchanged for this many days. 0: never. If set: choice is locked. Default: 180.",
+      "description": "Settings › Data & Storage › Clean Up: automatically archive projects unchanged for this many days. 0: never. If set: choice is locked. Default: 180.",
       "property_order": 590,
       "options": {
         "infoText": "Key: AutoArchiveProjectsAfterDays"
@@ -2521,7 +2521,7 @@
     },
     "AutoArchiveChatsAfterDays": {
       "title": "AutoArchiveChatsAfterDays",
-      "description": "Settings › Clean Up: archive chats without a project after this many days without activity. 0: never. Chats with a tag always stay. If set: choice is locked. Default: 90.",
+      "description": "Settings › Data & Storage › Clean Up: archive chats without a project after this many days without activity. 0: never. Chats with a tag always stay. If set: choice is locked. Default: 90.",
       "property_order": 595,
       "options": {
         "infoText": "Key: AutoArchiveChatsAfterDays"
@@ -2649,7 +2649,7 @@
     },
     "CleanupSkipPinned": {
       "title": "CleanupSkipPinned",
-      "description": "Never archive or delete pinned chats and projects automatically. If set: switch under Settings › Clean Up is locked. Default: true, user can switch.",
+      "description": "Never archive or delete pinned chats and projects automatically. If set: switch under Settings › Data & Storage › Clean Up is locked. Default: true, user can switch.",
       "property_order": 630,
       "options": {
         "infoText": "Key: CleanupSkipPinned"
@@ -3044,7 +3044,7 @@
     },
     "TeamKnowledgeCloudPolicy": {
       "title": "TeamKnowledgeCloudPolicy",
-      "description": "Minimum cloud tier for team knowledge from the node: localOnly (hits never go to cloud models), redacted (only redacted) or allowed. Can only tighten; the stricter of node and profile applies. Default: the node's tier.",
+      "description": "Minimum cloud tier for team knowledge from the node: localOnly (hits never go to cloud models), redacted (Cloud with Replacement) or allowed. Can only tighten; the stricter of node and profile applies. Default: the node's tier.",
       "property_order": 730,
       "options": {
         "infoText": "Key: TeamKnowledgeCloudPolicy"

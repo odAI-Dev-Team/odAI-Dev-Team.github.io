@@ -1704,7 +1704,7 @@
     },
     "KnowledgeCloudPolicy": {
       "title": "KnowledgeCloudPolicy",
-      "description": "Cloud tier for all team knowledge on the node: localOnly (hits never go to cloud models), redacted (only redacted) or allowed. Overrides the per-collection setting and locks it in the node window. Default: per collection in the node window, otherwise allowed.",
+      "description": "Cloud tier for all team knowledge on the node: localOnly (hits never go to cloud models), redacted (Cloud with Replacement) or allowed. Overrides the per-collection setting and locks it in the node window. Default: per collection in the node window, otherwise allowed.",
       "property_order": 370,
       "options": {
         "infoText": "Key: KnowledgeCloudPolicy"
@@ -1839,7 +1839,7 @@
     },
     "MacCarePolicy": {
       "title": "MacCarePolicy",
-      "description": "Care for this Mac (Node › Compute › Care for this Mac), as dictionary or JSON text. Applies per Mac. Keys: Enabled, BackgroundSliceMilliseconds (50 to 2000, default 250), ThermalSerious, ThermalCritical, OnBattery, LowPowerMode (each None, PauseBackground, PauseBackgroundHalveAgents, PauseBackgroundAndAgents, InteractiveOnly), MemoryPressure (None, FreeThenLimit), Workplace (Auto, Always, Never; Auto = MacBooks with someone logged in), WorkplaceIdleMinutes (1 to 120), ResumeAfterSeconds (dictionary Thermal, Power), Locked (true or list of keys). Running answers are never aborted; set values apply and are locked in the window. Default: factory recommendation.",
+      "description": "Care for this Mac (Node › Compute › Priority and Shares › Care for this Mac), as dictionary or JSON text. Applies per Mac. Keys: Enabled, BackgroundSliceMilliseconds (50 to 2000, default 250), ThermalSerious, ThermalCritical, OnBattery, LowPowerMode (each None, PauseBackground, PauseBackgroundHalveAgents, PauseBackgroundAndAgents, InteractiveOnly), MemoryPressure (None, FreeThenLimit), Workplace (Auto, Always, Never; Auto = MacBooks with someone logged in), WorkplaceIdleMinutes (1 to 120), ResumeAfterSeconds (dictionary Thermal, Power), Locked (true or list of keys). Running answers are never aborted; set values apply and are locked in the window. Default: factory recommendation.",
       "property_order": 405,
       "options": {
         "infoText": "Key: MacCarePolicy"

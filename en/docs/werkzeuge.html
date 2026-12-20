@@ -252,10 +252,19 @@
   <li><b>Fast</b>: one pass, good for a quick overview.</li>
   <li><b>Thorough</b>: odAI splits the question into <span class="nw">sub-questions</span>, supports every claim, lists what is open or contradictory under <b>Not Confirmed</b> and <span class="nw">double-checks</span> the report afterwards. A claim counts as confirmed if two independent sources or one primary source support it. While it works, odAI shows the steps <b>Angles</b>, <b>Search and Read</b>, <b>Collect Claims</b>, <b><span class="nw">Double-check</span></b> and <b>Report</b>.</li>
 </ul>
-<p>If web search is off in the chat, the research relies only on your own knowledge. “Thorough” works best with a large model on the Mac, through your node or in the cloud.</p>
+<p>This is how “Thorough” works:</p>
+<ol>
+  <li>odAI first suggests <span class="nw">sub-questions</span>. You can edit, delete or add them and then tap <b>Start Research</b>. <b>Cancel</b> puts your question back in the input field.</li>
+  <li>Each <span class="nw">sub-question</span> is researched on its own. Through a node or with a cloud model, several run at once; with a model on the device, one after another.</li>
+  <li><b>Pause</b> stops after the <span class="nw">sub-questions</span> currently running. <b>Resume</b> continues with the open ones, <b>Discard</b> ends the research. A pause doesn't survive restarting the app.</li>
+  <li>The report is written from the notes. Afterwards, the model checks it in a new session and adds a review report.</li>
+  <li>If the chat belongs to a project, the report is also saved under the project's <b>Results</b>.</li>
+</ol>
+<p><span class="nw">Sub-questions</span>, searches and the report follow the same rules as any question: replacing before the cloud, approvals for tools and your node's routing. What may only be answered locally stays local, also when <span class="nw">double-checking</span>.</p>
+<p>If web search is off in the chat, the research relies only on your own knowledge. “Thorough” works best with a large model on the Mac, through your node or in the cloud. With a small model on the device, odAI tells you the report will be weaker and offers <b>Research Through the Node</b> when a node is connected.</p>
 <p>Under <b>Settings › Models › When Errors Occur</b>, in the <b>Thorough Research</b> section, you set whether “Thorough” is offered and how many sources a thorough research reads at most (5 to 60, 20 by default). With MDM: <code>ResearchDepthAllowed</code> and <code>ResearchMaxSources</code>.</p>
 <div class="try"><h3>Try it</h3><p>Open a new chat, turn on research under “+”, choose <b>Thorough</b> and ask, for example: “Which funding programs for heat pumps are there in Germany in 2027?”</p>
-<p class="expect"><b>What should happen:</b> odAI shows the five steps one after another. The report starts with a summary, supports the findings with sources and ends with what is not confirmed and which questions remain open.</p></div>
+<p class="expect"><b>What should happen:</b> odAI first suggests <span class="nw">sub-questions</span>. Edit one and tap <b>Start Research</b>. Then odAI shows the steps one after another. The report starts with a summary, supports the findings with sources and ends with what is not confirmed and which questions remain open.</p></div>
 
 <div class="pager"><a href="agenten.html">← Agents and schedules</a><a href="vorlagen.html">Template gallery →</a></div>
 </article>

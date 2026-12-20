@@ -117,7 +117,7 @@
 <tr><td><b>Cluster</b></td><td>Which Macs are computing, with load and memory for each Mac.</td></tr>
 </table></div>
 <figure class="shot narrow"><img src="../../assets/img/en/b26/live-routing.jpg" alt="Live › Routing: branches from local to cloud." decoding="async"><figcaption>Live › Routing: branches from local to cloud.</figcaption></figure>
-<p>The colors are the same everywhere: green is <b>Local only</b>, orange <b>Cloud redacted</b>, blue <b>Cloud allowed</b>, red blocked and indigo the router. At the bottom, <b>Privacy today</b> shows how many requests stayed on the node and how many went to the cloud redacted, plus the <b>cloud budget this month</b>.</p>
+<p>The colors are the same everywhere: green is <b>Local only</b>, orange <b>Cloud with Replacement</b>, blue <b>Cloud allowed</b>, red blocked and indigo the router. At the bottom, <b>Privacy today</b> shows how many requests stayed on the node and how many went to the cloud redacted, plus the <b>cloud budget this month</b>.</p>
 <p>The view only shows counts and routes, never questions or answers. With Reduce Motion turned on, the dots stand still. A connected Apple TV has the same view in its <b>Live</b> tab, dark for the big screen.</p>
 
 <h2 id="errors">Rules for errors</h2>
@@ -125,7 +125,7 @@
 <p>Devices only report counts and, if set, the shortened error message, never the question or the answer. MDM settings take precedence, see <a href="mdm-einstellungen.html">All MDM settings</a>.</p>
 
 <h2 id="team-collections-cloud">Team collections and the cloud</h2>
-<p>Under <b>Services › Knowledge</b> you set <b>Results to Cloud Models</b> for each collection: local only, redacted or allowed. Devices follow it even when a cloud model is selected there. Via MDM you set the tier for all collections with <code>KnowledgeCloudPolicy</code>.</p>
+<p>Under <b>Services › Knowledge</b> you set <b>Results to Cloud Models</b> for each collection: local only, with replacement or allowed. Devices follow it even when a cloud model is selected there. Via MDM you set the tier for all collections with <code>KnowledgeCloudPolicy</code>.</p>
 
 <h2 id="storage">Model storage location</h2>
 <p>Under <b>Services › Models</b> you choose with <b>Change…</b> where the node keeps its models, including on an external drive. This applies to the app and the background service. If the service runs before <span class="nw">sign-in</span>, it may need Full Disk Access for removable drives (PPPC profile for <code>de.odAI.Node</code>).</p>

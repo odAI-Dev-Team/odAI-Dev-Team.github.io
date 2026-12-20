@@ -32,7 +32,7 @@
 <p>Für einzelne Gruppen, etwa Schülerinnen und Schüler, wählst du im Node unter <b>Personen › Teams</b> eine Altersstufe (Einstellungen unter <b>Personen › Jugendschutz</b>) wie im App Store. Gruppen mit Jugendschutz nutzen nur lokale Modelle, Fragen und Antworten werden vorher geprüft und ungeeignete Inhalte blockiert. Im Protokoll siehst du standardmäßig nur Anzahl und Thema, nicht den Text.</p>
 
 <h2 id="pseudonymisierung">Pseudonymisierung</h2>
-<p>In Kategorien mit der Stufe <b>Cloud nur bereinigt</b> ersetzt der Node personenbezogene Daten wie Namen, Adressen oder Telefonnummern durch Platzhalter, bevor die Anfrage in die Cloud geht. In der Antwort setzt er die echten Daten wieder ein. Die Zuordnung bleibt auf dem Node.</p>
+<p>In Kategorien mit der Stufe <b>Cloud mit Ersetzen</b> ersetzt der Node personenbezogene Daten wie Namen, Adressen oder Telefonnummern durch Platzhalter, bevor die Anfrage in die Cloud geht. In der Antwort setzt er die echten Daten wieder ein. Die Zuordnung bleibt auf dem Node.</p>
 <div class="note"><p>Die Erkennung personenbezogener Daten arbeitet automatisch und kann nicht jede Angabe sicher erkennen. Für streng vertrauliche Inhalte empfehlen wir die Stufe „nur lokal“.</p></div>
 
 <h2 id="was-ersetzt-wird">Was ersetzt wird</h2>
@@ -41,16 +41,16 @@
 <ul>
   <li>Abgewählte Arten gehen im Klartext in die Cloud.</li>
   <li>Namen, Orte und Firmen erkennt Apples Sprachanalyse auf dem Mac, der Rest folgt festen Mustern.</li>
-  <li><b>Alles, was in die Cloud geht, bereinigen</b> gilt für jede Kategorie. Sonst wählst du das je Kategorie mit der Stufe „Cloud nur bereinigt“.</li>
+  <li><b>Alles, was in die Cloud geht, bereinigen</b> gilt für jede Kategorie. Sonst wählst du das je Kategorie mit der Stufe „Cloud mit Ersetzen“.</li>
   <li>Die Zuordnung bleibt nur für diese eine Anfrage im Speicher. Mit Bereinigung zerlegt der Node keine Aufgaben in Teilaufgaben.</li>
 </ul>
 <h2 id="auswertung">Auswertung</h2>
-<p>Unter <b>Heute bereinigt</b> siehst du, wie viele Anfragen bereinigt wurden und wie viele Angaben dabei ersetzt wurden. <b>Auswertung öffnen</b> zeigt das für <b>Heute</b>, 7 Tage oder länger, aufgeteilt nach Art. Der Node speichert dafür nur Zahlen, nie welche Werte ersetzt wurden.</p>
+<p>Unter <b>Heute mit Ersetzen</b> siehst du, wie viele Anfragen bereinigt wurden und wie viele Angaben dabei ersetzt wurden. <b>Auswertung öffnen</b> zeigt das für <b>Heute</b>, 7 Tage oder länger, aufgeteilt nach Art. Der Node speichert dafür nur Zahlen, nie welche Werte ersetzt wurden.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
   <li>Wähle im Node unter <b>Node › Datenschutz</b> bei <b>Was ersetzt wird</b> nur <b>Namen von Personen</b> und <b><span class="nw">E-Mail-Adressen</span></b>.</li>
   <li>Schalte <b>Alles, was in die Cloud geht, bereinigen</b> ein.</li>
   <li>Frag in odAI mit <b>Automatisch</b>: <i>„Schreib eine kurze Mail an Maria Schulz (maria.schulz@example.com), dass das Treffen verschoben ist.“</i></li>
-</ol><p class="expect"><b>Das sollte passieren:</b> Die Mail nennt Maria Schulz und ihre Adresse richtig. Unter <b>Heute bereinigt</b> steht 1 Anfrage mit 2 ersetzten Angaben.</p></div>
+</ol><p class="expect"><b>Das sollte passieren:</b> Die Mail nennt Maria Schulz und ihre Adresse richtig. Unter <b>Heute mit Ersetzen</b> steht 1 Anfrage mit 2 ersetzten Angaben.</p></div>
 
 <h2 id="jugendschutz-klassen">Jugendschutz je Klasse oder Gruppe</h2>
 <p>Den Jugendschutz stellst du je Team ein, unter <b>Personen › Teams</b> bei <b>Jugendschutz</b>: <b>4+</b>, <b>9+</b>, <b>13+</b>, <b>16+</b> oder <b>Aus</b>.</p>
@@ -200,7 +200,7 @@
 <tr><td><code>INTERN</code></td><td>Firmeneigener Begriff</td></tr>
 </table></div>
 <div class="try"><h2>Probier es aus</h2><ol>
-<li><b>Pseudonymisierung:</b> Stell im Node eine Kategorie auf <b>Cloud nur bereinigt</b> und ein <span class="nw">Cloud-Modell</span> ein. Frag dann mit <b>Automatisch</b>: <code>Schreib Jana Becker, Kundennummer 48213, eine Antwort auf ihre Reklamation vom 3. Mai.</code></li>
+<li><b>Pseudonymisierung:</b> Stell im Node eine Kategorie auf <b>Cloud mit Ersetzen</b> und ein <span class="nw">Cloud-Modell</span> ein. Frag dann mit <b>Automatisch</b>: <code>Schreib Jana Becker, Kundennummer 48213, eine Antwort auf ihre Reklamation vom 3. Mai.</code></li>
 <li><b>Jugendschutz:</b> Wähle im Node unter <b>Personen › Teams</b> für das Team <code>Test</code> eine Altersstufe, etwa 9+, und stell dann eine Frage, die für Kinder ungeeignet ist.</li>
 <li><b>Freigaben:</b> Bitte im Chat: <code>Leg mir eine Erinnerung „Steuer“ für Freitag 9 Uhr an.</code></li></ol><p class="expect"><b>Das sollte passieren:</b> Die Antwort enthält die echten Namen, das Etikett zeigt aber, wie viele Angaben ersetzt wurden. Die ungeeignete Frage wird abgelehnt und im Node protokolliert. Vor der Erinnerung fragt odAI mit Erlauben oder Ablehnen.</p></div>
 <div class="pager"><a href="routing.html">← Router und <span class="nw">Auto-Routing</span></a><a href="cluster.html">Cluster →</a></div>

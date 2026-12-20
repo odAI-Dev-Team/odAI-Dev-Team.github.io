@@ -155,7 +155,7 @@
     },
     "AllowModelComparison": {
       "title": "AllowModelComparison",
-      "description": "false: Einstellungen › Modellvergleich ausblenden. Der Modell-Berater nutzt dann keine gespeicherten Messwerte. Standard: true.",
+      "description": "false: „Einstellungen › Modelle › Modelle vergleichen“ ausblenden. Der Modell-Berater nutzt dann keine gespeicherten Messwerte. Standard: true.",
       "property_order": 45,
       "options": {
         "infoText": "Key: AllowModelComparison"
@@ -398,7 +398,7 @@
     },
     "ImageGenerationEnabled": {
       "title": "ImageGenerationEnabled",
-      "description": "„Bild erstellen“ im Chat (Plus-Menü und Werkzeug für das Modell). Gesetzt: Schalter unter Einstellungen › Bilder gesperrt. Standard: true.",
+      "description": "„Bild erstellen“ im Chat (Plus-Menü und Werkzeug für das Modell). Gesetzt: Schalter unter Einstellungen › Funktionen › Bilder erstellen gesperrt. Standard: true.",
       "property_order": 105,
       "options": {
         "infoText": "Key: ImageGenerationEnabled"
@@ -417,7 +417,7 @@
     },
     "M365RetrievalEnabled": {
       "title": "M365RetrievalEnabled",
-      "description": "„In Microsoft 365 suchen“ im Chat: rechtegeprüfte Textstellen aus SharePoint und OneDrive über die Copilot Retrieval API. Braucht die Firmen-Anmeldung mit Microsoft (Files.Read.All, Sites.Read.All) und Copilot-Lizenzen. Gesetzt: Schalter unter Einstellungen › Microsoft 365 gesperrt. Standard: false.",
+      "description": "„In Microsoft 365 suchen“ im Chat: rechtegeprüfte Textstellen aus SharePoint und OneDrive über die Copilot Retrieval API. Braucht die Firmen-Anmeldung mit Microsoft (Files.Read.All, Sites.Read.All) und Copilot-Lizenzen. Gesetzt: Schalter unter Einstellungen › Anbindungen › Microsoft 365 gesperrt. Standard: false.",
       "property_order": 110,
       "options": {
         "infoText": "Key: M365RetrievalEnabled"
@@ -912,7 +912,7 @@
     },
     "CloudRedactionEnabled": {
       "title": "CloudRedactionEnabled",
-      "description": "Vor dem Senden an ein Cloud-Modell Namen, E-Mail-Adressen, Telefonnummern, IBAN und Ähnliches durch Platzhalter ersetzen und in der Antwort wieder einsetzen. Gesetzt: Schalter unter Einstellungen › Datenschutz › Ersetzen vor der Cloud gesperrt. Standard: true.",
+      "description": "Vor dem Senden an ein Cloud-Modell Namen, E-Mail-Adressen, Telefonnummern, IBAN und Ähnliches durch Platzhalter ersetzen und in der Antwort wieder einsetzen. Gesetzt: Schalter unter Einstellungen › Datenschutz & Sicherheit › Persönliche Angaben ersetzen gesperrt. Standard: true.",
       "property_order": 235,
       "options": {
         "infoText": "Key: CloudRedactionEnabled"
@@ -1905,7 +1905,7 @@
     },
     "AllowDataExport": {
       "title": "AllowDataExport",
-      "description": "Einstellungen › Meine Daten: „Alle Daten exportieren“ (ZIP mit allen Chats, Projekten und Dateien). false: Knopf gesperrt, etwa wenn Daten das Gerät nicht verlassen sollen. Standard: true.",
+      "description": "Einstellungen › Daten & Speicher › Übertragen oder zurücksetzen: „Alle Daten exportieren“ (ZIP mit allen Chats, Projekten und Dateien). false: Knopf gesperrt, etwa wenn Daten das Gerät nicht verlassen sollen. Standard: true.",
       "property_order": 440,
       "options": {
         "infoText": "Key: AllowDataExport"
@@ -1924,7 +1924,7 @@
     },
     "AllowDataDeletion": {
       "title": "AllowDataDeletion",
-      "description": "Einstellungen › Meine Daten: „Alle Daten löschen“ (auf diesem Gerät, auf Wunsch auch in iCloud). false: Knopf gesperrt, etwa bei Aufbewahrungspflichten. Standard: true.",
+      "description": "Einstellungen › Daten & Speicher › Übertragen oder zurücksetzen: „Alle Daten löschen“ (auf diesem Gerät, auf Wunsch auch in iCloud). false: Knopf gesperrt, etwa bei Aufbewahrungspflichten. Standard: true.",
       "property_order": 445,
       "options": {
         "infoText": "Key: AllowDataDeletion"
@@ -1943,7 +1943,7 @@
     },
     "TagsEnabled": {
       "title": "TagsEnabled",
-      "description": "Tags (Farb-Tags und eigene) für Chats, Projekte und Aufgaben (Kontextmenü, Filterleiste, Seitenleiste „Tags“, Einstellungen › Tags). false: Tags ausgeblendet; vergebene Tags bleiben gespeichert. Standard: true.",
+      "description": "Tags (Farb-Tags und eigene) für Chats, Projekte und Aufgaben (Kontextmenü, Filterleiste, Seitenleiste „Tags“, Einstellungen › Allgemein › Tags). false: Tags ausgeblendet; vergebene Tags bleiben gespeichert. Standard: true.",
       "property_order": 450,
       "options": {
         "infoText": "Key: TagsEnabled"
@@ -1962,7 +1962,7 @@
     },
     "ProjectFolderFinderTags": {
       "title": "ProjectFolderFinderTags",
-      "description": "Mac: Dateien, die odAI in den Arbeitsordner eines Projekts schreibt, bekommen die Tags des Projekts als Finder-Tags (Einstellungen › Tags). Nur in diese Richtung; vorhandene Finder-Tags bleiben. Standard: true.",
+      "description": "Mac: Dateien, die odAI in den Arbeitsordner eines Projekts schreibt, bekommen die Tags des Projekts als Finder-Tags (Einstellungen › Allgemein › Tags). Nur in diese Richtung; vorhandene Finder-Tags bleiben. Standard: true.",
       "property_order": 455,
       "options": {
         "infoText": "Key: ProjectFolderFinderTags"
@@ -1981,7 +1981,7 @@
     },
     "SpeechVoice": {
       "title": "SpeechVoice",
-      "description": "Stimme für Sprachmodus, CarPlay und Ansagen in den AirPods (Kennung einer AVSpeechSynthesisVoice). Fehlt sie auf dem Gerät, nimmt odAI die beste geladene. Gesetzt: Auswahl „Stimme“ unter Einstellungen › Sprache und Diktat gesperrt. Standard: beste geladene Stimme.",
+      "description": "Stimme für Sprachmodus, CarPlay und Ansagen in den AirPods (Kennung einer AVSpeechSynthesisVoice). Fehlt sie auf dem Gerät, nimmt odAI die beste geladene. Gesetzt: Auswahl „Stimme“ unter Einstellungen › Siri & Sprachmodus gesperrt. Standard: beste geladene Stimme.",
       "property_order": 460,
       "options": {
         "infoText": "Key: SpeechVoice"
@@ -2065,7 +2065,7 @@
     },
     "TagNames": {
       "title": "TagNames",
-      "description": "Namen der sieben Tag-Farben in fester Reihenfolge: Rot, Orange, Gelb, Grün, Blau, Lila, Grau. Ein leerer Eintrag lässt den Namen frei. Gesetzte Namen sind unter Einstellungen › Tags gesperrt. Standard: –.",
+      "description": "Namen der sieben Tag-Farben in fester Reihenfolge: Rot, Orange, Gelb, Grün, Blau, Lila, Grau. Ein leerer Eintrag lässt den Namen frei. Gesetzte Namen sind unter Einstellungen › Allgemein › Tags gesperrt. Standard: –.",
       "property_order": 480,
       "options": {
         "infoText": "Key: TagNames"
@@ -2335,7 +2335,7 @@
     },
     "BackupEnabled": {
       "title": "BackupEnabled",
-      "description": "Einstellungen › Backup: automatische, verschlüsselte Backups (.odaibackup) an oder aus. Gesetzt: Schalter gesperrt. Ohne Ziel und Passwort (oder BackupRecoveryCertificate) läuft kein Backup. Standard: false, die Person kann einschalten.",
+      "description": "Einstellungen › Daten & Speicher › Backup: automatische, verschlüsselte Backups (.odaibackup) an oder aus. Gesetzt: Schalter gesperrt. Ohne Ziel und Passwort (oder BackupRecoveryCertificate) läuft kein Backup. Standard: false, die Person kann einschalten.",
       "property_order": 545,
       "options": {
         "infoText": "Key: BackupEnabled"
@@ -2484,7 +2484,7 @@
     },
     "AllowBackupRestore": {
       "title": "AllowBackupRestore",
-      "description": "Einstellungen › Backup: „Wiederherstellen …“. false: gesperrt, etwa wenn nur die IT zurückspielen soll. Standard: true.",
+      "description": "Einstellungen › Daten & Speicher › Backup: „Wiederherstellen …“. false: gesperrt, etwa wenn nur die IT zurückspielen soll. Standard: true.",
       "property_order": 585,
       "options": {
         "infoText": "Key: AllowBackupRestore"
@@ -2503,7 +2503,7 @@
     },
     "AutoArchiveProjectsAfterDays": {
       "title": "AutoArchiveProjectsAfterDays",
-      "description": "Einstellungen › Aufräumen: Projekte ohne Änderung seit so vielen Tagen automatisch archivieren. 0: nie. Gesetzt: Auswahl gesperrt. Standard: 180.",
+      "description": "Einstellungen › Daten & Speicher › Aufräumen: Projekte ohne Änderung seit so vielen Tagen automatisch archivieren. 0: nie. Gesetzt: Auswahl gesperrt. Standard: 180.",
       "property_order": 590,
       "options": {
         "infoText": "Key: AutoArchiveProjectsAfterDays"
@@ -2521,7 +2521,7 @@
     },
     "AutoArchiveChatsAfterDays": {
       "title": "AutoArchiveChatsAfterDays",
-      "description": "Einstellungen › Aufräumen: Chats ohne Projekt nach so vielen Tagen ohne Aktivität archivieren. 0: nie. Chats mit Tag bleiben immer. Gesetzt: Auswahl gesperrt. Standard: 90.",
+      "description": "Einstellungen › Daten & Speicher › Aufräumen: Chats ohne Projekt nach so vielen Tagen ohne Aktivität archivieren. 0: nie. Chats mit Tag bleiben immer. Gesetzt: Auswahl gesperrt. Standard: 90.",
       "property_order": 595,
       "options": {
         "infoText": "Key: AutoArchiveChatsAfterDays"
@@ -2649,7 +2649,7 @@
     },
     "CleanupSkipPinned": {
       "title": "CleanupSkipPinned",
-      "description": "Angeheftete Chats und Projekte nie automatisch archivieren oder löschen. Gesetzt: Schalter unter Einstellungen › Aufräumen gesperrt. Standard: true, die Person kann umschalten.",
+      "description": "Angeheftete Chats und Projekte nie automatisch archivieren oder löschen. Gesetzt: Schalter unter Einstellungen › Daten & Speicher › Aufräumen gesperrt. Standard: true, die Person kann umschalten.",
       "property_order": 630,
       "options": {
         "infoText": "Key: CleanupSkipPinned"
@@ -3044,7 +3044,7 @@
     },
     "TeamKnowledgeCloudPolicy": {
       "title": "TeamKnowledgeCloudPolicy",
-      "description": "Mindest-Cloud-Stufe für Team-Wissen vom Node: localOnly (Treffer nie an Cloud-Modelle), redacted (nur bereinigt) oder allowed. Verschärft nur; gilt die strengere Stufe aus Node und Profil. Standard: Stufe des Nodes.",
+      "description": "Mindest-Cloud-Stufe für Team-Wissen vom Node: localOnly (Treffer nie an Cloud-Modelle), redacted (Cloud mit Ersetzen) oder allowed. Verschärft nur; gilt die strengere Stufe aus Node und Profil. Standard: Stufe des Nodes.",
       "property_order": 730,
       "options": {
         "infoText": "Key: TeamKnowledgeCloudPolicy"

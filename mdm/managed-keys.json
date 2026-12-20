@@ -182,8 +182,8 @@
         "group": "models",
         "page": "comparison",
         "example": false,
-        "de": "false: Einstellungen › Modellvergleich ausblenden. Der Modell-Berater nutzt dann keine gespeicherten Messwerte.",
-        "en": "false: hide Settings › Model Comparison. The model advisor then ignores stored measurements."
+        "de": "false: „Einstellungen › Modelle › Modelle vergleichen“ ausblenden. Der Modell-Berater nutzt dann keine gespeicherten Messwerte.",
+        "en": "false: hide Settings › Models › Compare Models. The model advisor then ignores stored measurements."
       },
       {
         "key": "AllowInteractiveResults",
@@ -369,8 +369,8 @@
         "group": "features",
         "page": "images",
         "example": true,
-        "de": "„Bild erstellen“ im Chat (Plus-Menü und Werkzeug für das Modell). Gesetzt: Schalter unter Einstellungen › Bilder gesperrt.",
-        "en": "“Create image” in chat (plus menu and tool for the model). If set: switch under Settings › Images is locked."
+        "de": "„Bild erstellen“ im Chat (Plus-Menü und Werkzeug für das Modell). Gesetzt: Schalter unter Einstellungen › Funktionen › Bilder erstellen gesperrt.",
+        "en": "“Create image” in chat (plus menu and tool for the model). If set: switch under Settings › Features › Create Images is locked."
       },
       {
         "key": "M365RetrievalEnabled",
@@ -383,8 +383,8 @@
         "group": "features",
         "page": "m365",
         "example": true,
-        "de": "„In Microsoft 365 suchen“ im Chat: rechtegeprüfte Textstellen aus SharePoint und OneDrive über die Copilot Retrieval API. Braucht die Firmen-Anmeldung mit Microsoft (Files.Read.All, Sites.Read.All) und Copilot-Lizenzen. Gesetzt: Schalter unter Einstellungen › Microsoft 365 gesperrt.",
-        "en": "“Search Microsoft 365” in chat: permission-trimmed passages from SharePoint and OneDrive via the Copilot Retrieval API. Needs company sign-in with Microsoft (Files.Read.All, Sites.Read.All) and Copilot licenses. If set: switch under Settings › Microsoft 365 is locked."
+        "de": "„In Microsoft 365 suchen“ im Chat: rechtegeprüfte Textstellen aus SharePoint und OneDrive über die Copilot Retrieval API. Braucht die Firmen-Anmeldung mit Microsoft (Files.Read.All, Sites.Read.All) und Copilot-Lizenzen. Gesetzt: Schalter unter Einstellungen › Anbindungen › Microsoft 365 gesperrt.",
+        "en": "“Search Microsoft 365” in chat: permission-trimmed passages from SharePoint and OneDrive via the Copilot Retrieval API. Needs company sign-in with Microsoft (Files.Read.All, Sites.Read.All) and Copilot licenses. If set: switch under Settings › Connections › Microsoft 365 is locked."
       },
       {
         "key": "M365WorkIQEnabled",
@@ -769,8 +769,8 @@
         "group": "cloud",
         "page": "privacy",
         "example": true,
-        "de": "Vor dem Senden an ein Cloud-Modell Namen, E-Mail-Adressen, Telefonnummern, IBAN und Ähnliches durch Platzhalter ersetzen und in der Antwort wieder einsetzen. Gesetzt: Schalter unter Einstellungen › Datenschutz › Ersetzen vor der Cloud gesperrt.",
-        "en": "Before sending to a cloud model, replace names, email addresses, phone numbers, IBANs and similar with placeholders and put them back into the reply. If set: switch under Settings › Privacy › Replace before cloud is locked."
+        "de": "Vor dem Senden an ein Cloud-Modell Namen, E-Mail-Adressen, Telefonnummern, IBAN und Ähnliches durch Platzhalter ersetzen und in der Antwort wieder einsetzen. Gesetzt: Schalter unter Einstellungen › Datenschutz & Sicherheit › Persönliche Angaben ersetzen gesperrt.",
+        "en": "Before sending to a cloud model, replace names, email addresses, phone numbers, IBANs and similar with placeholders and put them back into the reply. If set: switch under Settings › Privacy & Security › Replace Personal Details is locked."
       },
       {
         "key": "CloudRedactionKinds",
@@ -1596,8 +1596,8 @@
         "group": "features",
         "page": "yourData",
         "example": true,
-        "de": "Einstellungen › Meine Daten: „Alle Daten exportieren“ (ZIP mit allen Chats, Projekten und Dateien). false: Knopf gesperrt, etwa wenn Daten das Gerät nicht verlassen sollen.",
-        "en": "Settings › My Data: “Export All Data” (ZIP with all chats, projects and files). false: button locked, for example when data must not leave the device."
+        "de": "Einstellungen › Daten & Speicher › Übertragen oder zurücksetzen: „Alle Daten exportieren“ (ZIP mit allen Chats, Projekten und Dateien). false: Knopf gesperrt, etwa wenn Daten das Gerät nicht verlassen sollen.",
+        "en": "Settings › Data & Storage › Transfer or Reset: “Export All Data” (ZIP with all chats, projects and files). false: button locked, for example when data must not leave the device."
       },
       {
         "key": "AllowDataDeletion",
@@ -1610,8 +1610,8 @@
         "group": "features",
         "page": "yourData",
         "example": true,
-        "de": "Einstellungen › Meine Daten: „Alle Daten löschen“ (auf diesem Gerät, auf Wunsch auch in iCloud). false: Knopf gesperrt, etwa bei Aufbewahrungspflichten.",
-        "en": "Settings › My Data: “Delete All Data” (on this device and, if chosen, in iCloud). false: button locked, for example under retention rules."
+        "de": "Einstellungen › Daten & Speicher › Übertragen oder zurücksetzen: „Alle Daten löschen“ (auf diesem Gerät, auf Wunsch auch in iCloud). false: Knopf gesperrt, etwa bei Aufbewahrungspflichten.",
+        "en": "Settings › Data & Storage › Transfer or Reset: “Delete All Data” (on this device and, if chosen, in iCloud). false: button locked, for example under retention rules."
       },
       {
         "key": "TagsEnabled",
@@ -1624,8 +1624,8 @@
         "group": "features",
         "page": "tags",
         "example": true,
-        "de": "Tags (Farb-Tags und eigene) für Chats, Projekte und Aufgaben (Kontextmenü, Filterleiste, Seitenleiste „Tags“, Einstellungen › Tags). false: Tags ausgeblendet; vergebene Tags bleiben gespeichert.",
-        "en": "Tags (color tags and custom ones) for chats, projects and tasks (context menu, filter bar, sidebar “Tags”, Settings › Tags). false: tags hidden; assigned tags stay stored."
+        "de": "Tags (Farb-Tags und eigene) für Chats, Projekte und Aufgaben (Kontextmenü, Filterleiste, Seitenleiste „Tags“, Einstellungen › Allgemein › Tags). false: Tags ausgeblendet; vergebene Tags bleiben gespeichert.",
+        "en": "Tags (color tags and custom ones) for chats, projects and tasks (context menu, filter bar, sidebar “Tags”, Settings › General › Tags). false: tags hidden; assigned tags stay stored."
       },
       {
         "key": "ProjectFolderFinderTags",
@@ -1637,8 +1637,8 @@
         "group": "features",
         "page": "tags",
         "example": true,
-        "de": "Mac: Dateien, die odAI in den Arbeitsordner eines Projekts schreibt, bekommen die Tags des Projekts als Finder-Tags (Einstellungen › Tags). Nur in diese Richtung; vorhandene Finder-Tags bleiben.",
-        "en": "Mac: files odAI writes to a project's working folder get the project's tags as Finder tags (Settings › Tags). One direction only; existing Finder tags stay."
+        "de": "Mac: Dateien, die odAI in den Arbeitsordner eines Projekts schreibt, bekommen die Tags des Projekts als Finder-Tags (Einstellungen › Allgemein › Tags). Nur in diese Richtung; vorhandene Finder-Tags bleiben.",
+        "en": "Mac: files odAI writes to a project's working folder get the project's tags as Finder tags (Settings › General › Tags). One direction only; existing Finder tags stay."
       },
       {
         "key": "SpeechVoice",
@@ -1652,8 +1652,8 @@
         "group": "features",
         "page": "airpods",
         "example": "com.apple.voice.premium.de-DE.Anna",
-        "de": "Stimme für Sprachmodus, CarPlay und Ansagen in den AirPods (Kennung einer AVSpeechSynthesisVoice). Fehlt sie auf dem Gerät, nimmt odAI die beste geladene. Gesetzt: Auswahl „Stimme“ unter Einstellungen › Sprache und Diktat gesperrt.",
-        "en": "Voice for voice mode, CarPlay and announcements in AirPods (identifier of an AVSpeechSynthesisVoice). If it is missing on the device, odAI uses the best installed one. If set: the “Voice” picker under Settings › Speech and Dictation is locked."
+        "de": "Stimme für Sprachmodus, CarPlay und Ansagen in den AirPods (Kennung einer AVSpeechSynthesisVoice). Fehlt sie auf dem Gerät, nimmt odAI die beste geladene. Gesetzt: Auswahl „Stimme“ unter Einstellungen › Siri & Sprachmodus gesperrt.",
+        "en": "Voice for voice mode, CarPlay and announcements in AirPods (identifier of an AVSpeechSynthesisVoice). If it is missing on the device, odAI uses the best installed one. If set: the “Voice” picker under Settings › Siri & Voice Mode is locked."
       },
       {
         "key": "ProjectFolderAccess",
@@ -1722,8 +1722,8 @@
           "",
           ""
         ],
-        "de": "Namen der sieben Tag-Farben in fester Reihenfolge: Rot, Orange, Gelb, Grün, Blau, Lila, Grau. Ein leerer Eintrag lässt den Namen frei. Gesetzte Namen sind unter Einstellungen › Tags gesperrt.",
-        "en": "Names of the seven tag colors in fixed order: red, orange, yellow, green, blue, purple, gray. An empty entry leaves that name free. Names set here are locked under Settings › Tags."
+        "de": "Namen der sieben Tag-Farben in fester Reihenfolge: Rot, Orange, Gelb, Grün, Blau, Lila, Grau. Ein leerer Eintrag lässt den Namen frei. Gesetzte Namen sind unter Einstellungen › Allgemein › Tags gesperrt.",
+        "en": "Names of the seven tag colors in fixed order: red, orange, yellow, green, blue, purple, gray. An empty entry leaves that name free. Names set here are locked under Settings › General › Tags."
       },
       {
         "key": "SchoolMode",
@@ -1994,8 +1994,8 @@
         "group": "backup",
         "page": "backup",
         "example": true,
-        "de": "Einstellungen › Backup: automatische, verschlüsselte Backups (.odaibackup) an oder aus. Gesetzt: Schalter gesperrt. Ohne Ziel und Passwort (oder BackupRecoveryCertificate) läuft kein Backup.",
-        "en": "Settings › Backup: automatic encrypted backups (.odaibackup) on or off. If set, the switch is locked. Without a destination and a password (or BackupRecoveryCertificate) no backup runs."
+        "de": "Einstellungen › Daten & Speicher › Backup: automatische, verschlüsselte Backups (.odaibackup) an oder aus. Gesetzt: Schalter gesperrt. Ohne Ziel und Passwort (oder BackupRecoveryCertificate) läuft kein Backup.",
+        "en": "Settings › Data & Storage › Backup: automatic encrypted backups (.odaibackup) on or off. If set, the switch is locked. Without a destination and a password (or BackupRecoveryCertificate) no backup runs."
       },
       {
         "key": "BackupSchedule",
@@ -2115,8 +2115,8 @@
         "group": "backup",
         "page": "backup",
         "example": true,
-        "de": "Einstellungen › Backup: „Wiederherstellen …“. false: gesperrt, etwa wenn nur die IT zurückspielen soll.",
-        "en": "Settings › Backup: “Restore …”. false: locked, for example if only IT should restore."
+        "de": "Einstellungen › Daten & Speicher › Backup: „Wiederherstellen …“. false: gesperrt, etwa wenn nur die IT zurückspielen soll.",
+        "en": "Settings › Data & Storage › Backup: “Restore …”. false: locked, for example if only IT should restore."
       },
       {
         "key": "MemorySpaceStyle",
@@ -2162,8 +2162,8 @@
         "group": "projects",
         "page": "cleanup",
         "example": 180,
-        "de": "Einstellungen › Aufräumen: Projekte ohne Änderung seit so vielen Tagen automatisch archivieren. 0: nie. Gesetzt: Auswahl gesperrt.",
-        "en": "Settings › Clean Up: automatically archive projects unchanged for this many days. 0: never. If set: choice is locked."
+        "de": "Einstellungen › Daten & Speicher › Aufräumen: Projekte ohne Änderung seit so vielen Tagen automatisch archivieren. 0: nie. Gesetzt: Auswahl gesperrt.",
+        "en": "Settings › Data & Storage › Clean Up: automatically archive projects unchanged for this many days. 0: never. If set: choice is locked."
       },
       {
         "key": "AutoArchiveChatsAfterDays",
@@ -2177,8 +2177,8 @@
         "group": "projects",
         "page": "cleanup",
         "example": 90,
-        "de": "Einstellungen › Aufräumen: Chats ohne Projekt nach so vielen Tagen ohne Aktivität archivieren. 0: nie. Chats mit Tag bleiben immer. Gesetzt: Auswahl gesperrt.",
-        "en": "Settings › Clean Up: archive chats without a project after this many days without activity. 0: never. Chats with a tag always stay. If set: choice is locked."
+        "de": "Einstellungen › Daten & Speicher › Aufräumen: Chats ohne Projekt nach so vielen Tagen ohne Aktivität archivieren. 0: nie. Chats mit Tag bleiben immer. Gesetzt: Auswahl gesperrt.",
+        "en": "Settings › Data & Storage › Clean Up: archive chats without a project after this many days without activity. 0: never. Chats with a tag always stay. If set: choice is locked."
       },
       {
         "key": "AutoDeleteArchivedChatsAfterDays",
@@ -2280,8 +2280,8 @@
         "group": "projects",
         "page": "cleanup",
         "example": true,
-        "de": "Angeheftete Chats und Projekte nie automatisch archivieren oder löschen. Gesetzt: Schalter unter Einstellungen › Aufräumen gesperrt.",
-        "en": "Never archive or delete pinned chats and projects automatically. If set: switch under Settings › Clean Up is locked."
+        "de": "Angeheftete Chats und Projekte nie automatisch archivieren oder löschen. Gesetzt: Schalter unter Einstellungen › Daten & Speicher › Aufräumen gesperrt.",
+        "en": "Never archive or delete pinned chats and projects automatically. If set: switch under Settings › Data & Storage › Clean Up is locked."
       },
       {
         "key": "AllowSkills",
@@ -2578,8 +2578,8 @@
         "group": "knowledge",
         "page": "collections",
         "example": "redacted",
-        "de": "Mindest-Cloud-Stufe für Team-Wissen vom Node: localOnly (Treffer nie an Cloud-Modelle), redacted (nur bereinigt) oder allowed. Verschärft nur; gilt die strengere Stufe aus Node und Profil.",
-        "en": "Minimum cloud tier for team knowledge from the node: localOnly (hits never go to cloud models), redacted (only redacted) or allowed. Can only tighten; the stricter of node and profile applies."
+        "de": "Mindest-Cloud-Stufe für Team-Wissen vom Node: localOnly (Treffer nie an Cloud-Modelle), redacted (Cloud mit Ersetzen) oder allowed. Verschärft nur; gilt die strengere Stufe aus Node und Profil.",
+        "en": "Minimum cloud tier for team knowledge from the node: localOnly (hits never go to cloud models), redacted (Cloud with Replacement) or allowed. Can only tighten; the stricter of node and profile applies."
       },
       {
         "key": "GoogleDriveClientID",
@@ -4237,8 +4237,8 @@
         "group": "router",
         "page": "knowledge",
         "example": "localOnly",
-        "de": "Cloud-Stufe für das gesamte Team-Wissen des Nodes: localOnly (Treffer nie an Cloud-Modelle), redacted (nur bereinigt) oder allowed. Überschreibt die Einstellung je Sammlung und sperrt sie im Node-Fenster.",
-        "en": "Cloud tier for all team knowledge on the node: localOnly (hits never go to cloud models), redacted (only redacted) or allowed. Overrides the per-collection setting and locks it in the node window."
+        "de": "Cloud-Stufe für das gesamte Team-Wissen des Nodes: localOnly (Treffer nie an Cloud-Modelle), redacted (Cloud mit Ersetzen) oder allowed. Überschreibt die Einstellung je Sammlung und sperrt sie im Node-Fenster.",
+        "en": "Cloud tier for all team knowledge on the node: localOnly (hits never go to cloud models), redacted (Cloud with Replacement) or allowed. Overrides the per-collection setting and locks it in the node window."
       },
       {
         "key": "RouterTiers",
@@ -4331,8 +4331,8 @@
         "group": "router",
         "page": "compute",
         "example": "{\"OnBattery\": \"PauseBackground\", \"ThermalSerious\": \"PauseBackgroundHalveAgents\", \"Workplace\": \"Auto\", \"WorkplaceIdleMinutes\": 3, \"Locked\": [\"OnBattery\"]}",
-        "de": "Rücksicht auf diesen Mac (Node › Leistung › Rücksicht auf diesen Mac), als Dictionary oder JSON-Text. Gilt je Mac. Schlüssel: Enabled, BackgroundSliceMilliseconds (50 bis 2000, Vorgabe 250), ThermalSerious, ThermalCritical, OnBattery, LowPowerMode (je None, PauseBackground, PauseBackgroundHalveAgents, PauseBackgroundAndAgents, InteractiveOnly), MemoryPressure (None, FreeThenLimit), Workplace (Auto, Always, Never; Auto = MacBooks mit angemeldeter Person), WorkplaceIdleMinutes (1 bis 120), ResumeAfterSeconds (Dictionary Thermal, Power), Locked (true oder Liste von Schlüsseln). Laufende Antworten werden nie abgebrochen; gesetzte Werte gelten und sind im Fenster gesperrt.",
-        "en": "Care for this Mac (Node › Compute › Care for this Mac), as dictionary or JSON text. Applies per Mac. Keys: Enabled, BackgroundSliceMilliseconds (50 to 2000, default 250), ThermalSerious, ThermalCritical, OnBattery, LowPowerMode (each None, PauseBackground, PauseBackgroundHalveAgents, PauseBackgroundAndAgents, InteractiveOnly), MemoryPressure (None, FreeThenLimit), Workplace (Auto, Always, Never; Auto = MacBooks with someone logged in), WorkplaceIdleMinutes (1 to 120), ResumeAfterSeconds (dictionary Thermal, Power), Locked (true or list of keys). Running answers are never aborted; set values apply and are locked in the window."
+        "de": "Rücksicht auf diesen Mac (Node › Rechenleistung › Vorrang und Anteile › Rücksicht auf diesen Mac), als Dictionary oder JSON-Text. Gilt je Mac. Schlüssel: Enabled, BackgroundSliceMilliseconds (50 bis 2000, Vorgabe 250), ThermalSerious, ThermalCritical, OnBattery, LowPowerMode (je None, PauseBackground, PauseBackgroundHalveAgents, PauseBackgroundAndAgents, InteractiveOnly), MemoryPressure (None, FreeThenLimit), Workplace (Auto, Always, Never; Auto = MacBooks mit angemeldeter Person), WorkplaceIdleMinutes (1 bis 120), ResumeAfterSeconds (Dictionary Thermal, Power), Locked (true oder Liste von Schlüsseln). Laufende Antworten werden nie abgebrochen; gesetzte Werte gelten und sind im Fenster gesperrt.",
+        "en": "Care for this Mac (Node › Compute › Priority and Shares › Care for this Mac), as dictionary or JSON text. Applies per Mac. Keys: Enabled, BackgroundSliceMilliseconds (50 to 2000, default 250), ThermalSerious, ThermalCritical, OnBattery, LowPowerMode (each None, PauseBackground, PauseBackgroundHalveAgents, PauseBackgroundAndAgents, InteractiveOnly), MemoryPressure (None, FreeThenLimit), Workplace (Auto, Always, Never; Auto = MacBooks with someone logged in), WorkplaceIdleMinutes (1 to 120), ResumeAfterSeconds (dictionary Thermal, Power), Locked (true or list of keys). Running answers are never aborted; set values apply and are locked in the window."
       },
       {
         "key": "CostPolicy",

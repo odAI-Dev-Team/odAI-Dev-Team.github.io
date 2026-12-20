@@ -32,7 +32,7 @@
 <p>For certain groups, such as students, choose an age rating in the node under <b>People › Teams</b>, just like in the App Store (settings under <b>People › Parental Controls</b>). Groups with youth protection only use local models; questions and answers are checked first and unsuitable content is blocked. By default, the log only shows count and topic, not the text.</p>
 
 <h2 id="pseudonymisierung">Pseudonymization</h2>
-<p>In categories with the level <b>cloud cleaned only</b>, the node replaces personal data such as names, addresses or phone numbers with placeholders before the request goes to the cloud. It puts the real data back into the answer. The mapping stays on the node.</p>
+<p>In categories with the level <b>Cloud with Replacement</b>, the node replaces personal data such as names, addresses or phone numbers with placeholders before the request goes to the cloud. It puts the real data back into the answer. The mapping stays on the node.</p>
 <div class="note"><p>Detection of personal data is automatic and can't reliably catch every detail. For strictly confidential content we recommend the level “local only”.</p></div>
 
 <h2 id="what-gets-replaced">What gets replaced</h2>
@@ -41,16 +41,16 @@
 <ul>
   <li>Kinds you don't select go to the cloud in plain text.</li>
   <li>Names, places and companies are recognized by Apple's language analysis on the Mac, the rest by fixed patterns.</li>
-  <li><b>Redact everything that goes to the cloud</b> applies to every category. Otherwise, choose it per category with the level “Cloud redacted”.</li>
+  <li><b>Redact everything that goes to the cloud</b> applies to every category. Otherwise, choose it per category with the level “Cloud with Replacement”.</li>
   <li>The mapping stays in memory only for that one request. With redaction, the node doesn't split tasks into subtasks.</li>
 </ul>
 <h2 id="report">Report</h2>
-<p><b>Redacted Today</b> shows how many requests were redacted and how many details were replaced. <b>Open Report</b> shows this for today, 7 days or longer, by kind. The node only keeps numbers for this, never which values were replaced.</p>
+<p><b>Today with Replacement</b> shows how many requests were redacted and how many details were replaced. <b>Open Report</b> shows this for today, 7 days or longer, by kind. The node only keeps numbers for this, never which values were replaced.</p>
 <div class="try"><h2>Try it</h2><ol>
   <li>On the node, under <b>Node › Privacy</b>, select only <b>Names of People</b> and <b>Email Addresses</b> in <b>What Gets Replaced</b>.</li>
   <li>Turn on <b>Redact everything that goes to the cloud</b>.</li>
   <li>In odAI with <b>Automatic</b>, ask: <i>“Write a short email to Maria Schulz (maria.schulz@example.com) saying the meeting has moved.”</i></li>
-</ol><p class="expect"><b>What should happen:</b> The email names Maria Schulz and her address correctly. <b>Redacted Today</b> shows 1 request with 2 replaced details.</p></div>
+</ol><p class="expect"><b>What should happen:</b> The email names Maria Schulz and her address correctly. <b>Today with Replacement</b> shows 1 request with 2 replaced details.</p></div>
 
 <h2 id="youth-protection-classes">Parental Controls per class or group</h2>
 <p>You set Parental Controls per team, under <b>People › Teams</b> at <b>Parental Controls</b>: <b>4+</b>, <b>9+</b>, <b>13+</b>, <b>16+</b> or <b>Off</b>.</p>
@@ -198,7 +198,7 @@
 <tr><td><code>INTERN</code></td><td>Internal company term</td></tr>
 </table></div>
 <div class="try"><h2>Try it</h2><ol>
-<li><b>Pseudonymization:</b> In the node, set a category to <b>cloud cleaned only</b> with a cloud model. Then ask with <b>Automatic</b>: <code>Write Jana Becker, customer number 48213, a reply to her complaint from May 3.</code></li>
+<li><b>Pseudonymization:</b> In the node, set a category to <b>Cloud with Replacement</b> with a cloud model. Then ask with <b>Automatic</b>: <code>Write Jana Becker, customer number 48213, a reply to her complaint from May 3.</code></li>
 <li><b>Youth protection:</b> In the node under <b>People › Teams</b>, choose an age rating for the team <code>Test</code>, such as 9+, then ask a question that isn't suitable for children.</li>
 <li><b>Approvals:</b> Ask in chat: <code>Remind me about taxes on Friday at 9 am.</code></li></ol><p class="expect"><b>What should happen:</b> The answer contains the real names, but the label shows how many details were replaced. The unsuitable question is declined and logged in the node. Before creating the reminder, odAI asks with Allow or Decline.</p></div>
 <div class="pager"><a href="routing.html">← Router and <span class="nw">auto-routing</span></a><a href="cluster.html">Cluster →</a></div>

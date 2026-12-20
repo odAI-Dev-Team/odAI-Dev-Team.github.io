@@ -113,11 +113,11 @@
 <div class="scroll"><table>
 <tr><th>Ansicht</th><th>Was sie zeigt</th></tr>
 <tr><td><b>Übersicht</b></td><td>Anfragen heute, Kategorien, die letzte Stunde nach Weg, Budget, und <b>Fehler auf Geräten heute</b> mit der Angabe, wie oft <b>Wiederholen half</b>.</td></tr>
-<tr><td><b>Routing</b></td><td>Wie Anfragen live durch den Router laufen und an welchen Weichen sie abbiegen: auf dem Node, bereinigt in die Cloud, in die Cloud oder blockiert.</td></tr>
+<tr><td><b>Routing</b></td><td>Wie Anfragen live durch den Router laufen und an welchen Weichen sie abbiegen: auf dem Node, mit Ersetzen in die Cloud, in die Cloud oder blockiert.</td></tr>
 <tr><td><b>Cluster</b></td><td>Welche Macs mitrechnen, mit Last und Speicher je Mac.</td></tr>
 </table></div>
 <figure class="shot narrow"><img src="../assets/img/b26/live-routing.jpg" alt="Live › Routing: Weichen von lokal bis Cloud." decoding="async"><figcaption>Live › Routing: Weichen von lokal bis Cloud.</figcaption></figure>
-<p>Die Farben sind überall gleich: Grün ist <b>Nur lokal</b>, Orange <b>Cloud bereinigt</b>, Blau <b>Cloud erlaubt</b>, Rot blockiert und Indigo der Router. Unten steht <b>Datenschutz heute</b>: wie viele Anfragen auf dem Node blieben, wie viele bereinigt in die Cloud gingen, und das <b><span class="nw">Cloud-Budget</span> diesen Monat</b>.</p>
+<p>Die Farben sind überall gleich: Grün ist <b>Nur lokal</b>, Orange <b>Cloud mit Ersetzen</b>, Blau <b>Cloud erlaubt</b>, Rot blockiert und Indigo der Router. Unten steht <b>Datenschutz heute</b>: wie viele Anfragen auf dem Node blieben, wie viele mit Ersetzen in die Cloud gingen, und das <b><span class="nw">Cloud-Budget</span> diesen Monat</b>.</p>
 <p>Die Ansicht zeigt nur Zähler und Wege, nie Fragen oder Antworten. Ist „Bewegung reduzieren“ eingeschaltet, stehen die Punkte still. Ein verbundenes Apple TV hat die gleiche Ansicht im Tab <b>Live</b>, dunkel für den großen Bildschirm.</p>
 
 <h2 id="bei-fehlern">Regeln bei Fehlern</h2>
@@ -125,7 +125,7 @@
 <p>Geräte melden nur Zähler und, wenn so eingestellt, die gekürzte Fehlermeldung, nie Frage oder Antwort. Vorgaben per MDM gehen vor, siehe <a href="mdm-einstellungen.html">Alle <span class="nw">MDM-Einstellungen</span></a>.</p>
 
 <h2 id="team-sammlungen-cloud"><span class="nw">Team-Sammlungen</span> und die Cloud</h2>
-<p>Unter <b>Dienste › Wissen</b> stellst du je Sammlung <b>Treffer an <span class="nw">Cloud-Modelle</span></b> ein: nur lokal, bereinigt oder erlaubt. Die Geräte halten sich daran, auch wenn dort ein <span class="nw">Cloud-Modell</span> gewählt ist. Per MDM legst du die Stufe mit <code>KnowledgeCloudPolicy</code> für alle Sammlungen fest.</p>
+<p>Unter <b>Dienste › Wissen</b> stellst du je Sammlung <b>Treffer an <span class="nw">Cloud-Modelle</span></b> ein: nur lokal, mit Ersetzen oder erlaubt. Die Geräte halten sich daran, auch wenn dort ein <span class="nw">Cloud-Modell</span> gewählt ist. Per MDM legst du die Stufe mit <code>KnowledgeCloudPolicy</code> für alle Sammlungen fest.</p>
 
 <h2 id="speicherort">Speicherort für Modelle</h2>
 <p>Unter <b>Dienste › Modelle</b> wählst du mit <b>Ändern …</b>, wo der Node seine Modelle ablegt, auch auf einem externen Laufwerk. Das gilt für die App und den Hintergrunddienst. Läuft der Dienst vor der Anmeldung, braucht er für Wechseldatenträger eventuell den Festplattenvollzugriff (<span class="nw">PPPC-Profil</span> für <code>de.odAI.Node</code>).</p>
