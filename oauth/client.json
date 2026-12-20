@@ -1,0 +1,19 @@
+{
+  "application_type": "native",
+  "client_id": "https://odai-dev-team.github.io/oauth/client.json",
+  "client_name": "odAI",
+  "client_uri": "https://odai-dev-team.github.io",
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "policy_uri": "https://odai-dev-team.github.io/datenschutz.html",
+  "redirect_uris": [
+    "http://127.0.0.1:53682/callback",
+    "http://localhost:53682/callback"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "token_endpoint_auth_method": "none"
+}
