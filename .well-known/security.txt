@@ -1,0 +1,6 @@
+Contact: mailto:odAIDevTeam@icloud.com
+Expires: 2027-12-19T23:00:00.000Z
+Preferred-Languages: de, en
+Canonical: https://odai-dev-team.github.io/.well-known/security.txt
+Policy: https://odai-dev-team.github.io/sicherheit.html
+Policy: https://odai-dev-team.github.io/en/sicherheit.html
