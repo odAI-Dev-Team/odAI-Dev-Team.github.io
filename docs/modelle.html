@@ -56,14 +56,78 @@
 <h2>Automatisch</h2>
 <p>Mit odAI Node steht das Modell <b>Automatisch</b> bereit. Der Node wählt für jede Anfrage das passende Modell nach den Regeln deiner Organisation. Die Antwort zeigt, welches Modell geantwortet hat. Siehe <a href="routing.html">Router und <span class="nw">Auto-Routing</span></a>.</p>
 
-<h2><span class="nw">Modell-Werkstatt</span></h2>
-<p>In odAI Pro passt du lokale <span class="nw">MLX-Modelle</span> mit deinen eigenen Beispielen an. Das Grundmodell bleibt unverändert, die Werkstatt lernt nur eine kleine Ergänzung von wenigen Megabyte (LoRA).</p>
+<h2 id="werkstatt"><span class="nw">Modell-Werkstatt</span></h2>
+<p>In der <span class="nw">Modell-Werkstatt</span> bringst du einem lokalen Modell bei, so zu antworten, wie du es willst: in deinem Ton, in deinem Aufbau, mit deinen Begriffen. Dafür gibst du ihm Beispiele, also Fragen mit der Antwort, die du dir wünschst. Das Grundmodell bleibt unverändert. Die Werkstatt lernt nur eine kleine Ergänzung von wenigen Megabyte (LoRA), die odAI beim Antworten dazunimmt. Alles läuft auf deinem Mac, keine Beispiele gehen ins Netz.</p>
+
+<h3 id="werkstatt-warum">Wann sich das lohnt</h3>
+<ul>
+  <li><b>Gleiche Form, immer wieder</b>: Angebote, Antworten auf Reklamationen, Protokolle, Produkttexte. Das angepasste Modell trifft Aufbau und Ton, ohne dass du jedes Mal eine lange Anweisung schreibst.</li>
+  <li><b>Eigene Sprache</b>: Fachbegriffe, Abkürzungen und Formulierungen deiner Firma oder deines Fachs.</li>
+  <li><b>Kleines Modell, gute Ergebnisse</b>: Ein angepasstes kleines Modell schlägt bei einer eng umrissenen Aufgabe oft ein größeres Grundmodell und läuft trotzdem schnell auf deinem Mac.</li>
+</ul>
+<p>Weniger geeignet ist die Werkstatt für:</p>
+<ul>
+  <li><b>Wissen und Fakten</b>, die sich ändern, etwa Preise, Verträge oder Handbücher. Dafür ist <a href="wissen.html">Wissen</a> gedacht: odAI sucht dort bei jeder Frage die passenden Stellen und nennt die Quelle. Ein angepasstes Modell lernt eher den Stil als verlässliche Fakten.</li>
+  <li><b>Einmalige Vorgaben</b> wie „antworte immer kurz“. Das erledigt ein Modellprofil mit einer Systemanweisung schneller.</li>
+  <li><b>Sehr wenige Beispiele</b>. Unter 10 startet die Werkstatt nicht, gut wird es ab etwa 100.</li>
+</ul>
+
+<h3 id="werkstatt-voraussetzungen">Was du brauchst</h3>
+<ul>
+  <li>odAI Pro auf einem Mac mit <span class="nw">Apple-Chip</span>. Auf iPhone, iPad und Vision Pro gibt es die Werkstatt nicht.</li>
+  <li>Ein geladenes <span class="nw">MLX-Modell</span> als Grundlage, unter <b>Einstellungen › Modelle › Modelle auf diesem Mac</b>. Kleine Modelle lernen am schnellsten und brauchen am wenigsten Speicher.</li>
+  <li>Genug Arbeitsspeicher: Das Training braucht etwa das 1,<span class="nw">6-Fache</span> dessen, was das Grundmodell zum Antworten braucht. Die Werkstatt rechnet mit 70 % deines Arbeitsspeichers. Mit 8 GB reicht es für kleine Modelle, ab 16 GB auch für mittlere. Reicht es nicht, sagt die Werkstatt das gleich oben und lässt dich nicht starten.</li>
+</ul>
+
+<h3 id="werkstatt-schritte">Schritt für Schritt</h3>
 <ol>
-  <li><b>Beispiele</b>: Jedes Beispiel ist eine Anfrage mit der Antwort, die du dir wünschst. Du holst sie aus einem Projekt, aus Antworten mit Daumen hoch oder importierst eine Datei (JSONL oder CSV). Gut wird es ab etwa 100 Beispielen.</li>
-  <li><b>Training</b>: Wähle ein geladenes <span class="nw">MLX-Modell</span> als Grundlage und gib dem neuen Modell einen Namen. Kleine Modelle lernen am schnellsten. Während des Trainings ist der Mac stark ausgelastet.</li>
-  <li><b>Prüfen</b>: Ein Zehntel der Beispiele hält die Werkstatt zurück und vergleicht damit das angepasste Modell mit dem Grundmodell.</li>
+  <li>Öffne in odAI Pro <b>Fenster › <span class="nw">Modell-Werkstatt</span></b>.</li>
+  <li><b>1 Beispiele</b>: Wähle unter <b>Beispiele holen</b> eine Quelle:
+    <ul>
+      <li><b>Aus einem Projekt</b>: Jede Frage mit der direkt folgenden Antwort aus allen Chats des Projekts wird ein Beispiel.</li>
+      <li><b>Antworten mit Daumen hoch</b>: Jede Antwort, die du mit Daumen hoch bewertet hast, mit der Frage davor.</li>
+      <li><b>Datei importieren (JSONL oder CSV) …</b>: deine eigenen Beispiele, Format siehe unten.</li>
+    </ul>
+    Mit <b>Stichproben ansehen</b> prüfst du, ob die Paare passen.</li>
+  <li><b>2 Training</b>: Wähle das <b>Grundmodell</b> und gib dem neuen Modell einen Namen, etwa „Angebotstexte“. Die Zahl der <b>Durchgänge</b> schlägt die Werkstatt vor: dreimal so viele wie Beispiele, mindestens 100 und höchstens 600. Du kannst sie zwischen 50 und 1.000 ändern. Darunter zeigt die Werkstatt, wie viel Speicher das Training braucht und wie lange es etwa dauert.</li>
+  <li>Klick auf <b>Training starten</b>. Die Werkstatt lädt das Grundmodell, misst es an zurückgehaltenen Beispielen, trainiert und prüft danach das Ergebnis. Während des Trainings siehst du den Durchgang und den <b>Fehler beim Lernen</b>, der sinken sollte. Der Mac ist in dieser Zeit stark ausgelastet. <b>Abbrechen</b> beendet das Training, dann wird nichts gespeichert.</li>
+  <li><b>3 Angepasste Modelle</b>: Ist das Training fertig, steht das neue Modell hier und im Chat in der Modellauswahl, mit „(angepasst)“ hinter dem Namen.</li>
 </ol>
-<p>Angepasste Modelle stehen im Chat wie jedes andere Modell zur Wahl und laufen nur auf diesem Mac.</p>
+
+<h3 id="werkstatt-format">Beispiele als Datei</h3>
+<p>Am einfachsten ist <b>JSONL</b>: eine Zeile je Beispiel mit <code>prompt</code> und <code>answer</code>.</p>
+<pre><code>{"prompt": "Angebot für 20 Stühle Modell Linea, Lieferung bis 15. März", "answer": "Guten Tag Frau Becker,\nvielen Dank für Ihre Anfrage. Gern bieten wir Ihnen an: …"}
+{"prompt": "Angebot für 3 Besprechungstische, Abholung", "answer": "Guten Tag Herr Novak,\nvielen Dank für Ihr Interesse. …"}</code></pre>
+<ul>
+  <li>Statt <code>prompt</code> geht auch <code>question</code> oder <code>frage</code>, statt <code>answer</code> auch <code>completion</code>, <code>response</code> oder <code>antwort</code>.</li>
+  <li>Zeilen im <span class="nw">Chat-Format</span> mit <code>messages</code> gehen auch. odAI nimmt dann die letzte Nachricht mit <code>"role": "user"</code> als Frage und die letzte mit <code>"role": "assistant"</code> als Antwort.</li>
+  <li><b>CSV</b> mit zwei Spalten, Frage und Antwort, getrennt durch Semikolon, Tab oder Komma. Eine Kopfzeile „Frage“, „prompt“ oder „question“ wird übersprungen. Jede Zeile ist ein Beispiel, Antworten mit Zeilenumbrüchen gehen deshalb nur als JSONL.</li>
+</ul>
+
+<h3 id="werkstatt-pruefen">Ergebnis prüfen</h3>
+<p>Ein Zehntel der Beispiele, mindestens zwei, hält die Werkstatt zurück. Das Training sieht sie nie. An ihnen misst sie den Fehler des Grundmodells vor und des angepassten Modells nach dem Training. Unter <b>Angepasste Modelle</b> steht dann zum Beispiel „−35 % Fehler“ und darunter beide Werte. Ist der Fehler kaum gesunken, sagt die Werkstatt: „Fertig, aber kaum besser als das Grundmodell.“</p>
+<p>Die Zahl zeigt, wie gut das Modell deine Beispiele nachahmt, nicht, ob seine Fakten stimmen. Probier es deshalb im Chat mit ein paar neuen Fragen aus, am besten im <a href="#modellvergleich">Modellvergleich</a> neben dem Grundmodell.</p>
+
+<h3 id="werkstatt-einsetzen">Einsetzen und verwalten</h3>
+<ul>
+  <li>Das angepasste Modell wählst du im Chat wie jedes andere Modell.</li>
+  <li>Es läuft nur auf diesem Mac und braucht das Grundmodell. Löschst du das Grundmodell, verschwindet auch das angepasste Modell aus der Auswahl. Lädst du das Grundmodell wieder, ist es zurück.</li>
+  <li><b>Löschen …</b> unter <b>Angepasste Modelle</b> entfernt nur die Ergänzung. Das Grundmodell bleibt.</li>
+</ul>
+
+<h3 id="werkstatt-fehler">Typische Fehler</h3>
+<div class="scroll"><table>
+<tr><th>Was passiert</th><th>Was hilft</th></tr>
+<tr><td><b>Training starten</b> bleibt grau</td><td>Es fehlen Beispiele (mindestens 10), der Name oder ein Grundmodell, oder der Speicher reicht nicht. Nimm dann ein kleineres Grundmodell.</td></tr>
+<tr><td>„Dort gibt es noch keine Paare aus Frage und Antwort.“</td><td>Das Projekt hat keine beantworteten Fragen, oder du hast noch keine Antwort mit Daumen hoch bewertet. Beim Import: Prüf das Format, jede Zeile braucht Frage und Antwort.</td></tr>
+<tr><td>Die Auswahl beim Grundmodell ist leer</td><td>Lade zuerst unter <b>Einstellungen › Modelle › Modelle auf diesem Mac</b> ein <span class="nw">MLX-Modell</span>.</td></tr>
+<tr><td>„Fertig, aber kaum besser als das Grundmodell.“</td><td>Mehr Beispiele oder eindeutigere. Widersprüchliche Antworten auf ähnliche Fragen bremsen das Lernen. Mehr Durchgänge helfen nur, wenn genug Beispiele da sind.</td></tr>
+<tr><td>Das Modell plappert die Beispiele fast wörtlich nach</td><td>Zu wenige oder zu ähnliche Beispiele bei vielen Durchgängen. Nimm mehr unterschiedliche Beispiele oder weniger Durchgänge.</td></tr>
+<tr><td>Das Modell erfindet Fakten</td><td>Die Werkstatt lernt Stil, kein verlässliches Wissen. Leg Fakten in <a href="wissen.html">Wissen</a> ab und nutze beides zusammen.</td></tr>
+</table></div>
+
+<div class="try"><h3>Probier es aus</h3><p>Leg eine Datei <code>angebote.jsonl</code> mit 20 bis 30 Zeilen im Format oben an, je eine Anfrage und das Angebot, wie du es verschicken würdest. Öffne <b>Fenster › <span class="nw">Modell-Werkstatt</span></b>, wähle <b>Beispiele holen › Datei importieren (JSONL oder CSV) …</b>, ein kleines Grundmodell und den Namen „Angebotstexte“, und klick auf <b>Training starten</b>.</p>
+<p class="expect"><b>Das sollte passieren:</b> Nach dem Training steht „Angebotstexte (angepasst)“ in der Modellauswahl. Unter <b>Angepasste Modelle</b> siehst du, um wie viel der Fehler gesunken ist. Eine neue Anfrage im Chat beantwortet das Modell im Aufbau deiner Angebote.</p></div>
 
 <h2 id="core-ai">Core AI (Vorschau)</h2>
 <p>Core AI ist Apples Laufzeit für eigene Modelle auf Prozessor, Grafikeinheit und Neural Engine, ab macOS 27.2 und iOS 27.2. odAI nutzt Core AI als dritten Weg für Modelle auf dem Gerät, neben Apple <span class="nw">On-Device</span> und MLX. Besonders auf iPhone und iPad kann das sparsamer laufen.</p>

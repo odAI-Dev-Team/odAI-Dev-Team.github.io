@@ -56,14 +56,78 @@
 <h2>Automatic</h2>
 <p>With odAI Node, the <b>Automatic</b> model is available. The node picks the right model for every request according to your organization's rules. The answer shows which model replied. See <a href="routing.html">Router and <span class="nw">auto-routing</span></a>.</p>
 
-<h2>Model workshop</h2>
-<p>In odAI Pro you adapt local MLX models with your own examples. The base model stays unchanged; the workshop only learns a small <span class="nw">add-on</span> of a few megabytes (LoRA).</p>
+<h2 id="workshop">Model workshop</h2>
+<p>In the model workshop you teach a local model to answer the way you want: in your tone, with your structure, using your terms. You do this with examples, that is, questions with the answer you want. The base model stays unchanged. The workshop only learns a small <span class="nw">add-on</span> of a few megabytes (LoRA) that odAI adds when answering. Everything runs on your Mac; no examples go online.</p>
+
+<h3 id="workshop-why">When it's worth it</h3>
+<ul>
+  <li><b>The same form, again and again</b>: proposals, replies to complaints, minutes, product texts. The custom model gets structure and tone right without you writing a long instruction each time.</li>
+  <li><b>Your own language</b>: technical terms, abbreviations and phrasing of your company or field.</li>
+  <li><b>Small model, good results</b>: for a narrowly defined task, a custom small model often beats a larger base model and still runs fast on your Mac.</li>
+</ul>
+<p>The workshop is less suited for:</p>
+<ul>
+  <li><b>Knowledge and facts</b> that change, such as prices, contracts or manuals. That's what <a href="wissen.html">Knowledge</a> is for: odAI looks up the right passages for every question and names the source. A custom model learns style rather than reliable facts.</li>
+  <li><b>Simple rules</b> like “always answer briefly”. A model profile with a system instruction does that faster.</li>
+  <li><b>Very few examples</b>. Below 10 the workshop won't start; results get good from about 100.</li>
+</ul>
+
+<h3 id="workshop-requirements">What you need</h3>
+<ul>
+  <li>odAI Pro on a Mac with Apple silicon. The workshop isn't available on iPhone, iPad or Vision Pro.</li>
+  <li>A downloaded MLX model as the base, under <b>Settings › Models › Models on This Mac</b>. Small models learn fastest and need the least memory.</li>
+  <li>Enough memory: training needs about 1.6 times what the base model needs for answering. The workshop counts on 70% of your memory. With 8 GB it's enough for small models, from 16 GB also for medium ones. If it isn't enough, the workshop says so right at the top and won't let you start.</li>
+</ul>
+
+<h3 id="workshop-steps">Step by step</h3>
 <ol>
-  <li><b>Examples</b>: Each example is a request with the answer you want. Get them from a project, from answers with a <span class="nw">thumbs-up</span>, or import a file (JSONL or CSV). Results get good from about 100 examples.</li>
-  <li><b>Training</b>: Choose a downloaded MLX model as the base and name the new model. Small models learn fastest. The Mac is under heavy load during training.</li>
-  <li><b>Check</b>: The workshop holds back a tenth of the examples and uses them to compare the adapted model with the base model.</li>
+  <li>In odAI Pro, open <b>Window › Model Workshop</b>.</li>
+  <li><b>1 Examples</b>: under <b>Fetch Examples</b>, choose a source:
+    <ul>
+      <li><b>From a project</b>: every question with the answer directly after it, from all chats in the project, becomes an example.</li>
+      <li><b>Answers with thumbs up</b>: every answer you rated with a thumbs up, with the question before it.</li>
+      <li><b>Import File (JSONL or CSV)…</b>: your own examples; see the format below.</li>
+    </ul>
+    <b>View Samples</b> lets you check that the pairs fit.</li>
+  <li><b>2 Training</b>: choose the <b>Base Model</b> and give the new model a name, for example “Proposal Texts”. The workshop suggests the number of iterations: three times the number of examples, at least 100 and at most 600. You can change it between 50 and 1,000. Below, the workshop shows how much memory training needs (<b>Storage</b>) and roughly how long it takes.</li>
+  <li>Click <b>Start Training</b>. The workshop loads the base model, measures it on <span class="nw">held-back</span> examples, trains and then checks the result. During training you see the iteration and the <b>Learning error</b>, which should go down. The Mac is under heavy load during this time. <b>Cancel</b> stops training; nothing is saved then.</li>
+  <li><b>3 Custom Models</b>: once training is done, the new model appears here and in the chat's model picker, with “(angepasst)” after its name.</li>
 </ol>
-<p>Adapted models can be picked in chat like any other model and only run on that Mac.</p>
+
+<h3 id="workshop-format">Examples as a file</h3>
+<p>The easiest format is <b>JSONL</b>: one line per example with <code>prompt</code> and <code>answer</code>.</p>
+<pre><code>{"prompt": "Proposal for 20 Linea chairs, delivery by March 15", "answer": "Dear Ms. Becker,\nthank you for your inquiry. We are happy to offer: …"}
+{"prompt": "Proposal for 3 meeting tables, pickup", "answer": "Dear Mr. Novak,\nthank you for your interest. …"}</code></pre>
+<ul>
+  <li>Instead of <code>prompt</code> you can use <code>question</code> or <code>frage</code>; instead of <code>answer</code>, <code>completion</code>, <code>response</code> or <code>antwort</code>.</li>
+  <li>Lines in chat format with <code>messages</code> work too. odAI then takes the last message with <code>"role": "user"</code> as the question and the last one with <code>"role": "assistant"</code> as the answer.</li>
+  <li><b>CSV</b> with two columns, question and answer, separated by semicolon, tab or comma. A header row “Frage”, “prompt” or “question” is skipped. Each line is one example, so answers with line breaks only work as JSONL.</li>
+</ul>
+
+<h3 id="workshop-check">Checking the result</h3>
+<p>The workshop holds back a tenth of the examples, at least two. Training never sees them. On them it measures the error of the base model before and of the custom model after training. Under <b>Custom Models</b> you then see, for example, “−35% error” and both values below it. If the error hardly went down, the workshop says: “Done, but hardly better than the base model.”</p>
+<p>The number shows how well the model imitates your examples, not whether its facts are right. So try it in chat with a few new questions, ideally in the <a href="#modellvergleich">model comparison</a> next to the base model.</p>
+
+<h3 id="workshop-use">Using and managing</h3>
+<ul>
+  <li>You pick the custom model in chat like any other model.</li>
+  <li>It only runs on this Mac and needs the base model. If you delete the base model, the custom model disappears from the picker too. Download the base model again and it's back.</li>
+  <li><b>Delete…</b> under <b>Custom Models</b> only removes the <span class="nw">add-on</span>. The base model stays.</li>
+</ul>
+
+<h3 id="workshop-problems">Common problems</h3>
+<div class="scroll"><table>
+<tr><th>What happens</th><th>What helps</th></tr>
+<tr><td><b>Start Training</b> stays gray</td><td>Examples (at least 10), the name or a base model are missing, or there isn't enough memory. Then pick a smaller base model.</td></tr>
+<tr><td>No examples are found</td><td>The project has no answered questions, or you haven't rated an answer with a thumbs up yet. When importing: check the format; every line needs a question and an answer.</td></tr>
+<tr><td>The base model list is empty</td><td>First download an MLX model under <b>Settings › Models › Models on This Mac</b>.</td></tr>
+<tr><td>“Done, but hardly better than the base model.”</td><td>More examples, or clearer ones. Contradicting answers to similar questions slow learning down. More iterations only help when there are enough examples.</td></tr>
+<tr><td>The model repeats the examples almost word for word</td><td>Too few or too similar examples with many iterations. Use more varied examples or fewer iterations.</td></tr>
+<tr><td>The model makes up facts</td><td>The workshop learns style, not reliable knowledge. Put facts into <a href="wissen.html">Knowledge</a> and use both together.</td></tr>
+</table></div>
+
+<div class="try"><h3>Try it</h3><p>Create a file <code>proposals.jsonl</code> with 20 to 30 lines in the format above, each with a request and the proposal as you would send it. Open <b>Window › Model Workshop</b>, choose <b>Fetch Examples › Import File (JSONL or CSV)…</b>, a small base model and the name “Proposal Texts”, and click <b>Start Training</b>.</p>
+<p class="expect"><b>What should happen:</b> after training, “Proposal Texts (angepasst)” appears in the model picker. Under <b>Custom Models</b> you see how much the error went down. The model answers a new request in chat with the structure of your proposals.</p></div>
 
 <h2 id="core-ai">Core AI (Preview)</h2>
 <p>Core AI is Apple's runtime for custom models on the CPU, GPU and Neural Engine, from macOS 27.2 and iOS 27.2. odAI uses Core AI as a third way to run models on your device, next to Apple <span class="nw">On-Device</span> and MLX. On iPhone and iPad in particular, it can be more efficient.</p>
