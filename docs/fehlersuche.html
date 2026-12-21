@@ -39,7 +39,7 @@
 <ul>
   <li>Mac: <b>Einstellungen › Datenschutz &amp; Sicherheit › Analyse &amp; Diagnose</b></li>
   <li>iPhone, iPad und Vision Pro: <b>Einstellungen › Datenschutz &amp; Sicherheit › Analyse &amp; Diagnose</b></li>
-  <li>odAI Node: <b>Node › Info › Diagnose und Support</b></li>
+  <li>odAI Node: <b>Einstellungen › Allgemein › Info › Diagnose und Support</b></li>
 </ul>
 <div class="scroll"><table>
 <tr><th>Eintrag</th><th>Was er tut</th></tr>
@@ -69,7 +69,7 @@
 <p>Stürzt odAI ab, liefert das System beim nächsten Start einen Bericht (über Apples MetricKit). Er bleibt auf dem Gerät und geht nur an jemanden, wenn du ihn selbst teilst.</p>
 <ul>
   <li>Mac: <b>Einstellungen › Datenschutz &amp; Sicherheit › Analyse &amp; Diagnose</b></li>
-  <li>odAI Node: <b>Node › Info › Diagnose und Support</b></li>
+  <li>odAI Node: <b>Einstellungen › Allgemein › Info › Diagnose und Support</b></li>
   <li>iPhone und iPad: <b>Einstellungen › Datenschutz &amp; Sicherheit › Analyse &amp; Diagnose</b></li>
 </ul>
 <p>Mit <b>Berichte teilen …</b> schickst du sie per Mail an uns, mit <b>Alle löschen …</b> entfernst du sie.</p>
@@ -77,12 +77,12 @@
 <h2 id="node-verbindung">Verbindung zum Node</h2>
 <div class="scroll"><table>
 <tr><th>Meldung</th><th>Ursache</th><th>Was du tust</th></tr>
-<tr><td>„Zertifikat des Nodes geändert“</td><td>Der Node wurde neu eingerichtet, oder jemand steht dazwischen.</td><td>Nur wenn du den Node wirklich neu eingerichtet hast: Fingerabdruck am Node unter <b>Node › Zugang &amp; Sicherheit</b> vergleichen, dann <b>Neuem Zertifikat vertrauen</b>. Sonst die IT fragen.</td></tr>
+<tr><td>„Zertifikat des Nodes geändert“</td><td>Der Node wurde neu eingerichtet, oder jemand steht dazwischen.</td><td>Nur wenn du den Node wirklich neu eingerichtet hast: Fingerabdruck am Node unter <b>Einstellungen › Datenschutz &amp; Sicherheit</b> vergleichen, dann <b>Neuem Zertifikat vertrauen</b>. Sonst die IT fragen.</td></tr>
 <tr><td>„Das Zertifikat passt nicht zur Kopplung …“</td><td>Der Fingerabdruck beim Koppeln stimmt nicht.</td><td>Kopplung abbrechen und am selben Netz neu starten. Bei MDM <code>NodeCertificateFingerprint</code> prüfen.</td></tr>
-<tr><td>„<span class="nw">Firmen-Token</span> fehlt, ist falsch oder für dieses Team gesperrt.“</td><td>Token falsch abgetippt, erneuert oder falsches Team.</td><td>Aktuelles Token unter <b>Personen › Teams</b> holen. Bei MDM <code>NodeEnrollmentToken</code> und <code>UserTeam</code> prüfen.</td></tr>
+<tr><td>„<span class="nw">Firmen-Token</span> fehlt, ist falsch oder für dieses Team gesperrt.“</td><td>Token falsch abgetippt, erneuert oder falsches Team.</td><td>Aktuelles Token unter <b>Personen › Nutzer und Teams</b> holen. Bei MDM <code>NodeEnrollmentToken</code> und <code>UserTeam</code> prüfen.</td></tr>
 <tr><td>Node wird nicht gefunden</td><td>Anderes Netz, Firewall oder Lokales Netzwerk nicht erlaubt.</td><td>Adresse von Hand eintragen. Port 52525 (TCP) muss offen sein. Unterwegs per VPN.</td></tr>
 </table></div>
-<p><b>Ist der Node erreichbar?</b> Im Terminal eines Macs im selben Netz:</p>
+<p><b>Ist der Node erreichbar?</b> Im Terminal eines Mac im selben Netz:</p>
 <pre><code>curl -k https://ki.firma.local:52525/health</code></pre>
 <p>Antwortet der Node mit <code>{"status":"ok", …}</code>, läuft er und ist erreichbar. Das <code>-k</code> ist nötig, weil der Node ein eigenes Zertifikat nutzt. odAI selbst prüft es über den Fingerabdruck.</p>
 
@@ -115,8 +115,8 @@
 
 <h2 id="cluster">Cluster und große Modelle</h2>
 <ul>
-  <li>Die <b><span class="nw">Live-Ansicht</span></b> unter <b>Rechenleistung › Macs</b> zeigt, welche Macs verbunden sind und wie viel jeder rechnet. Ein Mac ohne Werte ist nicht erreichbar oder außerhalb seiner Zeiten (<code>ClusterHours</code>, <code>ClusterIdleMinutes</code>).</li>
-  <li>„… antwortet nicht mehr. Das Modell wurde auf allen Macs gestoppt.“: Netz und Strom des genannten Macs prüfen, dann <b>Modell aufteilen …</b> neu starten.</li>
+  <li>Die <b><span class="nw">Live-Ansicht</span></b> unter <b>Rechenleistung › Cluster</b> zeigt, welche Mac verbunden sind und wie viel jeder rechnet. Ein Mac ohne Werte ist nicht erreichbar oder außerhalb seiner Zeiten (<code>ClusterHours</code>, <code>ClusterIdleMinutes</code>).</li>
+  <li>„… antwortet nicht mehr. Das Modell wurde auf allen Mac gestoppt.“: Netz und Strom des genannten Mac prüfen, dann <b>Modell aufteilen …</b> neu starten.</li>
   <li>Thunderbolt 5: Ist RDMA nicht bereit, nutzt odAI automatisch die <span class="nw">Netzwerk-Verteilung</span>. Prüfe <code>rdma_ctl enable</code>, siehe <a href="cluster.html#ein-modell">Cluster</a>.</li>
 </ul>
 

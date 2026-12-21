@@ -39,7 +39,7 @@
 <ul>
   <li>Mac: <b>Settings › Privacy &amp; Security › Analytics &amp; Diagnostics</b></li>
   <li>iPhone, iPad and Vision Pro: <b>Settings › Privacy &amp; Security › Analytics &amp; Diagnostics</b></li>
-  <li>odAI Node: <b>Node › About › Diagnostics &amp; Support</b></li>
+  <li>odAI Node: <b>Settings › General › About › Diagnostics &amp; Support</b></li>
 </ul>
 <div class="scroll"><table>
 <tr><th>Item</th><th>What it does</th></tr>
@@ -69,7 +69,7 @@
 <p>If odAI crashes, the system delivers a report on the next launch (via Apple's MetricKit). It stays on the device and only goes to someone if you share it yourself.</p>
 <ul>
   <li>Mac: <b>Settings › Privacy &amp; Security › Analytics &amp; Diagnostics</b></li>
-  <li>odAI Node: <b>Node › About › Diagnostics &amp; Support</b></li>
+  <li>odAI Node: <b>Settings › General › About › Diagnostics &amp; Support</b></li>
   <li>iPhone and iPad: <b>Settings › Privacy &amp; Security › Analytics &amp; Diagnostics</b></li>
 </ul>
 <p>Use <b>Share Reports…</b> to email them to us, <b>Delete All…</b> to remove them.</p>
@@ -77,9 +77,9 @@
 <h2 id="node-connection">Connecting to the node</h2>
 <div class="scroll"><table>
 <tr><th>Message</th><th>Cause</th><th>What to do</th></tr>
-<tr><td>“Node Certificate Changed”</td><td>The node was set up again, or someone is in between.</td><td>Only if you really set up the node again: compare the fingerprint on the node under <b>Node › Access &amp; Security</b>, then <b>Trust New Certificate</b>. Otherwise ask IT.</td></tr>
+<tr><td>“Node Certificate Changed”</td><td>The node was set up again, or someone is in between.</td><td>Only if you really set up the node again: compare the fingerprint on the node under <b>Settings › Privacy &amp; Security</b>, then <b>Trust New Certificate</b>. Otherwise ask IT.</td></tr>
 <tr><td>Certificate doesn't match the pairing</td><td>The fingerprint didn't match during pairing.</td><td>Cancel and pair again on the same network. With MDM, check <code>NodeCertificateFingerprint</code>.</td></tr>
-<tr><td>Enrollment token missing, wrong or blocked for this team</td><td>Token mistyped, renewed, or wrong team.</td><td>Get the current token under <b>People › Teams</b>. With MDM, check <code>NodeEnrollmentToken</code> and <code>UserTeam</code>.</td></tr>
+<tr><td>Enrollment token missing, wrong or blocked for this team</td><td>Token mistyped, renewed, or wrong team.</td><td>Get the current token under <b>People › Users and Teams</b>. With MDM, check <code>NodeEnrollmentToken</code> and <code>UserTeam</code>.</td></tr>
 <tr><td>Node not found</td><td>Different network, firewall, or Local Network not allowed.</td><td>Enter the address by hand. Port 52525 (TCP) must be open. On the go, use VPN.</td></tr>
 </table></div>
 <p><b>Is the node reachable?</b> In Terminal on a Mac on the same network:</p>
@@ -115,7 +115,7 @@
 
 <h2 id="cluster">Cluster and large models</h2>
 <ul>
-  <li>The <b>live view</b> under <b>Compute › Macs</b> shows which Macs are connected and how much each is computing. A Mac without values is unreachable or outside its hours (<code>ClusterHours</code>, <code>ClusterIdleMinutes</code>).</li>
+  <li>The <b>live view</b> under <b>Compute › Cluster</b> shows which Macs are connected and how much each is computing. A Mac without values is unreachable or outside its hours (<code>ClusterHours</code>, <code>ClusterIdleMinutes</code>).</li>
   <li>A Mac “stopped responding” and the model was stopped on all Macs: check network and power of that Mac, then start <b>Split Model…</b> again.</li>
   <li>Thunderbolt 5: if RDMA isn't ready, odAI automatically uses network distribution. Check <code>rdma_ctl enable</code>, see <a href="cluster.html#one-model">Cluster</a>.</li>
 </ul>

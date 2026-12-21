@@ -106,7 +106,7 @@
 
 <h3 id="workshop-check">Checking the result</h3>
 <p>The workshop holds back a tenth of the examples, at least two. Training never sees them. On them it measures the error of the base model before and of the custom model after training. Under <b>Custom Models</b> you then see, for example, “−35% error” and both values below it. If the error hardly went down, the workshop says: “Done, but hardly better than the base model.”</p>
-<p>The number shows how well the model imitates your examples, not whether its facts are right. So try it in chat with a few new questions, ideally in the <a href="#modellvergleich">model comparison</a> next to the base model.</p>
+<p>The number shows how well the model imitates your examples, not whether its facts are right. So try it in chat with a few new questions, ideally in the <a href="#model-comparison">model comparison</a> next to the base model.</p>
 
 <h3 id="workshop-use">Using and managing</h3>
 <ul>
@@ -152,7 +152,7 @@
   <li>odAI asks: <b>Move existing models to the new location?</b> With <b>Move</b>, odAI copies the models and deletes them at the old location only once everything has arrived. <b>Use New Location Only</b> leaves them where they are.</li>
 </ol>
 <p><b>Show in Finder</b> opens the folder, <b>Restore Default</b> goes back to the folder in your Library. If the drive isn't connected, odAI shows a warning and the models there are unavailable until you reconnect it. The location can't be changed while models are downloading.</p>
-<p>On the node it works the same way under <b>Services › Models</b>. Via MDM you set the location with <code>ModelsDirectory</code>.</p>
+<p>On the node it works the same way under <b>Settings › Models</b>. Via MDM you set the location with <code>ModelsDirectory</code>.</p>
 
 <h2 id="cloud-providers">More cloud providers</h2>
 <p>Besides Claude and OpenAI, you can set up these providers under <b>Settings › Cloud Providers</b>. Each one shows where it runs:</p>
@@ -177,7 +177,7 @@
 </ol><p class="expect"><b>What should happen:</b> The answer comes from LM Studio on your Mac. odAI doesn't ask you to agree to cloud use, because the server runs locally.</p></div>
 
 <h2 id="other-apps">Models from other apps</h2>
-<p>If you already have models in LM Studio, Ollama or the Hugging Face cache, odAI uses them without downloading again. You'll find them in odAI Pro under <b>Settings › Models › Models on This Mac</b> and on the node under <b>Services › Models</b>, in the section <b>Models from Other Apps</b>.</p>
+<p>If you already have models in LM Studio, Ollama or the Hugging Face cache, odAI uses them without downloading again. You'll find them in odAI Pro under <b>Settings › Models › Models on This Mac</b> and on the node under <b>Settings › Models</b>, in the section <b>Models from Other Apps</b>.</p>
 <ul>
   <li><b>Import</b> uses the model where it is. That saves space.</li>
   <li><b>Copy</b> makes your own copy in the <a href="#storage">model storage location</a>. The copy stays even if you delete the other app.</li>

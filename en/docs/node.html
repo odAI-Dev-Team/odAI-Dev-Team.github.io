@@ -40,17 +40,17 @@
 
 <h2>Teams and company tokens</h2>
 <ol>
-  <li>Open <b>People › Teams</b> and create a team, for example “Sales”.</li>
+  <li>Open <b>People › Users and Teams</b> and create a team, for example “Sales”.</li>
   <li>Set how many cloud tokens the team may use per month and how many each new person gets.</li>
   <li>Each team has a <b>company token</b>. Deploy it via MDM (see <a href="verteilung.html">Deploy with MDM</a>) or hand it out.</li>
 </ol>
-<p>The smaller remaining budget of person and team applies. A new token only blocks new enrollments; devices already enrolled stay connected. Enrolled people are listed under <b>People › Users</b>.</p>
+<p>The smaller remaining budget of person and team applies. A new token only blocks new enrollments; devices already enrolled stay connected. Enrolled people are listed under <b>People › Users and Teams</b>.</p>
 
 <h2>Models per team and user</h2>
 <p>You can decide which models and model profiles a team or a single person may use, for example local models only for certain groups.</p>
 
 <h2>Cloud</h2>
-<p>Under <b>Services › Cloud Providers</b>, add your organization's keys, for example for Claude, OpenAI, Azure OpenAI, Vertex AI or Mistral. The keys stay on the node; devices never see them.</p>
+<p>Under <b>Settings › Cloud Providers</b>, add your organization's keys, for example for Claude, OpenAI, Azure OpenAI, Vertex AI or Mistral. The keys stay on the node; devices never see them.</p>
 
 <h2>Log</h2>
 <p>Under <b>Log</b> you see who used which model when and with how many tokens, without the content of requests or answers.</p>
@@ -62,7 +62,7 @@
   <li>In the node's menu, choose <b>Connect Apple TV…</b>. A <span class="nw">4-digit</span> code appears; it's valid for 10 minutes.</li>
   <li>Enter the code on the Apple TV.</li>
 </ol>
-<p>To remove an Apple TV, go to <b>Node › Access &amp; Security › Displays</b> on the Mac.</p>
+<p>To remove an Apple TV, go to <b>Settings › Privacy &amp; Security › Displays</b> on the Mac.</p>
 
 <h2>Always on</h2>
 <p>With the MDM key <code>AlwaysOn</code>, the node runs permanently: it starts at login, “Quit” is missing from the menu, and the “Offer on the network” switch is locked. See <a href="verteilung.html#node-keys">Keys for the node</a>.</p>
@@ -100,8 +100,8 @@
 <h2 id="core-ai-distribute">Distributing Core AI models to devices (Preview)</h2>
 <p>The node can hold Core AI models for iPhone, iPad and Mac, so each device doesn't have to get them itself.</p>
 <ol>
-  <li>Under <b>Node › General</b>, turn on <b>Provide models to devices</b>.</li>
-  <li>Open <b>Services › Models</b>, section <b>Core AI Models for Devices</b>, and choose <b>Add Core AI Model…</b>. Pick the model's folder and confirm model and platform. The node checks the model, keeps its own copy and computes a checksum for every file.</li>
+  <li>Under <b>Settings › General</b>, turn on <b>Provide models to devices</b>.</li>
+  <li>Open <b>Settings › Models</b>, section <b>Core AI Models for Devices</b>, and choose <b>Add Core AI Model…</b>. Pick the model's folder and confirm model and platform. The node checks the model, keeps its own copy and computes a checksum for every file.</li>
   <li>On the devices, people choose <b>Download from Node</b> in <b>Settings › Models › Models on This Device</b>. Each device only sees models for its platform. If a download breaks off, the next attempt picks up where it stopped.</li>
 </ol>
 <p>If a team has model permissions, Core AI models need their own entry there. Via MDM you decide whether the node accepts Core AI at all and which models, see <a href="verteilung.html#node-keys">Keys for the node</a>.</p>
@@ -112,26 +112,26 @@
 <figure class="shot"><img src="../../assets/img/en/b26/live-uebersicht.jpg" alt="Live › Overview: categories, the last hour by route and the Macs." decoding="async"><figcaption>Live › Overview: categories, the last hour by route and the Macs.</figcaption></figure>
 <div class="scroll"><table>
 <tr><th>View</th><th>What it shows</th></tr>
-<tr><td><b>Overview</b></td><td>Requests today, categories, the last hour by route, budget, and <b>Errors on Devices Today</b>, including how often <b>Retry Helped</b>.</td></tr>
-<tr><td><b>Routing</b></td><td>How requests flow through the router live and where they branch off: on the node, redacted to the cloud, to the cloud or blocked.</td></tr>
-<tr><td><b>Cluster</b></td><td>Which Macs are computing, with load and memory for each Mac.</td></tr>
+<tr><td><b>Overview</b></td><td>Cards such as requests today, the last hour by route, cloud costs, load per Mac and <b>Errors on Devices Today</b>, including how often <b>Retry Helped</b>. Choose the cards with <b>Customize …</b>.</td></tr>
+<tr><td><b>Routing</b></td><td>How requests run live as a ring from the router to their destination: on the node, to the cloud with replacement, to the cloud or blocked.</td></tr>
+<tr><td><b>Cluster</b></td><td>The layout as a tree with main node, members and a dashed standby node, with load and memory for each Mac.</td></tr>
 </table></div>
 <figure class="shot narrow"><img src="../../assets/img/en/b26/live-routing.jpg" alt="Live › Routing: branches from local to cloud." decoding="async"><figcaption>Live › Routing: branches from local to cloud.</figcaption></figure>
 <p>The colors are the same everywhere: green is <b>Local only</b>, orange <b>Cloud with Replacement</b>, blue <b>Cloud allowed</b>, red blocked and indigo the router. At the bottom, <b>Privacy today</b> shows how many requests stayed on the node and how many went to the cloud redacted, plus the <b>cloud budget this month</b>.</p>
 <p>The view only shows counts and routes, never questions or answers. With Reduce Motion turned on, the dots stand still. A connected Apple TV has the same view in its <b>Live</b> tab, dark for the big screen.</p>
 
 <h2 id="errors">Rules for errors</h2>
-<p>Under <b>Model Selection › Learning › When Errors Occur</b> you set how your team's devices handle errors: retry automatically, fall back to another model, the “Send Again” button, partial answers and whether devices report errors. With <b>Applies To</b> you choose <b>All Devices</b> or a team. Values for a team replace the defaults for all devices; <b>Same as All Devices</b> keeps them.</p>
+<p>Under <b>Routing › Automatic › When Errors Occur</b> you set how your team's devices handle errors: retry automatically, fall back to another model, the “Send Again” button, partial answers and whether devices report errors. With <b>Applies To</b> you choose <b>All Devices</b> or a team. Values for a team replace the defaults for all devices; <b>Same as All Devices</b> keeps them.</p>
 <p>Devices only report counts and, if set, the shortened error message, never the question or the answer. MDM settings take precedence, see <a href="mdm-einstellungen.html">All MDM settings</a>.</p>
 
 <h2 id="team-collections-cloud">Team collections and the cloud</h2>
-<p>Under <b>Services › Knowledge</b> you set <b>Results to Cloud Models</b> for each collection: local only, with replacement or allowed. Devices follow it even when a cloud model is selected there. Via MDM you set the tier for all collections with <code>KnowledgeCloudPolicy</code>.</p>
+<p>Under <b>Settings › Features › Knowledge</b> you set <b>Results to Cloud Models</b> for each collection: local only, with replacement or allowed. Devices follow it even when a cloud model is selected there. Via MDM you set the tier for all collections with <code>KnowledgeCloudPolicy</code>.</p>
 
 <h2 id="storage">Model storage location</h2>
-<p>Under <b>Services › Models</b> you choose with <b>Change…</b> where the node keeps its models, including on an external drive. This applies to the app and the background service. If the service runs before <span class="nw">sign-in</span>, it may need Full Disk Access for removable drives (PPPC profile for <code>de.odAI.Node</code>).</p>
+<p>Under <b>Settings › Models</b> you choose with <b>Change…</b> where the node keeps its models, including on an external drive. This applies to the app and the background service. If the service runs before <span class="nw">sign-in</span>, it may need Full Disk Access for removable drives (PPPC profile for <code>de.odAI.Node</code>).</p>
 
 <h2 id="users-teams">Add users and teams</h2>
-<p>Under <b>People › Users</b> and <b>People › Teams</b>, you see the list on the left and the details of the selected person or team on the right: budget, allowed models, access and this month's usage. <b>Show in Log</b> jumps to their entries.</p>
+<p>Under <b>People › Users and Teams</b>, use the switch at the top to choose <b>Users</b> or <b>Teams</b>. The list is on the left, the details of the selected person or team on the right: budget, allowed models, access and this month's usage. <b>Show in Log</b> jumps to their entries.</p>
 <p><b>＋</b> starts an assistant that guides you step by step:</p>
 <div class="scroll"><table>
 <tr><th></th><th>New User</th><th>New Team</th></tr>
@@ -142,9 +142,9 @@
 </table></div>
 <p>“Per new person” is what each person gets who signs up through the company token. The smaller remaining budget of person and team always applies.</p>
 <div class="try"><h2>Try it</h2><ol>
-  <li>In the <b>odAI Node</b> window, open <b>People › Teams</b> and click <b>＋</b>.</li>
+  <li>In the <b>odAI Node</b> window, open <b>People › Users and Teams</b> and click <b>＋</b>.</li>
   <li>Enter <i>Sales</i> as the name, set <b>Per new person</b> to <i>50000</i> and click <b>Next</b> until <b>Done</b>.</li>
-  <li>Under <b>People › Users</b>, use <b>＋</b> to add a person to the Sales team.</li>
+  <li>Under <b>People › Users and Teams</b>, use <b>＋</b> to add a person to the Sales team.</li>
 </ol><p class="expect"><b>What should happen:</b> The team appears in the list on the left. In the last step, the new person gets a QR code to connect in odAI under <b>Settings › Nodes</b>.</p></div>
 
 <h2 id="log-filters">Filter and export the log</h2>
@@ -155,7 +155,7 @@
 </ul>
 
 <h2 id="device-cloud">Device data for cloud models</h2>
-<p>Out of the box, only a local model uses a device's calendar, reminders and contacts. Under <b>Model Selection › Automatic</b>, you can turn on <b>Calendar, Reminders and Contacts for Cloud Models Too</b>.</p>
+<p>Out of the box, only a local model uses a device's calendar, reminders and contacts. Under <b>Routing › Automatic</b>, you can turn on <b>Calendar, Reminders and Contacts for Cloud Models Too</b>.</p>
 <ul>
   <li>A cloud model may then look up and create events, reminders and contacts on the device. What it looks up goes to the cloud provider.</li>
   <li>This never happens for confidential or redacted requests.</li>
@@ -172,7 +172,7 @@
 <p>The dots in <b>Live</b> only move when requests are actually running. The numbers count from midnight. Click a number to see the list behind it, for example which devices had errors today and how often a retry helped. Cluster members now also show <b>Live</b> and <b>Updates</b>.</p>
 
 <h2 id="xcode">Use your node in Xcode</h2>
-<p>Xcode can ask your node for coding help. For this, there's the model <b>odAI Code</b>. It runs through your node's <b>Code</b> category, with budget, priority, cluster and log like any other request. You choose the model behind it under <b>Model Selection › Categories</b>. “odAI Code” doesn't appear in odAI itself, only in Xcode.</p>
+<p>Xcode can ask your node for coding help. For this, there's the model <b>odAI Code</b>. It runs through your node's <b>Code</b> category, with budget, priority, cluster and log like any other request. You choose the model behind it under <b>Routing › Categories</b>. “odAI Code” doesn't appear in odAI itself, only in Xcode.</p>
 
 <h3 id="xcode-why">Why there are four ways</h3>
 <p>Xcode knows two kinds of providers, and both set strict conditions:</p>
@@ -200,7 +200,7 @@
 
 <h3>2. For Xcode on This Mac</h3>
 <ol>
-  <li>On the node, under <b>Node › Access &amp; Security</b>, turn on the switch <b>For Xcode on This Mac</b> in the <b>Xcode</b> section.</li>
+  <li>On the node, under <b>Settings › Privacy &amp; Security</b>, turn on the switch <b>For Xcode on This Mac</b> in the <b>Xcode</b> section.</li>
   <li>Set up Xcode as in way 1 with <b>Locally Hosted</b> and port <code>11500</code>, then turn on <b>odAI Code</b>.</li>
 </ol>
 <p>“Locally Hosted” can't send an access code. Requests therefore count as the node's admin. The node only accepts connections from this Mac, rejects requests from a browser and only opens the model list and chat. Other programs on this Mac could still use the port. That's why the switch is off by default and can be locked via MDM (<code>XcodeLocalAccess</code>).</p>
@@ -208,7 +208,7 @@
 <h3 id="xcode-network">3. For Xcode on the Network</h3>
 <p>For this, the node creates its own small certificate authority and issues itself a certificate. A developer Mac that trusts it once then accepts the node in Xcode.</p>
 <ol>
-  <li>On the node, under <b>Node › Access &amp; Security</b>, turn on the switch <b>For Xcode on the Network</b> in the <b>Xcode</b> section.</li>
+  <li>On the node, under <b>Settings › Privacy &amp; Security</b>, turn on the switch <b>For Xcode on the Network</b> in the <b>Xcode</b> section.</li>
   <li>Pass on the <b>Profile for Developer Macs</b> with <b>Share…</b> via AirDrop or Mail, or save it with <b>Save…</b>.</li>
   <li>Open the profile on the developer Mac and install it under <b>System Settings › General › Device Management</b>. Compare the fingerprint with the one shown on the node.</li>
   <li>In Xcode, under <b>Settings › Intelligence</b>, choose <b>Internet Hosted</b> in <b>Add a Model Provider…</b>. Enter the address the node shows, for example <code>https://mac-studio.local:52526</code>, without <code>/v1</code>. Use your access code as the API key. Leave <b>API Key Header</b> empty.</li>
@@ -243,10 +243,10 @@
 </table></div>
 
 <h2 id="cloud-page">Cloud providers on the node</h2>
-<p>Under <b>Services › Cloud Providers</b>, the providers you've already <b>Set Up</b> are at the top. Below come <b>Data Stays in the EU</b>, <b>More Providers</b> and <b>Own Server</b>. Each provider has its own page with access and privacy. <b>Remove Provider…</b> deletes its key from the keychain. Categories that use one of its models then use their fallback model.</p>
+<p>Under <b>Settings › Cloud Providers</b>, the providers you've already <b>Set Up</b> are at the top. Below come <b>Data Stays in the EU</b>, <b>More Providers</b> and <b>Own Server</b>. Each provider has its own page with access and privacy. <b>Remove Provider…</b> deletes its key from the keychain. Categories that use one of its models then use their fallback model.</p>
 
 <h2 id="port">Change the port</h2>
-<p>Out of the box, the node is reachable on port <code>52525</code>. Under <b>Node › Access &amp; Security</b>, change it in the <b>Network</b> section with <b>Change…</b>.</p>
+<p>Out of the box, the node is reachable on port <code>52525</code>. Under <b>Settings › Privacy &amp; Security</b>, change it in the <b>Network</b> section with <b>Change…</b>.</p>
 <ul>
   <li>The node restarts on the new port. Running requests are cut off.</li>
   <li>Devices and other Macs in the cluster find the node again on the local network by themselves. Addresses entered by hand and firewall rules need the new port.</li>
@@ -257,7 +257,7 @@
 <p>As long as a node has no admin yet, setup via iPhone is open for 15 minutes after each start. Three wrong attempts lock it. Under <b>Launch Mode</b>, <b>Reopen Setup</b> gives you another 15 minutes and three attempts without restarting the Mac (see <a href="#setup">Set up a node with your iPhone</a>).</p>
 
 <h2 id="node-web-search">Web search on the node</h2>
-<p>Under <b>Services › Web Search</b> you offer the <b>Search the Web</b> tool to everyone who works through the node: chats, agents and devices without their own key.</p>
+<p>Under <b>Settings › Features › Web Search</b> you offer the <b>Search the Web</b> tool to everyone who works through the node: chats, agents and devices without their own key.</p>
 <ul>
   <li><b>Search Service:</b> Brave Search (USA), Mojeek (UK) or your own SearXNG server. The key is stored in the keychain of the node Mac.</li>
   <li><b>Redact Search Queries</b> removes names, addresses and numbers before sending, as with the cloud.</li>
@@ -268,7 +268,7 @@
 <p>With MDM: <code>WebSearchEnabled</code>, <code>WebSearchService</code>, <code>WebSearchRedact</code>, <code>WebSearchConfidential</code>, <code>WebSearchMonthlyLimit</code>, <code>ReadLinksInChat</code>.</p>
 
 <h2 id="node-images">Images on the node</h2>
-<p>Under <b>Services › Images</b> you offer <b>Create Image</b> to devices that chose “Through the Node” or “Automatic”. The images go back to the device, the node doesn't store them.</p>
+<p>Under <b>Settings › Features › Create Images</b> you offer <b>Create Image</b> to devices that chose “Through the Node” or “Automatic”. The images go back to the device, the node doesn't store them.</p>
 <ul>
   <li><b>Local Image Model:</b> mflux computes with MLX on the node Mac. Alternatively, an image app like Draw Things works through its local interface.</li>
   <li><b>Cloud (Fallback):</b> OpenAI or Google when no local generator is running. Never for confidential descriptions and never for child and teen profiles. They only get images with Image Playground on their device.</li>
@@ -293,7 +293,7 @@
   <li>After 5 minutes without a cause, the node reports the alert as <b>Resolved</b>.</li>
 </ul>
 <h3>Where alerts go</h3>
-<p>Under <b>Node › Notifications</b> you decide who learns what:</p>
+<p>Under <b>Settings › Notifications</b> you decide who learns what:</p>
 <ul>
   <li><b>Notifications on This Mac:</b> <b>All</b>, <b>From Warning</b> or <b>Critical Only</b>. Critical alerts arrive as time sensitive, even during a Focus, if you allow that in System Settings.</li>
   <li><b>Channels:</b> Email through your company's mail server (encrypted only) and webhooks with templates for Microsoft Teams, Slack, Mattermost, ntfy, PagerDuty and Jira Service Management. A test sends a message through every active channel.</li>
@@ -342,7 +342,7 @@
 <p>Under <b>Company <span class="nw">Sign-In</span> (SSO)</b> you change the issuer, client ID, <b>Group Claim</b> and the <b>Group → Team</b> mapping. The first matching group determines the team. For <b>Without Matching Group</b> you pick a team or <b>No Access</b>. No secret is needed. Values from the node's MDM profile take precedence.</p>
 
 <h2 id="team-tokens">Team tokens: expiry, maximum, genuine apps only</h2>
-<p>Under <b>People › Teams</b> you create a team's token with <b>Create</b>. It is <b>visible only now</b>: copy it or show the QR code. After that the node stores only a hash and shows <b>Hidden</b>.</p>
+<p>Under <b>People › Users and Teams</b> you create a team's token with <b>Create</b>. It is <b>visible only now</b>: copy it or show the QR code. After that the node stores only a hash and shows <b>Hidden</b>.</p>
 <ul>
   <li><b>Expiry Date</b>: new tokens expire after 90 days by default. After that, nobody new can enroll with this token.</li>
   <li><b>Maximum Enrollments</b>: how many devices may enroll with the token. <b>Enrollments With This Token</b> shows how many already have.</li>
@@ -354,7 +354,7 @@
 <p>If your MDM sets the tokens (<code>EnrollmentTokens</code>), better give only the hash (<code>TokenHash</code>), so the profile contains no secret. Applying the same profile again doesn't lift a block or reset the counter. Example under <a href="verteilung.html">Deploy with MDM</a>.</p>
 
 <h2 id="alerts-icloud">Alerts on the go via iCloud</h2>
-<p>Under <b>Node › Notifications</b> turn on <b>On the go via iCloud</b>. Admins with the odAI Node app then get alerts even when their iPhone isn't on the node's network. The content is encrypted; Apple only delivers the generic notification “New alert on a node”. This needs a user signed in to iCloud on the node Mac; it doesn't work as a background service without a <span class="nw">signed-in</span> user. Email and webhooks always work. Off by default, with MDM: <code>AlertICloudRelay</code>.</p>
+<p>Under <b>Settings › Notifications</b> turn on <b>On the go via iCloud</b>. Admins with the odAI Node app then get alerts even when their iPhone isn't on the node's network. The content is encrypted; Apple only delivers the generic notification “New alert on a node”. This needs a user signed in to iCloud on the node Mac; it doesn't work as a background service without a <span class="nw">signed-in</span> user. Email and webhooks always work. Off by default, with MDM: <code>AlertICloudRelay</code>.</p>
 
 <h2 id="coding-tools">Claude Code, Codex and Ollama apps</h2>
 <p>Besides Xcode, other coding tools work with your node too. It also speaks the Claude API (<code>/v1/messages</code>), OpenAI Responses (<code>/v1/responses</code>) and Ollama (<code>/api/chat</code>, <code>/api/generate</code>, <code>/api/tags</code>). Every request follows the same rules as in chat: access code or company <span class="nw">sign-in</span>, router, budget, replacing before the cloud, and the log.</p>
@@ -368,10 +368,10 @@
 <p>The addresses are the same as for <a href="#xcode">Xcode</a>. The bridge in odAI Pro only passes on Chat Completions. The programs' own tools, such as reading files or running commands, keep running in the program. Images are passed on, files and “thinking” blocks are not.</p>
 
 <h2 id="no-setup">Online services without setup on the node</h2>
-<p>Under <b>Services › Online Services</b>, the <b>No Setup on the Node</b> section lists the services each person signs in to on their own device.</p>
+<p>Under <b>Settings › Online Services</b>, the <b>No Setup on the Node</b> section lists the services each person signs in to on their own device.</p>
 
 <h2 id="node-backup">Node backup</h2>
-<p>The node backs itself up, daily by default once a location is set. You find everything in the node window under <b>Node › Backup</b>.</p>
+<p>The node backs itself up, daily by default once a location is set. You find everything in the node window under <b>Settings › Backup</b>.</p>
 <ul>
   <li><b>What is backed up</b>: rules, users, teams, admin devices, alerts, cluster, team knowledge, tasks and settings. With <b>Include Keys and TLS Identity</b> the node's keychain is added. The node downloads models again.</li>
   <li><b>When</b>: on a schedule or only manually with <b>Back Up Now</b>. The node also backs up before an update, before switching the launch mode and before a rule import.</li>
@@ -379,7 +379,7 @@
   <li><b>Retention</b>: the newest backup per day, week and month is kept, in the number you choose. The newest one always stays.</li>
   <li><b>Encryption</b>: every backup is encrypted. Keep the recovery key outside this Mac, for example in IT's password manager. Without it, a backup can't be opened on a new Mac.</li>
 </ul>
-<figure class="shot"><img src="../../assets/img/en/b62/node-backup.jpg" alt="odAI Node: Node › Backup with schedule, status, location and retention." decoding="async"><figcaption>odAI Node: Node › Backup with schedule, status, location and retention.</figcaption></figure>
+<figure class="shot"><img src="../../assets/img/en/b62/node-backup.jpg" alt="odAI Node: Settings › Backup with schedule, status, location and retention." decoding="async"><figcaption>odAI Node: Settings › Backup with schedule, status, location and retention.</figcaption></figure>
 
 <h3 id="node-backup-test">Test and Restore</h3>
 <ul>
@@ -389,14 +389,98 @@
 </ul>
 <p>On the go, the <b>odAI Node</b> app shows the last backup and the last test under <b>Nodes › your node › Backup</b>, and you can start <b>Back Up Now</b> or <b>Check Now</b>. Location and restore are set on the node Mac.</p>
 <p>With MDM: <code>BackupEnabled</code>, <code>BackupSchedule</code>, <code>BackupRetention</code>, <code>BackupIncludeSecrets</code>, <code>BackupDestinationType</code> with the destination details, <code>BackupRecoveryCertificate</code>, <code>BackupTestRestoreInterval</code> (days, 0 = off) and <code>AllowBackupRestore</code> (false locks restoring, for example if only IT should restore). All keys are listed under <a href="mdm-einstellungen.html#node-backup">MDM settings</a>.</p>
-<div class="try"><h3>Try it</h3><p>Set a location under <b>Node › Backup</b>, click <b>Back Up Now</b> and then, under <b>Test and Restore</b>, click <b>Check Now</b>.</p>
+<div class="try"><h3>Try it</h3><p>Set a location under <b>Settings › Backup</b>, click <b>Back Up Now</b> and then, under <b>Test and Restore</b>, click <b>Check Now</b>.</p>
 <p class="expect"><b>What should happen:</b> <b>Status</b> shows the new backup with the reason “Manual”, and shortly after, <b>Last test</b> shows “Passed” with date and time.</p></div>
+
+<h2 id="node-window">The odAI Node window</h2>
+<p>Since build 71, the odAI Node window is laid out like System Settings. At the top of the sidebar is your node with its name and state, below it <b>Finish Setting Up</b> while something is still missing. Then come the areas for everyday use, and <b>Settings</b> sits at the very bottom.</p>
+<div class="scroll"><table>
+<tr><th>Area</th><th>Pages</th></tr>
+<tr><td>no heading</td><td><b>Live</b>, <b>Alerts</b>, <b>Log</b>, <b>Costs</b></td></tr>
+<tr><td><b>Routing</b></td><td><b>Automatic</b> (with <b>Learning</b> and <b>When Errors Occur</b>), <b>Categories</b>, <b>Model Profiles</b></td></tr>
+<tr><td><b>People</b></td><td><b>Users and Teams</b>, <b>Parental Controls</b></td></tr>
+<tr><td><b>Compute</b></td><td><b>Cluster</b> (with a page for each Mac and <b>Priority and Shares</b>)</td></tr>
+<tr><td><b>Settings</b> (bottom)</td><td><b>General</b>, <b>Notifications</b>, <b>Privacy &amp; Security</b>, <b>Company <span class="nw">Sign-In</span></b> · <b>Models</b>, <b>Cloud Providers</b>, <b>Online Services</b>, <b>Features</b> · <b>Backup</b></td></tr>
+</table></div>
+<p>Each row in Settings shows its state on the right, for example how many cloud providers are set up. A click goes one level deeper, the arrow to the left of the title (or <kbd>⌘</kbd> <kbd>[</kbd>) goes back. The search field at the top of the sidebar finds pages by title, keyword and MDM key.</p>
+<p>The sidebar icons are monochrome by default. Turn on color, as in odAI Pro, under <b>Settings › General › Address &amp; Behavior</b>, or via MDM with <code>ColoredSidebarIcons</code>. A Mac that computes as a member of a cluster shows only a few pages; the main node manages the rest.</p>
+
+<h2 id="live-cards">Live: cards, ring and tree</h2>
+<p>Under <b>Live</b>, choose the view at the top: <b>Overview</b>, <b>Routing</b> or <b>Cluster</b>.</p>
+<ul>
+  <li><b>Overview</b> is made of cards, such as requests today, the last hour by route, cloud costs, load per Mac and errors on devices. With <b>Customize …</b> you hide cards, and <b>Show all</b> brings them back. A click on a card opens the matching page.</li>
+  <li><b>Routing</b> shows the routes as a ring: each request runs from the router to its destination, local only, to the cloud with replacement, to the cloud, or blocked. The colors are the same everywhere in the node.</li>
+  <li><b>Cluster</b> shows the layout as a tree: the main node at the top, the Macs in the cluster below. A standby node is connected with a dashed line; it keeps in sync and takes over if the main node fails. Macs that compute one model together over Thunderbolt 5 appear as one group.</li>
+</ul>
+<p>Names of people appear in Live only if <b>People in Reports</b> allows it (see <a href="#node-settings">Node settings</a>). Live never shows questions or answers.</p>
+
+<h2 id="users-and-teams">Users and teams on one page</h2>
+<p>Under <b>People › Users and Teams</b>, use the switch at the top to choose <b>Users</b> or <b>Teams</b>. The list is on the left, the details of the selection next to it: access, limits and models, parental controls and this month's activity. <b>Show in Log</b> jumps to the entries.</p>
+<ul>
+  <li><b>Change several at once</b>: select several people or teams with <kbd>⌘</kbd>-click or <kbd>⇧</kbd>-click. The right side then shows the shared value. Fields marked <b>Mixed</b> stay as they are for each person until you change them. <b>Change for All Selected</b> applies your change.</li>
+  <li><b>Actions</b> for the selection: <b>Create New Access Codes …</b> (the old ones stop working) and <b>Export as CSV …</b>. The CSV file contains no access codes.</li>
+  <li>You add new people and teams with the assistant, as before.</li>
+</ul>
+
+<h2 id="data-access-deletion">Data access and deletion per person</h2>
+<p>For GDPR requests, the details of each person have a section <b>This Person’s Data</b>:</p>
+<ul>
+  <li><b>Data Access › Export…</b> saves everything the node has stored about this person as a JSON file: log, costs, feedback and stored texts.</li>
+  <li><b>Delete Data › Delete…</b> removes this person's log, usage, feedback and stored texts from the node. Access stays, so the person can keep using odAI. Deleting can't be undone. Afterwards the node shows how many entries were deleted.</li>
+</ul>
+<p>What is on the person's devices, such as chats, isn't affected. The person deletes that in odAI themselves.</p>
+
+<h2 id="change-log">Change log</h2>
+<p>Under <b>Log</b>, choose <b>Requests</b>, <b>Changes</b>, <b>Business Systems</b> or <b>System Logs</b> at the top. <b>Changes</b> lists every change to settings, people, teams, categories, budgets and keys, with time, admin and route: in the odAI Node window, in the odAI Node app, through a <span class="nw">sign-in</span> or via MDM. Keys appear by name only, never with their value. You can filter by route and area.</p>
+<p>The node keeps entries for 365 days by default. Set the period under <b>Settings › Privacy &amp; Security</b>, or via MDM with <code>ChangeLogRetentionDays</code> (30 to 3650). The odAI Node app shows the change log too, read only.</p>
+
+<h2 id="filevault">Notice when FileVault is off</h2>
+<p>If FileVault is off on the node's Mac, odAI Node points it out, also in the odAI Node app. Without FileVault, the node's data, such as the log and team knowledge, sits unencrypted on the disk. Turn on FileVault in System Settings under <b>Privacy &amp; Security</b>.</p>
+
+<h2 id="node-settings">Node settings</h2>
+<p>Under <b>Settings</b> at the bottom of the sidebar you find everything you rarely change:</p>
+<div class="scroll"><table>
+<tr><th>Page</th><th>What you set there</th></tr>
+<tr><td><b>General</b></td><td>Software update, network and Xcode as their own pages, <b>About</b>, <b>Launch Mode and Setup</b>, and a separate section for <b>Admin Devices</b> and Apple TV.</td></tr>
+<tr><td><b>Notifications</b></td><td>Where alerts go, a rule for each alert (change its level or turn it off) and planned maintenance windows.</td></tr>
+<tr><td><b>Privacy &amp; Security</b></td><td><b>Replace Personal Details</b> as its own page, <b>People in Reports</b>, how long the log and change log keep entries, access and certificates in one place, and the address for QR codes.</td></tr>
+<tr><td><b>Company <span class="nw">Sign-In</span></b></td><td>The node detects the provider, shows the admin group, checks the connection and sets how long a <span class="nw">sign-in</span> lasts.</td></tr>
+<tr><td><b>Models</b></td><td>The node's models, the storage location under <b>For Devices</b>, and download sources as their own page.</td></tr>
+<tr><td><b>Cloud Providers</b></td><td>Keys per provider, plus cloud models only and <b>Keys Only from Keychain</b>.</td></tr>
+<tr><td><b>Online Services</b></td><td>Grouped by state like Internet Accounts, Notion and Confluence as their own pages, plus business systems.</td></tr>
+<tr><td><b>Features</b></td><td><b>Web Search</b>, <b>Create Images</b>, <b>Knowledge</b>, <b>Company Templates</b>, <b>Company skills</b> (with import, teams and export) and <b>Tasks on the node</b> (with <b>Pause</b>, <b>Run Now</b> and <b>Stop</b>). Each feature can be allowed or blocked per team, also via MDM.</td></tr>
+<tr><td><b>Backup</b></td><td>Schedule, location and retention, plus a history of backups, test restores and errors on its own page.</td></tr>
+</table></div>
+<h3 id="people-in-reports">People in reports</h3>
+<p>Under <b>Settings › Privacy &amp; Security</b> you decide for the whole node how people appear in Live, costs, exports, interfaces, alerts and on Apple TV:</p>
+<ul>
+  <li><b>With names</b> (default)</li>
+  <li><b>Initials only</b>: a fixed abbreviation per person instead of the name</li>
+  <li><b>Off</b>: teams only</li>
+</ul>
+<p>Individual pages can only be stricter, never more open. Via MDM: <code>PersonalDataInReports</code> with <code>names</code>, <code>initials</code> or <code>off</code>.</p>
+<h3 id="sso-duration">How long a company <span class="nw">sign-in</span> lasts</h3>
+<p>Under <b>Settings › Company <span class="nw">Sign-In</span></b> you choose how long a <span class="nw">sign-in</span> lasts, 24 hours by default. After that the node asks the provider again whether the person is still allowed. Via MDM: <code>SSOSessionHours</code> (1 to 720).</p>
+<div class="try"><h3>Try it</h3><ol>
+  <li>In the <b>odAI Node</b> window, open <b>People › Users and Teams</b> and select two people with <kbd>⌘</kbd>-click.</li>
+  <li>Look for fields marked <b>Mixed</b> on the right, then click <b>Export as CSV …</b> under <b>Actions</b>.</li>
+  <li>Then open <b>Log</b> and switch to <b>Changes</b> at the top.</li>
+</ol><p class="expect"><b>What should happen:</b> The CSV file has one row per person, without access codes. The change log shows your latest changes to the node with time and route.</p></div>
+
+<h2 id="business-systems">Business systems</h2>
+<p>odAI Pro can look things up in your company's systems: customers, opportunities and cases in <b>Salesforce</b>, tickets and knowledge articles in <b>ServiceNow</b>, customers and contacts in <b>Dynamics 365</b>, and through a <b>company MCP server</b>, for example the SAP Integration Suite. You find the templates under <b>Settings › Online Services &amp; Apps</b>.</p>
+<ul>
+  <li>By default odAI only reads. Tools that write are available only once your organization allows them.</li>
+  <li>Each system needs an entry by your IT with the provider, such as an External Client App in Salesforce or an app registration in Entra. After that, you sign in yourself with your company account.</li>
+  <li>For each system your organization decides whether content goes only to local models, to the cloud only with replacement, or freely. Via MDM: <code>BusinessSystems</code> sets up systems for everyone, <code>BusinessSystemPrivacy</code> sets the level.</li>
+  <li>If you ask through a node, every call is listed on the node under <b>Log › Business Systems</b>: only system, tool, person and result. Questions, arguments and answers stay on the device.</li>
+</ul>
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on a second Mac (or, for testing, the same one) and choose <b>Manage Node…</b> from the menu bar icon.</li>
-<li>Under <b>People › Teams</b>, create the team <code>Test</code> and copy its company token.</li>
+<li>Under <b>People › Users and Teams</b>, create the team <code>Test</code> and copy its company token.</li>
 <li>In odAI Pro, enter the token in the access code field under <b>Settings › Nodes</b>.</li>
 <li>Pick the model <b>Automatic</b> in a chat and ask something.</li>
-<li>Look at <b>People › Users</b> and <b>Log</b> in the node.</li></ol><p class="expect"><b>What should happen:</b> Your device appears under Users, and the log shows the request with model and tokens, but without content.</p></div>
+<li>Look at <b>People › Users and Teams</b> and <b>Log</b> in the node.</li></ol><p class="expect"><b>What should happen:</b> Your device appears under Users, and the log shows the request with model and tokens, but without content.</p></div>
 <div class="pager"><a href="mdm-einstellungen.html">← All MDM settings</a><a href="routing.html">Router and <span class="nw">auto-routing</span> →</a></div>
 </article>
 </div>

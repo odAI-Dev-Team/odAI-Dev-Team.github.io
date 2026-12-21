@@ -29,14 +29,14 @@
 <p>Tools that change something ask before every call. For scheduled agents, the question arrives as a notification; without an answer, the step is skipped after 30 minutes. See <a href="agenten.html#freigaben">Agents</a>.</p>
 
 <h2>Youth protection</h2>
-<p>For certain groups, such as students, choose an age rating in the node under <b>People › Teams</b>, just like in the App Store (settings under <b>People › Parental Controls</b>). Groups with youth protection only use local models; questions and answers are checked first and unsuitable content is blocked. By default, the log only shows count and topic, not the text.</p>
+<p>For certain groups, such as students, choose an age rating in the node under <b>People › Parental Controls</b>, just like in the App Store (settings under <b>People › Parental Controls</b>). Groups with youth protection only use local models; questions and answers are checked first and unsuitable content is blocked. By default, the log only shows count and topic, not the text.</p>
 
 <h2 id="pseudonymisierung">Pseudonymization</h2>
 <p>In categories with the level <b>Cloud with Replacement</b>, the node replaces personal data such as names, addresses or phone numbers with placeholders before the request goes to the cloud. It puts the real data back into the answer. The mapping stays on the node.</p>
 <div class="note"><p>Detection of personal data is automatic and can't reliably catch every detail. For strictly confidential content we recommend the level “local only”.</p></div>
 
 <h2 id="what-gets-replaced">What gets replaced</h2>
-<p>Under <b>Node › Privacy</b>, you choose which details the node replaces before a request goes to the cloud. Each chosen kind becomes a placeholder like <code>[PERSON_1]</code>:</p>
+<p>Under <b>Settings › Privacy &amp; Security › Replace Personal Details</b>, you choose which details the node replaces before a request goes to the cloud. Each chosen kind becomes a placeholder like <code>[PERSON_1]</code>:</p>
 <p>The kinds come in six groups, from people and contact to credentials and your own terms. All of them with their codes are listed under <a href="datenschutz-funktionen.html#placeholders">Placeholders when replacing</a>.</p>
 <ul>
   <li>Kinds you don't select go to the cloud in plain text.</li>
@@ -47,14 +47,14 @@
 <h2 id="report">Report</h2>
 <p><b>Today with Replacement</b> shows how many requests were redacted and how many details were replaced. <b>Open Report</b> shows this for today, 7 days or longer, by kind. The node only keeps numbers for this, never which values were replaced.</p>
 <div class="try"><h2>Try it</h2><ol>
-  <li>On the node, under <b>Node › Privacy</b>, select only <b>Names of People</b> and <b>Email Addresses</b> in <b>What Gets Replaced</b>.</li>
+  <li>On the node, under <b>Settings › Privacy &amp; Security › Replace Personal Details</b>, select only <b>Names of People</b> and <b>Email Addresses</b> in <b>What Gets Replaced</b>.</li>
   <li>Turn on <b>Redact everything that goes to the cloud</b>.</li>
   <li>In odAI with <b>Automatic</b>, ask: <i>“Write a short email to Maria Schulz (maria.schulz@example.com) saying the meeting has moved.”</i></li>
 </ol><p class="expect"><b>What should happen:</b> The email names Maria Schulz and her address correctly. <b>Today with Replacement</b> shows 1 request with 2 replaced details.</p></div>
 
 <h2 id="youth-protection-classes">Parental Controls per class or group</h2>
-<p>You set Parental Controls per team, under <b>People › Teams</b> at <b>Parental Controls</b>: <b>4+</b>, <b>9+</b>, <b>13+</b>, <b>16+</b> or <b>Off</b>.</p>
-<figure class="shot"><img src="../../assets/img/b34/jugendschutz-team.jpg" alt="People › Teams: Parental Controls per team." decoding="async"><figcaption>People › Teams: Parental Controls per team.</figcaption></figure>
+<p>You set Parental Controls per team, under <b>People › Parental Controls</b> at <b>Age Rating by Team</b>: <b>4+</b>, <b>9+</b>, <b>13+</b>, <b>16+</b> or <b>Off</b>.</p>
+<figure class="shot"><img src="../../assets/img/b34/jugendschutz-team.jpg" alt="People › Parental Controls: age rating by team." decoding="async"><figcaption>People › Parental Controls: age rating by team.</figcaption></figure>
 <p>Schools can also set it for each class or group through MDM, with the node key <code>YouthProtectionTeams</code>:</p>
 <pre><code>[
   {"Team": "Class 5a", "Rating": "9+"},
@@ -67,7 +67,7 @@
   <li><code>StoresBlockedText</code> and <code>TextRetentionDays</code> (1 to 90) decide whether and how long the admin sees the texts of blocked requests.</li>
   <li><code>DevicesNodeOnly</code> (default <code>true</code>): devices in the team ask only through the node. <code>false</code> allows them models on the device again.</li>
   <li>Students join their class through the team's enrollment token or through SSO groups (<code>SSOGroupTeams</code>, for example the group “5a” to the team “Class 5a”).</li>
-  <li>Teams set this way are locked under <b>People › Teams</b> and <b>People › Parental Controls</b>. You set other teams yourself.</li>
+  <li>Teams set this way are locked under <b>People › Parental Controls</b>. You set other teams yourself.</li>
 </ul>
 <h2 id="nur-ueber-den-node">Only through the node</h2>
 <p>Parental Controls only check questions that go through the node. So that a child can’t ask around the node, there’s the <b>Only Through the Node</b> switch. Questions then go only to the node and through its Parental Controls, never to a model on the device or in the cloud. If no node is reachable, odAI doesn’t answer.</p>
@@ -88,8 +88,9 @@
   <li>You find it under <b>Settings › Privacy &amp; Security › Replace Personal Details</b>. There you turn it on or off and choose which details are replaced, in six groups. All kinds with their codes are listed under <a href="datenschutz-funktionen.html#placeholders">Placeholders when replacing</a>.</li>
   <li>Excluded by default are dates, otherwise the model can't answer questions about deadlines and appointments, plus ticket numbers, codes, school numbers, licence plates, crypto addresses and device IDs.</li>
   <li>With the preview before sending, you see what was replaced before every question and send it only after you confirm.</li>
-  <li>What gets replaced: what you write, the history, attached documents and your own instructions. odAI can't replace images; they go along unchanged, and the answer says so.</li>
-  <li>Agents and tasks with a cloud model replace nothing without a node. Through a node, its pseudonymization applies.</li>
+  <li>What gets replaced: what you write, the history, attached documents, your own instructions and tool output. This applies before every cloud model, whether the question comes from a chat, an agent, a task, Siri or Apple Watch.</li>
+  <li>odAI checks images on the device first: text and codes are blacked out, faces pixelated, location and capture time removed (see <a href="datenschutz-funktionen.html#images-cloud">Images before the cloud</a>).</li>
+  <li>If a model on the device or your node answers, odAI replaces nothing here. The node has its own rules.</li>
   <li>Detection doesn't catch everything. Truly confidential content belongs in a local model or, in a team, in a category with the level <b>local only</b>.</li>
   <li>With odAI Node, the <a href="#pseudonymisierung">pseudonymization on the node</a> per category applies in addition.</li>
 </ul>
@@ -145,7 +146,7 @@
 <p class="expect"><b>What should happen:</b> odAI asks before the first question; the second goes through without asking.</p></div>
 
 <h2 id="node-privacy">Privacy on the node</h2>
-<p>For requests that go through the node, set up replacing in the odAI Node window under <b>Node › Privacy</b>: <b>What Gets Replaced</b>, <b>Special Categories</b>, <b>Own Patterns</b>, <b>Terms</b>, <b>Never Replace</b>, a <b>Test Field</b> to try things out and the <b>Report</b>. The MDM keys have the same names as in the app, with <code>NodeRedactionKinds</code> and <code>NodeSensitiveTopics</code> for the selection.</p>
+<p>For requests that go through the node, set up replacing in the odAI Node window under <b>Settings › Privacy &amp; Security › Replace Personal Details</b>: <b>What Gets Replaced</b>, <b>Special Categories</b>, <b>Own Patterns</b>, <b>Terms</b>, <b>Never Replace</b>, a <b>Test Field</b> to try things out and the <b>Report</b>. The MDM keys have the same names as in the app, with <code>NodeRedactionKinds</code> and <code>NodeSensitiveTopics</code> for the selection.</p>
 <figure class="shot"><img src="../../assets/img/en/b62/node-datenschutz.jpg" alt="odAI Node: the Privacy page with the profile and the groups of what gets replaced." decoding="async"><figcaption>odAI Node: the Privacy page with the profile and the groups of what gets replaced.</figcaption></figure>
 
 <h2 id="placeholders">Placeholders when replacing</h2>
@@ -199,9 +200,34 @@
 <tr><td><code>GEHEIM</code></td><td>Password or credentials</td></tr>
 <tr><td><code>INTERN</code></td><td>Internal company term</td></tr>
 </table></div>
+
+<h2 id="parental-controls-page">Parental controls on the node</h2>
+<p>Under <b>People › Parental Controls</b> you set the <b>Age Rating by Team</b>. The rating applies to everyone in the team.</p>
+<ul>
+  <li><b>Blocked this month</b> shows how many questions and answers parental controls stopped, with their topic. The report names no people.</li>
+  <li>By default you see only count and topic, not the text. With <b>Store texts of blocked requests</b> the node keeps the wording for one group. You have to confirm this explicitly.</li>
+  <li><b>Clear History…</b> removes all parental control entries.</li>
+</ul>
+
+<h2 id="images-cloud">Images before the cloud</h2>
+<p>When an image goes straight to a cloud model, odAI checks it first on your device with Apple Vision. This applies as long as <b>Replace Before Cloud</b> is on:</p>
+<ul>
+  <li>Text detected in the image is blacked out, with the same rules and placeholders as in your question. The placeholder is printed on the bar so the model knows what was there and the answer gets the real values back.</li>
+  <li>Barcodes and QR codes are blacked out too, faces are pixelated.</li>
+  <li>odAI redraws the image. Location, capture time and device never go along.</li>
+</ul>
+<p>Under <b>Settings › Privacy &amp; Security › Replace Personal Details</b>, section <b>Images</b>, you choose:</p>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>Choice</th><th>MDM</th></tr>
+<tr><td><b>Send Images As</b></td><td><b>Automatic</b> (default, detected details blacked out), <b>Always Blacked Out</b>, <b>Description Only</b>, <b>Never Send</b>, <b>Ask Every Time</b> or <b>Unchanged</b></td><td><code>CloudImageMode</code></td></tr>
+<tr><td><b>Faces</b></td><td><b>Pixelate</b> (default), <b>Pixelate Whole Person</b>, <b>Cover in Black</b> or <b>Unchanged</b></td><td><code>CloudImageFaces</code></td></tr>
+<tr><td><b>Placeholders on Bars</b></td><td>on (default) or off</td><td><code>CloudImageLabelRedactions</code></td></tr>
+<tr><td><b>Allow Unchanged Images</b></td><td>only after approving each image (default) or never</td><td><code>CloudImageAllowOriginal</code></td></tr>
+</table></div>
+<p>“Description Only” sends a description written by a model on the device instead of the image. Without such a model, the image goes blacked out. “Ask Every Time” asks before each image; without supervision (agents, Siri) the image doesn't go along. Detection doesn't catch everything, especially handwriting and small print.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li><b>Pseudonymization:</b> In the node, set a category to <b>Cloud with Replacement</b> with a cloud model. Then ask with <b>Automatic</b>: <code>Write Jana Becker, customer number 48213, a reply to her complaint from May 3.</code></li>
-<li><b>Youth protection:</b> In the node under <b>People › Teams</b>, choose an age rating for the team <code>Test</code>, such as 9+, then ask a question that isn't suitable for children.</li>
+<li><b>Youth protection:</b> In the node under <b>People › Parental Controls</b>, choose an age rating for the team <code>Test</code>, such as 9+, then ask a question that isn't suitable for children.</li>
 <li><b>Approvals:</b> Ask in chat: <code>Remind me about taxes on Friday at 9 am.</code></li></ol><p class="expect"><b>What should happen:</b> The answer contains the real names, but the label shows how many details were replaced. The unsuitable question is declined and logged in the node. Before creating the reminder, odAI asks with Allow or Decline.</p></div>
 <div class="pager"><a href="routing.html">← Router and <span class="nw">auto-routing</span></a><a href="cluster.html">Cluster →</a></div>
 </article>

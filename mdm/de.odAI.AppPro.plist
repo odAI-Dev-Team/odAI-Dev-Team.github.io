@@ -175,6 +175,14 @@
 <true/>
 <key>CloudPreviewRequired</key>
 <true/>
+<key>CloudImageMode</key>
+<string>redact</string>
+<key>CloudImageFaces</key>
+<string>block</string>
+<key>CloudImageLabelRedactions</key>
+<false/>
+<key>CloudImageAllowOriginal</key>
+<false/>
 <key>AllowOwnAPIKeys</key>
 <false/>
 <key>AllowAPIKeyTransfer</key>
@@ -236,6 +244,32 @@
   <string>mcp.atlassian.com</string>
   <string>https://intern.firma.de/mcp</string>
 </array>
+<key>BusinessSystems</key>
+<array>
+  <dict>
+    <key>system</key>
+    <string>salesforce</string>
+    <key>clientID</key>
+    <string>3MVG9EXAMPLE</string>
+    <key>privacyTier</key>
+    <string>redacted</string>
+  </dict>
+  <dict>
+    <key>system</key>
+    <string>servicenow</string>
+    <key>instance</key>
+    <string>firma</string>
+    <key>allowWrites</key>
+    <true/>
+    <key>tools</key>
+    <array>
+      <string>search_incidents</string>
+      <string>create_incident</string>
+    </array>
+  </dict>
+</array>
+<key>BusinessSystemPrivacy</key>
+<string>{"salesforce": "localOnly", "servicenow": "redacted"}</string>
 <key>AllowStdioMCP</key>
 <false/>
 <key>RequireApprovalForWrites</key>

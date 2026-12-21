@@ -33,7 +33,7 @@
 </ul>
 <h2 id="schritte">Ready in four steps</h2>
 <h3 id="schritt-1">1. Deploy the node</h3>
-<p>Deploy <code>odAI-Node-&lt;version&gt;.pkg</code> and a profile based on <code>odAI-Node-Beispiel.mobileconfig</code> to the node Mac. In it, set the name, <code>AlwaysOn</code>, the teams with their company tokens under <code>EnrollmentTokens</code>, and how long the log is kept. Then copy the certificate fingerprint from <b>Node › Access &amp; Security</b> on the node.</p>
+<p>Deploy <code>odAI-Node-&lt;version&gt;.pkg</code> and a profile based on <code>odAI-Node-Beispiel.mobileconfig</code> to the node Mac. In it, set the name, <code>AlwaysOn</code>, the teams with their company tokens under <code>EnrollmentTokens</code>, and how long the log is kept. Then copy the certificate fingerprint from <b>Settings › Privacy &amp; Security</b> on the node.</p>
 <div class="note"><p><b>It worked if:</b> The node runs on its own after installation, and the teams from the profile are under <b>Teams</b>.</p></div>
 <h3 id="schritt-2">2. Build the device profile</h3>
 <p>Use <code>odAI-Pro-Beispiel.mobileconfig</code> for Macs and the app configuration for Jamf or Intune for iPhone and iPad. Enter the node address, fingerprint, company token and your MDM’s email variable. Also deploy the privacy profile and login items from the templates.</p>
@@ -67,7 +67,7 @@
 <h2 id="stolpersteine">Common snags</h2>
 <div class="scroll"><table>
 <tr><th>You notice</th><th>What helps</th></tr>
-<tr><td>Devices don’t connect to the node.</td><td>Usually the fingerprint in the profile doesn’t match the node. Compare it with <b>Node › Access &amp; Security</b>.</td></tr>
+<tr><td>Devices don’t connect to the node.</td><td>Usually the fingerprint in the profile doesn’t match the node. Compare it with <b>Settings › Privacy &amp; Security</b>.</td></tr>
 <tr><td>People end up in the wrong team.</td><td>The company token in the profile belongs to another team. Check <code>EnrollmentTokens</code> in the node profile.</td></tr>
 <tr><td>A setting can’t be changed in the app.</td><td>That’s intended: whatever the profile sets is locked. Change it in your MDM.</td></tr>
 <tr><td>You want to see which values arrive.</td><td>See <a href="fehlersuche.html">Troubleshooting</a>, section on diagnostics and support.</td></tr>

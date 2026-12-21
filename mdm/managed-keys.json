@@ -1131,6 +1131,76 @@
         "en": "Before every send to a cloud model, show what was replaced and send only after confirmation. Off by default. If set: switch in the app is locked."
       },
       {
+        "key": "CloudImageMode",
+        "type": "string",
+        "enum": [
+          "auto",
+          "redact",
+          "describe",
+          "block",
+          "ask",
+          "off"
+        ],
+        "default": "auto",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "page": "privacy",
+        "example": "redact",
+        "de": "Wie Bilder direkt in die Cloud gehen: auto (ab Werk, erkannte Angaben geschwärzt), redact (immer geschwärzt), describe (nur eine Beschreibung; ohne passendes Modell auf dem Gerät geschwärzt), block (nie), ask (vor jedem Bild fragen; ohne Aufsicht geht das Bild nicht mit) oder off (unverändert). Erkannt wird auf dem Gerät mit Apple Vision. Gilt nur, solange „Ersetzen vor der Cloud“ an ist. Gesetzt: Auswahl in der App gesperrt.",
+        "en": "How images go directly to the cloud: auto (default, detected details blacked out), redact (always blacked out), describe (only a description; blacked out if no suitable on-device model), block (never), ask (ask before each image; without anyone watching the image is not sent) or off (unchanged). Detection runs on the device with Apple Vision. Applies only while “Replace before the cloud” is on. If set: choice in the app is locked."
+      },
+      {
+        "key": "CloudImageFaces",
+        "type": "string",
+        "enum": [
+          "pixelate",
+          "person",
+          "block",
+          "off"
+        ],
+        "default": "pixelate",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "page": "privacy",
+        "example": "block",
+        "de": "Gesichter in Bildern für die Cloud: pixelate (verpixeln, ab Werk), person (ganze Person verpixeln), block (schwarz abdecken) oder off (unverändert). Gesetzt: Auswahl in der App gesperrt.",
+        "en": "Faces in images for the cloud: pixelate (default), person (pixelate the whole person), block (cover in black) or off (unchanged). If set: choice in the app is locked."
+      },
+      {
+        "key": "CloudImageLabelRedactions",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "page": "privacy",
+        "example": false,
+        "de": "Platzhalter wie [PERSON_1] auf die schwarzen Balken drucken, damit das Modell weiß, was dort stand, und die Antwort die echten Werte zurückbekommt. Ab Werk an. Gesetzt: Schalter in der App gesperrt.",
+        "en": "Print placeholders such as [PERSON_1] on the black bars so the model knows what was there and the answer gets the real values back. On by default. If set: switch in the app is locked."
+      },
+      {
+        "key": "CloudImageAllowOriginal",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "page": "privacy",
+        "example": false,
+        "de": "false: Bilder gehen nie unverändert in die Cloud, auch nicht nach Freigabe je Bild. Ab Werk erlaubt (nur nach Freigabe je Bild).",
+        "en": "false: images never go to the cloud unchanged, not even after per-image approval. Allowed by default (only after per-image approval)."
+      },
+      {
         "key": "AllowOwnAPIKeys",
         "type": "boolean",
         "default": true,
@@ -1530,6 +1600,87 @@
         ],
         "de": "Erlaubte MCP-Server: Host, Adresse oder Befehl; * am Ende erlaubt alles mit diesem Anfang.",
         "en": "Allowed MCP servers: host, URL or command; a trailing * allows everything with that prefix."
+      },
+      {
+        "key": "BusinessSystems",
+        "type": "array<object>",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "tools",
+        "itemProperties": {
+          "system": {
+            "type": "string",
+            "required": true,
+            "de": "salesforce, servicenow, dynamics oder gateway",
+            "en": "salesforce, servicenow, dynamics or gateway"
+          },
+          "instance": {
+            "type": "string",
+            "de": "Salesforce: Servername (sobject-reads), ServiceNow: Instanz, Dynamics: Umgebung, Gateway: https-Adresse",
+            "en": "Salesforce: server name (sobject-reads), ServiceNow: instance, Dynamics: environment, gateway: https URL"
+          },
+          "clientID": {
+            "type": "string",
+            "de": "Client-ID der Firma (Salesforce: Consumer Key); ServiceNow ohne Angabe über die Website-Datei",
+            "en": "Company client ID (Salesforce: consumer key); ServiceNow without it uses the website file"
+          },
+          "sandbox": {
+            "type": "boolean",
+            "de": "Salesforce: Sandbox statt Produktion",
+            "en": "Salesforce: sandbox instead of production"
+          },
+          "allowWrites": {
+            "type": "boolean",
+            "de": "Auch schreibende Werkzeuge zeigen (jede Änderung mit Freigabe). Ohne Angabe nur lesen.",
+            "en": "Also show writing tools (every change needs approval). Read only if not given."
+          },
+          "tools": {
+            "type": "array<string>",
+            "de": "Nur diese Werkzeuge (Namen wie vom Server)",
+            "en": "Only these tools (names as given by the server)"
+          },
+          "privacyTier": {
+            "type": "string",
+            "de": "localOnly, redacted (ab Werk) oder allowed",
+            "en": "localOnly, redacted (default) or allowed"
+          }
+        },
+        "example": [
+          {
+            "system": "salesforce",
+            "clientID": "3MVG9EXAMPLE",
+            "privacyTier": "redacted"
+          },
+          {
+            "system": "servicenow",
+            "instance": "firma",
+            "allowWrites": true,
+            "tools": [
+              "search_incidents",
+              "create_incident"
+            ]
+          }
+        ],
+        "de": "Business-Systeme, die odAI für alle einrichtet. Sie lassen sich nicht entfernen oder ändern; anmelden muss sich jede Person selbst. Rückleitung beim Anbieter: http://127.0.0.1:53682/callback.",
+        "en": "Business systems odAI sets up for everyone. They cannot be removed or changed; each person signs in themselves. Redirect at the provider: http://127.0.0.1:53682/callback."
+      },
+      {
+        "key": "BusinessSystemPrivacy",
+        "type": "dict-or-json-string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "tools",
+        "example": "{\"salesforce\": \"localOnly\", \"servicenow\": \"redacted\"}",
+        "de": "Stufe je Business-System, auch für selbst eingerichtete: localOnly (nie an ein Cloud-Modell), redacted (nur mit Ersetzen) oder allowed. Gesetzt: Auswahl gesperrt.",
+        "en": "Tier per business system, also for ones people set up: localOnly (never to a cloud model), redacted (only with replacement) or allowed. If set, the choice is locked."
       },
       {
         "key": "AllowStdioMCP",
@@ -2930,7 +3081,7 @@
           "node"
         ],
         "group": "server",
-        "page": "about",
+        "page": "general",
         "example": false,
         "de": "false: eingebauter Updater aus, Updates nur per MDM-Paket.",
         "en": "false: built-in updater off, updates only via MDM package."
@@ -3173,6 +3324,19 @@
         "en": "Offer downloaded models to devices as a model source."
       },
       {
+        "key": "ColoredSidebarIcons",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "page": "general",
+        "example": true,
+        "de": "Symbole in der Seitenleiste der Node-Verwaltung farbig, wie in Finder oder Mail (ab Werk einfarbig).",
+        "en": "Colored symbols in the node admin sidebar, as in Finder or Mail (single color by default)."
+      },
+      {
         "key": "ModelsDirectory",
         "type": "string",
         "default": null,
@@ -3333,10 +3497,41 @@
           "node"
         ],
         "group": "audit",
-        "page": "log",
+        "page": "privacy",
         "example": 90,
-        "de": "Ältere Protokolleinträge werden gelöscht.",
-        "en": "Older log entries are deleted."
+        "de": "Tage, die das Protokoll der Anfragen Einträge behält. Ältere Einträge werden gelöscht. Sperrt die Wahl unter Datenschutz.",
+        "en": "Days the request log keeps entries. Older entries are deleted. Locks the choice under Privacy."
+      },
+      {
+        "key": "ChangeLogRetentionDays",
+        "type": "integer",
+        "default": 365,
+        "apps": [
+          "node"
+        ],
+        "group": "audit",
+        "page": "privacy",
+        "example": 365,
+        "de": "Tage, die das Änderungsprotokoll Einträge behält (30 bis 3650). Sperrt die Wahl am Node.",
+        "en": "Days the change log keeps entries (30 to 3650). Locks the choice on the node."
+      },
+      {
+        "key": "PersonalDataInReports",
+        "type": "string",
+        "enum": [
+          "names",
+          "initials",
+          "off"
+        ],
+        "default": "names",
+        "apps": [
+          "node"
+        ],
+        "group": "audit",
+        "page": "privacy",
+        "example": "initials",
+        "de": "Personen in Auswertungen für den ganzen Node: Live, Kosten, Exporte, Schnittstellen und Apple TV. names = mit Namen, initials = nur ein festes Kürzel je Person, off = nur Teams. Einzelne Seiten können nur strenger sein. Sperrt die Wahl unter Datenschutz.",
+        "en": "People in reports for the whole node: Live, costs, exports, interfaces and Apple TV. names = with names, initials = a fixed code per person only, off = teams only. Single pages can only be stricter. Locks the choice under Privacy."
       },
       {
         "key": "LogExportPath",
@@ -3361,7 +3556,7 @@
         "group": "router",
         "page": "access",
         "example": true,
-        "de": "Beitritt per Firmen-Token nur aus echten odAI-Apps auf Apple-Geräten (App Attest). Geräte ohne App Attest (Simulator, ältere Macs) treten dann nur per Firmen-Anmeldung oder Zugangscode bei.",
+        "de": "Beitritt per Firmen-Token nur aus echten odAI-Apps auf Apple-Geräten (App Attest). Geräte ohne App Attest (Simulator, ältere Mac) treten dann nur per Firmen-Anmeldung oder Zugangscode bei.",
         "en": "Enrollment with a team token only from genuine odAI apps on Apple devices (App Attest). Devices without App Attest (simulator, older Macs) then join only via company sign-in or access code."
       },
       {
@@ -3714,7 +3909,7 @@
           "node"
         ],
         "group": "audit",
-        "page": "log",
+        "page": "privacy",
         "example": 365,
         "de": "Löschfrist für Erinnerungen auf den Geräten, die diesen Node nutzen.",
         "en": "Retention period for memories on devices that use this node."
@@ -3729,8 +3924,8 @@
         "group": "audit",
         "page": "cloud",
         "example": true,
-        "de": "Cloud-Schlüssel nur aus dem Schlüsselbund (Dienst de.odAI.Node, Account anthropic/openai, azure-openai, gemini, vertex, mistral, openrouter).",
-        "en": "Cloud keys only from the keychain (service de.odAI.Node, account anthropic/openai, azure-openai, gemini, vertex, mistral, openrouter)."
+        "de": "Cloud-Schlüssel nur aus dem Schlüsselbund (Dienst de.odAI.Node, Account anthropic/openai, azure-openai, gemini, vertex, mistral, openrouter). Sperrt die Wahl unter Cloud-Anbieter › Schlüssel.",
+        "en": "Cloud keys only from the keychain (service de.odAI.Node, account anthropic/openai, azure-openai, gemini, vertex, mistral, openrouter). Locks the choice under Cloud Providers › Keys."
       },
       {
         "key": "AllowedCloudProviders",
@@ -4036,7 +4231,7 @@
         "group": "setup",
         "page": "access",
         "example": false,
-        "de": "„Für Xcode auf diesem Mac“: Xcode (Locally Hosted, Port 11500) spricht ohne Zugangscode über localhost mit dem Node. Andere Programme dieses Macs könnten das auch. Gesetzt: im Node-Fenster gesperrt.",
+        "de": "„Für Xcode auf diesem Mac“: Xcode (Locally Hosted, Port 11500) spricht ohne Zugangscode über localhost mit dem Node. Andere Programme dieses Mac könnten das auch. Gesetzt: im Node-Fenster gesperrt.",
         "en": "“For Xcode on this Mac”: Xcode (Locally Hosted, port 11500) talks to the node over localhost without an access code. Other apps on this Mac could too. If set: locked in the node window."
       },
       {
@@ -4049,7 +4244,7 @@
         "group": "setup",
         "page": "access",
         "example": false,
-        "de": "„Für Xcode im Netzwerk“: eigener Port 52526 mit einem Zertifikat der eigenen CA des Nodes (nur .local und private Adressen); Entwickler-Macs installieren dafür ein Profil. Zugangscode bleibt Pflicht. Mit eigenem Firmenzertifikat (NodeCertificateName) nicht nötig. Gesetzt: im Node-Fenster gesperrt.",
+        "de": "„Für Xcode im Netzwerk“: eigener Port 52526 mit einem Zertifikat der eigenen CA des Nodes (nur .local und private Adressen); Entwickler-Mac installieren dafür ein Profil. Zugangscode bleibt Pflicht. Mit eigenem Firmenzertifikat (NodeCertificateName) nicht nötig. Gesetzt: im Node-Fenster gesperrt.",
         "en": "“For Xcode on the network”: separate port 52526 with a certificate from the node’s own CA (.local and private addresses only); developer Macs install a profile for it. Access code still required. Not needed with your own company certificate (NodeCertificateName). If set: locked in the node window."
       },
       {
@@ -4317,8 +4512,8 @@
         "group": "router",
         "page": "compute",
         "example": "{\"AgentCapPercent\": 40, \"InteractiveReservePercent\": 20, \"OffHoursStart\": \"22:00\", \"OffHoursEnd\": \"06:00\", \"Teams\": [{\"Team\": \"Vertrieb\", \"GuaranteePercent\": 30, \"MaxPercent\": 60, \"CanBorrow\": true, \"CloudOverflow\": true}], \"Locked\": false}",
-        "de": "Vorrang und Anteile an der Leistung des Nodes (Router › Leistung), als Dictionary oder JSON-Text. Schlüssel: Enabled, TierOrder (Liste aus Interactive, Agent, Background), RouterReservePerMac, InteractiveReservePercent, AgentCapPercent, AgentCapSoft, OffHoursStart/OffHoursEnd (\"22:00\", leer = kein Fenster), BorrowThresholdPercent, MaxWaitSeconds (Interactive, Agent, Background; 0 = unbegrenzt), BackgroundAgingMinutes, QueueLimit, PausesBackground, PerUserMaxSlots, FairnessHalfLifeMinutes, InteractiveFallback (SmallerThenCloud, Cloud, Wait), CloudOverflowInteractive, CloudOverflowAgents, ManualAgentRunsAreInteractive, WaitsForOpenMac (Aufgaben warten auf einen Mac, der nicht „nur Interaktiv“ ist, statt abzubrechen), Teams (Liste: Team, GuaranteePercent, MaxPercent, CanBorrow, CloudOverflow, PerUserMaxSlots), OthersGuaranteePercent, OthersMaxPercent, AgentLimits (Agent → Plätze), SlotsPerMac (0 = automatisch), CloudMaxConcurrent (0 = ohne Grenze), CloudUsesTeamShares, Locked. Gesetzte Werte gelten und sind im Fenster gesperrt; Locked = true sperrt den ganzen Bereich.",
-        "en": "Priority and shares of the node's compute (Router › Compute), as dictionary or JSON text. Keys: Enabled, TierOrder (list of Interactive, Agent, Background), RouterReservePerMac, InteractiveReservePercent, AgentCapPercent, AgentCapSoft, OffHoursStart/OffHoursEnd (\"22:00\", empty = no window), BorrowThresholdPercent, MaxWaitSeconds (Interactive, Agent, Background; 0 = unlimited), BackgroundAgingMinutes, QueueLimit, PausesBackground, PerUserMaxSlots, FairnessHalfLifeMinutes, InteractiveFallback (SmallerThenCloud, Cloud, Wait), CloudOverflowInteractive, CloudOverflowAgents, ManualAgentRunsAreInteractive, WaitsForOpenMac (tasks wait for a Mac that is not interactive-only instead of failing), Teams (list: Team, GuaranteePercent, MaxPercent, CanBorrow, CloudOverflow, PerUserMaxSlots), OthersGuaranteePercent, OthersMaxPercent, AgentLimits (task → slots), SlotsPerMac (0 = automatic), CloudMaxConcurrent (0 = no limit), CloudUsesTeamShares, Locked. Set values apply and are locked in the window; Locked = true locks the whole area."
+        "de": "Vorrang und Anteile an der Leistung des Nodes (Router › Leistung), als Dictionary oder JSON-Text. Schlüssel: Enabled, TierOrder (Liste aus Interactive, Agent, Background), RouterReservePerMac, InteractiveReservePercent, AgentCapPercent, AgentCapSoft, OffHoursStart/OffHoursEnd (\"22:00\", leer = kein Fenster), BorrowThresholdPercent, MaxWaitSeconds (Interactive, Agent, Background; 0 = unbegrenzt), BackgroundAgingMinutes, QueueLimit, PausesBackground, PerUserMaxSlots, FairnessHalfLifeMinutes, InteractiveFallback (SmallerThenCloud, Cloud, Wait), CloudOverflowInteractive, CloudOverflowAgents, ManualAgentRunsAreInteractive, WaitsForOpenMac (Aufgaben warten auf einen Mac, der nicht „nur Interaktiv“ ist, statt abzubrechen), Teams (Liste: Team, GuaranteePercent, MaxPercent, CanBorrow, CloudOverflow, PerUserMaxSlots), OthersGuaranteePercent, OthersMaxPercent, AgentLimits (Agent → Plätze), SlotsPerMac (0 = automatisch; im Fenster unter Cluster › Details … als „Gleichzeitige Antworten“), CloudMaxConcurrent (0 = ohne Grenze), CloudUsesTeamShares, Locked. Gesetzte Werte gelten und sind im Fenster gesperrt; Locked = true sperrt den ganzen Bereich.",
+        "en": "Priority and shares of the node's compute (Router › Compute), as dictionary or JSON text. Keys: Enabled, TierOrder (list of Interactive, Agent, Background), RouterReservePerMac, InteractiveReservePercent, AgentCapPercent, AgentCapSoft, OffHoursStart/OffHoursEnd (\"22:00\", empty = no window), BorrowThresholdPercent, MaxWaitSeconds (Interactive, Agent, Background; 0 = unlimited), BackgroundAgingMinutes, QueueLimit, PausesBackground, PerUserMaxSlots, FairnessHalfLifeMinutes, InteractiveFallback (SmallerThenCloud, Cloud, Wait), CloudOverflowInteractive, CloudOverflowAgents, ManualAgentRunsAreInteractive, WaitsForOpenMac (tasks wait for a Mac that is not interactive-only instead of failing), Teams (list: Team, GuaranteePercent, MaxPercent, CanBorrow, CloudOverflow, PerUserMaxSlots), OthersGuaranteePercent, OthersMaxPercent, AgentLimits (task → slots), SlotsPerMac (0 = automatic; in the window under Cluster › Details … as “Concurrent Answers”), CloudMaxConcurrent (0 = no limit), CloudUsesTeamShares, Locked. Set values apply and are locked in the window; Locked = true locks the whole area."
       },
       {
         "key": "MacCarePolicy",
@@ -4329,10 +4524,10 @@
           "node"
         ],
         "group": "router",
-        "page": "compute",
+        "page": "cluster",
         "example": "{\"OnBattery\": \"PauseBackground\", \"ThermalSerious\": \"PauseBackgroundHalveAgents\", \"Workplace\": \"Auto\", \"WorkplaceIdleMinutes\": 3, \"Locked\": [\"OnBattery\"]}",
-        "de": "Rücksicht auf diesen Mac (Node › Rechenleistung › Vorrang und Anteile › Rücksicht auf diesen Mac), als Dictionary oder JSON-Text. Gilt je Mac. Schlüssel: Enabled, BackgroundSliceMilliseconds (50 bis 2000, Vorgabe 250), ThermalSerious, ThermalCritical, OnBattery, LowPowerMode (je None, PauseBackground, PauseBackgroundHalveAgents, PauseBackgroundAndAgents, InteractiveOnly), MemoryPressure (None, FreeThenLimit), Workplace (Auto, Always, Never; Auto = MacBooks mit angemeldeter Person), WorkplaceIdleMinutes (1 bis 120), ResumeAfterSeconds (Dictionary Thermal, Power), Locked (true oder Liste von Schlüsseln). Laufende Antworten werden nie abgebrochen; gesetzte Werte gelten und sind im Fenster gesperrt.",
-        "en": "Care for this Mac (Node › Compute › Priority and Shares › Care for this Mac), as dictionary or JSON text. Applies per Mac. Keys: Enabled, BackgroundSliceMilliseconds (50 to 2000, default 250), ThermalSerious, ThermalCritical, OnBattery, LowPowerMode (each None, PauseBackground, PauseBackgroundHalveAgents, PauseBackgroundAndAgents, InteractiveOnly), MemoryPressure (None, FreeThenLimit), Workplace (Auto, Always, Never; Auto = MacBooks with someone logged in), WorkplaceIdleMinutes (1 to 120), ResumeAfterSeconds (dictionary Thermal, Power), Locked (true or list of keys). Running answers are never aborted; set values apply and are locked in the window."
+        "de": "Rücksicht auf diesen Mac (Node › Rechenleistung › Cluster › Details … › Wann rechnen), als Dictionary oder JSON-Text. Gilt je Mac. Schlüssel: Enabled, BackgroundSliceMilliseconds (50 bis 2000, Vorgabe 250), ThermalSerious, ThermalCritical, OnBattery, LowPowerMode (je None, PauseBackground, PauseBackgroundHalveAgents, PauseBackgroundAndAgents, InteractiveOnly), MemoryPressure (None, FreeThenLimit), Workplace (Auto, Always, Never; Auto = MacBooks mit angemeldeter Person), WorkplaceIdleMinutes (1 bis 120), ResumeAfterSeconds (Dictionary Thermal, Power), Locked (true oder Liste von Schlüsseln). Laufende Antworten werden nie abgebrochen; gesetzte Werte gelten und sind im Fenster gesperrt.",
+        "en": "Care for this Mac (Node › Compute › Cluster › Details … › When to compute), as dictionary or JSON text. Applies per Mac. Keys: Enabled, BackgroundSliceMilliseconds (50 to 2000, default 250), ThermalSerious, ThermalCritical, OnBattery, LowPowerMode (each None, PauseBackground, PauseBackgroundHalveAgents, PauseBackgroundAndAgents, InteractiveOnly), MemoryPressure (None, FreeThenLimit), Workplace (Auto, Always, Never; Auto = MacBooks with someone logged in), WorkplaceIdleMinutes (1 to 120), ResumeAfterSeconds (dictionary Thermal, Power), Locked (true or list of keys). Running answers are never aborted; set values apply and are locked in the window."
       },
       {
         "key": "CostPolicy",
@@ -4347,6 +4542,20 @@
         "example": "{\"Budgets\": [{\"Scope\": \"Team\", \"Value\": \"Vertrieb\", \"Window\": \"Month\", \"LimitEUR\": 200, \"Action\": \"LocalOnly\"}, {\"Scope\": \"User\", \"Value\": \"bea@example.com\", \"Window\": \"Day\", \"LimitEUR\": 5, \"Action\": \"CheaperCloud\"}], \"CloudRequestsPerMinutePerUser\": 20, \"ComparisonModel\": \"anbieter:modell\"}",
         "de": "Kostenregeln in Euro (Router › Kosten), als Dictionary oder JSON-Text. Schlüssel: PriceSourceURL (Preisdatei im Format von LiteLLM, https; leer = keine laden, Vorgabe die Datei von LiteLLM auf GitHub, dann ergänzt um OpenRouters öffentlichen Katalog), DollarsPerEuro (eigener Kurs; 0 = EZB-Referenzkurs), ComparisonModel (Modell des Nodes für „gespart durch lokal“, als anbieter:modell), WarnPercent (10 bis 99, Vorgabe 80), CloudRequestsPerMinutePerUser, CloudRequestsPerMinutePerTeam (0 = ohne Grenze), Budgets (Liste: Scope Node, Team, User, Model oder Provider; Value (Team, Person per E-Mail, Name oder ID, Modell anbieter:modell, Anbieter wie azure); Window Day oder Month; LimitEUR; Action LocalOnly, CheaperCloud, Block oder RequestMore), Prices (Dictionary Modell → Input, Output, CachedInput in US-Dollar je 1 Mio. Tokens), Locked (true oder Liste von Schlüsseln). Ohne Schlüssel zählt der Node nur, ohne Grenzen.",
         "en": "Cost rules in euros (Router › Costs), as dictionary or JSON text. Keys: PriceSourceURL (price file in LiteLLM format, https; empty = load none, default LiteLLM's file on GitHub, then supplemented by OpenRouter's public catalog), DollarsPerEuro (own rate; 0 = ECB reference rate), ComparisonModel (node model for “saved by local”, as provider:model), WarnPercent (10 to 99, default 80), CloudRequestsPerMinutePerUser, CloudRequestsPerMinutePerTeam (0 = no limit), Budgets (list: Scope Node, Team, User, Model or Provider; Value (team, person by email, name or ID, model provider:model, provider such as azure); Window Day or Month; LimitEUR; Action LocalOnly, CheaperCloud, Block or RequestMore), Prices (dictionary model → Input, Output, CachedInput in US dollars per 1M tokens), Locked (true or list of keys). Without the key the node only counts, without limits."
+      },
+      {
+        "key": "CostReporting",
+        "type": "dict-or-json-string",
+        "default": null,
+        "defaultNote": "25 Monate, mit Namen, Exporte nur Kürzel / 25 months, names, exports initials only",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "costs",
+        "example": "{\"RetentionMonths\": 25, \"PerPersonReporting\": \"Pseudonym\", \"PerPersonInExports\": \"Off\", \"ExportFormats\": [\"csv\", \"xlsx\", \"pdf\"], \"ScheduledReports\": {\"Frequency\": \"Monthly\", \"Formats\": [\"pdf\", \"csv\"], \"MailTo\": [\"controlling@example.com\"], \"Folder\": \"/Volumes/Controlling/odAI\"}, \"CostCenters\": {\"Teams\": {\"Vertrieb\": \"4100\"}, \"SecondLevel\": \"Person\", \"SSOAttribute\": \"costCenter\"}, \"ReadAPIEnabled\": true}",
+        "de": "Kosten-Auswertung (Kosten › Berichte und Export), als Dictionary oder JSON-Text. Schlüssel: RetentionMonths (1 bis 60, Vorgabe 25), PerPersonReporting (On, Pseudonym oder Off; Off zeigt nur Teams, Teams unter 5 Personen als „Andere“), PerPersonInExports (On, Pseudonym oder Off, Vorgabe Pseudonym; nie offener als PerPersonReporting), ExportFormats (Liste aus csv, xlsx, pdf), ScheduledReports (Enabled, Frequency Monthly oder Weekly, Formats, MailTo als Liste, Folder; Mail über den SMTP-Zugang der Alarme, Dateien heißen odAI-Kosten-JJJJ-MM bzw. odAI-Kosten-JJJJ-Www). CostCenters (SecondLevel None oder Person, SSOAttribute als Claim-Name, Separator semicolon/comma/tab, DecimalComma, Fallback, Columns mit From, To, CostCenter, CostCenter2, Requests, InputTokens, OutputTokens, Euros, Saved als eigene Spaltennamen, Teams als Teamname → Kostenstelle), ReadAPIEnabled (GET /v1/costs), MetricsIncludeCosts (Kosten unter /metrics, nie je Person), CostWebhooks (MonthClosed: Ereignis am 1. über die Alarm-Kanäle). Der Lese-Token wird nie per MDM verteilt. Gesetzte Schlüssel sind am Node gesperrt. Gezählt werden nur Mengen und Euro, nie Inhalte.",
+        "en": "Cost reporting (Costs › Reports and Export), as dictionary or JSON text. Keys: RetentionMonths (1 to 60, default 25), PerPersonReporting (On, Pseudonym or Off; Off shows teams only, teams under 5 people as “Other”), PerPersonInExports (On, Pseudonym or Off, default Pseudonym; never more open than PerPersonReporting), ExportFormats (list of csv, xlsx, pdf), ScheduledReports (Enabled, Frequency Monthly or Weekly, Formats, MailTo as list, Folder; mail via the alerts SMTP server, files are named odAI-Kosten-YYYY-MM or odAI-Kosten-YYYY-Www). CostCenters (SecondLevel None or Person, SSOAttribute as claim name, Separator semicolon/comma/tab, DecimalComma, Fallback, Columns with From, To, CostCenter, CostCenter2, Requests, InputTokens, OutputTokens, Euros, Saved as custom column names, Teams as team name → cost center), ReadAPIEnabled (GET /v1/costs), MetricsIncludeCosts (costs under /metrics, never per person), CostWebhooks (MonthClosed: event on the 1st via the alert channels). The read token is never distributed via MDM. Keys set are locked on the node. Only amounts and euros are counted, never content."
       },
       {
         "key": "ClusterMaxMemoryGB",
@@ -4387,8 +4596,8 @@
         "group": "cluster",
         "page": "cluster",
         "example": "Mo-Fr 07-20",
-        "de": "Zeitfenster, z. B. 08-18, Mo-Fr 08-18 oder 18-07.",
-        "en": "Time window, e.g. 08-18, Mo-Fr 08-18 or 18-07."
+        "de": "Zeitfenster, z. B. 08-18, Mo-Fr 08-18 oder 18-07. Je Tag mit „;“ getrennt, z. B. Mo-Fr 18:00-07:00; Sa-So 00-24 (Zeitzone des Node-Mac).",
+        "en": "Time window, e.g. 08-18, Mo-Fr 08-18 or 18-07. Per day separated by “;”, e.g. Mo-Fr 18:00-07:00; Sa-So 00-24 (time zone of the node Mac)."
       },
       {
         "key": "ClusterIdleMinutes",
@@ -4469,7 +4678,7 @@
         "group": "cluster",
         "page": "cluster",
         "example": true,
-        "de": "Aufgeteilte Modelle: Fällt ein Mac aus, verteilt der Node das Modell ohne ihn neu, wenn der Speicher der übrigen Macs reicht. false: Das Modell bleibt stehen, bis alle Macs wieder da sind. Gesetzt: Schalter im Node-Fenster gesperrt.",
+        "de": "Aufgeteilte Modelle: Fällt ein Mac aus, verteilt der Node das Modell ohne ihn neu, wenn der Speicher der übrigen Mac reicht. false: Das Modell bleibt stehen, bis alle Mac wieder da sind. Gesetzt: Schalter im Node-Fenster gesperrt.",
         "en": "Split models: if a Mac fails, the node redistributes the model without it if the remaining Macs have enough memory. false: the model stays stopped until all Macs are back. If set: switch in the node window is locked."
       },
       {
@@ -4481,7 +4690,7 @@
         "group": "cluster",
         "page": "cluster",
         "example": true,
-        "de": "Sprecher für Macs an einem Standort: Ein Mitglied nimmt Anfragen des Haupt-Nodes an und verteilt sie selbst auf eigene Macs (etwa in einer Filiale). Gesetzt: Schalter im Node-Fenster gesperrt.",
+        "de": "Sprecher für Mac an einem Standort: Ein Mitglied nimmt Anfragen des Haupt-Nodes an und verteilt sie selbst auf eigene Mac (etwa in einer Filiale). Gesetzt: Schalter im Node-Fenster gesperrt.",
         "en": "Speaker for the Macs at a site: a member takes requests from the main node and spreads them across its own Macs (for example in a branch office). If set: switch in the node window is locked."
       },
       {
@@ -4505,7 +4714,7 @@
           "node"
         ],
         "group": "sso",
-        "page": "signIns",
+        "page": "sso",
         "example": "https://login.microsoftonline.com/TENANT-ID/v2.0",
         "de": "OpenID-Connect-Aussteller, wie auf den Geräten.",
         "en": "OpenID Connect issuer, same as on the devices."
@@ -4518,7 +4727,7 @@
           "node"
         ],
         "group": "sso",
-        "page": "signIns",
+        "page": "sso",
         "example": "00000000-0000-0000-0000-000000000000",
         "de": "Client-ID der App-Registrierung, wie auf den Geräten.",
         "en": "Client ID of the app registration, same as on the devices."
@@ -4531,7 +4740,7 @@
           "node"
         ],
         "group": "sso",
-        "page": "signIns",
+        "page": "sso",
         "example": "groups",
         "de": "Claim(s) mit den Gruppen; mehrere durch Leerzeichen oder Komma (z. B. „groups roles“ für Entra-Gruppen und App-Rollen), verschachtelte mit Punkt (z. B. „realm_access.roles“ für Keycloak). Okta: Gruppen-Claim im Autorisierungsserver anlegen und Scope groups anfordern.",
         "en": "Claim(s) holding the groups; several separated by space or comma (e.g. \"groups roles\" for Entra groups and app roles), nested ones with a dot (e.g. \"realm_access.roles\" for Keycloak). Okta: add a groups claim to the authorization server and request the groups scope."
@@ -4544,7 +4753,7 @@
           "node"
         ],
         "group": "sso",
-        "page": "signIns",
+        "page": "sso",
         "example": "{\"GRUPPEN-OBJEKT-ID\":\"Vertrieb\"}",
         "de": "Gruppe → Team, als Dictionary oder JSON-Text, z. B. {\"<Objekt-ID>\":\"Vertrieb\"}.",
         "en": "Group → team, as dictionary or JSON text, e.g. {\"<object id>\":\"Sales\"}."
@@ -4557,10 +4766,23 @@
           "node"
         ],
         "group": "sso",
-        "page": "signIns",
+        "page": "sso",
         "example": "Allgemein",
         "de": "Team für Personen ohne passende Gruppe; fehlt es, kein Zugang.",
         "en": "Team for people without a matching group; if missing, no access."
+      },
+      {
+        "key": "SSOSessionHours",
+        "type": "integer",
+        "default": 24,
+        "apps": [
+          "node"
+        ],
+        "group": "sso",
+        "page": "sso",
+        "example": 24,
+        "de": "Wie lange eine Firmen-Anmeldung gilt, in Stunden (1 bis 720). Danach prüft der Anbieter erneut, ob die Person noch darf. Sperrt die Wahl am Node.",
+        "en": "How long a company sign-in stays valid, in hours (1 to 720). After that the provider checks again whether the person is still allowed. Locks the choice on the node."
       },
       {
         "key": "SetupModeDisabled",
@@ -4650,7 +4872,7 @@
         "group": "setup",
         "page": "adminDevices",
         "example": false,
-        "de": "false: keine Kopplung ohne Code bei gleichem privatem Apple Account. Verwaltete Macs bieten sie ohnehin nicht an.",
+        "de": "false: keine Kopplung ohne Code bei gleichem privatem Apple Account. Verwaltete Mac bieten sie ohnehin nicht an.",
         "en": "false: no code-free pairing with the same private Apple Account. Managed Macs never offer it anyway."
       },
       {
@@ -4661,7 +4883,7 @@
           "node"
         ],
         "group": "sso",
-        "page": "signIns",
+        "page": "sso",
         "example": "GRUPPEN-OBJEKT-ID",
         "de": "Gruppe im Gruppen-Claim (Entra: Objekt-ID oder App-Rolle, Okta/Keycloak: Gruppenname), deren Mitglieder nach der Firmen-Anmeldung Admin des Nodes sind; mehrere als Liste. Gilt je Sitzung und wird bei jeder Anmeldung und stillen Erneuerung neu aus dem ID-Token bestimmt: Nur ganze Einträge im Claim zählen (nie Name oder E-Mail), nur vom eingerichteten Aussteller. Fehlt die Gruppe im Token, ist die nächste Sitzung ohne Admin; Entfernen des Schlüssels oder eine andere Gruppe stuft laufende Admin-Sitzungen sofort herab. Entra mit mehr als 200 Gruppen (Overage) gibt keine Admin-Rechte: Gruppen auf die App beschränken oder App-Rollen mit SSOGroupClaim „groups roles“ nutzen. Google Workspace liefert keine Gruppen im ID-Token.",
         "en": "Group in the group claim (Entra: object ID or app role, Okta/Keycloak: group name) whose members become node admins after company sign-in; several as a list. Applies per session and is re-evaluated from the ID token at every sign-in and silent renewal: only whole claim entries count (never name or email), only from the configured issuer. If the group is missing from the token, the next session has no admin rights; removing the key or changing the group downgrades running admin sessions immediately. Entra with more than 200 groups (overage) grants no admin rights: limit groups to the app or use app roles with SSOGroupClaim \"groups roles\". Google Workspace does not put groups in the ID token."

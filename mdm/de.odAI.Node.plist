@@ -72,6 +72,8 @@
 <false/>
 <key>ShareModelsWithClients</key>
 <true/>
+<key>ColoredSidebarIcons</key>
+<true/>
 <key>ModelsDirectory</key>
 <string>/Volumes/Modelle/odAI Node</string>
 <key>AllowModelImport</key>
@@ -99,6 +101,10 @@
 <integer>30</integer>
 <key>LogRetentionDays</key>
 <integer>90</integer>
+<key>ChangeLogRetentionDays</key>
+<integer>365</integer>
+<key>PersonalDataInReports</key>
+<string>initials</string>
 <key>LogExportPath</key>
 <string>/Users/Shared/odAI-Audit</string>
 <key>EnrollmentRequiresAppAttest</key>
@@ -274,6 +280,8 @@
 <string>{"OnBattery": "PauseBackground", "ThermalSerious": "PauseBackgroundHalveAgents", "Workplace": "Auto", "WorkplaceIdleMinutes": 3, "Locked": ["OnBattery"]}</string>
 <key>CostPolicy</key>
 <string>{"Budgets": [{"Scope": "Team", "Value": "Vertrieb", "Window": "Month", "LimitEUR": 200, "Action": "LocalOnly"}, {"Scope": "User", "Value": "bea@example.com", "Window": "Day", "LimitEUR": 5, "Action": "CheaperCloud"}], "CloudRequestsPerMinutePerUser": 20, "ComparisonModel": "anbieter:modell"}</string>
+<key>CostReporting</key>
+<string>{"RetentionMonths": 25, "PerPersonReporting": "Pseudonym", "PerPersonInExports": "Off", "ExportFormats": ["csv", "xlsx", "pdf"], "ScheduledReports": {"Frequency": "Monthly", "Formats": ["pdf", "csv"], "MailTo": ["controlling@example.com"], "Folder": "/Volumes/Controlling/odAI"}, "CostCenters": {"Teams": {"Vertrieb": "4100"}, "SecondLevel": "Person", "SSOAttribute": "costCenter"}, "ReadAPIEnabled": true}</string>
 <key>ClusterMaxMemoryGB</key>
 <integer>96</integer>
 <key>ClusterMaxConcurrentRequests</key>
@@ -308,6 +316,8 @@
 <string>{"GRUPPEN-OBJEKT-ID":"Vertrieb"}</string>
 <key>SSODefaultTeam</key>
 <string>Allgemein</string>
+<key>SSOSessionHours</key>
+<integer>24</integer>
 <key>SetupModeDisabled</key>
 <true/>
 <key>AdminDeviceMaxIdleDays</key>
