@@ -116,7 +116,7 @@
 <tr><td><b>Routing</b></td><td>How requests run live as a ring from the router to their destination: on the node, to the cloud with replacement, to the cloud or blocked.</td></tr>
 <tr><td><b>Cluster</b></td><td>The layout as a tree with main node, members and a dashed standby node, with load and memory for each Mac.</td></tr>
 </table></div>
-<figure class="shot narrow"><img src="../../assets/img/en/b26/live-routing.jpg" alt="Live › Routing: branches from local to cloud." decoding="async"><figcaption>Live › Routing: branches from local to cloud.</figcaption></figure>
+<figure class="shot narrow"><img src="../../assets/img/en/b71/node-live-routing.jpg" alt="Live › Routing: each request runs through the router to Local only, Cloud with Replacement, Cloud allowed or Rejected." decoding="async"><figcaption>Live › Routing: each request runs through the router to Local only, Cloud with Replacement, Cloud allowed or Rejected.</figcaption></figure>
 <p>The colors are the same everywhere: green is <b>Local only</b>, orange <b>Cloud with Replacement</b>, blue <b>Cloud allowed</b>, red blocked and indigo the router. At the bottom, <b>Privacy today</b> shows how many requests stayed on the node and how many went to the cloud redacted, plus the <b>cloud budget this month</b>.</p>
 <p>The view only shows counts and routes, never questions or answers. With Reduce Motion turned on, the dots stand still. A connected Apple TV has the same view in its <b>Live</b> tab, dark for the big screen.</p>
 
@@ -379,7 +379,7 @@
   <li><b>Retention</b>: the newest backup per day, week and month is kept, in the number you choose. The newest one always stays.</li>
   <li><b>Encryption</b>: every backup is encrypted. Keep the recovery key outside this Mac, for example in IT's password manager. Without it, a backup can't be opened on a new Mac.</li>
 </ul>
-<figure class="shot"><img src="../../assets/img/en/b62/node-backup.jpg" alt="odAI Node: Settings › Backup with schedule, status, location and retention." decoding="async"><figcaption>odAI Node: Settings › Backup with schedule, status, location and retention.</figcaption></figure>
+<figure class="shot"><img src="../../assets/img/en/b71/node-backup.jpg" alt="odAI Node: Settings › Backup with schedule, status and history." decoding="async"><figcaption>odAI Node: Settings › Backup with schedule, status and history.</figcaption></figure>
 
 <h3 id="node-backup-test">Test and Restore</h3>
 <ul>
@@ -412,6 +412,7 @@
   <li><b>Routing</b> shows the routes as a ring: each request runs from the router to its destination, local only, to the cloud with replacement, to the cloud, or blocked. The colors are the same everywhere in the node.</li>
   <li><b>Cluster</b> shows the layout as a tree: the main node at the top, the Macs in the cluster below. A standby node is connected with a dashed line; it keeps in sync and takes over if the main node fails. Macs that compute one model together over Thunderbolt 5 appear as one group.</li>
 </ul>
+<figure class="shot"><img src="../../assets/img/en/b71/node-live-cluster.jpg" alt="Live › Cluster: the layout as a tree, the standby node dashed." decoding="async"><figcaption>Live › Cluster: the layout as a tree, the standby node dashed.</figcaption></figure>
 <p>Names of people appear in Live only if <b>People in Reports</b> allows it (see <a href="#node-settings">Node settings</a>). Live never shows questions or answers.</p>
 
 <h2 id="users-and-teams">Users and teams on one page</h2>

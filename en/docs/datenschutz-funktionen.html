@@ -54,7 +54,7 @@
 
 <h2 id="youth-protection-classes">Parental Controls per class or group</h2>
 <p>You set Parental Controls per team, under <b>People › Parental Controls</b> at <b>Age Rating by Team</b>: <b>4+</b>, <b>9+</b>, <b>13+</b>, <b>16+</b> or <b>Off</b>.</p>
-<figure class="shot"><img src="../../assets/img/b34/jugendschutz-team.jpg" alt="People › Parental Controls: age rating by team." decoding="async"><figcaption>People › Parental Controls: age rating by team.</figcaption></figure>
+<figure class="shot"><img src="../../assets/img/en/b71/node-jugendschutz.jpg" alt="People › Parental Controls: age rating by team and what was blocked this month." decoding="async"><figcaption>People › Parental Controls: age rating by team and what was blocked this month.</figcaption></figure>
 <p>Schools can also set it for each class or group through MDM, with the node key <code>YouthProtectionTeams</code>:</p>
 <pre><code>[
   {"Team": "Class 5a", "Rating": "9+"},
@@ -147,7 +147,7 @@
 
 <h2 id="node-privacy">Privacy on the node</h2>
 <p>For requests that go through the node, set up replacing in the odAI Node window under <b>Settings › Privacy &amp; Security › Replace Personal Details</b>: <b>What Gets Replaced</b>, <b>Special Categories</b>, <b>Own Patterns</b>, <b>Terms</b>, <b>Never Replace</b>, a <b>Test Field</b> to try things out and the <b>Report</b>. The MDM keys have the same names as in the app, with <code>NodeRedactionKinds</code> and <code>NodeSensitiveTopics</code> for the selection.</p>
-<figure class="shot"><img src="../../assets/img/en/b62/node-datenschutz.jpg" alt="odAI Node: the Privacy page with the profile and the groups of what gets replaced." decoding="async"><figcaption>odAI Node: the Privacy page with the profile and the groups of what gets replaced.</figcaption></figure>
+<figure class="shot"><img src="../../assets/img/en/b71/node-ersetzen.jpg" alt="odAI Node: Settings › Privacy & Security › Replace personal data, with profile, what gets replaced and special categories." decoding="async"><figcaption>odAI Node: Settings › Privacy & Security › Replace personal data, with profile, what gets replaced and special categories.</figcaption></figure>
 
 <h2 id="placeholders">Placeholders when replacing</h2>
 <p>What odAI replaces before sending appears in the request as a placeholder with a code and a running number, such as <code>[PERSON_1]</code> or <code>[TELEFON_2]</code>. When the answer comes back, odAI puts the real details back in. The codes are German in every language on purpose, because MDM settings, the log and putting details back depend on them.</p>

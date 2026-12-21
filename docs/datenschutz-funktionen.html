@@ -54,7 +54,7 @@
 
 <h2 id="jugendschutz-klassen">Jugendschutz je Klasse oder Gruppe</h2>
 <p>Den Jugendschutz stellst du je Team ein, unter <b>Personen › Jugendschutz</b> bei <b>Altersstufe je Team</b>: <b>4+</b>, <b>9+</b>, <b>13+</b>, <b>16+</b> oder <b>Aus</b>.</p>
-<figure class="shot"><img src="../assets/img/b34/jugendschutz-team.jpg" alt="Personen › Jugendschutz: Altersstufe je Team." decoding="async"><figcaption>Personen › Jugendschutz: Altersstufe je Team.</figcaption></figure>
+<figure class="shot"><img src="../assets/img/b71/node-jugendschutz.jpg" alt="Personen › Jugendschutz: Altersstufe je Team und was diesen Monat blockiert wurde." decoding="async"><figcaption>Personen › Jugendschutz: Altersstufe je Team und was diesen Monat blockiert wurde.</figcaption></figure>
 <p>Schulen geben ihn für jede Klasse oder Gruppe auch per MDM vor, mit dem Node-Schlüssel <code>YouthProtectionTeams</code>:</p>
 <pre><code>[
   {"Team": "Klasse 5a", "Rating": "9+"},
@@ -149,7 +149,7 @@
 
 <h2 id="node-datenschutz">Datenschutz im Node</h2>
 <p>Für Anfragen, die über den Node gehen, stellst du das Ersetzen im Fenster odAI Node unter <b>Einstellungen › Datenschutz &amp; Sicherheit › Persönliche Angaben ersetzen</b> ein: <b>Was ersetzt wird</b>, <b>Besondere Inhalte</b>, <b>Eigene Muster</b>, <b>Begriffe</b>, <b>Nie ersetzen</b>, ein <b>Testfeld</b> zum Ausprobieren und die <b>Auswertung</b>. Die MDM-Schlüssel heißen wie in der App, mit <code>NodeRedactionKinds</code> und <code>NodeSensitiveTopics</code> für die Auswahl.</p>
-<figure class="shot"><img src="../assets/img/b62/node-datenschutz.jpg" alt="odAI Node: die Seite Datenschutz mit Profil und den Gruppen, was ersetzt wird." decoding="async"><figcaption>odAI Node: die Seite Datenschutz mit Profil und den Gruppen, was ersetzt wird.</figcaption></figure>
+<figure class="shot"><img src="../assets/img/b71/node-ersetzen.jpg" alt="odAI Node: Einstellungen › Datenschutz & Sicherheit › Persönliche Angaben ersetzen, mit Profil, was ersetzt wird, und besonderen Inhalten." decoding="async"><figcaption>odAI Node: Einstellungen › Datenschutz & Sicherheit › Persönliche Angaben ersetzen, mit Profil, was ersetzt wird, und besonderen Inhalten.</figcaption></figure>
 
 <h2 id="platzhalter">Platzhalter beim Ersetzen</h2>
 <p>Was odAI vor dem Senden ersetzt, steht in der Anfrage als Platzhalter mit Code und laufender Nummer, etwa <code>[PERSON_1]</code> oder <code>[TELEFON_2]</code>. Kommt die Antwort zurück, setzt odAI die echten Angaben wieder ein. Die Codes sind in jeder Sprache gleich, weil MDM-Einstellungen, Protokoll und das Zurücksetzen daran hängen.</p>

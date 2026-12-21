@@ -142,6 +142,7 @@
 
 <h2 id="cluster-page">The “Cluster” page</h2>
 <p>Under <b>Compute › Cluster</b> you see the <b>Layout</b> as a tree at the top, below it <b>Macs in the cluster</b> with <b>Add Mac…</b>, the models on each Mac and the split models. Further sections:</p>
+<figure class="shot"><img src="../../assets/img/en/b71/node-cluster.jpg" alt="Compute › Cluster: the Macs in the cluster, priority and shares, failover." decoding="async"><figcaption>Compute › Cluster: the Macs in the cluster, priority and shares, failover.</figcaption></figure>
 <ul>
   <li><b>Standby node</b> and <b>Failover</b>: if the main node fails, the standby node answers after 30 seconds with the same access and rules, only with its own local models.</li>
   <li>Load balancing: a request goes first to a Mac that has the model loaded and is free, otherwise to the one with the shortest queue. If <b>This Mac computes too</b> is off, the main node only distributes. <b>Laptops only on power</b> keeps MacBooks in the cluster from computing on battery.</li>
@@ -151,6 +152,7 @@
 
 <h2 id="mac-page">A page for each Mac</h2>
 <p>A click on a Mac opens its page. There you decide when, how much and what it computes for the cluster. The default values fit most cases; your organization's settings take precedence.</p>
+<figure class="shot"><img src="../../assets/img/en/b71/node-cluster-mac.jpg" alt="The page of one Mac: When to Compute, How Much, What." decoding="async"><figcaption>The page of one Mac: When to Compute, How Much, What.</figcaption></figure>
 <div class="scroll"><table>
 <tr><th>Section</th><th>What you set</th></tr>
 <tr><td><b>When to Compute</b></td><td><b>Only at certain times</b> with <b>Times …</b>: the same every day or different times per weekday. <b>Only when nobody is using the Mac</b> with <b>No input for</b>. For MacBooks, what happens on battery: <b>Don’t compute</b> or <b>Keep computing</b>.</td></tr>
