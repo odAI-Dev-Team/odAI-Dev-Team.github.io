@@ -19,7 +19,7 @@
 </div></header>
 <main>
 <div class="wrap docs" style="grid-template-columns:1fr"><article><h1>Privacy Policy</h1>
-<p>Last updated: 19 December 2026</p>
+<p>Last updated: 22 December 2026</p>
 <h2 id="controller">1. Controller</h2>
 <p>Alexander Wolpert, Teisnacher Str. 10, 10318 Berlin, Germany, email:
 odAIDevTeam@icloud.com. No data protection officer is appointed, as none
@@ -84,12 +84,19 @@ detection doesn’t catch everything; replaced data may still be personal
 data. Depending on the feature, it includes the conversation,
 instructions, attachments, excerpts from knowledge collections and tool
 results. Before the first transfer of a chat request to a provider, odAI
-shows you which data goes where and asks for your permission. Images you
-attach go to the provider unchanged; only text is replaced. Your
-organization can also grant this permission in advance for its devices
-via device management (MDM); odAI then does not ask again. Permission
-you granted yourself can be revoked in settings at any time. The
-provider’s terms and privacy notice apply to its processing.</li>
+shows you which data goes where and asks for your permission. Before
+sending, odAI checks images you attach on your device with Apple Vision.
+By default, odAI blacks out personal details it detects and pixelates
+faces. Photos of documents and ID cards are sent only as a description
+if your device can describe images. If text in an image cannot be read
+reliably, odAI asks first. You can choose otherwise under Settings ›
+Privacy &amp; Security › Replace Personal Details › Images;
+organizations can set this via MDM. This detection does not catch
+everything either. Your organization can also grant this permission in
+advance for its devices via device management (MDM); odAI then does not
+ask again. Permission you granted yourself can be revoked in settings at
+any time. The provider’s terms and privacy notice apply to its
+processing.</li>
 <li>Your organization’s odAI Node: See 5.7.</li>
 </ul>
 <p>5.4 Tools and permissions. Depending on the feature, odAI asks for
@@ -121,12 +128,15 @@ name, email and team, usage and budget, a routing log and
 <span class="nw">youth-protection</span> events, optionally including text. It can forward
 requests to cloud providers and replace detected personal details with
 placeholders. This pseudonymization does not catch everything;
-pseudonymized data can still be personal data. A classification model
-chosen by your organization may receive an excerpt of the request before
-pseudonymization. Devices report to the Node how often an answer failed,
-depending on the setting with a shortened error message, never with the
-question or answer. The Node can notify admins by email or webhook; the
-organization chooses the recipients.</p>
+pseudonymized data can still be personal data. By default, the Node does
+not include images in requests it cleans before sending them to the
+cloud. Your organization can choose <span class="nw">blacked-out</span> images or a description
+instead. The Node then checks the images on the Mac with Apple Vision. A
+classification model chosen by your organization may receive an excerpt
+of the request before pseudonymization. Devices report to the Node how
+often an answer failed, depending on the setting with a shortened error
+message, never with the question or answer. The Node can notify admins
+by email or webhook; the organization chooses the recipients.</p>
 <p>5.7a School mode. If a school uses odAI in school mode, the school is
 responsible for the processing. Teachers can set assignments and see
 their group’s submissions, but no chats. In the Node’s log, students
@@ -235,6 +245,26 @@ child and teen profiles are only created with Image Playground. Images
 that odAI creates on the device or on the node are labelled in the file
 as <span class="nw">AI-generated</span> in <span class="nw">machine-readable</span> form (IPTC/XMP); no details about
 you are added. That provider’s terms and privacy notices apply.</p>
+<p>5.15 Business systems. If you connect a business system of your
+organization, such as Salesforce, ServiceNow, Microsoft Dynamics 365 or
+an MCP server of your company (for example for SAP), you sign in
+directly with that system. odAI receives an access token, keeps it in
+the keychain and searches and reads there on your behalf only what you
+are allowed to see. When you sign in, the system retrieves a public
+description of odAI from our website; it contains no details about you.
+odAI passes what it finds to the model of your chat. For each system,
+your organization decides whether results go only to local models, to
+cloud models only after personal details have been replaced, or to any
+model.</p>
+<p>If your organization sets up a team connection through the odAI Node,
+the Node holds the access to the system and forwards your device’s
+requests. It checks your team and role and logs every call with system,
+tool, person and result, but without your input and without the system’s
+answer. Even without a team connection, your device reports such calls
+in this form to your organization’s Node if you use one.</p>
+<p>Your organization is responsible for this processing (see 5.7).
+Processing by the provider of the system is governed by your
+organization’s agreements with that provider.</p>
 <h2 id="testflight-beta">6. TestFlight beta</h2>
 <p>If you join the beta via TestFlight, Apple provides us with data on
 installation, device, usage time and crashes. If you send feedback, we

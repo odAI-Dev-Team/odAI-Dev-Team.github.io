@@ -19,7 +19,7 @@
 </div></header>
 <main>
 <div class="wrap docs" style="grid-template-columns:1fr"><article><h1>Datenschutzerklärung</h1>
-<p>Stand: 19. Dezember 2026</p>
+<p>Stand: 22. Dezember 2026</p>
 <h2 id="verantwortlicher">1. Verantwortlicher</h2>
 <p>Alexander Wolpert, Teisnacher Str. 10, 10318 Berlin, Deutschland,
 <span class="nw">E-Mail</span>: odAIDevTeam@icloud.com. Ein Datenschutzbeauftragter ist nicht
@@ -91,7 +91,13 @@ gehören dazu der Gesprächsverlauf, Anweisungen, Anhänge, Auszüge aus
 Wissenssammlungen und Ergebnisse von Werkzeugen. odAI zeigt dir vor der
 ersten Übermittlung einer <span class="nw">Chat-Anfrage</span> an einen Anbieter, welche Daten
 wohin gehen, und fragt nach deiner Erlaubnis. Bilder, die du anhängst,
-gehen unverändert an den Anbieter; ersetzt wird nur in Texten. Deine
+prüft odAI vor dem Senden auf dem Gerät mit Apple Vision. Ab Werk
+schwärzt odAI darin erkannte Angaben und verpixelt Gesichter. Fotos von
+Dokumenten und Ausweisen gehen nur als Beschreibung, wenn dein Gerät
+Bilder beschreiben kann. Ist Text in einem Bild nicht sicher lesbar,
+fragt odAI vorher. Unter Einstellungen › Datenschutz &amp; Sicherheit ›
+Persönliche Angaben ersetzen › Bilder wählst du etwas anderes,
+Organisationen per MDM. Auch diese Erkennung findet nicht alles. Deine
 Organisation kann diese Erlaubnis für ihre Geräte auch vorab per
 Geräteverwaltung (MDM) erteilen; dann fragt odAI nicht noch einmal. Eine
 Erlaubnis, die du selbst erteilt hast, kannst du in den Einstellungen
@@ -131,12 +137,16 @@ Einstellung Name, <span class="nw">E-Mail</span> und Team, Nutzung und Budget, e
 Organisation auch mit Text. Er kann Anfragen an <span class="nw">Cloud-Anbieter</span>
 weiterleiten und dabei erkannte persönliche Angaben durch Platzhalter
 ersetzen. Diese Pseudonymisierung erkennt nicht alles; pseudonymisierte
-Daten können weiter personenbezogen sein. Ein von der Organisation
-gewähltes Einordnungsmodell kann einen Auszug der Anfrage vor der
-Pseudonymisierung erhalten. Geräte melden dem Node, wie oft eine Antwort
-fehlschlug, je nach Einstellung mit gekürzter Fehlermeldung, nie mit
-Frage oder Antwort. Der Node kann Admins per <span class="nw">E-Mail</span> oder Webhook
-benachrichtigen; die Organisation wählt die Empfänger.</p>
+Daten können weiter personenbezogen sein. Bilder in Anfragen, die der
+Node vor der Cloud bereinigt, schickt er ab Werk nicht mit. Die
+Organisation kann stattdessen geschwärzte Bilder oder eine Beschreibung
+wählen. Der Node prüft die Bilder dann auf dem Mac mit Apple Vision. Ein
+von der Organisation gewähltes Einordnungsmodell kann einen Auszug der
+Anfrage vor der Pseudonymisierung erhalten. Geräte melden dem Node, wie
+oft eine Antwort fehlschlug, je nach Einstellung mit gekürzter
+Fehlermeldung, nie mit Frage oder Antwort. Der Node kann Admins per
+<span class="nw">E-Mail</span> oder Webhook benachrichtigen; die Organisation wählt die
+Empfänger.</p>
 <p>5.7a Schulmodus. Setzt eine Schule odAI im Schulmodus ein, ist die
 Schule für die Verarbeitung verantwortlich. Lehrkräfte können Aufgaben
 stellen und sehen die Abgaben ihrer Lerngruppe, aber keine Chats. Im
@@ -255,6 +265,27 @@ kennzeichnet odAI in der Datei maschinenlesbar als <span class="nw">KI-erzeugt</
 (IPTC/XMP); dabei werden keine Angaben zu dir eingetragen. Für die
 Verarbeitung beim Anbieter gelten dessen Bedingungen und
 Datenschutzhinweise.</p>
+<p>5.15 <span class="nw">Business-Systeme</span>. Verbindest du ein <span class="nw">Business-System</span> deiner
+Organisation, etwa Salesforce, ServiceNow, Microsoft Dynamics 365 oder
+einen <span class="nw">MCP-Server</span> deiner Firma (zum Beispiel für SAP), meldest du dich
+direkt bei diesem System an. odAI erhält dabei einen Zugangscode,
+bewahrt ihn im Schlüsselbund auf und sucht und liest dort in deinem
+Namen nur, was du sehen darfst. Bei der Anmeldung ruft das System eine
+öffentliche Beschreibung von odAI von unserer Website ab; Angaben zu dir
+sind darin nicht enthalten. Was odAI findet, gibt es an das Modell
+deines Chats weiter. Für jedes System legt deine Organisation fest, ob
+die Ergebnisse nur an lokale Modelle gehen, an <span class="nw">Cloud-Modelle</span> nur nach
+dem Ersetzen persönlicher Angaben oder an jedes Modell.</p>
+<p>Richtet deine Organisation eine <span class="nw">Team-Verbindung</span> über den odAI Node
+ein, hält der Node den Zugang zum System und leitet die Anfragen deines
+Geräts weiter. Er prüft dabei dein Team und deine Rolle und
+protokolliert jeden Aufruf mit System, Werkzeug, Person und Ergebnis,
+aber ohne deine Eingaben und ohne die Antwort des Systems. Auch ohne
+<span class="nw">Team-Verbindung</span> meldet dein Gerät solche Aufrufe in dieser Form an den
+Node deiner Organisation, wenn du einen nutzt.</p>
+<p>Für diese Verarbeitung ist deine Organisation verantwortlich (siehe
+5.7). Für die Verarbeitung beim Anbieter des Systems gelten die
+Vereinbarungen deiner Organisation mit ihm.</p>
 <h2 id="testflight-beta">6. <span class="nw">TestFlight-Beta</span></h2>
 <p>Nimmst du an der Beta über TestFlight teil, stellt Apple uns Daten zu
 Installation, Gerät, Nutzungsdauer und Abstürzen bereit. Sendest du
