@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Für IT und Datenschutz – odAI Dokumentation</title>
+<link rel="alternate" hreflang="en" href="../en/docs/it-datenschutz.html">
+<meta name="description" content="Datenflüsse, Speicherorte, Schutzmaßnahmen und Vorlagen für TOM und DSFA, wenn deine Firma oder Schule odAI selbst betreibt.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="../assets/img/icon.png">
+<link rel="apple-touch-icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body class="">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/img/icon.png" alt="">odAI</a>
+  <nav class="links" aria-label="Hauptnavigation"><a href="../index.html#fuerwen" class="opt">Für wen</a><a href="../index.html#plattformen" class="opt">Plattformen</a><a href="../index.html#team" class="opt">Team</a><a href="../index.html#business" class="opt">Business</a><a href="../docs/index.html" class="" aria-current="page"><span class="lg">Dokumentation</span><span class="sh">Doku</span></a><a href="../index.html#plattformen" class="">Download</a><a class="lang" href="../en/docs/it-datenschutz.html" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main>
+<div class="wrap docs">
+<details class="toc"><summary><span>Inhalt</span>Für IT und Datenschutz</summary><nav class="sidebar-m" aria-label="Dokumentation"><h4>Start</h4><a href="index.html">Übersicht</a><a href="installation.html">Installation</a><a href="plattformen.html">Plattformen</a><a href="erste-schritte.html">Erste Schritte</a><a href="beta.html">Beta testen</a><a href="fehlersuche.html">Fehlersuche</a><h4>Loslegen</h4><a href="loslegen.html">Wo fange ich an?</a><a href="loslegen-privat.html">Für dich allein</a><a href="loslegen-familie.html">Für die Familie</a><a href="loslegen-team.html">Fürs kleine Team</a><a href="loslegen-firma.html">Für Firmen</a><a href="loslegen-schule.html">Für Schulen</a><a href="neu.html">Was ist neu</a><h4>Funktionen</h4><a href="modelle.html">Modelle</a><a href="wissen.html">Wissen und Sammlungen</a><a href="projekte.html">Projekte</a><a href="agenten.html">Agenten und Zeitplan</a><a href="werkzeuge.html">Werkzeuge und MCP</a><a href="vorlagen.html"><span class="nw">Vorlagen-Galerie</span></a><a href="meetings.html"><span class="nw">Meeting-Aufnahme</span></a><a href="apple-funktionen.html">Siri, Widgets und mehr</a><a href="familie.html">Familie und Teilen</a><a href="faehigkeiten.html">Fähigkeiten</a><h4>Administration</h4><a href="verteilung.html">Verteilung per MDM</a><a href="mdm-einstellungen.html">Alle <span class="nw">MDM-Einstellungen</span></a><a href="node.html">odAI Node einrichten</a><a href="routing.html">Router und <span class="nw">Auto-Routing</span></a><a href="datenschutz-funktionen.html">Freigaben, Jugendschutz und Pseudonymisierung</a><a href="cluster.html">Cluster</a><a href="it-datenschutz.html" aria-current="page">Für IT und Datenschutz</a></nav></details>
+<nav class="sidebar" aria-label="Dokumentation"><h4>Start</h4><a href="index.html">Übersicht</a><a href="installation.html">Installation</a><a href="plattformen.html">Plattformen</a><a href="erste-schritte.html">Erste Schritte</a><a href="beta.html">Beta testen</a><a href="fehlersuche.html">Fehlersuche</a><h4>Loslegen</h4><a href="loslegen.html">Wo fange ich an?</a><a href="loslegen-privat.html">Für dich allein</a><a href="loslegen-familie.html">Für die Familie</a><a href="loslegen-team.html">Fürs kleine Team</a><a href="loslegen-firma.html">Für Firmen</a><a href="loslegen-schule.html">Für Schulen</a><a href="neu.html">Was ist neu</a><h4>Funktionen</h4><a href="modelle.html">Modelle</a><a href="wissen.html">Wissen und Sammlungen</a><a href="projekte.html">Projekte</a><a href="agenten.html">Agenten und Zeitplan</a><a href="werkzeuge.html">Werkzeuge und MCP</a><a href="vorlagen.html"><span class="nw">Vorlagen-Galerie</span></a><a href="meetings.html"><span class="nw">Meeting-Aufnahme</span></a><a href="apple-funktionen.html">Siri, Widgets und mehr</a><a href="familie.html">Familie und Teilen</a><a href="faehigkeiten.html">Fähigkeiten</a><h4>Administration</h4><a href="verteilung.html">Verteilung per MDM</a><a href="mdm-einstellungen.html">Alle <span class="nw">MDM-Einstellungen</span></a><a href="node.html">odAI Node einrichten</a><a href="routing.html">Router und <span class="nw">Auto-Routing</span></a><a href="datenschutz-funktionen.html">Freigaben, Jugendschutz und Pseudonymisierung</a><a href="cluster.html">Cluster</a><a href="it-datenschutz.html" aria-current="page">Für IT und Datenschutz</a></nav><script>(function(){var s=document.querySelector('.sidebar'),c=s&&s.querySelector('[aria-current]');if(c&&c.offsetTop+c.offsetHeight>s.clientHeight)s.scrollTop=c.offsetTop-s.clientHeight/2;})();</script>
+<article>
+<h1>Für IT und Datenschutz</h1>
+<p class="intro">Datenflüsse, Speicherorte, Schutzmaßnahmen und Vorlagen für TOM und DSFA, wenn deine Firma oder Schule odAI selbst betreibt.</p>
+
+<p><i>Stand Build 76. Wir ziehen diese Seite mit jeder Vorabversion nach, die Datenflüsse ändert.</i></p>
+
+<h2 id="kurz">Kurz gesagt</h2>
+<p>odAI ist ein <span class="nw">KI-Assistent</span> für <span class="nw">Apple-Geräte</span>, den deine Firma komplett selbst betreibt. Der Hersteller betreibt keinen Server, erhält keine Inhalte und keine Telemetrie und hat keinen Fernzugriff. Deshalb gibt es keinen Auftragsverarbeitungsvertrag mit dem Hersteller: Die Firma ist allein verantwortlich, der Hersteller liefert nur Software und diese Unterlagen.</p>
+<ul>
+  <li><b>Apps:</b> odAI für iPhone, iPad, Apple Watch, Apple Vision Pro und CarPlay, odAI Pro für den Mac (Developer ID, ohne <span class="nw">App-Sandbox</span>) und die App „odAI Node“ für Admins auf iPhone, iPad, Apple Watch und als Anzeige auf dem Apple TV.</li>
+  <li><b>Server:</b> odAI Node, eine <span class="nw">Mac-App</span> im Firmennetz. Sie rechnet mit lokalen Modellen, verteilt Anfragen nach den Regeln der Firma und leitet sie, wenn die Firma das erlaubt, an <span class="nw">Cloud-Anbieter</span> weiter.</li>
+  <li><b>Grundregel:</b> Zuerst rechnet das Gerät, dann der Node der Firma. Die Cloud nur, wenn die Firma sie erlaubt und einen eigenen Vertrag mit dem Anbieter hat.</li>
+  <li><b>Hersteller:</b> Alexander Wolpert, Teisnacher Straße 10, 10318 Berlin, <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>.</li>
+</ul>
+
+<h2 id="datenfluesse">Betriebsarten und Datenflüsse</h2>
+<ul>
+  <li><b>Nur Gerät:</b> Das <span class="nw">Apple-Modell</span> oder ein geladenes Modell rechnet auf dem Gerät. Nichts verlässt das Gerät außer <span class="nw">Modell-Downloads</span>.</li>
+  <li><b>Mit Node:</b> Das Gerät sendet Frage, Verlauf, Anweisungen und Anhänge verschlüsselt (TLS 1.3) an den Node. Der Node antwortet mit einem lokalen Modell oder leitet nach den Regeln der Firma weiter, mit ersetzten persönlichen Angaben. Mit <code>NodeOnly</code> gibt es für Firmengeräte nur diesen Weg.</li>
+  <li><b>Direkt in die Cloud:</b> Nur mit eigenem Schlüssel und wenn die Firma das erlaubt (<code>AllowOwnAPIKeys</code>). Vor der ersten Anfrage fragt odAI nach Erlaubnis. Die Firma kann sie per MDM vorab erteilen oder sperren.</li>
+</ul>
+<p>Der Hersteller erhält auf keinem dieser Wege Inhalte oder Telemetrie.</p>
+
+<h2 id="speicher">Was wo gespeichert wird</h2>
+<p>Inhalte, also Fragen und Antworten, liegen nur auf dem Gerät der Person. Der Node verarbeitet sie im Arbeitsspeicher und speichert ab Werk nur Metadaten.</p>
+<div class="scroll"><table>
+<tr><th>Speicher</th><th>Inhalt</th><th>Frist und Steuerung</th></tr>
+<tr><td>Gerät: Chats, Anhänge, Projekte, Wissen</td><td>Inhalte der Person</td><td>bis zum Löschen. <b>Aufräumen</b> ab Werk: Chats ohne Projekt nach 90 Tagen ins Archiv, Projekte nach 180 Tagen. Gelöscht wird nur, wenn das eingestellt ist. Gelöschtes bleibt 30 Tage unter „Zuletzt gelöscht“. Alles per MDM.</td></tr>
+<tr><td>Gerät: Schlüssel und Zugangscodes</td><td><span class="nw">API-Schlüssel</span>, <span class="nw">Node-Zugang</span>, <span class="nw">Anmelde-Token</span></td><td>Schlüsselbund des Geräts</td></tr>
+<tr><td>iCloud, nur wenn erlaubt</td><td>Chats, Anhänge, Projektgedächtnis, Mitschriften</td><td>private <span class="nw">iCloud-Datenbank</span> der Person, per MDM mit <code>AllowICloudSync</code> abschaltbar</td></tr>
+<tr><td>Node: Anfragen</td><td>Frage, Verlauf, Anweisungen, Anhänge</td><td>nur für die Dauer der Antwort</td></tr>
+<tr><td>Node: Protokoll</td><td>Person oder Pseudonym, Team, Zeit, Modell, Kategorie, Tokens, Kosten</td><td>nie mit Fragetext, ab Werk 90 Tage (<code>LogRetentionDays</code>)</td></tr>
+<tr><td>Node: Änderungsprotokoll</td><td>wer welche Einstellung wann geändert hat, vorher und nachher</td><td>Geheimnisse nur als „geändert“, ab Werk 365 Tage (<code>ChangeLogRetentionDays</code>)</td></tr>
+<tr><td>Node: <span class="nw">Routing-Statistik</span> und Lernen</td><td>Bewertungen, Vektoren, auf Wunsch Fragetext</td><td>Fragetext nur, wenn der Admin ihn ausdrücklich einschaltet (ab Werk aus), dann 30 Tage</td></tr>
+<tr><td>Node: <span class="nw">Team-Wissen</span></td><td>Dokumente, Abschnitte, Vektoren</td><td>bis der Admin sie entfernt</td></tr>
+<tr><td>Node: Personen und Teams</td><td>Name, <span class="nw">E-Mail</span>, Team, Grenzen</td><td>bis zum Entfernen. Auskunft und Löschen je Person am Node.</td></tr>
+<tr><td>Node: Backups</td><td>Einstellungen und <span class="nw">Node-Daten</span></td><td>immer verschlüsselt (<span class="nw">AES-GCM</span>), ab Werk 14 tägliche, 8 wöchentliche, 12 monatliche</td></tr>
+<tr><td><span class="nw">Cloud-Anbieter</span>, nur wenn erlaubt</td><td>Anfrage nach dem Ersetzen persönlicher Angaben</td><td>Vertrag der Firma mit dem Anbieter</td></tr>
+</table></div>
+
+<h2 id="schutz">Schutzmaßnahmen</h2>
+<ul>
+  <li><b>Transport:</b> Geräte sprechen mit dem Node nur über TLS 1.3. Das erste Vertrauen entsteht durch QR- oder <span class="nw">Nähe-Kopplung</span>, der Vergleich des Fingerabdrucks ist der Rückfall. Die <span class="nw">Xcode-Anbindung</span> läuft nur auf dem eigenen Mac oder mit einem Zertifikat der eigenen CA des Node.</li>
+  <li><b>Anmeldung am Node:</b> persönlicher Zugangscode, <span class="nw">Firmen-Token</span> je Team mit Ablauf und Höchstzahl oder <span class="nw">Firmen-Anmeldung</span>, etwa mit Microsoft Entra ID. Eine <span class="nw">Firmen-Anmeldung</span> gilt ab Werk 24 Stunden (<code>SSOSessionHours</code>).</li>
+  <li><b>Rollen:</b> Admin (<span class="nw">Admin-Code</span>, gekoppeltes <span class="nw">Admin-Gerät</span> oder <span class="nw">Admin-Gruppe</span> der <span class="nw">Firmen-Anmeldung</span>), Person und <span class="nw">Cluster-Mitglied</span>. Jede Schnittstelle des Node nennt ausdrücklich, welche Rolle sie nutzen darf.</li>
+  <li><b>Ersetzen vor der Cloud:</b> Vor jeder Anfrage an ein <span class="nw">Cloud-Modell</span> ersetzt odAI erkannte persönliche Angaben wie Namen, <span class="nw">E-Mail-Adressen</span>, Telefonnummern, IBAN, Kartennummern und Adressen durch Platzhalter und setzt sie in der Antwort wieder ein. Das gilt für Chats, Agenten, Projektaufgaben, Kurzbefehle, Siri und die Apple Watch, auch für Ergebnisse von Werkzeugen. Bilder prüft odAI vorher auf dem Gerät: Erkannter Text und Codes werden geschwärzt, Gesichter verpixelt, siehe <a href="datenschutz-funktionen.html#bilder-cloud">Bilder vor der Cloud</a>. Ab Werk an, per MDM steuerbar. Der Node tut dasselbe für Anfragen, die er weiterleitet. Die Erkennung findet nicht alles.</li>
+  <li><b>Kategorien:</b> Der Node ordnet jede Anfrage ein: nur lokal, Cloud mit Ersetzen oder Cloud erlaubt. Vertrauliches bleibt auf dem Node, auch wenn ein Gerät ein <span class="nw">Cloud-Modell</span> wählt.</li>
+  <li><b>Werkzeuge:</b> Ab Werk braucht jede schreibende oder sendende Aktion eine Freigabe durch eine Person, egal was in Dokumenten oder auf Webseiten steht (<code>RequireApprovalForWrites</code>). Wir raten davon ab, das abzuschalten.</li>
+  <li><b>Schlüssel:</b> <span class="nw">Cloud-Schlüssel</span> und Zugangscodes liegen im Schlüsselbund. Auf iPhone, iPad und Vision Pro kommen Geheimnisse per MDM über Apples verwaltete <span class="nw">App-Konfiguration</span> statt im Klartext.</li>
+  <li><b>Ruhende Daten:</b> Backups sind immer verschlüsselt. Die übrigen <span class="nw">Node-Daten</span> liegen ohne eigene Zusatzverschlüsselung auf dem Mac. Wir empfehlen FileVault auf dem <span class="nw">Node-Mac</span> und einen abgeschlossenen Raum. Ist FileVault aus, zeigt der Node einen Hinweis.</li>
+</ul>
+
+<h2 id="steuerung">Steuerung, Protokolle, Updates</h2>
+<ul>
+  <li><b>MDM:</b> Jede Einstellung ist per MDM festlegbar und in der App dann gesperrt („Von deiner Organisation festgelegt“). Vorlagen gibt es für Jamf Pro und Microsoft Intune, alle Schlüssel stehen unter <a href="mdm-einstellungen.html">Alle <span class="nw">MDM-Einstellungen</span></a>. Wichtige Schalter für Firmen: <code>NodeOnly</code>, <code>AllowedCloudProviders</code>, <code>AllowOwnAPIKeys</code>, <code>AllowICloudSync</code>, <code>CloudRedactionEnabled</code>, <code>CloudImageMode</code>, <code>AllowAgents</code>, <code>AllowedMCPServers</code>, <code>AutomaticUpdates</code>.</li>
+  <li><b>Protokoll am Node:</b> wer, wann, welches Modell, welche Kategorie, wie viel. Filterbar, mit <span class="nw">System-Logs</span>, auf Wunsch täglich als CSV in einen Ordner (<code>LogExportPath</code>).</li>
+  <li><b>Änderungsprotokoll:</b> Jede Änderung an den Einstellungen des Node steht unter <b>Protokoll › Änderungen</b>, mit vorher und nachher.</li>
+  <li><b>Alarme:</b> Der Node meldet Störungen an die App „odAI Node“, per <span class="nw">E-Mail</span> über den Mailserver der Firma oder per Webhook an Microsoft Teams, Slack, Mattermost, ntfy, PagerDuty oder Jira Service Management.</li>
+  <li><b>Kosten:</b> Grenzen in Euro je Person, Team und Modell, je Tag und Monat. Lokal zählt 0 €.</li>
+  <li><b>Updates:</b> odAI Pro und der Node prüfen alle vier Stunden bei GitHub. Per MDM abschaltbar, dann über die eigene Softwareverteilung. Die Apps für iPhone, iPad, Watch, Vision Pro und Apple TV kommen in der Vorabphase über TestFlight.</li>
+  <li><b>Ausgehende Verbindungen ohne Nutzerdaten:</b> <span class="nw">Update-Prüfung</span> bei GitHub, wöchentlich die Preisliste der <span class="nw">Cloud-Modelle</span> (GitHub, OpenRouter) und die Wechselkurse der EZB durch den Node, <span class="nw">Modell-Downloads</span> von Hugging Face, ModelScope oder einem <span class="nw">Firmen-Spiegel</span> (<code>ModelMirrorURL</code>).</li>
+  <li><b>Ausgehende Verbindungen mit Inhalten, nur wenn eingestellt:</b> <span class="nw">Cloud-Anbieter</span>, Websuche und Links lesen (Suchanfragen bereinigt) sowie <span class="nw">Online-Dienste</span>, die die Firma anbindet.</li>
+</ul>
+
+<h2 id="tom"><span class="nw">TOM-Vorlage</span> (Art. 32 DSGVO)</h2>
+<p>Übernimm die Tabelle in dein Verzeichnis und ergänze die rechte Spalte. Eckige Klammern sind auszufüllen.</p>
+<div class="scroll"><table>
+<tr><th>Ziel</th><th>Was odAI mitbringt</th><th>Was die Firma tut</th></tr>
+<tr><td>Zutritt</td><td>–</td><td><span class="nw">Node-Mac</span> in einem abgeschlossenen Raum [Ort]</td></tr>
+<tr><td>Zugang</td><td>Zugangscodes, <span class="nw">Firmen-Tokens</span> mit Ablauf, <span class="nw">Firmen-Anmeldung</span> per SSO mit begrenzter Dauer</td><td>Konten bei Austritt entfernen, <span class="nw">Geräte-Code</span> per MDM [Richtlinie]</td></tr>
+<tr><td>Zugriff</td><td>Rollen Admin und Person, Modelle und Funktionen je Team begrenzbar, <span class="nw">Team-Wissen</span> je Team getrennt</td><td><span class="nw">Admin-Rolle</span> nur für die IT [Namen], <span class="nw">Admin-Gruppe</span> der <span class="nw">Firmen-Anmeldung</span> pflegen</td></tr>
+<tr><td>Weitergabe</td><td>TLS 1.3 zum Node, Ersetzen persönlicher Angaben in Text und Bildern vor der Cloud, Kategorie „nur lokal“, keine Telemetrie</td><td><span class="nw">Cloud-Anbieter</span> nur mit eigenem Vertrag [Anbieter, AVV], <code>AllowedCloudProviders</code> setzen</td></tr>
+<tr><td>Eingabe</td><td><span class="nw">Node-Protokoll</span> je Anfrage, nie mit Fragetext, Änderungsprotokoll für Einstellungen</td><td>Protokollfristen festlegen [Tage], Einsicht regeln</td></tr>
+<tr><td>Verfügbarkeit</td><td>verschlüsselte Backups mit <span class="nw">Probe-Wiederherstellung</span>, <span class="nw">Reserve-Node</span>, Alarme</td><td><span class="nw">Backup-Ziel</span> [Ordner, SMB oder S3], <span class="nw">Reserve-Mac</span> [ja/nein]</td></tr>
+<tr><td>Trennung</td><td>Personen, Teams und Sammlungen getrennt, <span class="nw">Firmen-Spiegel</span> für Modelle</td><td>Teams nach Abteilungen anlegen</td></tr>
+<tr><td>Pseudonymisierung und Verschlüsselung</td><td>Platzhalter für erkannte Angaben, Schlüsselbund, <span class="nw">AES-GCM</span> für Backups</td><td>FileVault auf allen Mac, Geräteverschlüsselung per MDM prüfen</td></tr>
+<tr><td>Belastbarkeit und Wiederherstellung</td><td><span class="nw">Probe-Wiederherstellung</span> in festem Abstand (<code>BackupTestRestoreInterval</code>)</td><td>Wiederherstellung jährlich üben [Datum]</td></tr>
+<tr><td>Überprüfung</td><td>Versionshinweise nennen geänderte Datenflüsse</td><td>Unterlagen bei jeder Version mit neuen Datenflüssen nachziehen</td></tr>
+</table></div>
+
+<h2 id="dsfa"><span class="nw">DSFA-Vorlage</span> für Firmen</h2>
+<p>Eine <span class="nw">Datenschutz-Folgenabschätzung</span> ist nötig, wenn die Firma odAI für Beschäftigtendaten, Kundendaten in größerem Umfang oder besondere Kategorien nutzt. Die Entscheidung trifft die Firma mit ihrer oder ihrem Datenschutzbeauftragten.</p>
+<p><b>Zwecke:</b> [z. B. Texte entwerfen und zusammenfassen, Fragen an interne Dokumente, Programmierhilfe]. Ausgeschlossen: Leistungs- und Verhaltenskontrolle von Beschäftigten [Betriebsvereinbarung], automatisierte Entscheidungen über Personen.</p>
+<p><b>Rechtsgrundlagen:</b> Art. 6 Abs. 1 lit. b oder f DSGVO, für Beschäftigte zusätzlich eine Betriebsvereinbarung (§ 26 BDSG trägt seit EuGH <span class="nw">C-34</span>/21 nur eingeschränkt). Mitbestimmung nach § 87 Abs. 1 Nr. 6 BetrVG, weil das <span class="nw">Node-Protokoll</span> Nutzung Personen zuordnet.</p>
+<div class="scroll"><table>
+<tr><th>Nr.</th><th>Risiko</th><th>Maßnahme</th><th>Nachweis</th></tr>
+<tr><td>F1</td><td>Vertrauliches gelangt zum <span class="nw">Cloud-Anbieter</span></td><td>Kategorie „nur lokal“, Ersetzen vor der Cloud, <code>AllowedCloudProviders</code>, Vertrag mit dem Anbieter</td><td>Testanfrage mit Testnamen, Protokoll zeigt Ziel und Ersetzungen</td></tr>
+<tr><td>F2</td><td><span class="nw">Node-Protokoll</span> wird zur Verhaltenskontrolle genutzt</td><td>kein Fragetext ab Werk, kurze <code>LogRetentionDays</code>, Einsicht nur IT, Personen in Auswertungen nur als Kürzel oder gar nicht (<code>PersonalDataInReports</code>), Betriebsvereinbarung</td><td>Einstellung und Vereinbarung dokumentieren</td></tr>
+<tr><td>F3</td><td>Fremde Inhalte (Webseite, Mail) lösen Werkzeuge aus</td><td>Freigabe für schreibende und sendende Werkzeuge, <span class="nw">MCP-Server</span> nur aus einer Liste</td><td>Testseite mit versteckter Anweisung</td></tr>
+<tr><td>F4</td><td>Verlust eines Geräts</td><td><span class="nw">Geräte-Code</span>, Löschen per MDM, Schlüssel im Schlüsselbund</td><td><span class="nw">MDM-Richtlinie</span></td></tr>
+<tr><td>F5</td><td>Falsche Antworten werden ungeprüft übernommen</td><td>Kennzeichnung als <span class="nw">KI-Antwort</span>, Quellenangaben, Schulung (Art. 4 <span class="nw">KI-VO</span>)</td><td>Schulungsnachweis</td></tr>
+<tr><td>F6</td><td>Node fällt aus oder Daten gehen verloren</td><td>Backups, <span class="nw">Reserve-Node</span>, Alarme</td><td><span class="nw">Probe-Wiederherstellung</span></td></tr>
+<tr><td>F7</td><td>Kopien in iCloud außerhalb der Firmenkontrolle</td><td><code>AllowICloudSync</code> auf Firmengeräten aus</td><td><span class="nw">MDM-Profil</span></td></tr>
+</table></div>
+<p><b>Ergebnis, Stellungnahme, Überprüfung:</b> [Datum, Datenschutzbeauftragte oder Datenschutzbeauftragter, Freigabe]. Erneut bei jeder Version, die neue Datenflüsse bringt.</p>
+
+<h2 id="einkauf">Antworten auf übliche Einkaufsfragen</h2>
+<div class="scroll"><table>
+<tr><th>Frage</th><th>Antwort</th></tr>
+<tr><td>Wo werden Daten verarbeitet?</td><td>Auf den Geräten und dem Node der Firma. In der Cloud nur, wenn die Firma einen Anbieter erlaubt. <span class="nw">EU-Regionen</span> sind wählbar, etwa Azure Germany West Central, Vertex AI Frankfurt oder Mistral.</td></tr>
+<tr><td>Erhält der Hersteller Daten?</td><td>Nein. Keine Telemetrie, kein Fernzugriff. Absturzberichte bleiben auf dem Gerät, bis jemand sie selbst teilt.</td></tr>
+<tr><td>Brauchen wir einen AVV mit dem Hersteller?</td><td>Nein, im Eigenbetrieb verarbeitet der Hersteller nichts in eurem Auftrag. Einen AVV braucht ihr mit jedem <span class="nw">Cloud-Anbieter</span>, den ihr erlaubt.</td></tr>
+<tr><td>Werden Daten zum Training genutzt?</td><td>Vom Hersteller nicht. Beim <span class="nw">Cloud-Anbieter</span> regelt das euer Vertrag. Eigenes Training in der <span class="nw">Modell-Werkstatt</span> bleibt auf euren Mac.</td></tr>
+<tr><td>Welche Anmeldung?</td><td>Zugangscodes, <span class="nw">Firmen-Tokens</span> oder SSO über euren Identitätsanbieter, etwa Entra ID. <span class="nw">Admin-Rechte</span> über eine Gruppe.</td></tr>
+<tr><td>Wie verteilen wir?</td><td>Signierte und notarisierte .pkg für odAI Pro und den Node, die Apps für iPhone, iPad, Vision Pro und Apple TV in der Vorabphase über TestFlight. Konfiguration per MDM, etwa mit Jamf Pro oder Intune.</td></tr>
+<tr><td>Verschlüsselung?</td><td>TLS 1.3 im Netz, Schlüsselbund für Geheimnisse, <span class="nw">AES-GCM</span> für Backups, FileVault für ruhende Daten.</td></tr>
+<tr><td>Gibt es einen Pentest oder eine Zertifizierung?</td><td>Noch nicht. Bisher prüfen wir den Code in eigenen Reviews.</td></tr>
+<tr><td>Wie werden Sicherheitslücken gemeldet?</td><td>Über die Seite <a href="../sicherheit.html">Sicherheitslücke melden</a> und <code>/.well-known/security.txt</code> an <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>. Wir bestätigen den Eingang.</td></tr>
+<tr><td>Support?</td><td>Per <span class="nw">E-Mail</span> an <a href="mailto:odAIDevTeam@icloud.com">odAIDevTeam@icloud.com</a>. Einen Supportvertrag gibt es in der Vorabphase noch nicht.</td></tr>
+<tr><td>Exportkontrolle?</td><td>Nur ausgenommene Standardverschlüsselung.</td></tr>
+<tr><td><span class="nw">KI-Verordnung</span>?</td><td>Ein allgemeiner Assistent, kein <span class="nw">Hochrisiko-System</span>, solange ihr ihn nicht für Personalentscheidungen nutzt (Anhang III Nr. 4). Erzeugte Bilder sind maschinenlesbar als <span class="nw">KI-erzeugt</span> gekennzeichnet.</td></tr>
+</table></div>
+
+<h2 id="grenzen">Grenzen</h2>
+<ol>
+  <li>Das Ersetzen persönlicher Angaben erkennt nicht alles, in Text wie in Bildern. Ersetzte Daten können weiter personenbezogen sein.</li>
+  <li>Ein vom Admin gewähltes Modell für die Einordnung kann einen Auszug der Anfrage vor dem Ersetzen sehen. Lokal ist das unkritisch, als <span class="nw">Cloud-Modell</span> muss es im Vertrag stehen.</li>
+  <li>Ohne Node gelten die Regeln des Geräts, Kategorien und Grenzen der Firma greifen dann nicht. Für Firmengeräte <code>NodeOnly</code> setzen.</li>
+  <li>Kein externer Penetrationstest, keine Zertifizierung wie ISO 27001 oder BSI C5.</li>
+  <li>Aufgeteilte Modelle über Thunderbolt 5 sind als Vorschau gekennzeichnet.</li>
+  <li>Diese Seite ist keine Rechtsberatung. Prüft die Vorlagen mit eurer oder eurem Datenschutzbeauftragten.</li>
+</ol>
+
+<div class="pager"><a href="cluster.html">← Cluster</a><span></span></div>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+  <div>© 2026 Alexander Wolpert. Apple, Mac, iPhone, iPad, iCloud und Mac Studio sind Marken der Apple Inc. Claude ist eine Marke von Anthropic, OpenAI eine Marke von OpenAI. Abbildungen zeigen Vorabversionen.</div>
+  <nav><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a><a href="../lizenz.html">Lizenz</a><a href="../sicherheit.html">Sicherheit</a><a href="../docs/it-datenschutz.html">IT und Datenschutz</a><a href="https://github.com/odAI-Dev-Team/odAI-Dev">GitHub</a></nav>
+</div></footer>
+</body>
+</html>
