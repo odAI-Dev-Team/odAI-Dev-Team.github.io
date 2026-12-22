@@ -477,6 +477,16 @@
   <li>For each system your organization decides whether content goes only to local models, to the cloud only with replacement, or freely. Via MDM: <code>BusinessSystems</code> sets up systems for everyone, <code>BusinessSystemPrivacy</code> sets the level.</li>
   <li>If you ask through a node, every call is listed on the node under <b>Log › Business Systems</b>: only system, tool, person and result. Questions, arguments and answers stay on the device.</li>
 </ul>
+
+<h2 id="team-connections">Team connections</h2>
+<p>So far, each person signs in to a business system themselves. With a <b>team connection</b>, the node instead holds one technical account for a whole team and relays the apps' calls. Set it up under <b>Settings › Online Services › Team Connections</b> with <b>Add Connection …</b> and choose which teams use it.</p>
+<ul>
+  <li>In odAI, people see the tools as “… (via Node)”. By default they're <span class="nw">read-only</span> tools.</li>
+  <li>Every call is logged in the node under <b>Log › Business Systems</b>.</li>
+  <li>The client secret is stored only in the keychain of the node Mac, never in the profile or a file. You can also enter it from the odAI Node app. It only travels one way, to the node.</li>
+  <li><b>Remove Connection …</b> takes the connection's tools away from the apps and deletes the secret.</li>
+</ul>
+<p>Via MDM: <code>TeamConnections</code> sets the connections, without the secret. You still enter the secret on the node.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on a second Mac (or, for testing, the same one) and choose <b>Manage Node…</b> from the menu bar icon.</li>
 <li>Under <b>People › Users and Teams</b>, create the team <code>Test</code> and copy its company token.</li>

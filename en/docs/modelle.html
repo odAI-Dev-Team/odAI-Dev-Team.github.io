@@ -91,7 +91,7 @@
     <b>View Samples</b> lets you check that the pairs fit.</li>
   <li><b>2 Training</b>: choose the <b>Base Model</b> and give the new model a name, for example “Proposal Texts”. The workshop suggests the number of iterations: three times the number of examples, at least 100 and at most 600. You can change it between 50 and 1,000. Below, the workshop shows how much memory training needs (<b>Storage</b>) and roughly how long it takes.</li>
   <li>Click <b>Start Training</b>. The workshop loads the base model, measures it on <span class="nw">held-back</span> examples, trains and then checks the result. During training you see the iteration and the <b>Learning error</b>, which should go down. The Mac is under heavy load during this time. <b>Cancel</b> stops training; nothing is saved then.</li>
-  <li><b>3 Custom Models</b>: once training is done, the new model appears here and in the chat's model picker, with “(angepasst)” after its name.</li>
+  <li><b>3 Custom Models</b>: once training is done, the new model appears here and in the chat's model picker, with “(custom)” after its name.</li>
 </ol>
 
 <h3 id="workshop-format">Examples as a file</h3>
@@ -127,7 +127,7 @@
 </table></div>
 
 <div class="try"><h3>Try it</h3><p>Create a file <code>proposals.jsonl</code> with 20 to 30 lines in the format above, each with a request and the proposal as you would send it. Open <b>Window › Model Workshop</b>, choose <b>Fetch Examples › Import File (JSONL or CSV)…</b>, a small base model and the name “Proposal Texts”, and click <b>Start Training</b>.</p>
-<p class="expect"><b>What should happen:</b> after training, “Proposal Texts (angepasst)” appears in the model picker. Under <b>Custom Models</b> you see how much the error went down. The model answers a new request in chat with the structure of your proposals.</p></div>
+<p class="expect"><b>What should happen:</b> after training, “Proposal Texts (custom)” appears in the model picker. Under <b>Custom Models</b> you see how much the error went down. The model answers a new request in chat with the structure of your proposals.</p></div>
 
 <h2 id="core-ai">Core AI (Preview)</h2>
 <p>Core AI is Apple's runtime for custom models on the CPU, GPU and Neural Engine, from macOS 27.2 and iOS 27.2. odAI uses Core AI as a third way to run models on your device, next to Apple <span class="nw">On-Device</span> and MLX. On iPhone and iPad in particular, it can be more efficient.</p>
@@ -207,6 +207,22 @@
 <p>A model on your device works at full power. If your device gets very warm, odAI shows above the input field: “Your device is very warm. <span class="nw">On-device</span> answers get slower. A node or a smaller model is easier on it.”</p>
 <p>With Low Power Mode on, it says: “Low Power Mode is on. <span class="nw">On-device</span> answers use a lot of energy. A node or a smaller model saves battery.” You decide whether to switch.</p>
 <figure class="shot narrow"><img src="../../assets/img/en/b39/waerme.jpg" alt="The notice above the input field when the iPhone is very warm." decoding="async"><figcaption>The notice above the input field when the iPhone is very warm.</figcaption></figure>
+
+<h2 id="model-choice">Model choice: Manual, Recommended or Automatic</h2>
+<p>Since Build 76 you decide how odAI picks the model for a question. You find it under <b>Settings › Models</b> in the <b>Model Choice</b> section, option <b>Approach</b>:</p>
+<div class="scroll"><table>
+<tr><th>Approach</th><th>What happens</th></tr>
+<tr><td><b>Manual</b></td><td>You choose the model yourself.</td></tr>
+<tr><td><b>Recommended</b></td><td>odAI suggests a suitable model for each question. You decide.</td></tr>
+<tr><td><b>Automatic</b></td><td>For each question, odAI picks the smallest model that is enough: this device first, then the node, then the cloud.</td></tr>
+</table></div>
+<p>odAI Pro starts with <b>Manual</b>, odAI on iPhone, iPad and Vision Pro with <b>Recommended</b>. If you're connected to a node, <b>Automatic</b> is preset and the node chooses. <b>Reset</b> restores the default.</p>
+<ul>
+  <li><b>Recommended</b>: Once you've typed a bit more than a few words and pause, a line above the input field says, for example, “Recommended for “Code”: …”. <b>Use</b> switches for this question, the × (<b>Hide</b>) stops suggestions for this kind of task.</li>
+  <li><b>Automatic</b> then also appears in the chat's model menu. Below the answer, odAI shows which task the model was chosen for and where it ran, and the reasoning effort (low, medium or high) when it applies. One click explains why it was this model. Turn the label off with <b>Show Reason for the Choice</b>.</li>
+</ul>
+<p>To choose, odAI keeps a profile for each model: class, strengths by task and where the data is processed. In the <b>Model Knowledge</b> section below, <b>Update Model Profiles</b> refreshes them once a week, signed by the odAI team. Only the request itself goes out, nothing from your chats. Your own measurements on your device take precedence.</p>
+<p>Via MDM: <code>ModelChoiceMode</code> sets the approach, <code>ModelChoiceModesAllowed</code> limits the choice, <code>ShowModelReason</code> controls the label, <code>ModelKnowledgeUpdates</code> and <code>ModelKnowledgeURL</code> the profiles (for example from a mirror in your company network).</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Open <b>Settings › Models › Models on This Mac</b> and click <b>Download</b> next to a recommended MLX model.</li>
 <li>When the download is done, pick the model at the top of the chat.</li>

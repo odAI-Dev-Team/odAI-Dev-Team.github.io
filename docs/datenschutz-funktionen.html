@@ -221,12 +221,20 @@
 <p>Unter <b>Einstellungen › Datenschutz &amp; Sicherheit › Persönliche Angaben ersetzen</b> im Abschnitt <b>Bilder</b> wählst du:</p>
 <div class="scroll"><table>
 <tr><th>Einstellung</th><th>Auswahl</th><th>MDM</th></tr>
-<tr><td><b>Bilder senden als</b></td><td><b>Automatisch</b> (ab Werk, Erkanntes geschwärzt), <b>Immer geschwärzt</b>, <b>Nur Beschreibung</b>, <b>Nie senden</b>, <b>Jedes Mal fragen</b> oder <b>Unverändert</b></td><td><code>CloudImageMode</code></td></tr>
+<tr><td><b>Bilder senden als</b></td><td><b>Automatisch</b> (ab Werk, Erkanntes geschwärzt, Dokumente und Ausweise nur als Beschreibung), <b>Immer geschwärzt</b>, <b>Nur Beschreibung</b>, <b>Nie senden</b>, <b>Jedes Mal fragen</b> oder <b>Unverändert</b></td><td><code>CloudImageMode</code></td></tr>
 <tr><td><b>Gesichter</b></td><td><b>Verpixeln</b> (ab Werk), <b>Ganze Person verpixeln</b>, <b>Schwarz abdecken</b> oder <b>Unverändert</b></td><td><code>CloudImageFaces</code></td></tr>
 <tr><td><b>Platzhalter auf Balken</b></td><td>an (ab Werk) oder aus</td><td><code>CloudImageLabelRedactions</code></td></tr>
 <tr><td><b>Unveränderte Bilder erlauben</b></td><td>nur nach Freigabe je Bild (ab Werk) oder nie</td><td><code>CloudImageAllowOriginal</code></td></tr>
+<tr><td><b>Unsicher lesbarer Text</b></td><td><b>Fragen</b> (ab Werk), <b>Nicht senden</b> oder <b>Geschwärzt senden</b></td><td><code>CloudUncertainAction</code></td></tr>
 </table></div>
 <p>„Nur Beschreibung“ schickt statt des Bildes eine Beschreibung, die ein Modell auf dem Gerät schreibt. Fehlt so ein Modell, geht das Bild geschwärzt. „Jedes Mal fragen“ fragt vor jedem Bild, ohne Aufsicht (Agenten, Siri) geht das Bild dann nicht mit. Die Erkennung findet nicht alles, besonders Handschrift und kleine Schrift.</p>
+
+<p>Bei <b>Automatisch</b> gehen Dokumente und Ausweise seit Build 76 nur als Beschreibung, wenn dein Gerät Bilder beschreiben kann. Ist Text im Bild nicht sicher lesbar, etwa Handschrift oder sehr kleine Schrift, könnte odAI darin Angaben übersehen. Dann fragt odAI ab Werk, bevor das Bild mitgeht. Ohne Aufsicht, etwa bei Aufgaben oder Siri, geht so ein Bild nicht mit.</p>
+<p><b>Bilder über den Node</b>: Im Node wählst du unter <b>Einstellungen › Datenschutz &amp; Sicherheit › Persönliche Angaben ersetzen</b> bei <b>Bilder</b>, was mit Bildern in Anfragen passiert, die der Node vor der Cloud mit Ersetzen. Ab Werk gilt <b>Nicht senden</b>: Die Anfrage wird mit einem Hinweis abgelehnt. <b>Geschwärzt senden</b> deckt Text, Codes und Gesichter auf dem Node mit Apple Vision ab, <b>Nur Beschreibung</b> schickt eine Beschreibung statt des Bildes. Ist Text nicht sicher lesbar, geht das Bild nicht mit. MDM <code>NodeImageRedaction</code>.</p>
+
+<h2 id="siri-cloud">Siri, Kurzbefehle und Apple Watch vor der Cloud</h2>
+<p>Siri, Kurzbefehle und die Apple Watch können dir keine Vorschau zeigen, was ersetzt wird. Ginge eine Frage mit persönlichen Angaben direkt in die Cloud, sagt odAI deshalb ab Werk: „Öffne odAI, um zu senden“. In der App siehst du dann die Vorschau und sendest selbst.</p>
+<p>Willst du das nicht, schaltest du unter <b>Einstellungen › Datenschutz &amp; Sicherheit › Persönliche Angaben ersetzen</b> <b>Siri und Kurzbefehle ohne Vorschau</b> ein. Ersetzt wird dann trotzdem, nur ohne Vorschau. Per MDM: <code>CloudShortcutsSendWithoutPreview</code>.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li><b>Pseudonymisierung:</b> Stell im Node eine Kategorie auf <b>Cloud mit Ersetzen</b> und ein Cloud-Modell ein. Frag dann mit <b>Automatisch</b>: <code>Schreib Jana Becker, Kundennummer 48213, eine Antwort auf ihre Reklamation vom 3. Mai.</code></li>
 <li><b>Jugendschutz:</b> Wähle im Node unter <b>Personen › Jugendschutz</b> für das Team <code>Test</code> eine Altersstufe, etwa 9+, und stell dann eine Frage, die für Kinder ungeeignet ist.</li>

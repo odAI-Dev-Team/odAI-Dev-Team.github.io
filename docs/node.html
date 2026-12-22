@@ -477,6 +477,16 @@
   <li>Je System legt deine Organisation fest, ob Inhalte nur an lokale Modelle gehen, nur mit Ersetzen in die Cloud oder frei. Per MDM: <code>BusinessSystems</code> richtet Systeme für alle ein, <code>BusinessSystemPrivacy</code> setzt die Stufe.</li>
   <li>Fragst du über einen Node, steht jeder Aufruf im Node unter <b>Protokoll › Business-Systeme</b>: nur System, Werkzeug, Person und Ergebnis. Fragen, Argumente und Antworten bleiben auf dem Gerät.</li>
 </ul>
+
+<h2 id="team-verbindungen">Team-Verbindungen</h2>
+<p>Bisher meldet sich jede Person selbst bei einem Business-System an. Mit einer <b>Team-Verbindung</b> hält stattdessen der Node einen technischen Zugang für ein ganzes Team und vermittelt die Aufrufe der Apps. Du richtest sie unter <b>Einstellungen › Online-Dienste › Team-Verbindungen</b> mit <b>Verbindung hinzufügen …</b> ein und wählst, welche Teams sie nutzen.</p>
+<ul>
+  <li>In odAI sehen die Personen die Werkzeuge als „… (über Node)“. Ab Werk sind es nur lesende Werkzeuge.</li>
+  <li>Jeder Aufruf steht im Node unter <b>Protokoll › Business-Systeme</b>.</li>
+  <li>Das Client-Secret liegt nur im Schlüsselbund des Node-Mac, nie im Profil oder in einer Datei. Aus der App „odAI Node“ kannst du es ebenfalls eingeben. Es geht dabei nur in eine Richtung, zum Node.</li>
+  <li><b>Verbindung entfernen …</b> nimmt den Apps die Werkzeuge dieser Verbindung und löscht das Secret.</li>
+</ul>
+<p>Per MDM: <code>TeamConnections</code> legt die Verbindungen fest, ohne Secret. Das Secret gibst du trotzdem im Node ein.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Installiere odAI Node auf einem zweiten Mac (oder zum Testen auf demselben) und öffne über das Menüleisten-Symbol <b>Node verwalten …</b>.</li>
 <li>Leg unter <b>Personen › Nutzer und Teams</b> das Team <code>Test</code> an und kopiere sein Firmen-Token.</li>

@@ -207,6 +207,22 @@
 <p>Ein Modell auf dem Gerät rechnet mit voller Kraft. Wird dein Gerät dabei sehr warm, zeigt odAI über dem Eingabefeld: „Dein Gerät ist sehr warm. Antworten auf dem Gerät werden langsamer. Ein Node oder ein kleineres Modell schont es.“</p>
 <p>Ist der Stromsparmodus an, steht dort: „Der Stromsparmodus ist an. Antworten auf dem Gerät brauchen viel Energie. Ein Node oder ein kleineres Modell schont den Akku.“ Du entscheidest selbst, ob du wechselst.</p>
 <figure class="shot narrow"><img src="../assets/img/b39/waerme.jpg" alt="Der Hinweis über dem Eingabefeld, wenn das iPhone sehr warm ist." decoding="async"><figcaption>Der Hinweis über dem Eingabefeld, wenn das iPhone sehr warm ist.</figcaption></figure>
+
+<h2 id="modellwahl">Modellwahl: Manuell, Empfohlen oder Automatisch</h2>
+<p>Seit Build 76 legst du fest, wie odAI für eine Frage das Modell wählt. Du findest das unter <b>Einstellungen › Modelle</b> im Abschnitt <b>Modellwahl</b>, Auswahl <b>Vorgehen</b>:</p>
+<div class="scroll"><table>
+<tr><th>Vorgehen</th><th>Was passiert</th></tr>
+<tr><td><b>Manuell</b></td><td>Du wählst das Modell selbst.</td></tr>
+<tr><td><b>Empfohlen</b></td><td>odAI schlägt je Frage ein passendes Modell vor. Du entscheidest.</td></tr>
+<tr><td><b>Automatisch</b></td><td>odAI wählt je Frage das kleinste Modell, das reicht: erst dieses Gerät, dann der Node, dann die Cloud.</td></tr>
+</table></div>
+<p>odAI Pro startet mit <b>Manuell</b>, odAI auf iPhone, iPad und Vision Pro mit <b>Empfohlen</b>. Bist du mit einem Node verbunden, ist <b>Automatisch</b> voreingestellt, dann wählt der Node. <b>Zurücksetzen</b> stellt wieder den Standard ein.</p>
+<ul>
+  <li><b>Empfohlen</b>: Sobald du etwas mehr als ein paar Wörter getippt hast und kurz innehältst, steht über dem Eingabefeld zum Beispiel „Für „Code“ empfohlen: …“. Mit <b>Nehmen</b> wechselst du für diese Frage, mit dem × (<b>Ausblenden</b>) kommen für diese Art Aufgabe keine Vorschläge mehr.</li>
+  <li><b>Automatisch</b> steht dann auch im Modellmenü des Chats. Unter der Antwort zeigt odAI, für welche Aufgabe und wo das Modell gerechnet hat, bei Bedarf auch den Denkaufwand (niedrig, mittel oder hoch). Ein Klick erklärt, warum es dieses Modell war. Das Etikett schaltest du mit <b>Grund für die Wahl zeigen</b> aus.</li>
+</ul>
+<p>Für die Wahl kennt odAI zu jedem Modell einen Steckbrief: Klasse, Stärken je Aufgabe und wo die Daten verarbeitet werden. Im Abschnitt <b>Modellwissen</b> darunter aktualisiert <b>Steckbriefe aktualisieren</b> sie einmal pro Woche, signiert vom <span class="nw">odAI-Team</span>. Dabei geht nur die Abfrage selbst hinaus, nichts aus deinen Chats. Eigene Messungen auf deinem Gerät haben Vorrang.</p>
+<p>Per MDM: <code>ModelChoiceMode</code> legt das Vorgehen fest, <code>ModelChoiceModesAllowed</code> begrenzt die Auswahl, <code>ShowModelReason</code> steuert das Etikett, <code>ModelKnowledgeUpdates</code> und <code>ModelKnowledgeURL</code> die Steckbriefe (etwa von einem Spiegel im Firmennetz).</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Öffne <b>Einstellungen › Modelle › Modelle auf diesem Mac</b> und klick bei einem empfohlenen <span class="nw">MLX-Modell</span> auf <b>Laden</b>.</li>
 <li>Wenn der Download fertig ist, wähle das Modell oben im Chat aus.</li>

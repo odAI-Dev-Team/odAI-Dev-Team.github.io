@@ -25,6 +25,16 @@
       "keySet": "client"
     },
     {
+      "id": "tv",
+      "name": "odAI Node (Apple TV)",
+      "platforms": [
+        "tvOS"
+      ],
+      "domain": "de.odAI.NodeAdmin",
+      "delivery": "Managed App Configuration (UserDefaults-Schlüssel com.apple.configuration.managed) auf dem Apple TV. App muss vom MDM verwaltet sein (VPP/Apps and Books).",
+      "keySet": "client"
+    },
+    {
       "id": "node",
       "name": "odAI Node",
       "platforms": [
@@ -65,13 +75,97 @@
         "default": null,
         "apps": [
           "pro",
-          "mobile"
+          "mobile",
+          "tv"
         ],
         "group": "node",
         "page": "nodes",
         "example": "studio.firma.local",
         "de": "Adresse des odAI Node (Host oder Host:Port). Port 52525 ist Standard.",
         "en": "Address of the odAI Node (host or host:port). Port 52525 is the default."
+      },
+      {
+        "key": "TVStartView",
+        "type": "string",
+        "default": "overview",
+        "apps": [
+          "tv"
+        ],
+        "group": "tv",
+        "enum": [
+          "overview",
+          "routing",
+          "cluster",
+          "alerts"
+        ],
+        "example": "cluster",
+        "de": "Startansicht auf dem Apple TV",
+        "en": "Start view on Apple TV"
+      },
+      {
+        "key": "TVClusterLayout",
+        "type": "string",
+        "default": "automatic",
+        "apps": [
+          "tv"
+        ],
+        "group": "tv",
+        "enum": [
+          "automatic",
+          "connections",
+          "tiles"
+        ],
+        "example": "tiles",
+        "de": "Cluster-Darstellung: automatic (große Karten bis 6 Mac, dann Verbindungen, sonst Kacheln), connections oder tiles",
+        "en": "Cluster layout: automatic (large cards up to 6 Mac computers, then connections, otherwise tiles), connections or tiles"
+      },
+      {
+        "key": "TVRotateInterval",
+        "type": "integer",
+        "default": 30,
+        "apps": [
+          "tv"
+        ],
+        "group": "tv",
+        "example": 60,
+        "de": "Seiten automatisch wechseln nach so vielen Sekunden (0 aus, 15, 30, 60); pausiert bei Bedienung",
+        "en": "Switch pages automatically after this many seconds (0 off, 15, 30, 60); pauses while the remote is used"
+      },
+      {
+        "key": "TVCriticalFullScreen",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "tv"
+        ],
+        "group": "tv",
+        "example": false,
+        "de": "Neue kritische Alarme bildschirmfüllend zeigen",
+        "en": "Show new critical alerts full screen"
+      },
+      {
+        "key": "TVCriticalSound",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "tv"
+        ],
+        "group": "tv",
+        "example": true,
+        "de": "Ton bei neuem kritischem Alarm",
+        "en": "Play a sound for a new critical alert"
+      },
+      {
+        "key": "TVKeepAwake",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "tv"
+        ],
+        "group": "tv",
+        "example": false,
+        "de": "Bildschirm bleibt an (kein Bildschirmschoner)",
+        "en": "Keep the screen on (no screen saver)"
       },
       {
         "key": "NodeCertificateFingerprint",
@@ -198,6 +292,91 @@
         "example": false,
         "de": "Interaktive Ergebnisse: Rechner, Diagramme und Quiz als Karten in Antworten. Das Modell wählt nur einen eingebauten Baustein und trägt Werte ein, es läuft kein Code aus der Antwort. false: aus. Gesetzt: Schalter gesperrt.",
         "en": "Interactive results: calculators, charts and quizzes as cards in replies. The model only picks a built-in component and fills in values; no code from the reply runs. false: off. Set: switch locked."
+      },
+      {
+        "key": "ModelKnowledgeUpdates",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "page": "local",
+        "example": false,
+        "de": "Modell-Steckbriefe (Klasse, Stärken je Aufgabe, Datenort) einmal pro Woche signiert aktualisieren. Aus: nur das Paket ab Werk. Gesendet wird dabei nichts außer der Abfrage selbst. Gesetzt: Schalter unter Modelle gesperrt.",
+        "en": "Update the model profiles (class, strengths per task, data location) once a week, signed. Off: only the built-in pack. Nothing is sent except the request itself. If set: switch under Models is locked."
+      },
+      {
+        "key": "ModelKnowledgeURL",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "page": "local",
+        "example": "https://intranet.example.com/odai/modellwissen.json",
+        "de": "Eigene Adresse für die Modell-Steckbriefe, etwa ein Spiegel im Firmennetz. Das Paket muss mit dem odAI-Schlüssel signiert sein. Ohne Angabe: GitHub Pages des odAI-Teams.",
+        "en": "Own address for the model profiles, e.g. a mirror on the company network. The pack must be signed with the odAI key. If unset: the odAI team's GitHub Pages."
+      },
+      {
+        "key": "ModelChoiceMode",
+        "type": "string",
+        "enum": [
+          "manual",
+          "recommended",
+          "automatic"
+        ],
+        "default": null,
+        "defaultNote": "Pro: manual, iPhone/iPad/Vision: recommended, mit Node / with a Node: automatic",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "page": "local",
+        "example": "recommended",
+        "de": "Modellwahl: manual (die Person wählt), recommended (odAI schlägt je Frage ein Modell vor), automatic (odAI wählt je Frage das kleinste Modell, das reicht; mit Node wählt der Node). Gesetzt: in der App gesperrt.",
+        "en": "Model choice: manual (the person chooses), recommended (odAI suggests a model per question), automatic (odAI picks the smallest model that is enough per question; with a Node, the Node decides). If set: locked in the app."
+      },
+      {
+        "key": "ModelChoiceModesAllowed",
+        "type": "array<string>",
+        "enum": [
+          "manual",
+          "recommended",
+          "automatic"
+        ],
+        "default": null,
+        "defaultNote": "alle / all",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "page": "local",
+        "example": [
+          "recommended",
+          "automatic"
+        ],
+        "de": "Welche Wege der Modellwahl die Person wählen darf. Ohne Angabe: alle.",
+        "en": "Which model choice modes the person may pick. If unset: all."
+      },
+      {
+        "key": "ShowModelReason",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "page": "local",
+        "example": true,
+        "de": "Unter automatisch gewählten Antworten Aufgabe, Ort und Modell zeigen, mit „Warum dieses Modell?“. false: nur lokal oder Cloud.",
+        "en": "Show task, place and model under automatically chosen answers, with “Why this model?”. false: only local or cloud."
       },
       {
         "key": "AllowedModelSources",
@@ -1149,8 +1328,8 @@
         "group": "cloud",
         "page": "privacy",
         "example": "redact",
-        "de": "Wie Bilder direkt in die Cloud gehen: auto (ab Werk, erkannte Angaben geschwärzt), redact (immer geschwärzt), describe (nur eine Beschreibung; ohne passendes Modell auf dem Gerät geschwärzt), block (nie), ask (vor jedem Bild fragen; ohne Aufsicht geht das Bild nicht mit) oder off (unverändert). Erkannt wird auf dem Gerät mit Apple Vision. Gilt nur, solange „Ersetzen vor der Cloud“ an ist. Gesetzt: Auswahl in der App gesperrt.",
-        "en": "How images go directly to the cloud: auto (default, detected details blacked out), redact (always blacked out), describe (only a description; blacked out if no suitable on-device model), block (never), ask (ask before each image; without anyone watching the image is not sent) or off (unchanged). Detection runs on the device with Apple Vision. Applies only while “Replace before the cloud” is on. If set: choice in the app is locked."
+        "de": "Wie Bilder direkt in die Cloud gehen: auto (ab Werk, erkannte Angaben geschwärzt; Dokumente und Ausweise nur als Beschreibung, wenn das Gerät Bilder beschreiben kann), redact (immer geschwärzt), describe (nur eine Beschreibung; ohne passendes Modell auf dem Gerät geschwärzt), block (nie), ask (vor jedem Bild fragen; ohne Aufsicht geht das Bild nicht mit) oder off (unverändert). Erkannt wird auf dem Gerät mit Apple Vision. Gilt nur, solange „Ersetzen vor der Cloud“ an ist. Gesetzt: Auswahl in der App gesperrt.",
+        "en": "How images go directly to the cloud: auto (default, detected details blacked out; documents and ID cards only as a description if the device can describe images), redact (always blacked out), describe (only a description; blacked out if no suitable on-device model), block (never), ask (ask before each image; without anyone watching the image is not sent) or off (unchanged). Detection runs on the device with Apple Vision. Applies only while “Replace before the cloud” is on. If set: choice in the app is locked."
       },
       {
         "key": "CloudImageFaces",
@@ -1199,6 +1378,39 @@
         "example": false,
         "de": "false: Bilder gehen nie unverändert in die Cloud, auch nicht nach Freigabe je Bild. Ab Werk erlaubt (nur nach Freigabe je Bild).",
         "en": "false: images never go to the cloud unchanged, not even after per-image approval. Allowed by default (only after per-image approval)."
+      },
+      {
+        "key": "CloudShortcutsSendWithoutPreview",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "page": "privacy",
+        "example": false,
+        "de": "Siri, Kurzbefehle und die Apple Watch zeigen keine Vorschau. Ab Werk sagt odAI bei persönlichen Angaben in einer Frage, die direkt in die Cloud ginge: „Öffne odAI, um zu senden“. true: solche Fragen gehen ersetzt ohne Vorschau. false: Schalter in der App gesperrt.",
+        "en": "Siri, Shortcuts and Apple Watch show no preview. By default, odAI answers “Open odAI to send” when a question that would go directly to the cloud contains personal details. true: such questions go out replaced, without a preview. false: switch in the app locked."
+      },
+      {
+        "key": "CloudUncertainAction",
+        "type": "string",
+        "enum": [
+          "ask",
+          "block",
+          "allowWithNotice"
+        ],
+        "default": "ask",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "page": "privacy",
+        "example": "block",
+        "de": "Wenn Text in einem Bild nicht sicher lesbar ist (Handschrift, sehr kleine Schrift) und deshalb Angaben übersehen werden könnten: ask (ab Werk; fragen, ohne Aufsicht geht das Bild nicht mit), block (Bild geht nie mit) oder allowWithNotice (so gut es geht geschwärzt senden, mit dem Hinweis an das Modell, dass Text darin unsicher erkannt wurde). Gesetzt: Auswahl in der App gesperrt.",
+        "en": "When text in an image cannot be read reliably (handwriting, very small print) and details could be missed: ask (default; ask, without anyone watching the image is not sent), block (image is never sent) or allowWithNotice (send blacked out as well as possible, telling the model that text in it was recognized unreliably). If set: choice in the app is locked."
       },
       {
         "key": "AllowOwnAPIKeys",
@@ -1722,6 +1934,19 @@
         "example": false,
         "de": "Freigaben je Werkzeug: false sperrt „Immer erlauben“ und „Ohne Rückfrage“, alles Schreibende fragt. Sperren einzelner Werkzeuge bleibt möglich. RequireApprovalForWrites ausdrücklich true wirkt genauso.",
         "en": "Approval per tool: false locks “Always Allow” and “Without Asking”; everything that writes asks. Blocking single tools stays possible. RequireApprovalForWrites explicitly true has the same effect."
+      },
+      {
+        "key": "ActionDetection",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "page": "tools",
+        "example": true,
+        "de": "„Datei-Aufträge selbst ausführen“: Klingt eine Bitte nach Anlegen, Ergänzen, Ersetzen, Umbenennen oder Löschen einer Datei im Arbeitsordner, liest das Apple-Modell auf dem Mac sie in eine feste Form, und odAI führt das Werkzeug selbst aus (mit derselben Freigabe). Das Chat-Modell meldet nur das Ergebnis. false: das Chat-Modell entscheidet allein. Gesetzt: Schalter unter Einstellungen › Anbindungen gesperrt.",
+        "en": "“Carry out file requests itself”: when a request sounds like creating, adding to, replacing text in, renaming or deleting a file in the working folder, the Apple model on the Mac reads it into a fixed form and odAI runs the tool itself (with the same approval). The chat model only reports the result. false: the chat model decides alone. If set: switch under Settings › Connections is locked."
       },
       {
         "key": "AllowUnattendedTasks",
@@ -2490,6 +2715,67 @@
         "en": "Forces “Choose skills automatically” (on-device preselection by embedding). If set: switch under Settings › Skills is locked."
       },
       {
+        "key": "SkillsSuggest",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "skills",
+        "example": true,
+        "de": "„Fähigkeiten vorschlagen“: Beim Tippen höchstens zwei passende Fähigkeiten über dem Eingabefeld, die Person tippt sie selbst an. Der Abgleich läuft nur auf dem Gerät; der getippte Text wird weder gespeichert noch gesendet. Unabhängig von SkillsAutoSelect. Gesetzt: Schalter unter Einstellungen › Fähigkeiten gesperrt.",
+        "en": "“Suggest skills”: while typing, at most two matching skills above the input field; people tap them themselves. Matching runs on the device only; typed text is neither stored nor sent. Independent of SkillsAutoSelect. If set: switch under Settings › Skills is locked."
+      },
+      {
+        "key": "ModulesPinned",
+        "type": "array<string>",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": [
+          "de.odai.briefe-fristen",
+          "de.odai.bestellungen"
+        ],
+        "de": "Module, die in der Seitenleiste angeheftet sind (feste Kennungen aus dem Manifest), in dieser Reihenfolge vor den eigenen. Installiert werden sie damit nicht. Gesetzte Module lassen sich nicht lösen; die Reihenfolge der übrigen bleibt bei der Person.",
+        "en": "Modules pinned in the sidebar (fixed IDs from the manifest), in this order ahead of the person's own. This does not install them. Listed modules cannot be unpinned; the order of the others stays with the person."
+      },
+      {
+        "key": "AllowModuleGallery",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "Module-Galerie: Module der Community prüfen, einreichen und melden. Aus: Werkstatt und Galerie sind ausgeblendet, eingebaute und Firmenmodule laufen weiter. Gesetzt: Schalter unter Einstellungen › Allgemein gesperrt.",
+        "en": "Module gallery: check, submit and report community modules. Off: workshop and gallery are hidden; built-in and company modules keep working. If set: switch under Settings › General is locked."
+      },
+      {
+        "key": "BlockedModuleIDs",
+        "type": "array<string>",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": [
+          "de.beispiel.newsletter"
+        ],
+        "de": "Gesperrte Module (feste Kennungen aus dem Manifest). Installierte werden abgeschaltet, ihre Einträge bleiben erhalten und lassen sich exportieren. Gilt zusätzlich zur Sperrliste der Galerie; die strengere Regel gewinnt.",
+        "en": "Blocked modules (fixed IDs from the manifest). Installed ones are turned off; their entries are kept and can be exported. Applies in addition to the gallery's blocklist; the stricter rule wins."
+      },
+      {
         "key": "SkillsDirectory",
         "type": "string",
         "apps": [
@@ -3174,6 +3460,110 @@
         "en": "Enrollment tokens per team (preferably as TokenHash only), with expiry and maximum; missing teams are created by the node. Re-applying a profile with the same token does not reset a lock or the counter, only a new token does. The node throttles failed attempts (10 per source, 100 in total per 15 minutes)."
       },
       {
+        "key": "TeamConnections",
+        "type": "array<object>",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "signIns",
+        "itemProperties": {
+          "ID": {
+            "type": "string",
+            "required": true,
+            "de": "Kurzer Name in der Adresse, z. B. salesforce-vertrieb",
+            "en": "Short name in the address, e.g. salesforce-sales"
+          },
+          "Name": {
+            "type": "string",
+            "required": true,
+            "de": "Anzeigename",
+            "en": "Display name"
+          },
+          "System": {
+            "type": "string",
+            "de": "salesforce, servicenow, dynamics365, sap oder custom",
+            "en": "salesforce, servicenow, dynamics365, sap or custom"
+          },
+          "ServerURL": {
+            "type": "string",
+            "required": true,
+            "de": "MCP-Adresse des Systems (https)",
+            "en": "MCP address of the system (https)"
+          },
+          "TokenURL": {
+            "type": "string",
+            "required": true,
+            "de": "Token-Adresse des technischen Zugangs (OAuth Client Credentials, https)",
+            "en": "Token address of the technical account (OAuth client credentials, https)"
+          },
+          "ClientID": {
+            "type": "string",
+            "required": true,
+            "de": "Client-ID des technischen Zugangs; das Secret gibt der Admin am Node ein, nie im Profil",
+            "en": "Client ID of the technical account; the admin enters the secret on the node, never in the profile"
+          },
+          "Scope": {
+            "type": "string",
+            "de": "OAuth-Scope (optional)",
+            "en": "OAuth scope (optional)"
+          },
+          "Teams": {
+            "type": "array<string>",
+            "de": "Teams, die die Verbindung nutzen dürfen",
+            "en": "Teams allowed to use the connection"
+          },
+          "Tools": {
+            "type": "array<string>",
+            "de": "Erlaubte Werkzeuge; fehlt der Wert, alle (mit ReadOnly nur lesende)",
+            "en": "Allowed tools; if missing, all (only read-only ones with ReadOnly)"
+          },
+          "ReadOnly": {
+            "type": "boolean",
+            "de": "Nur lesende Werkzeuge (Vorgabe: an)",
+            "en": "Read-only tools only (default: on)"
+          },
+          "PrivacyTier": {
+            "type": "string",
+            "enum": [
+              "local",
+              "redacted",
+              "cloud"
+            ],
+            "de": "Datenschutz-Stufe der Ergebnisse (Vorgabe: redacted)",
+            "en": "Privacy tier of the results (default: redacted)"
+          },
+          "PerMinuteLimit": {
+            "type": "integer",
+            "de": "Aufrufe je Person und Minute (Vorgabe 30)",
+            "en": "Calls per person and minute (default 30)"
+          },
+          "AllowStudents": {
+            "type": "boolean",
+            "de": "Auch für Schülerinnen und Schüler (Vorgabe: aus)",
+            "en": "Also for students (default: off)"
+          }
+        },
+        "example": [
+          {
+            "ID": "salesforce-vertrieb",
+            "Name": "Salesforce Vertrieb",
+            "System": "salesforce",
+            "ServerURL": "https://api.salesforce.com/platform/mcp/v1/sobject-reads",
+            "TokenURL": "https://example.my.salesforce.com/services/oauth2/token",
+            "ClientID": "3MVG9example",
+            "Teams": [
+              "Vertrieb"
+            ],
+            "ReadOnly": true,
+            "PrivacyTier": "redacted"
+          }
+        ],
+        "de": "Team-Verbindungen zu Business-Systemen (Einstellungen › Online-Dienste › Team-Verbindungen): Der Node hält den technischen Zugang je Team und vermittelt die MCP-Aufrufe der Apps. Das Profil enthält kein Geheimnis, das Client-Secret gibt der Admin am Node ein. Gesetzte Verbindungen sind im Fenster gesperrt.",
+        "en": "Team connections to business systems (Settings › Online Services › Team Connections): the node holds the technical account per team and relays the MCP calls of the apps. The profile contains no secret; the admin enters the client secret on the node. Set connections are locked in the window."
+      },
+      {
         "key": "YouthProtectionTeams",
         "type": "array<object>",
         "default": null,
@@ -3558,6 +3948,24 @@
         "example": true,
         "de": "Beitritt per Firmen-Token nur aus echten odAI-Apps auf Apple-Geräten (App Attest). Geräte ohne App Attest (Simulator, ältere Mac) treten dann nur per Firmen-Anmeldung oder Zugangscode bei.",
         "en": "Enrollment with a team token only from genuine odAI apps on Apple devices (App Attest). Devices without App Attest (simulator, older Macs) then join only via company sign-in or access code."
+      },
+      {
+        "key": "NodeImageRedaction",
+        "type": "string",
+        "enum": [
+          "block",
+          "redact",
+          "describe"
+        ],
+        "default": "block",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "privacy",
+        "example": "redact",
+        "de": "Bilder in Anfragen, die der Node vor der Cloud bereinigt: block (ab Werk, Bild geht nicht mit, die Anfrage wird abgelehnt), redact (Text, Codes und Gesichter mit Apple Vision auf dem Node abgedeckt, ohne Metadaten) oder describe (nur eine Beschreibung vom Apple-Modell des Nodes; ohne passendes Modell geschwärzt). Unsicher lesbarer Text: Das Bild geht nicht mit. Gesetzt: Auswahl im Node-Fenster gesperrt.",
+        "en": "Images in requests the node redacts before the cloud: block (default, the image is not sent and the request is refused), redact (text, codes and faces covered with Apple Vision on the node, without metadata) or describe (only a description from the node's Apple model; blacked out if no suitable model). Unreliably readable text: the image is not sent. If set: choice in the node window is locked."
       },
       {
         "key": "NodeRedactionKinds",
@@ -4458,8 +4866,8 @@
         "group": "router",
         "page": "router",
         "example": "apple",
-        "de": "Wer die Schwierigkeit einschätzt: heuristic (Regeln, ohne Modell), apple (Apple On-Device), decision (Router-Modell Decision 3.0, sobald geladen).",
-        "en": "Who estimates difficulty: heuristic (rules, no model), apple (Apple on-device), decision (Decision 3.0 router model once loaded)."
+        "de": "Wer die Schwierigkeit einschätzt: heuristic (Regeln, ohne Modell), apple (Apple On-Device), decision (Router-Modell, sobald geladen).",
+        "en": "Who estimates difficulty: heuristic (rules, no model), apple (Apple on-device), decision (router model once loaded)."
       },
       {
         "key": "RouterQualityBias",
@@ -4487,6 +4895,32 @@
         "example": "{\"easy\": \"small\", \"medium\": \"medium\", \"hard\": \"large\", \"reasoning\": \"cloud\"}",
         "de": "Schwierigkeit (easy, medium, hard, reasoning) → Modellstufe (small, medium, large, cloud). Cloud nur, wo die Kategorie Cloud erlaubt; sonst das größte lokale Modell.",
         "en": "Difficulty (easy, medium, hard, reasoning) → model tier (small, medium, large, cloud). Cloud only where the category allows it; otherwise the largest local model."
+      },
+      {
+        "key": "ReasoningEffortAuto",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "router",
+        "example": true,
+        "de": "Denkaufwand je Aufgabe: Der Router gibt dem gewählten Modell den passenden Denkaufwand mit (niedrig, mittel, hoch), wo der Anbieter das kann. false: wie das Modell es von sich aus macht.",
+        "en": "Reasoning effort per task: the router passes the matching effort (low, medium, high) to the chosen model where the provider supports it. false: whatever the model does by itself."
+      },
+      {
+        "key": "AutoModelSwapSuggestions",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "router",
+        "example": true,
+        "de": "Tauschvorschläge: Kennt neues Modellwissen für eine Kategorie oder das Standardmodell ein stärkeres Modell gleicher Art (lokal bleibt lokal), zeigt der Node das unter Vorschläge. Getauscht wird nie automatisch. false: keine Vorschläge.",
+        "en": "Swap suggestions: if new model knowledge knows a stronger model of the same kind for a category or the default model (local stays local), the Node shows it under suggestions. Never swapped automatically. false: no suggestions."
       },
       {
         "key": "RouterInjectionThresholdPercent",
@@ -4705,6 +5139,32 @@
         "example": true,
         "de": "Aufgeteilte Modelle: Läuft ein ausdrücklich gewähltes aufgeteiltes Modell gerade nicht, gehen Anfragen an „Automatisch“ (mit allen Regeln dort). false: solche Anfragen scheitern mit Meldung. Gesetzt: Schalter im Node-Fenster gesperrt.",
         "en": "Split models: if an explicitly chosen split model is not running, requests go to “Automatic” (with all its rules). false: such requests fail with a message. If set: switch in the node window is locked."
+      },
+      {
+        "key": "SplitStallSeconds",
+        "type": "integer",
+        "default": 60,
+        "apps": [
+          "node"
+        ],
+        "group": "cluster",
+        "page": "cluster",
+        "example": 60,
+        "de": "Aufgeteilte Modelle: Kommt während einer Antwort so viele Sekunden kein neues Token, stoppt der Node alle Teile und meldet es. 0: nie. Sonst 15 bis 1800. Gesetzt: Auswahl im Node-Fenster gesperrt.",
+        "en": "Split models: if no new token arrives for this many seconds during an answer, the node stops all parts and reports it. 0: never. Otherwise 15 to 1800. If set: choice in the node window is locked."
+      },
+      {
+        "key": "ClusterTestRun",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "cluster",
+        "page": "cluster",
+        "example": false,
+        "de": "Cluster › Thunderbolt 5 und RDMA › „Testlauf starten …“ (Vorschau) anbieten. false: Knopf ausgeblendet, Schalter im Node-Fenster gesperrt.",
+        "en": "Offer Cluster › Thunderbolt 5 and RDMA › “Start test run…” (preview). false: button hidden, switch in the node window locked."
       },
       {
         "key": "SSOIssuer",

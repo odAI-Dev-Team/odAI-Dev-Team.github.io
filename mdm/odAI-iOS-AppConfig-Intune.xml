@@ -25,6 +25,19 @@
   <false/>
   <key>AllowInteractiveResults</key>
   <false/>
+  <key>ModelKnowledgeUpdates</key>
+  <false/>
+  <key>ModelKnowledgeURL</key>
+  <string>https://intranet.example.com/odai/modellwissen.json</string>
+  <key>ModelChoiceMode</key>
+  <string>recommended</string>
+  <key>ModelChoiceModesAllowed</key>
+  <array>
+    <string>recommended</string>
+    <string>automatic</string>
+  </array>
+  <key>ShowModelReason</key>
+  <true/>
   <key>AllowedModelSources</key>
   <array>
     <string>node</string>
@@ -166,6 +179,10 @@
   <false/>
   <key>CloudImageAllowOriginal</key>
   <false/>
+  <key>CloudShortcutsSendWithoutPreview</key>
+  <false/>
+  <key>CloudUncertainAction</key>
+  <string>block</string>
   <key>AllowOwnAPIKeys</key>
   <false/>
   <key>AllowAPIKeyTransfer</key>
@@ -359,6 +376,19 @@
   <true/>
   <key>SkillsAutoSelect</key>
   <true/>
+  <key>SkillsSuggest</key>
+  <true/>
+  <key>ModulesPinned</key>
+  <array>
+    <string>de.odai.briefe-fristen</string>
+    <string>de.odai.bestellungen</string>
+  </array>
+  <key>AllowModuleGallery</key>
+  <false/>
+  <key>BlockedModuleIDs</key>
+  <array>
+    <string>de.beispiel.newsletter</string>
+  </array>
   <key>SSOIssuer</key>
   <string>https://login.microsoftonline.com/TENANT-ID/v2.0</string>
   <key>SSOClientID</key>

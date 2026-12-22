@@ -256,6 +256,29 @@
 <tr><td><b>Für andere Systeme</b></td><td>Kostenstellen je Team und Person, eine <span class="nw">Umlage-CSV</span>, Export im Format FOCUS 1.5 und eine <span class="nw">Lese-Schnittstelle</span> für Grafana oder Power BI (ab Werk aus, mit eigenem <span class="nw">Lese-Token</span> nur für Kosten).</td></tr>
 </table></div>
 <p>Die Beträge sind eine Schätzung nach Preisdatei. Der Node hebt die Zahlen ab Werk 25 Monate auf. Personen erscheinen in Exporten und Schnittstellen ab Werk nur als Kürzel, nie offener als in der App. Schülerinnen, Schüler und Kinder erscheinen nie einzeln. Per MDM: <code>CostReporting</code>.</p>
+
+<h2 id="schwierigkeit">Modell nach Schwierigkeit und Denkaufwand</h2>
+<p>Unter <b>Routing › Automatisch</b> im Abschnitt <b>Mehr aus den Modellen holen</b> ist <b>Modell nach Schwierigkeit wählen</b> ab Werk an. Leichte Fragen gehen an ein kleines lokales Modell, schwere an ein großes, Fragen zum Nachdenken in die Cloud, wo die Kategorie das erlaubt. Über <b>Optionen …</b> stellst du ein:</p>
+<div class="scroll"><table>
+<tr><th>Einstellung</th><th>Auswahl</th></tr>
+<tr><td><b>Einschätzung durch</b></td><td><b>Regeln (ohne Modell)</b>, <b>Apple <span class="nw">On-Device</span></b> oder <b><span class="nw">Router-Modell</span></b></td></tr>
+<tr><td><b>Ausrichtung</b></td><td><b>Sparsam</b>, <b>Ausgewogen</b> oder <b>Qualität</b>. Sparsam und Qualität verschieben jede Stufe um eins nach unten oder oben.</td></tr>
+<tr><td><b>Einfach</b>, <b>Mittel</b>, <b>Schwer</b>, <b>Nachdenken</b></td><td>je <b>Klein (lokal)</b>, <b>Mittel (lokal)</b>, <b>Groß (lokal)</b> oder <b>Cloud</b></td></tr>
+<tr><td><b>Denkaufwand je Aufgabe</b></td><td>Gibt dem gewählten Modell niedrigen, mittleren oder hohen Denkaufwand mit, je nach Aufgabe, wo der Anbieter das kann. MDM <code>ReasoningEffortAuto</code>.</td></tr>
+<tr><td><b>Verdacht auf <span class="nw">Prompt-Injection</span> ab</b></td><td>Ab diesem Wert bleibt eine verdächtige Anfrage lokal.</td></tr>
+<tr><td><b>Tauschvorschläge</b></td><td>Kennt neues Modellwissen ein stärkeres Modell gleicher Art, steht es unter <b>Routing › Automatisch › Lernen</b> bei <b>Vorschläge</b>. Lokal bleibt dabei lokal. Getauscht wird nur auf deinen Klick. MDM <code>AutoModelSwapSuggestions</code>.</td></tr>
+</table></div>
+<p><b>Auf Empfehlung zurücksetzen</b> stellt alle Werte wieder auf die Vorgabe.</p>
+
+<h2 id="routing-assistent"><span class="nw">Routing-Assistent</span> und Vorlagen</h2>
+<p>Statt jede Kategorie einzeln einzustellen, öffnest du im selben Blatt über <b>Assistent …</b> den <span class="nw">Routing-Assistenten</span>. Er fragt zuerst <b>Wie soll der Node wählen?</b>:</p>
+<ul>
+  <li><b>Datenschutz</b>: <b>Alles bleibt im Haus</b>, <b>Cloud nur mit Ersetzen</b> oder <b>Cloud erlaubt</b></li>
+  <li><b>Kosten</b>: <b>Sparsam</b>, <b>Ausgewogen</b> oder <b>Qualität</b></li>
+  <li><b>Antworten</b>: <b>Schnell</b>, <b>Ausgewogen</b> oder <b>Gründlich</b></li>
+</ul>
+<p>Dann wählst du unter <b>Woran arbeitet das Team vor allem?</b> die Aufgaben, aus denen Kategorien werden. <b>Was sich ändert</b> zeigt vorher, was der Assistent umstellt. Kategorien werden dabei nur strenger, nie lockerer, und Modelle, die du je Kategorie festgelegt hast, bleiben. <b>Übernehmen</b> setzt es um.</p>
+<p>Unter <b>Vorlagen</b> stehen fertige Pakete, etwa für eine Kanzlei, eine Schule oder ein <span class="nw">Software-Team</span>. Mit <b>Als Paket exportieren …</b> sicherst du deine eigenen Regeln als Datei, mit <b>Paket importieren …</b> holst du sie auf einen anderen Node. Ein Paket enthält nur Regeln, keine Modellnamen.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Leg im Node unter <b>Routing › Kategorien</b> die Kategorie <code>Personal</code> an, Stichwörter <code>Gehalt, Kündigung, Krankmeldung</code>, Modell: ein lokales Modell, Stufe <b>nur lokal</b>.</li>
 <li>Frag in odAI mit dem Modell <b>Automatisch</b>: <code>Wie hoch ist das Gehalt von Max laut Liste?</code></li>

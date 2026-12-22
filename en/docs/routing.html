@@ -256,6 +256,29 @@
 <tr><td><b>For Other Systems</b></td><td>Cost centers per team and person, an allocation CSV, export in FOCUS 1.5 format and a read interface for Grafana or Power BI (off by default, with its own read token for costs only).</td></tr>
 </table></div>
 <p>Amounts are estimates based on the price file. By default the node keeps the figures for 25 months. In exports and interfaces, people appear only as initials by default, never more openly than in the app. Pupils and children never appear individually. Via MDM: <code>CostReporting</code>.</p>
+
+<h2 id="difficulty">Model by difficulty and reasoning effort</h2>
+<p>Under <b>Routing › Automatic</b> in the <b>Get More from the Models</b> section, <b>Choose Model by Difficulty</b> is on by default. Easy questions go to a small local model, hard ones to a large one, questions that need reasoning to the cloud where the category allows it. <b>Options …</b> lets you set:</p>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>Choice</th></tr>
+<tr><td><b>Assessed By</b></td><td><b>Rules (no model)</b>, <b>Apple <span class="nw">On-Device</span></b> or <b>Router Model</b></td></tr>
+<tr><td><b>Focus</b></td><td><b>Saving</b>, <b>Balanced</b> or <b>Quality</b>. Saving and Quality shift each level down or up by one.</td></tr>
+<tr><td><b>Simple</b>, <b>Medium</b>, <b>Hard</b>, <b>Reasoning</b></td><td>each <b>Small (local)</b>, <b>Medium (local)</b>, <b>Large (local)</b> or <b>Cloud</b></td></tr>
+<tr><td><b>Reasoning Effort per Task</b></td><td>Gives the chosen model low, medium or high reasoning effort, depending on the task, where the provider supports it. MDM <code>ReasoningEffortAuto</code>.</td></tr>
+<tr><td><b>Suspect Prompt Injection From</b></td><td>From this value on, a suspicious request stays local.</td></tr>
+<tr><td><b>Swap Suggestions</b></td><td>If new model knowledge knows a stronger model of the same kind, it appears under <b>Routing › Automatic › Learning</b> in <b>Suggestions</b>. Local stays local. Models are only swapped when you click. MDM <code>AutoModelSwapSuggestions</code>.</td></tr>
+</table></div>
+<p><b>Reset to Recommendation</b> restores all values.</p>
+
+<h2 id="routing-assistant">Routing assistant and templates</h2>
+<p>Instead of setting each category by hand, open the routing assistant with <b>Assistant…</b> in the same sheet. It first asks <b>How should the Node choose?</b>:</p>
+<ul>
+  <li><b>Privacy</b>: <b>Everything stays <span class="nw">in-house</span></b>, <b>Cloud Only with Replacement</b> or <b>Cloud allowed</b></li>
+  <li><b>Costs</b>: <b>Saving</b>, <b>Balanced</b> or <b>Quality</b></li>
+  <li><b>Answers</b>: <b>Fast</b>, <b>Balanced</b> or <b>Thorough</b></li>
+</ul>
+<p>Then, under <b>What does the team mainly work on?</b>, you pick the tasks that become categories. <b>What Changes</b> shows beforehand what the assistant will change. Categories only get stricter, never looser, and models you set per category stay. <b>Import</b> applies it.</p>
+<p><b>Templates</b> holds <span class="nw">ready-made</span> packs, for example for a law firm, a school or a software team. <b>Export as Pack…</b> saves your own rules as a file, <b>Import Pack…</b> brings them to another node. A pack contains only rules, no model names.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>In the node under <b>Routing › Categories</b>, create the category <code>HR</code> with keywords <code>salary, termination, sick note</code>, a local model and the level <b>local only</b>.</li>
 <li>In odAI, using the model <b>Automatic</b>, ask: <code>What is Max's salary according to the list?</code></li>

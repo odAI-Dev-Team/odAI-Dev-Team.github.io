@@ -29,6 +29,31 @@
     <integer>50000</integer>
   </dict>
 </array>
+<key>TeamConnections</key>
+<array>
+  <dict>
+    <key>ID</key>
+    <string>salesforce-vertrieb</string>
+    <key>Name</key>
+    <string>Salesforce Vertrieb</string>
+    <key>System</key>
+    <string>salesforce</string>
+    <key>ServerURL</key>
+    <string>https://api.salesforce.com/platform/mcp/v1/sobject-reads</string>
+    <key>TokenURL</key>
+    <string>https://example.my.salesforce.com/services/oauth2/token</string>
+    <key>ClientID</key>
+    <string>3MVG9example</string>
+    <key>Teams</key>
+    <array>
+      <string>Vertrieb</string>
+    </array>
+    <key>ReadOnly</key>
+    <true/>
+    <key>PrivacyTier</key>
+    <string>redacted</string>
+  </dict>
+</array>
 <key>YouthProtectionTeams</key>
 <array>
   <dict>
@@ -109,6 +134,8 @@
 <string>/Users/Shared/odAI-Audit</string>
 <key>EnrollmentRequiresAppAttest</key>
 <true/>
+<key>NodeImageRedaction</key>
+<string>redact</string>
 <key>NodeRedactionKinds</key>
 <array>
   <string>PERSON</string>
@@ -272,6 +299,10 @@
 <string>balanced</string>
 <key>RouterDifficultyTable</key>
 <string>{"easy": "small", "medium": "medium", "hard": "large", "reasoning": "cloud"}</string>
+<key>ReasoningEffortAuto</key>
+<true/>
+<key>AutoModelSwapSuggestions</key>
+<true/>
 <key>RouterInjectionThresholdPercent</key>
 <integer>80</integer>
 <key>ComputePolicy</key>
@@ -306,6 +337,10 @@
 <true/>
 <key>SplitFallback</key>
 <true/>
+<key>SplitStallSeconds</key>
+<integer>60</integer>
+<key>ClusterTestRun</key>
+<false/>
 <key>SSOIssuer</key>
 <string>https://login.microsoftonline.com/TENANT-ID/v2.0</string>
 <key>SSOClientID</key>

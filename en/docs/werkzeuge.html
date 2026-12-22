@@ -266,6 +266,14 @@
 <div class="try"><h3>Try it</h3><p>Open a new chat, turn on research under “+”, choose <b>Thorough</b> and ask, for example: “Which funding programs for heat pumps are there in Germany in 2027?”</p>
 <p class="expect"><b>What should happen:</b> odAI first suggests <span class="nw">sub-questions</span>. Edit one and tap <b>Start Research</b>. Then odAI shows the steps one after another. The report starts with a summary, supports the findings with sources and ends with what is not confirmed and which questions remain open.</p></div>
 
+<h2 id="file-requests">File requests and verification</h2>
+<p>Since Build 76, odAI checks whether a tool really did what it should. When a model appends to a file, replaces text or renames a file, odAI reads it back afterwards. If it didn't work, the answer says so.</p>
+<ul>
+  <li><b>Carry Out File Requests Itself</b> (odAI Pro, <b>Settings › Connections</b>): odAI carries out clear requests like “Add … to notes.txt” itself; the model only reports the result. MDM <code>ActionDetection</code>.</li>
+  <li>Small models on the device only get the tools that fit the question, so they mix up tools less often.</li>
+  <li>Below each answer, collapsed, you see which tools ran, for example “3 tool calls run”. One click shows the details. The calls stay saved in the chat.</li>
+</ul>
+
 <div class="pager"><a href="agenten.html">← Agents and schedules</a><a href="vorlagen.html">Template gallery →</a></div>
 </article>
 </div>

@@ -1,0 +1,22 @@
+<!--
+  Jamf Pro: Geräte › Mobilgeräte-Apps › odAI Node › App Configuration › Preferences.
+  Inhalt ab <dict> einfügen (dieser Kommentar darf mit). Jamf ersetzt $EMAIL beim Verteilen.
+  Gilt für Apple TV (Bundle-ID de.odAI.NodeAdmin). Nicht gebrauchte Schlüssel löschen:
+  jeder gesetzte Schlüssel sperrt die Einstellung in der App. Alle Schlüssel: https://odai-dev-team.github.io/docs/mdm-einstellungen.html
+-->
+<dict>
+  <key>NodeAddress</key>
+  <string>NODE-ADRESSE.firma.local</string>
+  <key>TVStartView</key>
+  <string>cluster</string>
+  <key>TVClusterLayout</key>
+  <string>tiles</string>
+  <key>TVRotateInterval</key>
+  <integer>60</integer>
+  <key>TVCriticalFullScreen</key>
+  <false/>
+  <key>TVCriticalSound</key>
+  <true/>
+  <key>TVKeepAwake</key>
+  <false/>
+</dict>

@@ -266,6 +266,14 @@
 <div class="try"><h3>Probier es aus</h3><p>Öffne einen neuen Chat, schalte unter „+“ die Recherche ein, wähle <b>Gründlich</b> und frag etwa: „Welche Förderprogramme gibt es 2027 für Wärmepumpen in Deutschland?“</p>
 <p class="expect"><b>Das sollte passieren:</b> odAI schlägt zuerst Teilfragen vor. Änder eine davon und tippe auf <b>Recherche starten</b>. Danach zeigt odAI die Schritte nacheinander. Der Bericht beginnt mit einer Kurzfassung, belegt die Ergebnisse mit Quellen und nennt am Ende, was nicht bestätigt ist und welche Fragen offen bleiben.</p></div>
 
+<h2 id="datei-auftraege"><span class="nw">Datei-Aufträge</span> und Nachprüfung</h2>
+<p>Seit Build 76 prüft odAI nach, ob ein Werkzeug wirklich getan hat, was es sollte. Hängt ein Modell etwas an eine Datei an, ersetzt Text oder benennt eine Datei um, liest odAI danach nach. Hat es nicht geklappt, steht das in der Antwort.</p>
+<ul>
+  <li><b><span class="nw">Datei-Aufträge</span> selbst ausführen</b> (odAI Pro, <b>Einstellungen › Anbindungen</b>): Klare Bitten wie „Hänge … an notiz.txt an“ führt odAI selbst aus, das Modell meldet nur das Ergebnis. MDM <code>ActionDetection</code>.</li>
+  <li>Kleine Modelle auf dem Gerät bekommen nur die Werkzeuge, die zur Frage passen. So verwechseln sie seltener ein Werkzeug.</li>
+  <li>Unter jeder Antwort steht zugeklappt, welche Werkzeuge liefen, etwa „3 Werkzeugaufrufe ausgeführt“. Ein Klick zeigt die Einzelheiten. Die Aufrufe bleiben im Chat gespeichert.</li>
+</ul>
+
 <div class="pager"><a href="agenten.html">← Agenten und Zeitplan</a><a href="vorlagen.html"><span class="nw">Vorlagen-Galerie</span> →</a></div>
 </article>
 </div>

@@ -219,12 +219,20 @@
 <p>Under <b>Settings › Privacy &amp; Security › Replace Personal Details</b>, section <b>Images</b>, you choose:</p>
 <div class="scroll"><table>
 <tr><th>Setting</th><th>Choice</th><th>MDM</th></tr>
-<tr><td><b>Send Images As</b></td><td><b>Automatic</b> (default, detected details blacked out), <b>Always Blacked Out</b>, <b>Description Only</b>, <b>Never Send</b>, <b>Ask Every Time</b> or <b>Unchanged</b></td><td><code>CloudImageMode</code></td></tr>
+<tr><td><b>Send Images As</b></td><td><b>Automatic</b> (default, detected details blacked out, documents and ID cards only as a description), <b>Always Blacked Out</b>, <b>Description Only</b>, <b>Never Send</b>, <b>Ask Every Time</b> or <b>Unchanged</b></td><td><code>CloudImageMode</code></td></tr>
 <tr><td><b>Faces</b></td><td><b>Pixelate</b> (default), <b>Pixelate Whole Person</b>, <b>Cover in Black</b> or <b>Unchanged</b></td><td><code>CloudImageFaces</code></td></tr>
 <tr><td><b>Placeholders on Bars</b></td><td>on (default) or off</td><td><code>CloudImageLabelRedactions</code></td></tr>
 <tr><td><b>Allow Unchanged Images</b></td><td>only after approving each image (default) or never</td><td><code>CloudImageAllowOriginal</code></td></tr>
+<tr><td><b>Unreliable text</b></td><td><b>Ask</b> (default), <b>Don't Send</b> or <b>Send blacked out</b></td><td><code>CloudUncertainAction</code></td></tr>
 </table></div>
 <p>“Description Only” sends a description written by a model on the device instead of the image. Without such a model, the image goes blacked out. “Ask Every Time” asks before each image; without supervision (agents, Siri) the image doesn't go along. Detection doesn't catch everything, especially handwriting and small print.</p>
+
+<p>Since Build 76, with <b>Automatic</b>, documents and ID cards go only as a description if your device can describe images. If text in an image can't be read reliably, such as handwriting or very small print, odAI might miss details in it. By default, odAI then asks before the image goes along. Without supervision, such as in tasks or Siri, such an image doesn't go along.</p>
+<p><b>Images through the node</b>: On the node, under <b>Settings › Privacy &amp; Security › Replace Personal Details</b>, <b>Images</b> sets what happens to images in requests the node cleans before the cloud. The default is <b>Don't Send</b>: the request is declined with a note. <b>Send blacked out</b> covers text, codes and faces on the node with Apple Vision, <b>Description Only</b> sends a description instead of the image. If text can't be read reliably, the image doesn't go along. MDM <code>NodeImageRedaction</code>.</p>
+
+<h2 id="siri-cloud">Siri, Shortcuts and Apple Watch before the cloud</h2>
+<p>Siri, Shortcuts and Apple Watch can't show you a preview of what gets replaced. So if a question with personal details would go straight to the cloud, odAI says by default: “Open odAI to send”. In the app you then see the preview and send it yourself.</p>
+<p>If you don't want that, turn on <b>Siri and Shortcuts without preview</b> under <b>Settings › Privacy &amp; Security › Replace Personal Details</b>. Details are still replaced, just without a preview. Via MDM: <code>CloudShortcutsSendWithoutPreview</code>.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li><b>Pseudonymization:</b> In the node, set a category to <b>Cloud with Replacement</b> with a cloud model. Then ask with <b>Automatic</b>: <code>Write Jana Becker, customer number 48213, a reply to her complaint from May 3.</code></li>
 <li><b>Youth protection:</b> In the node under <b>People › Parental Controls</b>, choose an age rating for the team <code>Test</code>, such as 9+, then ask a question that isn't suitable for children.</li>
