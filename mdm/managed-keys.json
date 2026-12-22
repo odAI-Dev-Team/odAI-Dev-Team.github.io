@@ -1468,6 +1468,27 @@
         "en": "Consent to sending data to cloud providers granted in advance: true for all, or a list (anthropic, openai, azure, gemini, vertex, mistral, openrouter, custom)."
       },
       {
+        "key": "ModelLicensesAccepted",
+        "type": "boolean-or-array<string>",
+        "enum": [
+          "llama-3.2",
+          "gemma"
+        ],
+        "default": null,
+        "defaultNote": "die Person entscheidet / the person decides",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "models",
+        "page": "local",
+        "example": [
+          "llama-3.2"
+        ],
+        "de": "Zustimmung zu Modell-Lizenzen mit eigenen Bedingungen vorab erteilt (Llama 3.2 Community License mit Nutzungsrichtlinie von Meta, Gemma Terms of Use mit Liste verbotener Nutzungen von Google): true für alle oder Liste (llama-3.2, gemma). Dann fragt odAI vor dem Laden nicht mehr.",
+        "en": "Consent to model licenses with their own terms granted in advance (Llama 3.2 Community License with Meta's Acceptable Use Policy, Gemma Terms of Use with Google's Prohibited Use Policy): true for all, or a list (llama-3.2, gemma). odAI then no longer asks before downloading."
+      },
+      {
         "key": "ThirdPartyConsent",
         "type": "string",
         "enum": [
@@ -3739,6 +3760,26 @@
         "example": "/Volumes/Modelle/odAI Node",
         "de": "Speicherort für Modelle von App und Hintergrunddienst (Pfad, auch externe Laufwerke). Gesetzt: Auswahl auf der Seite „Modelle“ gesperrt. Nichts wird automatisch verschoben oder gelöscht. Fehlt der Ordner, sind die Modelle dort nicht verfügbar (Warnung im Menü). Der Dienst läuft als root und braucht auf Wechseldatenträgern ggf. Festplattenvollzugriff (PPPC-Profil für de.odAI.Node).",
         "en": "Model storage location for the app and the background service (path, external drives allowed). Set: the choice on the Models page is locked. Nothing is moved or deleted automatically. If the folder is missing, models there are unavailable (warning in the menu). The service runs as root and may need Full Disk Access on removable volumes (PPPC profile for de.odAI.Node)."
+      },
+      {
+        "key": "ModelLicensesAccepted",
+        "type": "boolean-or-array<string>",
+        "enum": [
+          "llama-3.2",
+          "gemma"
+        ],
+        "default": null,
+        "defaultNote": "die Person entscheidet / the person decides",
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "page": "models",
+        "example": [
+          "llama-3.2"
+        ],
+        "de": "Zustimmung zu Modell-Lizenzen mit eigenen Bedingungen vorab erteilt (Llama 3.2 Community License mit Nutzungsrichtlinie von Meta, Gemma Terms of Use mit Liste verbotener Nutzungen von Google): true für alle oder Liste (llama-3.2, gemma). Dann fragt der Node vor dem Laden nicht mehr.",
+        "en": "Consent to model licenses with their own terms granted in advance (Llama 3.2 Community License with Meta's Acceptable Use Policy, Gemma Terms of Use with Google's Prohibited Use Policy): true for all, or a list (llama-3.2, gemma). The node then no longer asks before downloading."
       },
       {
         "key": "AllowModelImport",

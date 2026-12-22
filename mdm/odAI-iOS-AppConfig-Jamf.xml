@@ -191,6 +191,10 @@
   <array>
     <string>anthropic</string>
   </array>
+  <key>ModelLicensesAccepted</key>
+  <array>
+    <string>llama-3.2</string>
+  </array>
   <key>ThirdPartyConsent</key>
   <string>everyTime</string>
   <key>AzureOpenAIEndpoint</key>

@@ -223,6 +223,17 @@
 </ul>
 <p>Für die Wahl kennt odAI zu jedem Modell einen Steckbrief: Klasse, Stärken je Aufgabe und wo die Daten verarbeitet werden. Im Abschnitt <b>Modellwissen</b> darunter aktualisiert <b>Steckbriefe aktualisieren</b> sie einmal pro Woche, signiert vom <span class="nw">odAI-Team</span>. Dabei geht nur die Abfrage selbst hinaus, nichts aus deinen Chats. Eigene Messungen auf deinem Gerät haben Vorrang.</p>
 <p>Per MDM: <code>ModelChoiceMode</code> legt das Vorgehen fest, <code>ModelChoiceModesAllowed</code> begrenzt die Auswahl, <code>ShowModelReason</code> steuert das Etikett, <code>ModelKnowledgeUpdates</code> und <code>ModelKnowledgeURL</code> die Steckbriefe (etwa von einem Spiegel im Firmennetz).</p>
+
+<h2 id="modell-lizenzen">Lizenzen der Modelle</h2>
+<p>Jedes Modell, das du lädst, hat eine eigene Lizenz. Du findest sie unter <b>Über odAI › <span class="nw">Open-Source-Lizenzen</span></b> im Abschnitt <b>Modelle</b>.</p>
+<ul>
+  <li>Für Llama 3.2 und Gemma 3 gelten zusätzlich Nutzungsrichtlinien von Meta und Google. Bevor du eines dieser Modelle zum ersten Mal lädst, zeigt odAI dir die Lizenz und fragt nach deiner Zustimmung. Ohne Zustimmung lädt odAI das Modell nicht. Die Zustimmung gilt je Gerät, du kannst sie unter <b>Einstellungen › Modelle</b> widerrufen.</li>
+  <li>Per MDM erteilt deine Organisation die Zustimmung vorab mit <code>ModelLicensesAccepted</code>, für odAI und für den Node. Dann fragt odAI nicht mehr.</li>
+</ul>
+<p>Built with Llama</p>
+
+<h2 id="speicher-entladen">Wenn der Speicher knapp wird</h2>
+<p>Bevor odAI ein lokales Modell lädt, prüft es den freien Arbeitsspeicher. Reicht er nicht, entlädt odAI zuerst das Modell, das am längsten nicht genutzt wurde. Anfragen, die gerade laufen, rechnen zu Ende.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Öffne <b>Einstellungen › Modelle › Modelle auf diesem Mac</b> und klick bei einem empfohlenen <span class="nw">MLX-Modell</span> auf <b>Laden</b>.</li>
 <li>Wenn der Download fertig ist, wähle das Modell oben im Chat aus.</li>

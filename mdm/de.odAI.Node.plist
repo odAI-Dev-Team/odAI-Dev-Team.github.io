@@ -101,6 +101,10 @@
 <true/>
 <key>ModelsDirectory</key>
 <string>/Volumes/Modelle/odAI Node</string>
+<key>ModelLicensesAccepted</key>
+<array>
+  <string>llama-3.2</string>
+</array>
 <key>AllowModelImport</key>
 <false/>
 <key>ModelImportSources</key>

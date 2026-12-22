@@ -223,6 +223,17 @@
 </ul>
 <p>To choose, odAI keeps a profile for each model: class, strengths by task and where the data is processed. In the <b>Model Knowledge</b> section below, <b>Update Model Profiles</b> refreshes them once a week, signed by the odAI team. Only the request itself goes out, nothing from your chats. Your own measurements on your device take precedence.</p>
 <p>Via MDM: <code>ModelChoiceMode</code> sets the approach, <code>ModelChoiceModesAllowed</code> limits the choice, <code>ShowModelReason</code> controls the label, <code>ModelKnowledgeUpdates</code> and <code>ModelKnowledgeURL</code> the profiles (for example from a mirror in your company network).</p>
+
+<h2 id="model-licenses">Model licenses</h2>
+<p>Every model you download has its own license. You find them under <b>About odAI › Open Source Licenses</b> in the <b>Models</b> section.</p>
+<ul>
+  <li>Llama 3.2 and Gemma 3 also come with usage policies from Meta and Google. Before you load one of these models for the first time, odAI shows you the license and asks for your consent. Without consent, odAI doesn't load the model. Consent applies per device, and you can revoke it under <b>Settings › Models</b>.</li>
+  <li>Via MDM, your organization can give consent in advance with <code>ModelLicensesAccepted</code>, for odAI and for the node. odAI then no longer asks.</li>
+</ul>
+<p>Built with Llama</p>
+
+<h2 id="low-memory">When memory runs low</h2>
+<p>Before odAI loads a local model, it checks the free memory. If there isn't enough, odAI first unloads the model that hasn't been used for the longest time. Requests that are already running finish.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Open <b>Settings › Models › Models on This Mac</b> and click <b>Download</b> next to a recommended MLX model.</li>
 <li>When the download is done, pick the model at the top of the chat.</li>

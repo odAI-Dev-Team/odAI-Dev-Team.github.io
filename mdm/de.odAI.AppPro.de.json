@@ -1628,10 +1628,42 @@
         }
       ]
     },
+    "ModelLicensesAccepted": {
+      "title": "ModelLicensesAccepted",
+      "description": "Zustimmung zu Modell-Lizenzen mit eigenen Bedingungen vorab erteilt (Llama 3.2 Community License mit Nutzungsrichtlinie von Meta, Gemma Terms of Use mit Liste verbotener Nutzungen von Google): true für alle oder Liste (llama-3.2, gemma). Dann fragt odAI vor dem Laden nicht mehr. Standard: die Person entscheidet.",
+      "property_order": 365,
+      "options": {
+        "infoText": "Key: ModelLicensesAccepted"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Alle (true)",
+          "type": "boolean",
+          "enum": [
+            true
+          ]
+        },
+        {
+          "title": "Liste",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "llama-3.2",
+              "gemma"
+            ]
+          }
+        }
+      ]
+    },
     "ThirdPartyConsent": {
       "title": "ThirdPartyConsent",
       "description": "Nachfrage, bevor die Websuche vom Gerät (Brave, Mojeek, SearXNG) oder Bilder aus der Cloud (OpenAI, Gemini) etwas an diesen Dienst schicken: firstUse (einmal je Dienst), everyTime (jedes Mal) oder never (nie, die Organisation hat zugestimmt). Gesetzt: Auswahl gesperrt. Websuche und Bilder über den Node regelt der Node. Standard: firstUse.",
-      "property_order": 365,
+      "property_order": 370,
       "options": {
         "infoText": "Key: ThirdPartyConsent"
       },
@@ -1655,7 +1687,7 @@
     "AzureOpenAIEndpoint": {
       "title": "AzureOpenAIEndpoint",
       "description": "Azure OpenAI / Microsoft Foundry: vorgegebene Ressource (OpenAI-v1-Endpunkt, nur https, Host auf .openai.azure.com, .services.ai.azure.com oder .cognitiveservices.azure.com). Gesetzt: in den Einstellungen gesperrt. Standard: –.",
-      "property_order": 370,
+      "property_order": 375,
       "options": {
         "infoText": "Key: AzureOpenAIEndpoint"
       },
@@ -1673,7 +1705,7 @@
     "AzureOpenAIDeployments": {
       "title": "AzureOpenAIDeployments",
       "description": "Deployments der Azure-Ressource, die als Modelle erscheinen. Gesetzt: in den Einstellungen gesperrt. Standard: die Person trägt sie ein.",
-      "property_order": 375,
+      "property_order": 380,
       "options": {
         "infoText": "Key: AzureOpenAIDeployments"
       },
@@ -1694,7 +1726,7 @@
     "AzureOpenAIDataZone": {
       "title": "AzureOpenAIDataZone",
       "description": "Data-Zone der Azure-Deployments für Routing-Etikett und Datenschutz-Angabe: eu oder global. Gesetzt: gesperrt. Standard: eu, die Person kann wechseln.",
-      "property_order": 380,
+      "property_order": 385,
       "options": {
         "infoText": "Key: AzureOpenAIDataZone"
       },
@@ -1716,7 +1748,7 @@
     "VertexProject": {
       "title": "VertexProject",
       "description": "Vertex AI: vorgegebenes Google-Cloud-Projekt (Projekt-ID). Gesetzt: gesperrt. Standard: –.",
-      "property_order": 385,
+      "property_order": 390,
       "options": {
         "infoText": "Key: VertexProject"
       },
@@ -1734,7 +1766,7 @@
     "VertexRegion": {
       "title": "VertexRegion",
       "description": "Vertex AI: vorgegebene Region, z. B. europe-west3 (Frankfurt) oder eu (EU-Multi-Region). Außerhalb der EU (auch global) gehen Anfragen über einen Node nur bereinigt dorthin. Gesetzt: gesperrt. Standard: europe-west3.",
-      "property_order": 390,
+      "property_order": 395,
       "options": {
         "infoText": "Key: VertexRegion"
       },
@@ -1752,7 +1784,7 @@
     "MistralRegion": {
       "title": "MistralRegion",
       "description": "Mistral: eu (api.eu.mistral.ai, Verarbeitung in der EU) oder global (api.mistral.ai, ohne Zusage zum Ort; Anfragen über einen Node dann nur bereinigt). Gesetzt: in den Einstellungen gesperrt. Standard: eu, die Person kann wechseln.",
-      "property_order": 395,
+      "property_order": 400,
       "options": {
         "infoText": "Key: MistralRegion"
       },
@@ -1774,7 +1806,7 @@
     "OpenRouterZeroDataRetention": {
       "title": "OpenRouterZeroDataRetention",
       "description": "OpenRouter: nur Anbieter ohne Datenspeicherung (provider.data_collection = deny, provider.zdr = true). Manche Modelle sind dann nicht erreichbar. Gesetzt: in den Einstellungen gesperrt. Standard: true.",
-      "property_order": 400,
+      "property_order": 405,
       "options": {
         "infoText": "Key: OpenRouterZeroDataRetention"
       },
@@ -1793,7 +1825,7 @@
     "CustomEndpointURL": {
       "title": "CustomEndpointURL",
       "description": "Eigener OpenAI-kompatibler Endpunkt (Basis-URL mit /v1). Im Internet nur https; im eigenen Netz (private IP-Adressen, .local, .lan, .internal) auch http, dort gilt er als lokal und nicht als Cloud. Ersetzt den Endpunkt im Abschnitt „OpenAI und kompatible Anbieter“. Gesetzt: in den Einstellungen gesperrt. Standard: –.",
-      "property_order": 405,
+      "property_order": 410,
       "options": {
         "infoText": "Key: CustomEndpointURL"
       },
@@ -1811,7 +1843,7 @@
     "CustomEndpointName": {
       "title": "CustomEndpointName",
       "description": "Name des eigenen Endpunkts für Modellnamen, Routing-Etikett und Zustimmung. Gesetzt: in den Einstellungen gesperrt. Standard: Hostname.",
-      "property_order": 410,
+      "property_order": 415,
       "options": {
         "infoText": "Key: CustomEndpointName"
       },
@@ -1829,7 +1861,7 @@
     "CustomEndpointRegion": {
       "title": "CustomEndpointRegion",
       "description": "Wo der eigene Endpunkt rechnet: eu, non-eu oder unknown. Nur mit eu gilt er wie andere EU-Cloud-Anbieter, sonst gehen Anfragen über einen Node nur bereinigt dorthin. Gesetzt: in den Einstellungen gesperrt. Standard: unknown, die Person kann wechseln.",
-      "property_order": 415,
+      "property_order": 420,
       "options": {
         "infoText": "Key: CustomEndpointRegion"
       },
@@ -1852,7 +1884,7 @@
     "CustomEndpointModels": {
       "title": "CustomEndpointModels",
       "description": "Modelle des eigenen Endpunkts. Gesetzt: in den Einstellungen gesperrt. Standard: die Person trägt sie ein.",
-      "property_order": 420,
+      "property_order": 425,
       "options": {
         "infoText": "Key: CustomEndpointModels"
       },
@@ -1873,7 +1905,7 @@
     "AllowICloudSync": {
       "title": "AllowICloudSync",
       "description": "false: iCloud-Synchronisierung und Teilen über iCloud gesperrt. Bei laufender App startet odAI Pro neu (iPhone/iPad: beim nächsten Öffnen). Standard: true.",
-      "property_order": 425,
+      "property_order": 430,
       "options": {
         "infoText": "Key: AllowICloudSync"
       },
@@ -1892,7 +1924,7 @@
     "AllowKnowledgeFolders": {
       "title": "AllowKnowledgeFolders",
       "description": "false: nur einzelne Dateien als Wissen, keine Ordner. Standard: true.",
-      "property_order": 430,
+      "property_order": 435,
       "options": {
         "infoText": "Key: AllowKnowledgeFolders"
       },
@@ -1911,7 +1943,7 @@
     "AllowAgents": {
       "title": "AllowAgents",
       "description": "false: Aufgaben ausgeblendet; laufende und geplante Läufe (auch auf dem Node) stoppen sofort, Kurzbefehle lehnen ab. Standard: true.",
-      "property_order": 435,
+      "property_order": 440,
       "options": {
         "infoText": "Key: AllowAgents"
       },
@@ -1930,7 +1962,7 @@
     "AgentReviewModel": {
       "title": "AgentReviewModel",
       "description": "Modell, das Läufe von Aufgaben in einer neuen Sitzung prüft (sieht nur Auftrag, Ergebnis und Werkzeugergebnisse). Leer oder same: das Modell des Laufs. Ein Prüfmodell, das Daten weiter nach außen gäbe als das Modell des Laufs (Cloud statt Gerät oder Node), wird nicht benutzt. Standard: Modell des Laufs.",
-      "property_order": 440,
+      "property_order": 445,
       "options": {
         "infoText": "Key: AgentReviewModel"
       },
@@ -1948,7 +1980,7 @@
     "AgentReviewMode": {
       "title": "AgentReviewMode",
       "description": "Gegenprüfen für alle Aufgaben: off (aus), simple (ein Prüfer, ab Werk) oder thorough (zwei Prüfer mit den Blickwinkeln Fakten und Vollständigkeit; widersprechen sie sich, gilt die Aussage als ungeprüft). Der Prüfbericht steht zugeklappt unter dem Ergebnis; findet der Prüfer eine Lücke, bessert die Aufgabe genau einmal nach. Standard: simple.",
-      "property_order": 445,
+      "property_order": 450,
       "options": {
         "infoText": "Key: AgentReviewMode"
       },
@@ -1972,7 +2004,7 @@
     "AgentReviewTools": {
       "title": "AgentReviewTools",
       "description": "false: der Prüfer kann keine Belege nachschlagen und prüft nur gegen die Werkzeugergebnisse des Laufs. Ab Werk darf er lesende Werkzeuge des Laufs nutzen (Seiten, Wissen, Websuche), mit denselben Freigaben, demselben Budget und derselben Pseudonymisierung; schreibende nie. Standard: true.",
-      "property_order": 450,
+      "property_order": 455,
       "options": {
         "infoText": "Key: AgentReviewTools"
       },
@@ -1991,7 +2023,7 @@
     "ChatReviewAllowed": {
       "title": "ChatReviewAllowed",
       "description": "false: kein „Antwort gegenprüfen“ unter Antworten im Chat. Ab Werk prüft das Modell, das geantwortet hat, die Antwort in einer neuen Sitzung und hängt einen Prüfbericht an (bestätigt, nicht belegt, widerlegt); vor der Cloud wird ersetzt wie beim Senden. Standard: true.",
-      "property_order": 455,
+      "property_order": 460,
       "options": {
         "infoText": "Key: ChatReviewAllowed"
       },
@@ -2010,7 +2042,7 @@
     "ResearchDepthAllowed": {
       "title": "ResearchDepthAllowed",
       "description": "false: im Recherche-Modus nur „Schnell“. Ab Werk gibt es zusätzlich „Gründlich“: Teilfragen, Beleg je Aussage, Abschnitt „Nicht bestätigt“ und danach ein Prüfbericht. Standard: true.",
-      "property_order": 460,
+      "property_order": 465,
       "options": {
         "infoText": "Key: ResearchDepthAllowed"
       },
@@ -2029,7 +2061,7 @@
     "ResearchMaxSources": {
       "title": "ResearchMaxSources",
       "description": "Höchstens so viele Seiten liest eine gründliche Recherche (5 bis 60). Gesetzt: Auswahl gesperrt. Standard: 20.",
-      "property_order": 465,
+      "property_order": 470,
       "options": {
         "infoText": "Key: ResearchMaxSources"
       },
@@ -2047,7 +2079,7 @@
     "AllowedMCPServers": {
       "title": "AllowedMCPServers",
       "description": "Erlaubte MCP-Server: Host, Adresse oder Befehl; * am Ende erlaubt alles mit diesem Anfang. Standard: alle.",
-      "property_order": 470,
+      "property_order": 475,
       "options": {
         "infoText": "Key: AllowedMCPServers"
       },
@@ -2068,7 +2100,7 @@
     "BusinessSystems": {
       "title": "BusinessSystems",
       "description": "Business-Systeme, die odAI für alle einrichtet. Sie lassen sich nicht entfernen oder ändern; anmelden muss sich jede Person selbst. Rückleitung beim Anbieter: http://127.0.0.1:53682/callback. Standard: –.",
-      "property_order": 475,
+      "property_order": 480,
       "options": {
         "infoText": "Key: BusinessSystems"
       },
@@ -2132,7 +2164,7 @@
     "BusinessSystemPrivacy": {
       "title": "BusinessSystemPrivacy",
       "description": "Stufe je Business-System, auch für selbst eingerichtete: localOnly (nie an ein Cloud-Modell), redacted (nur mit Ersetzen) oder allowed. Gesetzt: Auswahl gesperrt. Standard: –.",
-      "property_order": 480,
+      "property_order": 485,
       "options": {
         "infoText": "Key: BusinessSystemPrivacy"
       },
@@ -2150,7 +2182,7 @@
     "AllowStdioMCP": {
       "title": "AllowStdioMCP",
       "description": "Nur Mac. false: keine lokalen MCP-Programme. Standard: true.",
-      "property_order": 485,
+      "property_order": 490,
       "options": {
         "infoText": "Key: AllowStdioMCP"
       },
@@ -2169,7 +2201,7 @@
     "RequireApprovalForWrites": {
       "title": "RequireApprovalForWrites",
       "description": "Aufgaben fragen vor schreibenden Aktionen; geplante Aufgaben ohne Person lehnen sie ab. Ausdrücklich true: auch MCP-Werkzeuge, die sich als „nur lesend“ ausgeben, brauchen eine Freigabe. false schaltet Freigaben nicht ab. Standard: true.",
-      "property_order": 490,
+      "property_order": 495,
       "options": {
         "infoText": "Key: RequireApprovalForWrites"
       },
@@ -2188,7 +2220,7 @@
     "AllowAutomaticApproval": {
       "title": "AllowAutomaticApproval",
       "description": "Freigaben je Werkzeug: false sperrt „Immer erlauben“ und „Ohne Rückfrage“, alles Schreibende fragt. Sperren einzelner Werkzeuge bleibt möglich. RequireApprovalForWrites ausdrücklich true wirkt genauso. Standard: true.",
-      "property_order": 495,
+      "property_order": 500,
       "options": {
         "infoText": "Key: AllowAutomaticApproval"
       },
@@ -2207,7 +2239,7 @@
     "ActionDetection": {
       "title": "ActionDetection",
       "description": "„Datei-Aufträge selbst ausführen“: Klingt eine Bitte nach Anlegen, Ergänzen, Ersetzen, Umbenennen oder Löschen einer Datei im Arbeitsordner, liest das Apple-Modell auf dem Mac sie in eine feste Form, und odAI führt das Werkzeug selbst aus (mit derselben Freigabe). Das Chat-Modell meldet nur das Ergebnis. false: das Chat-Modell entscheidet allein. Gesetzt: Schalter unter Einstellungen › Anbindungen gesperrt. Standard: true.",
-      "property_order": 500,
+      "property_order": 505,
       "options": {
         "infoText": "Key: ActionDetection"
       },
@@ -2226,7 +2258,7 @@
     "AllowUnattendedTasks": {
       "title": "AllowUnattendedTasks",
       "description": "Freigabe-Stufe „Ohne Rückfrage“ für Aufgaben anbieten (Papierkorb fragt trotzdem). Gibt es in der App-Store-Variante nie. Standard: true.",
-      "property_order": 505,
+      "property_order": 510,
       "options": {
         "infoText": "Key: AllowUnattendedTasks"
       },
@@ -2245,7 +2277,7 @@
     "AllowDataExport": {
       "title": "AllowDataExport",
       "description": "Einstellungen › Daten & Speicher › Übertragen oder zurücksetzen: „Alle Daten exportieren“ (ZIP mit allen Chats, Projekten und Dateien). false: Knopf gesperrt, etwa wenn Daten das Gerät nicht verlassen sollen. Standard: true.",
-      "property_order": 510,
+      "property_order": 515,
       "options": {
         "infoText": "Key: AllowDataExport"
       },
@@ -2264,7 +2296,7 @@
     "AllowDataDeletion": {
       "title": "AllowDataDeletion",
       "description": "Einstellungen › Daten & Speicher › Übertragen oder zurücksetzen: „Alle Daten löschen“ (auf diesem Gerät, auf Wunsch auch in iCloud). false: Knopf gesperrt, etwa bei Aufbewahrungspflichten. Standard: true.",
-      "property_order": 515,
+      "property_order": 520,
       "options": {
         "infoText": "Key: AllowDataDeletion"
       },
@@ -2283,7 +2315,7 @@
     "TagsEnabled": {
       "title": "TagsEnabled",
       "description": "Tags (Farb-Tags und eigene) für Chats, Projekte und Aufgaben (Kontextmenü, Filterleiste, Seitenleiste „Tags“, Einstellungen › Allgemein › Tags). false: Tags ausgeblendet; vergebene Tags bleiben gespeichert. Standard: true.",
-      "property_order": 520,
+      "property_order": 525,
       "options": {
         "infoText": "Key: TagsEnabled"
       },
@@ -2302,7 +2334,7 @@
     "ProjectFolderFinderTags": {
       "title": "ProjectFolderFinderTags",
       "description": "Mac: Dateien, die odAI in den Arbeitsordner eines Projekts schreibt, bekommen die Tags des Projekts als Finder-Tags (Einstellungen › Allgemein › Tags). Nur in diese Richtung; vorhandene Finder-Tags bleiben. Standard: true.",
-      "property_order": 525,
+      "property_order": 530,
       "options": {
         "infoText": "Key: ProjectFolderFinderTags"
       },
@@ -2321,7 +2353,7 @@
     "SpeechVoice": {
       "title": "SpeechVoice",
       "description": "Stimme für Sprachmodus, CarPlay und Ansagen in den AirPods (Kennung einer AVSpeechSynthesisVoice). Fehlt sie auf dem Gerät, nimmt odAI die beste geladene. Gesetzt: Auswahl „Stimme“ unter Einstellungen › Siri & Sprachmodus gesperrt. Standard: beste geladene Stimme.",
-      "property_order": 530,
+      "property_order": 535,
       "options": {
         "infoText": "Key: SpeechVoice"
       },
@@ -2339,7 +2371,7 @@
     "ProjectFolderAccess": {
       "title": "ProjectFolderAccess",
       "description": "Arbeitsordner der Projekte: off (keiner, odAI greift auf keinen Ordner zu), read (nur lesen und durchsuchen) oder readWrite (dazu anlegen, ersetzen, verschieben und in den Papierkorb legen, jedes Mal nur mit Freigabe). Gesetzt: Auswahl „odAI darf“ unter Projekt › Informationen › Arbeitsordner höchstens bis zu diesem Wert. Standard: readWrite.",
-      "property_order": 535,
+      "property_order": 540,
       "options": {
         "infoText": "Key: ProjectFolderAccess"
       },
@@ -2363,7 +2395,7 @@
     "ProjectFolderStudentAccess": {
       "title": "ProjectFolderStudentAccess",
       "description": "Schülergeräte (SchoolMode, SchoolRole student): Arbeitsordner read (Standard, nur lesen) oder readWrite (schreiben mit Freigabe). Höchstens so viel wie ProjectFolderAccess. Standard: read.",
-      "property_order": 540,
+      "property_order": 545,
       "options": {
         "infoText": "Key: ProjectFolderStudentAccess"
       },
@@ -2386,7 +2418,7 @@
     "ProjectFolderTeacherMayChange": {
       "title": "ProjectFolderTeacherMayChange",
       "description": "Schülergeräte: true lässt die Lehrkraft den Arbeitsordner je Klasse auf „nur lesen“ oder „lesen und schreiben“ stellen (Meine Klassen › Arbeitsordner). Der Wert kommt vom Node und gilt statt ProjectFolderStudentAccess, höchstens bis ProjectFolderAccess. Standard: false.",
-      "property_order": 545,
+      "property_order": 550,
       "options": {
         "infoText": "Key: ProjectFolderTeacherMayChange"
       },
@@ -2405,7 +2437,7 @@
     "TagNames": {
       "title": "TagNames",
       "description": "Namen der sieben Tag-Farben in fester Reihenfolge: Rot, Orange, Gelb, Grün, Blau, Lila, Grau. Ein leerer Eintrag lässt den Namen frei. Gesetzte Namen sind unter Einstellungen › Allgemein › Tags gesperrt. Standard: –.",
-      "property_order": 550,
+      "property_order": 555,
       "options": {
         "infoText": "Key: TagNames"
       },
@@ -2426,7 +2458,7 @@
     "SchoolMode": {
       "title": "SchoolMode",
       "description": "Schulgerät. Auf Schülergeräten (SchoolRole student) gesetzt und gesperrt: NodeOnly, AllowICloudSync false, ImageGenerationEnabled false, ReplyFailureReporting off, AllowAgents, AllowSkills, AllowStdioMCP und AllowDiagnosticsExport false, keine MCP-Server, keine Cloud. Websuche, Links und Bilder nur über den Node und nur, solange die Lehrkraft sie für die Klasse freigeschaltet hat (eine Stunde). Hilfe bei Aufgaben höchstens hints (HomeworkHelp). Beim ersten Start ein KI-Hinweis. Gilt vor anders gesetzten Schlüsseln. Bewusst nur per MDM. Standard: false.",
-      "property_order": 555,
+      "property_order": 560,
       "options": {
         "infoText": "Key: SchoolMode"
       },
@@ -2445,7 +2477,7 @@
     "SchoolRole": {
       "title": "SchoolRole",
       "description": "Rolle im Schulmodus: student (Sperren aktiv) oder teacher (keine Sperren; Freischalten und Aufgaben-Anfragen über den Node, siehe SchoolTeachers). Ohne Wert gilt student. Standard: student.",
-      "property_order": 560,
+      "property_order": 565,
       "options": {
         "infoText": "Key: SchoolRole"
       },
@@ -2468,7 +2500,7 @@
     "HomeworkHelp": {
       "title": "HomeworkHelp",
       "description": "Hilfe bei Aufgaben (Schule, Übungen): full = vollständige Lösung mit Rechenweg, hints = nur Hinweise und Rückfragen, keine fertige Lösung, off = keine Hilfe bei Aufgaben, nur allgemeine Erklärungen. Gesetzt: Auswahl gesperrt. Auf Schülergeräten (SchoolMode, SchoolRole student) gilt mindestens hints; off bleibt off. Standard: full.",
-      "property_order": 565,
+      "property_order": 570,
       "options": {
         "infoText": "Key: HomeworkHelp"
       },
@@ -2492,7 +2524,7 @@
     "AddressForm": {
       "title": "AddressForm",
       "description": "Anrede in deutschen Antworten: du (ab Werk) oder sie. Gesetzt: Auswahl gesperrt. Gilt nur, wenn das Modell auf Deutsch antwortet. Standard: du.",
-      "property_order": 570,
+      "property_order": 575,
       "options": {
         "infoText": "Key: AddressForm"
       },
@@ -2515,7 +2547,7 @@
     "OnboardingPurpose": {
       "title": "OnboardingPurpose",
       "description": "Wofür odAI genutzt wird: personal, family, team oder school. Bestimmt die Vorschläge im neuen Chat. Gesetzt: Auswahl gesperrt, die Frage beim ersten Start entfällt. Schulgeräte nutzen immer school. Standard: personal.",
-      "property_order": 575,
+      "property_order": 580,
       "options": {
         "infoText": "Key: OnboardingPurpose"
       },
@@ -2540,7 +2572,7 @@
     "DocumentCreation": {
       "title": "DocumentCreation",
       "description": "„Dokument erstellen“: odAI darf Word-, Excel-, PowerPoint-, PDF-, RTF-, HTML- und Markdown-Dateien erzeugen (auf dem Gerät, ohne Netz). false: Werkzeug aus. Gesetzt: Schalter gesperrt. Standard: true.",
-      "property_order": 580,
+      "property_order": 585,
       "options": {
         "infoText": "Key: DocumentCreation"
       },
@@ -2559,7 +2591,7 @@
     "DocumentFont": {
       "title": "DocumentFont",
       "description": "Schrift erzeugter Dokumente (Firmenvorlage). Muss auf den Geräten installiert sein, sonst nimmt das Zielprogramm eine Ersatzschrift. Gesetzt: Auswahl gesperrt. Standard: Helvetica Neue.",
-      "property_order": 585,
+      "property_order": 590,
       "options": {
         "infoText": "Key: DocumentFont"
       },
@@ -2578,7 +2610,7 @@
     "DocumentAccentColor": {
       "title": "DocumentAccentColor",
       "description": "Farbe der Überschriften erzeugter Dokumente als #RRGGBB (Firmenvorlage). Gesetzt: Auswahl gesperrt. Standard: #1D1D1F.",
-      "property_order": 590,
+      "property_order": 595,
       "options": {
         "infoText": "Key: DocumentAccentColor"
       },
@@ -2597,7 +2629,7 @@
     "DocumentPaperSize": {
       "title": "DocumentPaperSize",
       "description": "Papierformat erzeugter Dokumente: a4 oder letter. Gesetzt: Auswahl gesperrt. Standard: a4.",
-      "property_order": 595,
+      "property_order": 600,
       "options": {
         "infoText": "Key: DocumentPaperSize"
       },
@@ -2620,7 +2652,7 @@
     "SchoolName": {
       "title": "SchoolName",
       "description": "Name der Schule für den KI-Hinweis beim ersten Start und die Kopfzeile der Einstellungen. Standard: –.",
-      "property_order": 600,
+      "property_order": 605,
       "options": {
         "infoText": "Key: SchoolName"
       },
@@ -2638,7 +2670,7 @@
     "OrganizationName": {
       "title": "OrganizationName",
       "description": "Name der Firma oder Einrichtung, oben in den Einstellungen. Ohne Wert steht dort auf Schulgeräten der Name der Schule, sonst nichts. Standard: –.",
-      "property_order": 605,
+      "property_order": 610,
       "options": {
         "infoText": "Key: OrganizationName"
       },
@@ -2656,7 +2688,7 @@
     "AutomaticUpdates": {
       "title": "AutomaticUpdates",
       "description": "Nur Mac. false: eingebauter Updater aus, Updates nur per MDM-Paket. Standard: true.",
-      "property_order": 610,
+      "property_order": 615,
       "options": {
         "infoText": "Key: AutomaticUpdates"
       },
@@ -2675,7 +2707,7 @@
     "BackupEnabled": {
       "title": "BackupEnabled",
       "description": "Einstellungen › Daten & Speicher › Backup: automatische, verschlüsselte Backups (.odaibackup) an oder aus. Gesetzt: Schalter gesperrt. Ohne Ziel und Passwort (oder BackupRecoveryCertificate) läuft kein Backup. Standard: false, die Person kann einschalten.",
-      "property_order": 615,
+      "property_order": 620,
       "options": {
         "infoText": "Key: BackupEnabled"
       },
@@ -2693,7 +2725,7 @@
     "BackupSchedule": {
       "title": "BackupSchedule",
       "description": "Wie oft automatisch gesichert wird: daily, weekly oder manual (nur von Hand). Auf iPhone und iPad im Hintergrund, wenn das Gerät lädt. Standard: daily.",
-      "property_order": 620,
+      "property_order": 625,
       "options": {
         "infoText": "Key: BackupSchedule"
       },
@@ -2716,7 +2748,7 @@
     "BackupDestination": {
       "title": "BackupDestination",
       "description": "Nur Mac. Ordner für die Backups (Pfad). Gesetzt: Ziel gesperrt. Auf iPhone und iPad wählt die Person den Ordner in der Dateien-App. Standard: –.",
-      "property_order": 625,
+      "property_order": 630,
       "options": {
         "infoText": "Key: BackupDestination"
       },
@@ -2734,7 +2766,7 @@
     "BackupRetention": {
       "title": "BackupRetention",
       "description": "Aufbewahrung als „täglich,wöchentlich,monatlich“: so viele Backups je Stufe bleiben, ältere löscht odAI im Zielordner. Standard: Mac 7,4,6; iPhone/iPad 7,4,0.",
-      "property_order": 630,
+      "property_order": 635,
       "options": {
         "infoText": "Key: BackupRetention"
       },
@@ -2752,7 +2784,7 @@
     "BackupIncludeSecrets": {
       "title": "BackupIncludeSecrets",
       "description": "Eigene Cloud-Schlüssel, Anbindungen und Node-Kopplungen mitsichern (nur verschlüsselt, wie das ganze Backup). Standard: true, die Person kann umschalten.",
-      "property_order": 635,
+      "property_order": 640,
       "options": {
         "infoText": "Key: BackupIncludeSecrets"
       },
@@ -2770,7 +2802,7 @@
     "BackupIncludeSearchIndex": {
       "title": "BackupIncludeSearchIndex",
       "description": "Suchindex der Wissenssammlungen mitsichern. Ohne baut odAI ihn nach dem Wiederherstellen neu auf. Standard: Mac true, iPhone/iPad false.",
-      "property_order": 640,
+      "property_order": 645,
       "options": {
         "infoText": "Key: BackupIncludeSearchIndex"
       },
@@ -2788,7 +2820,7 @@
     "BackupRecoveryCertificate": {
       "title": "BackupRecoveryCertificate",
       "description": "Wiederherstellungs-Zertifikat der IT (Base64 oder PEM, nur öffentlicher Schlüssel, RSA oder P-256). Jedes Backup wird zusätzlich darauf verschlüsselt; die IT öffnet es mit dem privaten Schlüssel. Gesetzt: Backups laufen auch ohne Passwort. Standard: –.",
-      "property_order": 645,
+      "property_order": 650,
       "options": {
         "infoText": "Key: BackupRecoveryCertificate"
       },
@@ -2806,7 +2838,7 @@
     "BackupTestRestoreInterval": {
       "title": "BackupTestRestoreInterval",
       "description": "Probe-Wiederherstellung alle so vielen Tage: odAI spielt das neueste Backup in eine Datenbank nur im Speicher und vergleicht die Anzahlen. 0: aus. Standard: 30.",
-      "property_order": 650,
+      "property_order": 655,
       "options": {
         "infoText": "Key: BackupTestRestoreInterval"
       },
@@ -2824,7 +2856,7 @@
     "AllowBackupRestore": {
       "title": "AllowBackupRestore",
       "description": "Einstellungen › Daten & Speicher › Backup: „Wiederherstellen …“. false: gesperrt, etwa wenn nur die IT zurückspielen soll. Standard: true.",
-      "property_order": 655,
+      "property_order": 660,
       "options": {
         "infoText": "Key: AllowBackupRestore"
       },
@@ -2843,7 +2875,7 @@
     "AutoArchiveProjectsAfterDays": {
       "title": "AutoArchiveProjectsAfterDays",
       "description": "Einstellungen › Daten & Speicher › Aufräumen: Projekte ohne Änderung seit so vielen Tagen automatisch archivieren. 0: nie. Gesetzt: Auswahl gesperrt. Standard: 180.",
-      "property_order": 660,
+      "property_order": 665,
       "options": {
         "infoText": "Key: AutoArchiveProjectsAfterDays"
       },
@@ -2861,7 +2893,7 @@
     "AutoArchiveChatsAfterDays": {
       "title": "AutoArchiveChatsAfterDays",
       "description": "Einstellungen › Daten & Speicher › Aufräumen: Chats ohne Projekt nach so vielen Tagen ohne Aktivität archivieren. 0: nie. Chats mit Tag bleiben immer. Gesetzt: Auswahl gesperrt. Standard: 90.",
-      "property_order": 665,
+      "property_order": 670,
       "options": {
         "infoText": "Key: AutoArchiveChatsAfterDays"
       },
@@ -2879,7 +2911,7 @@
     "AutoDeleteArchivedChatsAfterDays": {
       "title": "AutoDeleteArchivedChatsAfterDays",
       "description": "Archivierte Chats so viele Tage nach dem Archivieren löschen. 0: nie. Mit CleanupKeepDeleted liegen sie danach noch 30 Tage unter „Zuletzt gelöscht“. Gesetzt: Auswahl gesperrt. Standard: 0 (nie).",
-      "property_order": 670,
+      "property_order": 675,
       "options": {
         "infoText": "Key: AutoDeleteArchivedChatsAfterDays"
       },
@@ -2897,7 +2929,7 @@
     "AutoDeleteArchivedProjectsAfterDays": {
       "title": "AutoDeleteArchivedProjectsAfterDays",
       "description": "Archivierte Projekte (mit Chats und Gedächtnis) so viele Tage nach dem Archivieren löschen. 0: nie. Wirkt nicht, wenn AllowProjectDeletion false ist. Gesetzt: Auswahl gesperrt. Standard: 0 (nie).",
-      "property_order": 675,
+      "property_order": 680,
       "options": {
         "infoText": "Key: AutoDeleteArchivedProjectsAfterDays"
       },
@@ -2915,7 +2947,7 @@
     "CleanupNotifyBefore": {
       "title": "CleanupNotifyBefore",
       "description": "7 Tage bevor etwas archiviert oder gelöscht wird, kommt eine Mitteilung. Gesetzt: Schalter gesperrt. Standard: true, die Person kann umschalten.",
-      "property_order": 680,
+      "property_order": 685,
       "options": {
         "infoText": "Key: CleanupNotifyBefore"
       },
@@ -2933,7 +2965,7 @@
     "CleanupKeepDeleted": {
       "title": "CleanupKeepDeleted",
       "description": "Gelöschte Chats (von Hand in der Liste oder beim Aufräumen) und automatisch gelöschte Projekte 30 Tage unter „Zuletzt gelöscht“ aufbewahren, dort lassen sie sich wiederherstellen. false: sofort endgültig löschen. Gesetzt: Schalter gesperrt. Standard: true, die Person kann umschalten.",
-      "property_order": 685,
+      "property_order": 690,
       "options": {
         "infoText": "Key: CleanupKeepDeleted"
       },
@@ -2951,7 +2983,7 @@
     "AllowProjectDeletion": {
       "title": "AllowProjectDeletion",
       "description": "false: Projekte lassen sich nur archivieren, nicht löschen. Standard: true.",
-      "property_order": 690,
+      "property_order": 695,
       "options": {
         "infoText": "Key: AllowProjectDeletion"
       },
@@ -2970,7 +3002,7 @@
     "AllowPinning": {
       "title": "AllowPinning",
       "description": "false: Chats und Projekte lassen sich nicht anheften, der Abschnitt „Angeheftet“ ist ausgeblendet. Standard: true.",
-      "property_order": 695,
+      "property_order": 700,
       "options": {
         "infoText": "Key: AllowPinning"
       },
@@ -2989,7 +3021,7 @@
     "CleanupSkipPinned": {
       "title": "CleanupSkipPinned",
       "description": "Angeheftete Chats und Projekte nie automatisch archivieren oder löschen. Gesetzt: Schalter unter Einstellungen › Daten & Speicher › Aufräumen gesperrt. Standard: true, die Person kann umschalten.",
-      "property_order": 700,
+      "property_order": 705,
       "options": {
         "infoText": "Key: CleanupSkipPinned"
       },
@@ -3007,7 +3039,7 @@
     "AllowSkills": {
       "title": "AllowSkills",
       "description": "false: Fähigkeiten ganz aus. Keine Einstellungsseite, keine „/“-Liste, keine Vorauswahl im Chat, keine Fähigkeiten in Projekten und Aufgaben. Standard: true.",
-      "property_order": 705,
+      "property_order": 710,
       "options": {
         "infoText": "Key: AllowSkills"
       },
@@ -3026,7 +3058,7 @@
     "AllowSkillImport": {
       "title": "AllowSkillImport",
       "description": "false: keine Fähigkeiten aus Dateien importieren (.zip, .skill, Ordner mit SKILL.md). Selbst angelegte, eingebaute und Firmen-Fähigkeiten gehen weiter. Standard: true.",
-      "property_order": 710,
+      "property_order": 715,
       "options": {
         "infoText": "Key: AllowSkillImport"
       },
@@ -3045,7 +3077,7 @@
     "AllowPersonalSkills": {
       "title": "AllowPersonalSkills",
       "description": "false: nur Fähigkeiten der Firma (Node oder SkillsDirectory) und eingebaute. Eigene lassen sich nicht anlegen; vorhandene bleiben auf dem Gerät, werden aber nicht genutzt. Standard: true.",
-      "property_order": 715,
+      "property_order": 720,
       "options": {
         "infoText": "Key: AllowPersonalSkills"
       },
@@ -3064,7 +3096,7 @@
     "SkillsAutoSelect": {
       "title": "SkillsAutoSelect",
       "description": "Erzwingt „Fähigkeiten automatisch wählen“ (Vorauswahl auf dem Gerät per Embedding). Gesetzt: Schalter unter Einstellungen › Fähigkeiten gesperrt. Standard: –.",
-      "property_order": 720,
+      "property_order": 725,
       "options": {
         "infoText": "Key: SkillsAutoSelect"
       },
@@ -3082,7 +3114,7 @@
     "SkillsSuggest": {
       "title": "SkillsSuggest",
       "description": "„Fähigkeiten vorschlagen“: Beim Tippen höchstens zwei passende Fähigkeiten über dem Eingabefeld, die Person tippt sie selbst an. Der Abgleich läuft nur auf dem Gerät; der getippte Text wird weder gespeichert noch gesendet. Unabhängig von SkillsAutoSelect. Gesetzt: Schalter unter Einstellungen › Fähigkeiten gesperrt. Standard: true.",
-      "property_order": 725,
+      "property_order": 730,
       "options": {
         "infoText": "Key: SkillsSuggest"
       },
@@ -3101,7 +3133,7 @@
     "ModulesPinned": {
       "title": "ModulesPinned",
       "description": "Module, die in der Seitenleiste angeheftet sind (feste Kennungen aus dem Manifest), in dieser Reihenfolge vor den eigenen. Installiert werden sie damit nicht. Gesetzte Module lassen sich nicht lösen; die Reihenfolge der übrigen bleibt bei der Person. Standard: –.",
-      "property_order": 730,
+      "property_order": 735,
       "options": {
         "infoText": "Key: ModulesPinned"
       },
@@ -3122,7 +3154,7 @@
     "AllowModuleGallery": {
       "title": "AllowModuleGallery",
       "description": "Module-Galerie: Module der Community prüfen, einreichen und melden. Aus: Werkstatt und Galerie sind ausgeblendet, eingebaute und Firmenmodule laufen weiter. Gesetzt: Schalter unter Einstellungen › Allgemein gesperrt. Standard: true.",
-      "property_order": 735,
+      "property_order": 740,
       "options": {
         "infoText": "Key: AllowModuleGallery"
       },
@@ -3141,7 +3173,7 @@
     "BlockedModuleIDs": {
       "title": "BlockedModuleIDs",
       "description": "Gesperrte Module (feste Kennungen aus dem Manifest). Installierte werden abgeschaltet, ihre Einträge bleiben erhalten und lassen sich exportieren. Gilt zusätzlich zur Sperrliste der Galerie; die strengere Regel gewinnt. Standard: –.",
-      "property_order": 740,
+      "property_order": 745,
       "options": {
         "infoText": "Key: BlockedModuleIDs"
       },
@@ -3162,7 +3194,7 @@
     "SkillsDirectory": {
       "title": "SkillsDirectory",
       "description": "Ordner mit Firmen-Fähigkeiten auf dem Mac, etwa per Paket verteilt: je Unterordner eine SKILL.md mit Dateien. odAI liest ihn nur und prüft jede Fähigkeit wie beim Import. Firmen-Fähigkeiten gehen vor eigenen mit gleichem Namen. Standard: –.",
-      "property_order": 745,
+      "property_order": 750,
       "options": {
         "infoText": "Key: SkillsDirectory"
       },
@@ -3180,7 +3212,7 @@
     "SkillScriptsEnabled": {
       "title": "SkillScriptsEnabled",
       "description": "Skripte von Fähigkeiten in einer abgeschotteten Linux-VM ausführen (Apples „container“, muss installiert sein). Jeder Lauf braucht eine Freigabe. Gesetzt: Schalter unter Einstellungen › Fähigkeiten › Skripte gesperrt. Standard: false.",
-      "property_order": 750,
+      "property_order": 755,
       "options": {
         "infoText": "Key: SkillScriptsEnabled"
       },
@@ -3199,7 +3231,7 @@
     "SkillScriptImage": {
       "title": "SkillScriptImage",
       "description": "Container-Image (OCI) für Skripte, etwa ein eigenes mit freigegebenen Bibliotheken. Braucht python3, sh und bei Bedarf node, ruby, perl, php. Standard: docker.io/library/python:3.13-alpine.",
-      "property_order": 755,
+      "property_order": 760,
       "options": {
         "infoText": "Key: SkillScriptImage"
       },
@@ -3218,7 +3250,7 @@
     "SkillScriptNetwork": {
       "title": "SkillScriptNetwork",
       "description": "Netz im Container für Skripte. false: kein Internet und kein eigenes Netz (startet nur, wenn die installierte Version das Netz abschalten kann). Standard: false.",
-      "property_order": 760,
+      "property_order": 765,
       "options": {
         "infoText": "Key: SkillScriptNetwork"
       },
@@ -3237,7 +3269,7 @@
     "SkillScriptTimeoutSeconds": {
       "title": "SkillScriptTimeoutSeconds",
       "description": "Höchstlaufzeit eines Skripts in Sekunden (5 bis 1800). Danach wird die VM beendet. Standard: 60.",
-      "property_order": 765,
+      "property_order": 770,
       "options": {
         "infoText": "Key: SkillScriptTimeoutSeconds"
       },
@@ -3256,7 +3288,7 @@
     "SkillScriptMemoryMB": {
       "title": "SkillScriptMemoryMB",
       "description": "Arbeitsspeicher der Skript-VM in MB (256 bis 16384). Standard: 1024.",
-      "property_order": 770,
+      "property_order": 775,
       "options": {
         "infoText": "Key: SkillScriptMemoryMB"
       },
@@ -3275,7 +3307,7 @@
     "SkillScriptAutoInstall": {
       "title": "SkillScriptAutoInstall",
       "description": "odAI darf Apples „container“ selbst einrichten: signiertes Paket von GitHub laden, Signatur und Team-ID prüfen, den macOS-Installer öffnen (Admin-Passwort gibt die Person dort ein) und „container“ starten. false: Admins verteilen das Paket selbst; odAI zeigt dann nur den Zustand. Standard: true.",
-      "property_order": 775,
+      "property_order": 780,
       "options": {
         "infoText": "Key: SkillScriptAutoInstall"
       },
@@ -3294,7 +3326,7 @@
     "SkillScriptSaveToProject": {
       "title": "SkillScriptSaveToProject",
       "description": "Ergebnisdateien eines Skripts (out/) im Projekt des Chats speichern: im Arbeitsordner des Projekts, sonst unter den Dateien des Projekts. false: nur im temporären Ordner. Gesetzt: Schalter gesperrt. Standard: true.",
-      "property_order": 780,
+      "property_order": 785,
       "options": {
         "infoText": "Key: SkillScriptSaveToProject"
       },
@@ -3313,7 +3345,7 @@
     "SkillScriptCloudModels": {
       "title": "SkillScriptCloudModels",
       "description": "Skripte von Fähigkeiten auch mit Cloud-Modellen ausführen, die Werkzeuge aufrufen können. Das Modell bekommt dann nur run_skill_script und read_skill_file; jeder Lauf braucht eine Freigabe, Ausgaben werden vor der Cloud bereinigt. Gesetzt: Schalter gesperrt. Standard: false.",
-      "property_order": 785,
+      "property_order": 790,
       "options": {
         "infoText": "Key: SkillScriptCloudModels"
       },
@@ -3332,7 +3364,7 @@
     "SSOIssuer": {
       "title": "SSOIssuer",
       "description": "OpenID-Connect-Aussteller für die Firmen-Anmeldung. Standard: –.",
-      "property_order": 790,
+      "property_order": 795,
       "options": {
         "infoText": "Key: SSOIssuer"
       },
@@ -3350,7 +3382,7 @@
     "SSOClientID": {
       "title": "SSOClientID",
       "description": "Client-ID der App-Registrierung (öffentlicher Client, ohne Geheimnis). Standard: –.",
-      "property_order": 795,
+      "property_order": 800,
       "options": {
         "infoText": "Key: SSOClientID"
       },
@@ -3368,7 +3400,7 @@
     "SSOGroupClaim": {
       "title": "SSOGroupClaim",
       "description": "Claim mit den Gruppen. Standard: groups.",
-      "property_order": 800,
+      "property_order": 805,
       "options": {
         "infoText": "Key: SSOGroupClaim"
       },
@@ -3387,7 +3419,7 @@
     "SSOScopes": {
       "title": "SSOScopes",
       "description": "Zusätzliche Berechtigungen. Ohne Angabe bei Entra: Files.Read.All und Sites.Read.All. Standard: –.",
-      "property_order": 805,
+      "property_order": 810,
       "options": {
         "infoText": "Key: SSOScopes"
       },
@@ -3408,7 +3440,7 @@
     "AllowSharePoint": {
       "title": "AllowSharePoint",
       "description": "false: keine SharePoint/OneDrive-Quellen und keine Graph-Berechtigungen; vorhandene Quellen sind sofort nicht mehr durchsuchbar. Standard: true.",
-      "property_order": 810,
+      "property_order": 815,
       "options": {
         "infoText": "Key: AllowSharePoint"
       },
@@ -3427,7 +3459,7 @@
     "BlockedKnowledgeSources": {
       "title": "BlockedKnowledgeSources",
       "description": "Quellarten für Wissenssammlungen, die abgeschaltet sind. Vorhandene Quellen dieser Art fallen aus dem Index. Standard: keine.",
-      "property_order": 815,
+      "property_order": 820,
       "options": {
         "infoText": "Key: BlockedKnowledgeSources"
       },
@@ -3464,7 +3496,7 @@
     "TeamKnowledgeCloudPolicy": {
       "title": "TeamKnowledgeCloudPolicy",
       "description": "Mindest-Cloud-Stufe für Team-Wissen vom Node: localOnly (Treffer nie an Cloud-Modelle), redacted (Cloud mit Ersetzen) oder allowed. Verschärft nur; gilt die strengere Stufe aus Node und Profil. Standard: Stufe des Nodes.",
-      "property_order": 820,
+      "property_order": 825,
       "options": {
         "infoText": "Key: TeamKnowledgeCloudPolicy"
       },
@@ -3487,7 +3519,7 @@
     "GoogleDriveClientID": {
       "title": "GoogleDriveClientID",
       "description": "Client-ID der App-Registrierung bei Google Drive für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
-      "property_order": 825,
+      "property_order": 830,
       "options": {
         "infoText": "Key: GoogleDriveClientID"
       },
@@ -3505,7 +3537,7 @@
     "DropboxClientID": {
       "title": "DropboxClientID",
       "description": "Client-ID der App-Registrierung bei Dropbox (App key) für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
-      "property_order": 830,
+      "property_order": 835,
       "options": {
         "infoText": "Key: DropboxClientID"
       },
@@ -3523,7 +3555,7 @@
     "NotionClientID": {
       "title": "NotionClientID",
       "description": "Client-ID der App-Registrierung bei Notion für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
-      "property_order": 835,
+      "property_order": 840,
       "options": {
         "infoText": "Key: NotionClientID"
       },
@@ -3541,7 +3573,7 @@
     "ConfluenceClientID": {
       "title": "ConfluenceClientID",
       "description": "Client-ID der App-Registrierung bei Atlassian (Confluence) für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
-      "property_order": 840,
+      "property_order": 845,
       "options": {
         "infoText": "Key: ConfluenceClientID"
       },
@@ -3559,7 +3591,7 @@
     "GitHubClientID": {
       "title": "GitHubClientID",
       "description": "Client-ID der App-Registrierung bei GitHub für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
-      "property_order": 845,
+      "property_order": 850,
       "options": {
         "infoText": "Key: GitHubClientID"
       },
@@ -3577,7 +3609,7 @@
     "AllowSameAccountPairing": {
       "title": "AllowSameAccountPairing",
       "description": "false: keine Kopplung mit einem Node ohne Code, auch wenn Gerät und Node denselben privaten Apple Account nutzen. Auf verwalteten Geräten ohnehin aus. Standard: true.",
-      "property_order": 850,
+      "property_order": 855,
       "options": {
         "infoText": "Key: AllowSameAccountPairing"
       },
@@ -3596,7 +3628,7 @@
     "AllowCoreAI": {
       "title": "AllowCoreAI",
       "description": "false: Core AI (Vorschau) bleibt aus und lässt sich nicht einschalten; Core-AI-Modelle erscheinen nicht in der Modellauswahl und lassen sich nicht übernehmen. Standard: Die Person darf es selbst einschalten. Standard: true.",
-      "property_order": 855,
+      "property_order": 860,
       "options": {
         "infoText": "Key: AllowCoreAI"
       },
@@ -3615,7 +3647,7 @@
     "CoreAIEnabled": {
       "title": "CoreAIEnabled",
       "description": "Erzwingt Core AI (Vorschau) an (true) oder aus (false); der Schalter ist dann gesperrt. AllowCoreAI = false und NodeOnly gehen vor. Wirkt sofort, ohne Neustart. Ohne passendes System (27.2) oder genug Arbeitsspeicher bleibt Core AI trotzdem aus. Standard: aus, die Person entscheidet.",
-      "property_order": 860,
+      "property_order": 865,
       "options": {
         "infoText": "Key: CoreAIEnabled"
       },
@@ -3633,7 +3665,7 @@
     "CoreAIModels": {
       "title": "CoreAIModels",
       "description": "Nur diese Core-AI-Modelle übernehmen und nutzen (Katalog-IDs: qwen3.5-2b, qwen3.5-4b, gemma-4-e2b, qwen3-embedding-0.6b). Leere Liste: keines. Schon übernommene, nicht erlaubte Modelle verschwinden sofort aus der Modellauswahl. Standard: alle.",
-      "property_order": 865,
+      "property_order": 870,
       "options": {
         "infoText": "Key: CoreAIModels"
       },
@@ -3654,7 +3686,7 @@
     "AllowCoreAICommunityBundles": {
       "title": "AllowCoreAICommunityBundles",
       "description": "false: keine fertigen Core-AI-Bündel der Community von Hugging Face (nicht von Apple). Dann nur eigene Exporte (Ordner) und Bündel, die der Node mit Apples Rezepten baut und verteilt. Geladen wird sonst nur ein fest geprüfter Commit; ModelAllowList, ModelBlockList, CoreAIModels und der Firmen-Spiegel gelten auch hier. Standard: true.",
-      "property_order": 870,
+      "property_order": 875,
       "options": {
         "infoText": "Key: AllowCoreAICommunityBundles"
       },
@@ -3673,7 +3705,7 @@
     "DebugLoggingEnabled": {
       "title": "DebugLoggingEnabled",
       "description": "Ausführliche Protokolle (Debug/Info) in der Konsole. Fehler und Warnungen protokolliert odAI immer. Gesetzt: Schalter „Ausführliche Protokolle“ unter „Diagnose und Support“ gesperrt. Inhalte, Codes und Schlüssel stehen nie im Protokoll. Standard: false.",
-      "property_order": 875,
+      "property_order": 880,
       "options": {
         "infoText": "Key: DebugLoggingEnabled"
       },
@@ -3692,7 +3724,7 @@
     "AllowDiagnosticsExport": {
       "title": "AllowDiagnosticsExport",
       "description": "false: „Diagnosedaten exportieren …“ ist ausgeblendet. Der Export ist geschwärzt (keine Inhalte, Codes, E-Mails) und geht nur an jemanden, wenn die Person ihn selbst teilt. Standard: true.",
-      "property_order": 880,
+      "property_order": 885,
       "options": {
         "infoText": "Key: AllowDiagnosticsExport"
       },
@@ -3711,7 +3743,7 @@
     "ReplyAutoRetry": {
       "title": "ReplyAutoRetry",
       "description": "Fehler bei Antworten: Wie oft odAI nach einem Netz- oder Serverfehler (auch Limit 429) still wiederholt, bevor Text zu sehen ist: 0 (aus), 1 oder 2. Gesetzt: in den Einstellungen gesperrt. Standard: 1.",
-      "property_order": 885,
+      "property_order": 890,
       "options": {
         "infoText": "Key: ReplyAutoRetry"
       },
@@ -3730,7 +3762,7 @@
     "ReplyRetryDelaySeconds": {
       "title": "ReplyRetryDelaySeconds",
       "description": "Wartezeit vor dem stillen Wiederholen in Sekunden (1 bis 30). Verlangt der Anbieter mit Retry-After länger, gilt dessen Wert (bis 60 s). Standard: 2.",
-      "property_order": 890,
+      "property_order": 895,
       "options": {
         "infoText": "Key: ReplyRetryDelaySeconds"
       },
@@ -3749,7 +3781,7 @@
     "ReplyFallback": {
       "title": "ReplyFallback",
       "description": "Rückfall auf ein anderes Modell: off (aus), sameTier (lokal nur auf lokal, Cloud nur auf Cloud), localAllowed (zusätzlich Cloud auf lokal), cloudAllowed (auch lokal auf Cloud). Lokal auf Cloud nie, wenn Routing-Stufe, Fokus, Team-Wissen, fehlende Zustimmung oder MDM das verbieten. Standard: sameTier.",
-      "property_order": 895,
+      "property_order": 900,
       "options": {
         "infoText": "Key: ReplyFallback"
       },
@@ -3774,7 +3806,7 @@
     "ReplyFallbackOrder": {
       "title": "ReplyFallbackOrder",
       "description": "Bevorzugte Ausweichmodelle in dieser Reihenfolge (Anbieter-IDs, Node-Modelle wie auto oder Anzeigenamen). Nicht genannte folgen danach. Standard: automatisch.",
-      "property_order": 900,
+      "property_order": 905,
       "options": {
         "infoText": "Key: ReplyFallbackOrder"
       },
@@ -3795,7 +3827,7 @@
     "ReplyShowResendButton": {
       "title": "ReplyShowResendButton",
       "description": "Knopf „Nochmal senden“ unter der Fehlerzeile zeigen. Standard: true.",
-      "property_order": 905,
+      "property_order": 910,
       "options": {
         "infoText": "Key: ReplyShowResendButton"
       },
@@ -3814,7 +3846,7 @@
     "ReplyKeepPartialAnswer": {
       "title": "ReplyKeepPartialAnswer",
       "description": "Bricht eine Antwort mittendrin ab, bleibt der bisherige Text stehen. false: Die Teilantwort wird entfernt. Standard: true.",
-      "property_order": 910,
+      "property_order": 915,
       "options": {
         "infoText": "Key: ReplyKeepPartialAnswer"
       },
@@ -3833,7 +3865,7 @@
     "ReplyFailureReporting": {
       "title": "ReplyFailureReporting",
       "description": "Fehler an den Admin des Nodes melden: off, countOnly (nur Zähler je Fehlerart) oder withText (zusätzlich die gekürzte Fehlermeldung, nie Frage oder Antwort). Der Node zeigt sie in der Live-Ansicht. Standard: countOnly.",
-      "property_order": 915,
+      "property_order": 920,
       "options": {
         "infoText": "Key: ReplyFailureReporting"
       },
