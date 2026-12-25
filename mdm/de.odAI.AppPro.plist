@@ -229,6 +229,15 @@
 <string>europe-west3</string>
 <key>MistralRegion</key>
 <string>eu</string>
+<key>OpenRouterAuto</key>
+<true/>
+<key>OpenRouterAutoAllowedModels</key>
+<array>
+  <string>anthropic/*</string>
+  <string>mistralai/*</string>
+</array>
+<key>OpenRouterAutoCostTier</key>
+<string>low</string>
 <key>OpenRouterZeroDataRetention</key>
 <true/>
 <key>CustomEndpointURL</key>
@@ -351,6 +360,14 @@
 <string>Musterfirma GmbH</string>
 <key>AutomaticUpdates</key>
 <false/>
+<key>UpdateChannel</key>
+<string>stable</string>
+<key>UpdateDeferralDays</key>
+<integer>14</integer>
+<key>UpdateDeferralSkipForSecurity</key>
+<true/>
+<key>UpdatePinnedVersion</key>
+<string>0.1.0-81</string>
 <key>BackupEnabled</key>
 <true/>
 <key>BackupSchedule</key>
@@ -367,6 +384,12 @@
 <string>MIIC…(Base64, DER)</string>
 <key>BackupTestRestoreInterval</key>
 <integer>30</integer>
+<key>BackupNotifyProblems</key>
+<true/>
+<key>BackupKeyInICloud</key>
+<false/>
+<key>BackupICloudDrive</key>
+<false/>
 <key>AllowBackupRestore</key>
 <true/>
 <key>AutoArchiveProjectsAfterDays</key>
@@ -408,6 +431,21 @@
 <array>
   <string>de.beispiel.newsletter</string>
 </array>
+<key>EnabledModuleIDs</key>
+<array>
+  <string>de.odai.zusagen</string>
+</array>
+<key>LetterReminderDays</key>
+<array>
+  <string>14</string>
+  <string>7</string>
+  <string>1</string>
+  <string>0</string>
+</array>
+<key>LetterReminderHour</key>
+<integer>8</integer>
+<key>CommitmentSuggestions</key>
+<false/>
 <key>SkillsDirectory</key>
 <string>/Library/Application Support/odAI/Skills</string>
 <key>SkillScriptsEnabled</key>

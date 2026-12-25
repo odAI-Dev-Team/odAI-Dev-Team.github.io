@@ -216,6 +216,16 @@
 <li>Set the <b>All Chats</b> menu to <b>No Project</b>.</li></ol><p class="expect"><b>What should happen:</b> The new project appears under Projects. With “No Project”, the sidebar only shows chats that don't belong to a project.</p></div>
 <h2 id="double-check"><span class="nw">Double-check</span> an answer</h2>
 <p>If you're unsure about an answer, choose <b><span class="nw">Double-check</span> answer</b> in its menu. A model reviews the statements in a fresh session, looks things up if needed and attaches a short review: confirmed, not supported or refuted. If the review goes to a cloud model, odAI replaces personal details as when sending. Organizations can hide it via MDM (<code>ChatReviewAllowed</code>).</p>
+
+<h2 id="backup">Backup in odAI Pro</h2>
+<p>Since Build 83, odAI Pro backs up to iCloud Drive by default if you haven't chosen a folder, in <b>odAI › Backups</b>. A backup contains chats, projects, memory, tasks, knowledge and your files, fully encrypted. Models are not included, odAI downloads them again when needed. “Letters and Deadlines” is not included either, it stays on your device only.</p>
+<ul>
+  <li>odAI creates a password for your backups and saves it in iCloud Keychain. A new device can then open your backups without typing.</li>
+  <li>Write down the <b>recovery key</b> odAI shows you and keep it separate from your devices. It opens your backups even if you no longer have access to iCloud.</li>
+  <li>On a new device, <b>Restore from backup</b> brings back chats, projects and knowledge. <b>From other devices</b> lists the backups of your other devices.</li>
+  <li><b>Notify about problems</b>: if a backup fails, is three days overdue or runs out of space, you get a notification.</li>
+</ul>
+<p>Via MDM: <code>BackupICloudDrive</code>, <code>BackupKeyInICloud</code>, <code>BackupNotifyProblems</code>.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>New chat with <kbd>⌘N</kbd>, model <b>Apple <span class="nw">On-Device</span></b>.</li>
 <li>Type: <code>Explain in three sentences what a home savings plan is.</code></li>

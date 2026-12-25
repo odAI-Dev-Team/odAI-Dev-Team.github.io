@@ -1607,6 +1607,52 @@
         "en": "Mistral: eu (api.eu.mistral.ai, processed in the EU) or global (api.mistral.ai, no commitment on location; requests via a node are then only sent redacted). If set: locked in settings."
       },
       {
+        "key": "OpenRouterAuto",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "page": "cloud",
+        "example": true,
+        "de": "OpenRouter Auto (openrouter/auto): OpenRouter wählt je Anfrage ein Modell aus OpenRouterAutoAllowedModels. Im Router nur für Kategorien, die die Cloud erlauben. Ab Werk aus. Gesetzt: in den Einstellungen gesperrt.",
+        "en": "OpenRouter Auto (openrouter/auto): OpenRouter picks a model per request from OpenRouterAutoAllowedModels. In the router only for categories that allow the cloud. Off by default. If set: locked in settings."
+      },
+      {
+        "key": "OpenRouterAutoAllowedModels",
+        "type": "array<string>",
+        "default": null,
+        "defaultNote": "die Person trägt sie ein / entered by the person",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "page": "cloud",
+        "example": [
+          "anthropic/*",
+          "mistralai/*"
+        ],
+        "de": "OpenRouter Auto: erlaubte Modelle als Muster (Groß- und Kleinschreibung zählt). Ohne Liste bleibt OpenRouter Auto aus. Gesetzt: in den Einstellungen gesperrt.",
+        "en": "OpenRouter Auto: allowed models as patterns (case-sensitive). Without a list OpenRouter Auto stays off. If set: locked in settings."
+      },
+      {
+        "key": "OpenRouterAutoCostTier",
+        "type": "string",
+        "default": "medium",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "cloud",
+        "page": "cloud",
+        "example": "low",
+        "de": "OpenRouter Auto: Kostenstufe low, medium oder high. Gesetzt: in den Einstellungen gesperrt.",
+        "en": "OpenRouter Auto: cost tier low, medium or high. If set: locked in settings."
+      },
+      {
         "key": "OpenRouterZeroDataRetention",
         "type": "boolean",
         "default": true,
@@ -2324,6 +2370,65 @@
         "en": "Mac only. false: built-in updater off, updates only via MDM package."
       },
       {
+        "key": "UpdateChannel",
+        "type": "string",
+        "enum": [
+          "stable",
+          "prerelease"
+        ],
+        "default": null,
+        "defaultNote": "prerelease vor 1.0",
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": "stable",
+        "de": "Welche Versionen der eingebaute Updater anbietet: stable (nur Releases ohne Vorab-Kennzeichen) oder prerelease. Nicht gesetzt: Vorabversionen, solange die installierte Version selbst eine ist. Gesetzt: Auswahl gesperrt.",
+        "en": "Which versions the built-in updater offers: stable (releases without the pre-release flag) or prerelease. Unset: pre-releases while the installed version is one. If set, the choice is locked."
+      },
+      {
+        "key": "UpdateDeferralDays",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "0",
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": 14,
+        "de": "Ein Release wird erst angeboten, wenn es so viele Tage veröffentlicht ist (0 bis 90). Gesetzt: Auswahl gesperrt.",
+        "en": "A release is offered only once it has been published for this many days (0 to 90). If set, the choice is locked."
+      },
+      {
+        "key": "UpdateDeferralSkipForSecurity",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "true",
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": true,
+        "de": "Als Sicherheitsupdate gekennzeichnete Releases ([security] im Release-Text) kommen ohne Aufschub. Gesetzt: Schalter gesperrt.",
+        "en": "Releases marked as security updates ([security] in the release notes) skip the deferral. If set, the toggle is locked."
+      },
+      {
+        "key": "UpdatePinnedVersion",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": "0.1.0-81",
+        "de": "Höchste Version, die der Updater anbietet, z. B. 0.1.0 (jeder Build davon) oder 0.1.0-81. Gesetzt: Feld gesperrt.",
+        "en": "Highest version the updater offers, for example 0.1.0 (any build of it) or 0.1.0-81. If set, the field is locked."
+      },
+      {
         "key": "KeychainReadableWhenLocked",
         "type": "boolean",
         "default": null,
@@ -2500,6 +2605,51 @@
         "example": 30,
         "de": "Probe-Wiederherstellung alle so vielen Tage: odAI spielt das neueste Backup in eine Datenbank nur im Speicher und vergleicht die Anzahlen. 0: aus.",
         "en": "Test restore every this many days: odAI restores the newest backup into an in-memory database and compares the counts. 0: off."
+      },
+      {
+        "key": "BackupNotifyProblems",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "true, die Person kann umschalten / true, user can switch",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "backup",
+        "page": "backup",
+        "example": true,
+        "de": "Mitteilung, wenn ein Backup fehlschlägt oder seit drei Tagen überfällig ist.",
+        "en": "Notification when a backup fails or has been overdue for three days."
+      },
+      {
+        "key": "BackupKeyInICloud",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "true, die Person kann umschalten / true, user can switch",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "backup",
+        "page": "backup",
+        "example": false,
+        "de": "Backup-Passwort und Wiederherstellungsschlüssel zusätzlich im iCloud-Schlüsselbund, damit ein neues Gerät die Backups öffnen kann. false: nur auf dem Gerät, eine vorhandene iCloud-Kopie wird entfernt.",
+        "en": "Also keep the backup password and recovery key in iCloud Keychain so a new device can open the backups. false: device only, an existing iCloud copy is removed."
+      },
+      {
+        "key": "BackupICloudDrive",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "true, die Person kann umschalten / true, user can switch",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "backup",
+        "page": "backup",
+        "example": false,
+        "de": "Ohne gewählten Ordner in iCloud Drive sichern (odAI › Backups). Ab Werk an: Mit iCloud sichert odAI dann automatisch und legt ein Passwort im iCloud-Schlüsselbund an. false: erst nach Wahl eines Ordners.",
+        "en": "Back up to iCloud Drive (odAI › Backups) when no folder is chosen. On by default: with iCloud, odAI then backs up automatically and creates a password in iCloud Keychain. false: only after a folder is chosen."
       },
       {
         "key": "AllowBackupRestore",
@@ -2777,8 +2927,8 @@
         "group": "features",
         "page": "general",
         "example": false,
-        "de": "Module-Galerie: Module der Community prüfen, einreichen und melden. Aus: Werkstatt und Galerie sind ausgeblendet, eingebaute und Firmenmodule laufen weiter. Gesetzt: Schalter unter Einstellungen › Allgemein gesperrt.",
-        "en": "Module gallery: check, submit and report community modules. Off: workshop and gallery are hidden; built-in and company modules keep working. If set: switch under Settings › General is locked."
+        "de": "Module-Galerie: Module der Community prüfen, einreichen und melden. Aus: Werkstatt und Galerie sind ausgeblendet, eingebaute und Firmenmodule laufen weiter. odAI lädt dann weder Katalog noch Sperrliste: Bereits installierte Galerie-Module erhalten keine neuen Sperren mehr, zuletzt bekannte Sperren bleiben. Sperren kann die Organisation weiter mit BlockedModuleIDs. Gesetzt: Schalter unter Einstellungen › Allgemein gesperrt.",
+        "en": "Module gallery: check, submit and report community modules. Off: workshop and gallery are hidden; built-in and company modules keep working. odAI then loads neither the directory nor the block list: installed gallery modules receive no new blocks; blocks already known stay. The organization can still block modules with BlockedModuleIDs. If set: switch under Settings › General is locked."
       },
       {
         "key": "BlockedModuleIDs",
@@ -2795,6 +2945,70 @@
         ],
         "de": "Gesperrte Module (feste Kennungen aus dem Manifest). Installierte werden abgeschaltet, ihre Einträge bleiben erhalten und lassen sich exportieren. Gilt zusätzlich zur Sperrliste der Galerie; die strengere Regel gewinnt.",
         "en": "Blocked modules (fixed IDs from the manifest). Installed ones are turned off; their entries are kept and can be exported. Applies in addition to the gallery's blocklist; the stricter rule wins."
+      },
+      {
+        "key": "EnabledModuleIDs",
+        "type": "array<string>",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": [
+          "de.odai.zusagen"
+        ],
+        "de": "Mitgelieferte Module, die eingeschaltet sind (ab Werk sind alle aus): de.odai.briefe-fristen, de.odai.zusagen. Gesetzte Module lassen sich nicht ausschalten; andere Kennungen haben keine Wirkung. BlockedModuleIDs geht vor.",
+        "en": "Built-in modules that are turned on (all are off by default): de.odai.briefe-fristen, de.odai.zusagen. Listed modules cannot be turned off; other IDs have no effect. BlockedModuleIDs takes precedence."
+      },
+      {
+        "key": "LetterReminderDays",
+        "type": "array<string>",
+        "default": null,
+        "defaultNote": "7, 1, 0",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": [
+          "14",
+          "7",
+          "1",
+          "0"
+        ],
+        "de": "„Briefe und Fristen“: So viele Tage vor einer bestätigten Frist erinnert odAI (0 bis 60, 0 = am Tag selbst). Leere Liste: keine Erinnerungen. Gesetzt: Auswahl in den Einstellungen des Moduls und je Brief gesperrt.",
+        "en": "Letters and Deadlines: how many days before a confirmed deadline odAI reminds (0 to 60, 0 = on the day). Empty list: no reminders. If set: the choice in the module's settings and per letter is locked."
+      },
+      {
+        "key": "LetterReminderHour",
+        "type": "integer",
+        "default": 9,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": 8,
+        "de": "„Briefe und Fristen“: Stunde der Erinnerungen in Ortszeit (0 bis 23). Gesetzt: Auswahl gesperrt.",
+        "en": "Letters and Deadlines: hour of the reminders in local time (0 to 23). If set: choice is locked."
+      },
+      {
+        "key": "CommitmentSuggestions",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Zusagen“: nach einem Meeting Zusagen vorschlagen. Erkannt wird nur mit dem Apple-Modell auf dem Gerät, gespeichert erst nach „Übernehmen“. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Commitments: suggest commitments after a meeting. Detection uses only Apple's on-device model; nothing is saved until “Accept”. If set: switch in the module's settings is locked."
       },
       {
         "key": "SkillsDirectory",
@@ -3392,6 +3606,65 @@
         "example": false,
         "de": "false: eingebauter Updater aus, Updates nur per MDM-Paket.",
         "en": "false: built-in updater off, updates only via MDM package."
+      },
+      {
+        "key": "UpdateChannel",
+        "type": "string",
+        "enum": [
+          "stable",
+          "prerelease"
+        ],
+        "default": null,
+        "defaultNote": "prerelease vor 1.0",
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "page": "general",
+        "example": "stable",
+        "de": "Welche Versionen der eingebaute Updater anbietet: stable (nur Releases ohne Vorab-Kennzeichen) oder prerelease. Nicht gesetzt: Vorabversionen, solange die installierte Version selbst eine ist. Gesetzt: Auswahl gesperrt.",
+        "en": "Which versions the built-in updater offers: stable (releases without the pre-release flag) or prerelease. Unset: pre-releases while the installed version is one. If set, the choice is locked."
+      },
+      {
+        "key": "UpdateDeferralDays",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "0",
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "page": "general",
+        "example": 14,
+        "de": "Ein Release wird erst angeboten, wenn es so viele Tage veröffentlicht ist (0 bis 90). Gesetzt: Auswahl gesperrt.",
+        "en": "A release is offered only once it has been published for this many days (0 to 90). If set, the choice is locked."
+      },
+      {
+        "key": "UpdateDeferralSkipForSecurity",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "true",
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "page": "general",
+        "example": true,
+        "de": "Als Sicherheitsupdate gekennzeichnete Releases ([security] im Release-Text) kommen ohne Aufschub. Gesetzt: Schalter gesperrt.",
+        "en": "Releases marked as security updates ([security] in the release notes) skip the deferral. If set, the toggle is locked."
+      },
+      {
+        "key": "UpdatePinnedVersion",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "node"
+        ],
+        "group": "server",
+        "page": "general",
+        "example": "0.1.0-81",
+        "de": "Höchste Version, die der Updater anbietet, z. B. 0.1.0 (jeder Build davon) oder 0.1.0-81. Gesetzt: Feld gesperrt.",
+        "en": "Highest version the updater offers, for example 0.1.0 (any build of it) or 0.1.0-81. If set, the field is locked."
       },
       {
         "key": "RouterConfig",
@@ -4487,6 +4760,32 @@
         "en": "When “Automatic” uses a local model for device tools (calendar, reminders, contacts) while they may not go to cloud models. deviceData: only when the question sounds like device data (local when in doubt). alwaysLocal: always (as up to build 29). category: never, the category decides; a cloud model then answers without tools. If set: locked in the node window."
       },
       {
+        "key": "ActionToolThreshold",
+        "type": "integer",
+        "default": 90,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "router",
+        "example": 90,
+        "de": "Aktionen (anlegen, ergänzen, umbenennen, löschen) gehen nur an Modelle mit mindestens so vielen Prozent richtig im Werkzeug-Prüfsatz, 50 bis 100. Apple On-Device gilt dafür erst mit Messwert als zuverlässig. Schafft es kein Modell, antwortet das bisher gewählte. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "Actions (create, append, rename, delete) only go to models that get at least this many percent right in the tool test set, 50 to 100. Apple on-device only counts as reliable once measured. If no model qualifies, the previously chosen one answers. If set: locked in the node window."
+      },
+      {
+        "key": "ActionCategory",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "router",
+        "example": true,
+        "de": "false: keine Kategorie „Aktion“ in der Einordnung. true: die mitgelieferte Kategorie kommt dazu, falls sie fehlt. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "false: no “Action” category in classification. true: the built-in category is added if missing. If set: locked in the node window."
+      },
+      {
         "key": "WebSearchEnabled",
         "type": "boolean",
         "default": false,
@@ -4790,6 +5089,49 @@
         "en": "Mistral: eu (api.eu.mistral.ai, processed in the EU) or global (api.mistral.ai, no commitment on location; requests via a node are then only sent redacted). If set: locked in the node window."
       },
       {
+        "key": "OpenRouterAuto",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "cloud",
+        "example": true,
+        "de": "OpenRouter Auto (openrouter/auto): OpenRouter wählt je Anfrage ein Modell aus OpenRouterAutoAllowedModels. Im Router nur für Kategorien, die die Cloud erlauben. Ab Werk aus. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "OpenRouter Auto (openrouter/auto): OpenRouter picks a model per request from OpenRouterAutoAllowedModels. In the router only for categories that allow the cloud. Off by default. If set: locked in the node window."
+      },
+      {
+        "key": "OpenRouterAutoAllowedModels",
+        "type": "array<string>",
+        "default": null,
+        "defaultNote": "die Person trägt sie ein / entered by the person",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "cloud",
+        "example": [
+          "anthropic/*",
+          "mistralai/*"
+        ],
+        "de": "OpenRouter Auto: erlaubte Modelle als Muster (Groß- und Kleinschreibung zählt). Ohne Liste bleibt OpenRouter Auto aus. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "OpenRouter Auto: allowed models as patterns (case-sensitive). Without a list OpenRouter Auto stays off. If set: locked in the node window."
+      },
+      {
+        "key": "OpenRouterAutoCostTier",
+        "type": "string",
+        "default": "medium",
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "cloud",
+        "example": "low",
+        "de": "OpenRouter Auto: Kostenstufe low, medium oder high. Gesetzt: im Node-Fenster gesperrt.",
+        "en": "OpenRouter Auto: cost tier low, medium or high. If set: locked in the node window."
+      },
+      {
         "key": "OpenRouterZeroDataRetention",
         "type": "boolean",
         "default": true,
@@ -4962,6 +5304,19 @@
         "example": true,
         "de": "Tauschvorschläge: Kennt neues Modellwissen für eine Kategorie oder das Standardmodell ein stärkeres Modell gleicher Art (lokal bleibt lokal), zeigt der Node das unter Vorschläge. Getauscht wird nie automatisch. false: keine Vorschläge.",
         "en": "Swap suggestions: if new model knowledge knows a stronger model of the same kind for a category or the default model (local stays local), the Node shows it under suggestions. Never swapped automatically. false: no suggestions."
+      },
+      {
+        "key": "RouterDeviceTiers",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "router",
+        "example": false,
+        "de": "Geräte-Stufen (8/16/24/32/48 GB): Der Router wählt von selbst kein lokales Modell über dem Startmodell der Stufe dieses Mac. Ausdrücklich gewählte Modelle gelten weiter. Der Selbsttest kann die Stufe anheben, nie automatisch. false: keine Grenze.",
+        "en": "Device tiers (8/16/24/32/48 GB): the router does not pick a local model above the start model for this Mac's tier on its own. Explicitly chosen models still apply. The self-test can raise the tier, never automatically. false: no limit."
       },
       {
         "key": "RouterInjectionThresholdPercent",
@@ -5167,6 +5522,32 @@
         "example": true,
         "de": "Sprecher für Mac an einem Standort: Ein Mitglied nimmt Anfragen des Haupt-Nodes an und verteilt sie selbst auf eigene Mac (etwa in einer Filiale). Gesetzt: Schalter im Node-Fenster gesperrt.",
         "en": "Speaker for the Macs at a site: a member takes requests from the main node and spreads them across its own Macs (for example in a branch office). If set: switch in the node window is locked."
+      },
+      {
+        "key": "ClusterManagedAssignments",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "node"
+        ],
+        "group": "cluster",
+        "page": "cluster",
+        "example": true,
+        "de": "Haupt-Node: zentrale Steuerung der Modelle auf Mitgliedern anbieten. Jedes Mitglied muss zusätzlich Ja sagen (oder ClusterAcceptAssignments). Gesetzt: Schalter im Node-Fenster gesperrt.",
+        "en": "Main node: offer central control of the models on members. Each member must also say yes (or ClusterAcceptAssignments). If set: switch in the node window is locked."
+      },
+      {
+        "key": "ClusterAcceptAssignments",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "node"
+        ],
+        "group": "cluster",
+        "page": "cluster",
+        "example": true,
+        "de": "Mitglied: Der Haupt-Node darf Modelle auf diesem Mac verwalten (nur einer, der zuletzt beigetretene). Eigene Modelle bleiben und gelten als „Lokal hinzugefügt“. false: immer selbst verwaltet. Gesetzt: Schalter im Node-Fenster gesperrt.",
+        "en": "Member: the main node may manage the models on this Mac (only one, the most recently joined). Models added locally stay and are shown as “Added locally”. false: always self-managed. If set: switch in the node window is locked."
       },
       {
         "key": "SplitFallback",

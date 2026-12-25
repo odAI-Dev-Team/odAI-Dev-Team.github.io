@@ -216,6 +216,16 @@
 <li>Stell im Menü <b>Alle Chats</b> auf <b>Ohne Projekt</b>.</li></ol><p class="expect"><b>Das sollte passieren:</b> Das neue Projekt steht unter Projekte. Mit „Ohne Projekt“ zeigt die Seitenleiste nur Chats, die zu keinem Projekt gehören.</p></div>
 <h2 id="gegenpruefen">Antwort gegenprüfen</h2>
 <p>Bist du dir bei einer Antwort unsicher, wähle in ihrem Menü <b>Antwort gegenprüfen</b>. Ein Modell prüft die Aussagen in einer neuen Sitzung, schlägt bei Bedarf nach und hängt einen kurzen Prüfbericht an: bestätigt, nicht belegt oder widerlegt. Geht die Prüfung an ein <span class="nw">Cloud-Modell</span>, ersetzt odAI persönliche Angaben wie beim Senden. Organisationen können es per MDM ausblenden (<code>ChatReviewAllowed</code>).</p>
+
+<h2 id="backup">Backup in odAI Pro</h2>
+<p>Seit Build 83 sichert odAI Pro ab Werk in iCloud Drive, wenn du keinen eigenen Ordner gewählt hast, im Ordner <b>odAI › Backups</b>. Ein Backup enthält Chats, Projekte, Gedächtnis, Aufgaben, Wissen und deine Dateien, ganz verschlüsselt. Modelle sind nicht dabei, odAI lädt sie bei Bedarf neu. Auch „Briefe und Fristen“ ist nicht dabei, das bleibt nur auf deinem Gerät.</p>
+<ul>
+  <li>odAI legt für deine Backups ein Passwort an und speichert es im <span class="nw">iCloud-Schlüsselbund</span>. Ein neues Gerät öffnet deine Backups dann ohne Eingabe.</li>
+  <li>Notiere den <b>Wiederherstellungsschlüssel</b>, den odAI dir zeigt, und bewahre ihn getrennt von deinen Geräten auf. Damit öffnest du deine Backups auch, wenn du keinen Zugang mehr zu iCloud hast.</li>
+  <li>Auf einem neuen Gerät holst du mit <b>Aus Backup wiederherstellen</b> Chats, Projekte und Wissen zurück. Unter <b>Von anderen Geräten</b> siehst du die Backups deiner anderen Geräte.</li>
+  <li><b>Bei Problemen mitteilen</b>: Schlägt ein Backup fehl, ist es seit drei Tagen überfällig oder fehlt Platz, bekommst du eine Mitteilung.</li>
+</ul>
+<p>Per MDM: <code>BackupICloudDrive</code>, <code>BackupKeyInICloud</code>, <code>BackupNotifyProblems</code>.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Neuer Chat mit <kbd>⌘N</kbd>, Modell <b>Apple <span class="nw">On-Device</span></b>.</li>
 <li>Tippe: <code>Erkläre mir in drei Sätzen, was ein Bausparvertrag ist.</code></li>

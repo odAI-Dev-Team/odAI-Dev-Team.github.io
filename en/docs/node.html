@@ -487,6 +487,17 @@
   <li><b>Remove Connection …</b> takes the connection's tools away from the apps and deletes the secret.</li>
 </ul>
 <p>Via MDM: <code>TeamConnections</code> sets the connections, without the secret. You still enter the secret on the node.</p>
+
+<h2 id="update-rules">Update rules for companies</h2>
+<p>Since Build 82, the <b>Updates</b> section under <b>Settings › General</b> lets you decide which updates the node offers:</p>
+<ul>
+  <li><b>Versions</b>: <b>Like the installed one</b>, <b>Stable only</b> or <b>Include <span class="nw">pre-releases</span></b>. As long as there is no stable version yet, “Stable only” offers no update.</li>
+  <li><b>Offer after</b>: a delay in days. With <b>Security updates immediately</b>, security updates still come right away.</li>
+  <li><b>Up to version</b>: an upper limit, none by default.</li>
+</ul>
+<p>If a rule holds back a new version, the node says so. Via MDM: <code>UpdateChannel</code>, <code>UpdateDeferralDays</code>, <code>UpdateDeferralSkipForSecurity</code>, <code>UpdatePinnedVersion</code>.</p>
+<p><b>Backup without a location</b>: since Build 83, the node raises an alert as long as its backup has no destination. When you move to a new node, odAI checks whether the old one still backs up and asks you to switch it off first. Otherwise devices and members sign in to the wrong node.</p>
+<p>If the network announcement (Bonjour) fails, the node retries on its own since Build 77. If that doesn't work, it starts without Bonjour. Devices then won't find it automatically but can reach it by address and port.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on a second Mac (or, for testing, the same one) and choose <b>Manage Node…</b> from the menu bar icon.</li>
 <li>Under <b>People › Users and Teams</b>, create the team <code>Test</code> and copy its company token.</li>

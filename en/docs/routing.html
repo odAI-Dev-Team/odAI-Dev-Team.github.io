@@ -279,6 +279,17 @@
 </ul>
 <p>Then, under <b>What does the team mainly work on?</b>, you pick the tasks that become categories. <b>What Changes</b> shows beforehand what the assistant will change. Categories only get stricter, never looser, and models you set per category stay. <b>Import</b> applies it.</p>
 <p><b>Templates</b> holds <span class="nw">ready-made</span> packs, for example for a law firm, a school or a software team. <b>Export as Pack…</b> saves your own rules as a file, <b>Import Pack…</b> brings them to another node. A pack contains only rules, no model names.</p>
+
+<h2 id="device-tiers"><span class="nw">Self-test</span> and device tiers</h2>
+<p>Since Build 79, the router takes the node Mac's memory into account. Under <b>Routing › Automatic</b>, in <b>Options …</b>, <b>Device tiers</b> is on by default. The router then won't pick a local model on its own that is larger than the start model for this memory (tiers for 8, 16, 24, 32 and 48 GB and up). Models you chose explicitly still apply. Via MDM: <code>RouterDeviceTiers</code>.</p>
+<p>How capable a Mac really is, the <b><span class="nw">Self-test</span></b> under <b>Settings › Models</b> measures. <b>Start <span class="nw">self-test</span></b> measures the Apple model, the router, load time, first word, tokens per second and memory in one to two minutes. The result is <b>Fast enough for the next tier</b>, <b>Matches the device tier</b> or <b>Smaller model recommended</b>. If the Mac is faster than its tier, the node offers <b>Raise tier</b>. <b>Export result …</b> saves it as a file. It contains no Mac name, no serial number and no questions, and nothing is sent. The thresholds are still provisional.</p>
+
+<h2 id="action">“Action” category</h2>
+<p>Since Build 82, <b>Routing › Automatic</b> has the <b>“Action” category</b> in the <b>Actions</b> section. Requests that create, append, rename or delete something then only go to models that get the tool test set right often enough, by default at least 90 percent of the time. Set the threshold under <b>Only to models from</b>. The Apple model on the device only counts as reliable for this once it has a measurement. Via MDM: <code>ActionCategory</code> and <code>ActionToolThreshold</code>.</p>
+
+<h2 id="openrouter-auto">OpenRouter Auto</h2>
+<p>Since Build 79, you can choose <b>OpenRouter Auto</b> as a category's model if the category allows the cloud. OpenRouter then picks a model for each request from your list of allowed models. Without allowed models, OpenRouter Auto stays off. You also set a cost tier. In odAI on Mac, iPhone, iPad and Vision Pro, you find the setting with OpenRouter under <b>Settings › Cloud Providers</b>. It is off by default.</p>
+<p>Note: with OpenRouter Auto, a model run by OpenRouter decides the destination. It sees the request and runs outside your provider settings. You're billed the price of the model that answers. Via MDM: <code>OpenRouterAuto</code>, <code>OpenRouterAutoAllowedModels</code>, <code>OpenRouterAutoCostTier</code>.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>In the node under <b>Routing › Categories</b>, create the category <code>HR</code> with keywords <code>salary, termination, sick note</code>, a local model and the level <b>local only</b>.</li>
 <li>In odAI, using the model <b>Automatic</b>, ask: <code>What is Max's salary according to the list?</code></li>

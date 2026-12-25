@@ -8,6 +8,14 @@
 <true/>
 <key>AutomaticUpdates</key>
 <false/>
+<key>UpdateChannel</key>
+<string>stable</string>
+<key>UpdateDeferralDays</key>
+<integer>14</integer>
+<key>UpdateDeferralSkipForSecurity</key>
+<true/>
+<key>UpdatePinnedVersion</key>
+<string>0.1.0-81</string>
 <key>RouterConfig</key>
 <string>{"categories":[]}</string>
 <key>RouterConfigURL</key>
@@ -235,6 +243,10 @@
 <true/>
 <key>DeviceToolsRouting</key>
 <string>deviceData</string>
+<key>ActionToolThreshold</key>
+<integer>90</integer>
+<key>ActionCategory</key>
+<true/>
 <key>WebSearchEnabled</key>
 <true/>
 <key>WebSearchService</key>
@@ -280,6 +292,15 @@
 <string>europe-west3</string>
 <key>MistralRegion</key>
 <string>eu</string>
+<key>OpenRouterAuto</key>
+<true/>
+<key>OpenRouterAutoAllowedModels</key>
+<array>
+  <string>anthropic/*</string>
+  <string>mistralai/*</string>
+</array>
+<key>OpenRouterAutoCostTier</key>
+<string>low</string>
 <key>OpenRouterZeroDataRetention</key>
 <true/>
 <key>CustomEndpointURL</key>
@@ -307,6 +328,8 @@
 <true/>
 <key>AutoModelSwapSuggestions</key>
 <true/>
+<key>RouterDeviceTiers</key>
+<false/>
 <key>RouterInjectionThresholdPercent</key>
 <integer>80</integer>
 <key>ComputePolicy</key>
@@ -338,6 +361,10 @@
 <key>SplitRedistribute</key>
 <true/>
 <key>ClusterSpeaker</key>
+<true/>
+<key>ClusterManagedAssignments</key>
+<true/>
+<key>ClusterAcceptAssignments</key>
 <true/>
 <key>SplitFallback</key>
 <true/>

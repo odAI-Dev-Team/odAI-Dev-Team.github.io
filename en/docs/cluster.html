@@ -161,6 +161,15 @@
 <tr><td><b>Connection</b></td><td>The measured connection and <b>Also use over <span class="nw">Wi-Fi</span></b>. Without it, a Mac stays out while it's connected only over <span class="nw">Wi-Fi</span>.</td></tr>
 </table></div>
 <p>Running answers are never cut off; outside the times, the other Macs take over. <b>Reset …</b> restores the default values; your organization's settings stay. Via MDM you set the times with <code>ClusterHours</code>, for example <code>Mo-Fr 18:00-07:00; Sa-So 00-24</code> (time zone of the node's Mac).</p>
+
+<h2 id="central-control">Control members' models centrally</h2>
+<p>Since Build 81, the main node can manage its members' models. On the main node, turn on <b>Control members’ models centrally</b> under <b>Compute › Cluster</b>. Each member decides for itself whether to agree. The question appears next to the code when joining: <b>May the main node manage the models on this Mac?</b> Without a yes, the Mac stays <span class="nw">self-managed</span>.</p>
+<ul>
+  <li>At most one main node may manage a Mac's models, by default none.</li>
+  <li>Models you load on the member yourself stay and are shown as “Added locally”.</li>
+  <li>After a node backup is restored, the main node only sends models again once you confirm with <b>Resume control</b>.</li>
+</ul>
+<p>Via MDM: <code>ClusterManagedAssignments</code> on the main node, <code>ClusterAcceptAssignments</code> on the member.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on two Macs on the same network.</li>
 <li>On the second Mac, open <b>Compute › Cluster</b> in the “odAI Node” window and click <b>Join a Cluster…</b>. The Mac shows a <span class="nw">4-digit</span> code.</li>

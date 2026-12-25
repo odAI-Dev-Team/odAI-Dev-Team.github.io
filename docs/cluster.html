@@ -161,6 +161,15 @@
 <tr><td><b>Verbindung</b></td><td>Die gemessene Verbindung und <b>Auch über WLAN einsetzen</b>. Ohne diese Freigabe bleibt ein Mac außen vor, solange er nur per WLAN verbunden ist.</td></tr>
 </table></div>
 <p>Laufende Antworten werden nie abgebrochen, außerhalb der Zeiten übernehmen die anderen Mac. <b>Zurücksetzen …</b> holt die Werte ab Werk zurück, Vorgaben deiner Organisation bleiben. Per MDM setzt du die Zeiten mit <code>ClusterHours</code>, etwa <code>Mo-Fr 18:00-07:00; Sa-So 00-24</code> (Zeitzone des <span class="nw">Node-Mac</span>).</p>
+
+<h2 id="zentral-steuern">Modelle der Mitglieder zentral steuern</h2>
+<p>Seit Build 81 kann der <span class="nw">Haupt-Node</span> die Modelle seiner Mitglieder verwalten. Am <span class="nw">Haupt-Node</span> schaltest du dafür unter <b>Rechenleistung › Cluster</b> <b>Modelle der Mitglieder zentral steuern</b> ein. Jedes Mitglied entscheidet selbst, ob es zustimmt. Die Frage steht beim Beitritt neben dem Code: <b>Darf der <span class="nw">Haupt-Node</span> Modelle auf diesem Mac verwalten?</b> Ohne Ja bleibt der Mac selbst verwaltet.</p>
+<ul>
+  <li>Höchstens ein <span class="nw">Haupt-Node</span> darf die Modelle eines Mac verwalten, ab Werk keiner.</li>
+  <li>Modelle, die du auf dem Mitglied selbst lädst, bleiben und gelten als „Lokal hinzugefügt“.</li>
+  <li>Nach dem Zurückspielen eines <span class="nw">Node-Backups</span> schickt der <span class="nw">Haupt-Node</span> erst wieder Modelle, wenn du es mit <b>Wieder steuern</b> bestätigst.</li>
+</ul>
+<p>Per MDM: <code>ClusterManagedAssignments</code> am <span class="nw">Haupt-Node</span>, <code>ClusterAcceptAssignments</code> am Mitglied.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Installiere odAI Node auf zwei Mac im selben Netz.</li>
 <li>Öffne auf dem zweiten Mac im Fenster „odAI Node“ <b>Rechenleistung › Cluster</b> und klick auf <b>Einem Cluster beitreten …</b>. Der Mac zeigt einen Code mit 4 Ziffern.</li>
