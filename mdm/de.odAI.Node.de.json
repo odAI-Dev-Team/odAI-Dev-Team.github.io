@@ -3501,28 +3501,10 @@
         }
       ]
     },
-    "BackupIncludeSecrets": {
-      "title": "BackupIncludeSecrets",
-      "description": "Schlüsselbund (Admin-Code, Cloud-Schlüssel, Spiegel, SMTP, SSO, Cluster) und TLS-Identität mitsichern. Alles im Backup ist verschlüsselt. Standard: true.",
-      "property_order": 810,
-      "options": {
-        "infoText": "Key: BackupIncludeSecrets"
-      },
-      "anyOf": [
-        {
-          "type": "null",
-          "title": "Nicht konfiguriert"
-        },
-        {
-          "title": "Konfiguriert",
-          "type": "boolean"
-        }
-      ]
-    },
     "BackupRecoveryCertificate": {
       "title": "BackupRecoveryCertificate",
       "description": "Zertifikat der IT (PEM oder Base64-DER, RSA oder P-256): jedes Backup lässt sich zusätzlich mit dem privaten Schlüssel der IT öffnen. Standard: –.",
-      "property_order": 815,
+      "property_order": 810,
       "options": {
         "infoText": "Key: BackupRecoveryCertificate"
       },
@@ -3540,7 +3522,7 @@
     "BackupTestRestoreInterval": {
       "title": "BackupTestRestoreInterval",
       "description": "Probe alle so vielen Tage: Der Node holt das neueste Backup vom Ziel, entschlüsselt es und prüft jede Datei. Fehlschlag als Alarm. 0: aus. Gesetzt: Auswahl gesperrt. Standard: 7.",
-      "property_order": 820,
+      "property_order": 815,
       "options": {
         "infoText": "Key: BackupTestRestoreInterval"
       },
@@ -3558,7 +3540,7 @@
     "AllowBackupRestore": {
       "title": "AllowBackupRestore",
       "description": "Backup › „Wiederherstellen …“ (auch Umzug von einem anderen Node). false: gesperrt, etwa wenn nur die IT zurückspielen soll. Standard: true.",
-      "property_order": 825,
+      "property_order": 820,
       "options": {
         "infoText": "Key: AllowBackupRestore"
       },
@@ -3574,10 +3556,64 @@
         }
       ]
     },
+    "BackupImmutableDays": {
+      "title": "BackupImmutableDays",
+      "description": "Unlöschbare Backups für S3 und Azure: Jedes Backup bleibt am Ziel so viele Tage gesperrt (S3 Object Lock im Modus Compliance, Azure-Unveränderlichkeit gesperrt). Der Node löscht dann nie selbst; das Aufräumen übernimmt eine Regel des Speichers, die Zugangsdaten brauchen kein Löschrecht. 0: aus. Gesetzt: Auswahl gesperrt. Standard: 0.",
+      "property_order": 825,
+      "options": {
+        "infoText": "Key: BackupImmutableDays"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer"
+        }
+      ]
+    },
+    "BackupDeviceOverview": {
+      "title": "BackupDeviceOverview",
+      "description": "Backup › Geräte: Der Node nimmt den Backup-Stand der Geräte an (nur Tag, Ergebnis, Art von Schloss und Ziel, Größe, kurzer Fehler) und zeigt ihn mit Ampel, auch in der Admin-App. Meldungen bleiben 90 Tage. Ein Sammelalarm meldet Geräte, die rot sind. false: keine Meldungen annehmen. Gesetzt: Schalter gesperrt. Standard: true.",
+      "property_order": 830,
+      "options": {
+        "infoText": "Key: BackupDeviceOverview"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean"
+        }
+      ]
+    },
+    "BackupDeviceRedDays": {
+      "title": "BackupDeviceRedDays",
+      "description": "Ein Gerät wird rot, wenn sein letztes Backup älter als so viele Tage ist (oder die Probe fehlschlug). Gelb: überfällig nach seinem eigenen Plan. Gesetzt: Auswahl gesperrt. Standard: 7.",
+      "property_order": 835,
+      "options": {
+        "infoText": "Key: BackupDeviceRedDays"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer"
+        }
+      ]
+    },
     "BackupDestinationType": {
       "title": "BackupDestinationType",
       "description": "Ziel: folder (Ordner oder eingehängtes Laufwerk), smb (Freigabe mit eigenen Zugangsdaten), s3 (Amazon S3 oder S3-kompatibel), azureBlob (Azure Blob Storage). Standard: –.",
-      "property_order": 830,
+      "property_order": 840,
       "options": {
         "infoText": "Key: BackupDestinationType"
       },
@@ -3601,7 +3637,7 @@
     "BackupFolder": {
       "title": "BackupFolder",
       "description": "Ordner für folder, z. B. /Volumes/Backup/odAI Node. Liegt er auf derselben Platte wie die Node-Daten, meldet der Node einen Alarm. Standard: –.",
-      "property_order": 835,
+      "property_order": 845,
       "options": {
         "infoText": "Key: BackupFolder"
       },
@@ -3619,7 +3655,7 @@
     "BackupSMBURL": {
       "title": "BackupSMBURL",
       "description": "Freigabe für smb mit Benutzer und Unterordner, z. B. smb://backup@nas.local/odai/node. Der Node hängt sie nur für das Backup ein. Standard: –.",
-      "property_order": 840,
+      "property_order": 850,
       "options": {
         "infoText": "Key: BackupSMBURL"
       },
@@ -3637,7 +3673,7 @@
     "BackupS3Bucket": {
       "title": "BackupS3Bucket",
       "description": "S3-Bucket für s3. Standard: –.",
-      "property_order": 845,
+      "property_order": 855,
       "options": {
         "infoText": "Key: BackupS3Bucket"
       },
@@ -3655,7 +3691,7 @@
     "BackupS3Region": {
       "title": "BackupS3Region",
       "description": "Region des Buckets (SigV4). Standard: us-east-1. Standard: –.",
-      "property_order": 850,
+      "property_order": 860,
       "options": {
         "infoText": "Key: BackupS3Region"
       },
@@ -3673,7 +3709,7 @@
     "BackupS3Endpoint": {
       "title": "BackupS3Endpoint",
       "description": "Eigener Endpunkt für S3-kompatible Speicher (MinIO, Wasabi, Hetzner …). Leer: AWS. Standard: –.",
-      "property_order": 855,
+      "property_order": 865,
       "options": {
         "infoText": "Key: BackupS3Endpoint"
       },
@@ -3691,7 +3727,7 @@
     "BackupS3Prefix": {
       "title": "BackupS3Prefix",
       "description": "Ordner (Präfix) im Bucket. Standard: –.",
-      "property_order": 860,
+      "property_order": 870,
       "options": {
         "infoText": "Key: BackupS3Prefix"
       },
@@ -3708,8 +3744,8 @@
     },
     "BackupS3AccessKeyID": {
       "title": "BackupS3AccessKeyID",
-      "description": "Zugriffsschlüssel-ID mit Rechten zum Lesen, Schreiben und Löschen unter dem Präfix. Standard: –.",
-      "property_order": 865,
+      "description": "Zugriffsschlüssel-ID mit Rechten zum Lesen, Schreiben und Löschen unter dem Präfix; mit BackupImmutableDays ohne Löschrecht. Standard: –.",
+      "property_order": 875,
       "options": {
         "infoText": "Key: BackupS3AccessKeyID"
       },
@@ -3727,7 +3763,7 @@
     "BackupAzureAccount": {
       "title": "BackupAzureAccount",
       "description": "Azure-Speicherkonto für azureBlob (Name; mit Punkt ein vollständiger Blob-Host). Standard: –.",
-      "property_order": 870,
+      "property_order": 880,
       "options": {
         "infoText": "Key: BackupAzureAccount"
       },
@@ -3745,7 +3781,7 @@
     "BackupAzureContainer": {
       "title": "BackupAzureContainer",
       "description": "Container im Speicherkonto. Standard: –.",
-      "property_order": 875,
+      "property_order": 885,
       "options": {
         "infoText": "Key: BackupAzureContainer"
       },
@@ -3763,7 +3799,7 @@
     "BackupAzurePrefix": {
       "title": "BackupAzurePrefix",
       "description": "Ordner (Präfix) im Container. Standard: –.",
-      "property_order": 880,
+      "property_order": 890,
       "options": {
         "infoText": "Key: BackupAzurePrefix"
       },

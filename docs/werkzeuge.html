@@ -282,6 +282,16 @@
 </ul>
 <p>„Alle Daten löschen“, der Export und das Backup berücksichtigen seit Build 79 auch die Einträge der Module.</p>
 
+<h2 id="galerie">Die <span class="nw">Module-Galerie</span></h2>
+<p>Seit Build 85 gibt es die <span class="nw">Module-Galerie</span>. Hier bieten auch andere Herausgeber Module an. Module anderer Herausgeber sind nicht Teil von odAI. odAI sieht sie vor der Aufnahme an, das ist aber keine Garantie. Unter <b>Über dieses Modul</b> stehen bei jedem Modul Herausgeber, Lizenz und Version. Melden und Einreichen gehen über GitHub. Noch enthält die Galerie keine Module.</p>
+<ul>
+  <li>Einmal am Tag lädt odAI den signierten Katalog mit der Sperrliste von GitHub. GitHub erfährt dabei nichts über deine Module oder wie du sie nutzt.</li>
+  <li>Steht ein <span class="nw">Galerie-Modul</span> auf der Sperrliste, schaltet odAI es ab. Deine Einträge bleiben und lassen sich exportieren.</li>
+  <li>Du schaltest die Galerie unter <b>Einstellungen › Allgemein</b> bei <b><span class="nw">Module-Galerie</span></b> ab. Dann lädt odAI weder Katalog noch Sperrliste. Bereits gesperrte Module bleiben gesperrt, neue Sperren erreichen dein Gerät aber nicht.</li>
+</ul>
+<p>Per MDM: <code>AllowModuleGallery</code>, und mit <code>BlockedModuleIDs</code> sperrt deine Organisation Module selbst. Die Regeln der Galerie stehen im Repo <a href="https://github.com/odAI-Dev-Team/odAI-Gallery"><span class="nw">odAI-Gallery</span></a>.</p>
+<p>Wenn du Module einschaltest, heftet odAI die ersten fünf in der Seitenleiste an.</p>
+
 <div class="pager"><a href="agenten.html">← Agenten und Zeitplan</a><a href="vorlagen.html"><span class="nw">Vorlagen-Galerie</span> →</a></div>
 </article>
 </div>

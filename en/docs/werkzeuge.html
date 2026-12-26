@@ -282,6 +282,16 @@
 </ul>
 <p>Since Build 79, “Delete all data”, export and backup also include module entries.</p>
 
+<h2 id="gallery">The module gallery</h2>
+<p>Since Build 85, there is the module gallery. Other publishers can offer modules here too. Modules from other publishers are not part of odAI. odAI looks at them before they're added, but that is no guarantee. Under <b>About This Module</b>, each module shows its publisher, license and version. Reporting and submitting go through GitHub. The gallery doesn't contain any modules yet.</p>
+<ul>
+  <li>Once a day, odAI loads the signed catalog with the block list from GitHub. GitHub learns nothing about your modules or how you use them.</li>
+  <li>If a gallery module is on the block list, odAI turns it off. Your entries are kept and can be exported.</li>
+  <li>Turn the gallery off under <b>Settings › General</b> with <b>Module Gallery</b>. odAI then loads neither the catalog nor the block list. Modules that are already blocked stay blocked, but new blocks don't reach your device.</li>
+</ul>
+<p>Via MDM: <code>AllowModuleGallery</code>, and with <code>BlockedModuleIDs</code> your organization blocks modules itself. The gallery rules are in the <a href="https://github.com/odAI-Dev-Team/odAI-Gallery"><span class="nw">odAI-Gallery</span></a> repository.</p>
+<p>When you turn modules on, odAI pins the first five in the sidebar.</p>
+
 <div class="pager"><a href="agenten.html">← Agents and schedules</a><a href="vorlagen.html">Template gallery →</a></div>
 </article>
 </div>

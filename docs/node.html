@@ -498,6 +498,14 @@
 <p>Hält eine Regel eine neue Version zurück, sagt der Node das. Per MDM: <code>UpdateChannel</code>, <code>UpdateDeferralDays</code>, <code>UpdateDeferralSkipForSecurity</code>, <code>UpdatePinnedVersion</code>.</p>
 <p><b>Backup ohne Speicherort</b>: Seit Build 83 meldet der Node einen Alarm, solange sein Backup kein Ziel hat. Ziehst du auf einen neuen Node um, prüft odAI, ob der alte noch sichert, und bittet dich, ihn erst auszuschalten. Sonst melden sich Geräte und Mitglieder am falschen Node an.</p>
 <p>Fällt die Bekanntgabe im Netzwerk (Bonjour) aus, versucht der Node es seit Build 77 selbst erneut. Klappt es nicht, startet er ohne Bonjour. Geräte finden ihn dann nicht von selbst, erreichen ihn aber über Adresse und Port.</p>
+
+<h2 id="backup-unloeschbar">Unlöschbare Backups und Backup der Geräte</h2>
+<p>Seit Build 84 kann der Node unlöschbar sichern: bei S3 mit Object Lock im Modus Compliance, bei Azure mit gesperrter Unveränderlichkeit. Jedes Backup ist am Ziel dann für die eingestellte Zahl von Tagen gesperrt, auch für Admins. Der Node löscht dabei nie selbst. Lege im Speicher eine Regel an, die ältere Backups entfernt, und gib dem Node Zugangsdaten ohne Löschrecht. Per MDM: <code>BackupImmutableDays</code>.</p>
+<ul>
+  <li>Schlüssel und TLS-Identität des Node kommen immer ins Backup, verschlüsselt wie das ganze Backup.</li>
+  <li>Hat im Cluster der Reserve-Node übernommen, sichert er selbst: sofort, dann alle sechs Stunden und bei der Rückgabe. Vor der Rückgabe sichert zuerst der Haupt-Node.</li>
+</ul>
+<p><b>Übersicht der Geräte</b>: Unter <b>Backup › Geräte</b> siehst du, welche Geräte mit odAI ein aktuelles Backup haben. Die Geräte melden nach jedem Backup nur ihren Stand: den Tag ohne Uhrzeit, das Ergebnis der Probe, die Art von Schloss und Speicherort, die Größe und einen kurzen Fehlertext, nie Inhalte. Verwaltete Geräte melden ab Werk, private nur, wenn die Person <b>Backup-Stand an den Node melden</b> einschaltet. Eine Ampel und ein Sammelalarm zeigen Geräte ohne Backup. Dieselbe Liste steht in der App „odAI Node“. Per MDM: <code>BackupReportToNode</code>, <code>BackupReportToNodeLocked</code>, <code>BackupDeviceOverview</code>, <code>BackupDeviceRedDays</code>.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Installiere odAI Node auf einem zweiten Mac (oder zum Testen auf demselben) und öffne über das Menüleisten-Symbol <b>Node verwalten …</b>.</li>
 <li>Leg unter <b>Personen › Nutzer und Teams</b> das Team <code>Test</code> an und kopiere sein Firmen-Token.</li>

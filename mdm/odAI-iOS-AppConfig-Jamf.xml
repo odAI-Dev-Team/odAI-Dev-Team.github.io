@@ -363,6 +363,10 @@
   <false/>
   <key>BackupICloudDrive</key>
   <false/>
+  <key>BackupReportToNode</key>
+  <true/>
+  <key>BackupReportToNodeLocked</key>
+  <true/>
   <key>AllowBackupRestore</key>
   <true/>
   <key>MemorySpaceStyle</key>

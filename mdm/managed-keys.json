@@ -2652,6 +2652,35 @@
         "en": "Back up to iCloud Drive (odAI › Backups) when no folder is chosen. On by default: with iCloud, odAI then backs up automatically and creates a password in iCloud Keychain. false: only after a folder is chosen."
       },
       {
+        "key": "BackupReportToNode",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "true auf verwalteten Geräten, sonst false / true on managed devices, otherwise false",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "backup",
+        "page": "backup",
+        "example": true,
+        "de": "Backup-Stand nach jedem Backup an die verbundenen Nodes melden, für die Übersicht der IT (Node › Backup › Geräte): nur Tag des letzten Backups, Ergebnis der Probe, Art von Schloss und Speicherort ohne Pfad, Größe, kurzer Fehlertext. Nie Inhalte, keine Uhrzeit. Ohne BackupReportToNodeLocked kann die Person umschalten.",
+        "en": "Report the backup state to the connected nodes after each backup, for the IT overview (Node › Backup › Devices): only the day of the last backup, test restore result, kind of lock and destination without path, size, short error text. Never content, no time of day. Without BackupReportToNodeLocked the user can switch it."
+      },
+      {
+        "key": "BackupReportToNodeLocked",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "backup",
+        "page": "backup",
+        "example": true,
+        "de": "true: BackupReportToNode gilt fest, der Schalter ist gesperrt.",
+        "en": "true: BackupReportToNode is enforced, the switch is locked."
+      },
+      {
         "key": "AllowBackupRestore",
         "type": "boolean",
         "default": true,
@@ -6242,20 +6271,6 @@
         "en": "Retention as “days,weeks,months”: how many daily, weekly and monthly backups are kept."
       },
       {
-        "key": "BackupIncludeSecrets",
-        "type": "boolean",
-        "default": null,
-        "defaultNote": "true",
-        "apps": [
-          "node"
-        ],
-        "group": "backup",
-        "page": "backup",
-        "example": true,
-        "de": "Schlüsselbund (Admin-Code, Cloud-Schlüssel, Spiegel, SMTP, SSO, Cluster) und TLS-Identität mitsichern. Alles im Backup ist verschlüsselt.",
-        "en": "Include the keychain (admin code, cloud keys, mirror, SMTP, SSO, cluster) and the TLS identity. Everything in the backup is encrypted."
-      },
-      {
         "key": "BackupRecoveryCertificate",
         "type": "string",
         "default": null,
@@ -6294,6 +6309,48 @@
         "example": true,
         "de": "Backup › „Wiederherstellen …“ (auch Umzug von einem anderen Node). false: gesperrt, etwa wenn nur die IT zurückspielen soll.",
         "en": "Backup › “Restore…” (including moving from another node). false: locked, for example if only IT should restore."
+      },
+      {
+        "key": "BackupImmutableDays",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "0",
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "page": "backup",
+        "example": 30,
+        "de": "Unlöschbare Backups für S3 und Azure: Jedes Backup bleibt am Ziel so viele Tage gesperrt (S3 Object Lock im Modus Compliance, Azure-Unveränderlichkeit gesperrt). Der Node löscht dann nie selbst; das Aufräumen übernimmt eine Regel des Speichers, die Zugangsdaten brauchen kein Löschrecht. 0: aus. Gesetzt: Auswahl gesperrt.",
+        "en": "Undeletable backups for S3 and Azure: every backup stays locked at the destination for this many days (S3 Object Lock in compliance mode, Azure immutability locked). The node then never deletes anything itself; a lifecycle rule of the storage cleans up, and the credentials need no delete right. 0: off. If set, the choice is locked."
+      },
+      {
+        "key": "BackupDeviceOverview",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "true",
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "page": "backup",
+        "example": true,
+        "de": "Backup › Geräte: Der Node nimmt den Backup-Stand der Geräte an (nur Tag, Ergebnis, Art von Schloss und Ziel, Größe, kurzer Fehler) und zeigt ihn mit Ampel, auch in der Admin-App. Meldungen bleiben 90 Tage. Ein Sammelalarm meldet Geräte, die rot sind. false: keine Meldungen annehmen. Gesetzt: Schalter gesperrt.",
+        "en": "Backup › Devices: the node accepts the devices' backup state (only day, result, kind of lock and destination, size, short error) and shows it with a traffic light, also in the admin app. Reports are kept 90 days. One collective alert reports devices that are red. false: accept no reports. If set, the switch is locked."
+      },
+      {
+        "key": "BackupDeviceRedDays",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "7",
+        "apps": [
+          "node"
+        ],
+        "group": "backup",
+        "page": "backup",
+        "example": 7,
+        "de": "Ein Gerät wird rot, wenn sein letztes Backup älter als so viele Tage ist (oder die Probe fehlschlug). Gelb: überfällig nach seinem eigenen Plan. Gesetzt: Auswahl gesperrt.",
+        "en": "A device turns red when its last backup is older than this many days (or its test restore failed). Yellow: overdue by its own schedule. If set, the choice is locked."
       },
       {
         "key": "BackupDestinationType",
@@ -6402,8 +6459,8 @@
         "group": "backup",
         "page": "backup",
         "example": "AKIA…",
-        "de": "Zugriffsschlüssel-ID mit Rechten zum Lesen, Schreiben und Löschen unter dem Präfix.",
-        "en": "Access key ID with read, write and delete rights under the prefix."
+        "de": "Zugriffsschlüssel-ID mit Rechten zum Lesen, Schreiben und Löschen unter dem Präfix; mit BackupImmutableDays ohne Löschrecht.",
+        "en": "Access key ID with read, write and delete rights under the prefix; with BackupImmutableDays without delete right."
       },
       {
         "key": "BackupAzureAccount",

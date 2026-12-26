@@ -498,6 +498,14 @@
 <p>If a rule holds back a new version, the node says so. Via MDM: <code>UpdateChannel</code>, <code>UpdateDeferralDays</code>, <code>UpdateDeferralSkipForSecurity</code>, <code>UpdatePinnedVersion</code>.</p>
 <p><b>Backup without a location</b>: since Build 83, the node raises an alert as long as its backup has no destination. When you move to a new node, odAI checks whether the old one still backs up and asks you to switch it off first. Otherwise devices and members sign in to the wrong node.</p>
 <p>If the network announcement (Bonjour) fails, the node retries on its own since Build 77. If that doesn't work, it starts without Bonjour. Devices then won't find it automatically but can reach it by address and port.</p>
+
+<h2 id="backup-immutable">Immutable backups and device backups</h2>
+<p>Since Build 84, the node can make immutable backups: with S3 Object Lock in compliance mode, or with locked immutability on Azure. Each backup is then locked at the destination for the set number of days, even for admins. The node itself never deletes anything. Create a rule in the storage that removes older backups, and give the node credentials without delete rights. Via MDM: <code>BackupImmutableDays</code>.</p>
+<ul>
+  <li>The node's keys and TLS identity always go into the backup, encrypted like the whole backup.</li>
+  <li>If the standby node has taken over in a cluster, it backs up itself: right away, then every six hours and on handback. Before handback, the main node backs up first.</li>
+</ul>
+<p><b>Device overview</b>: under <b>Backup › Devices</b> you see which devices with odAI have a current backup. After each backup, devices report only their status: the day without the time, the test result, the type of lock and location, the size and a short error text, never content. Managed devices report by default, private ones only if the person turns on <b>Report backup state to the node</b>. A traffic light and a combined alert show devices without a backup. The same list is in the odAI Node app. Via MDM: <code>BackupReportToNode</code>, <code>BackupReportToNodeLocked</code>, <code>BackupDeviceOverview</code>, <code>BackupDeviceRedDays</code>.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Install odAI Node on a second Mac (or, for testing, the same one) and choose <b>Manage Node…</b> from the menu bar icon.</li>
 <li>Under <b>People › Users and Teams</b>, create the team <code>Test</code> and copy its company token.</li>
