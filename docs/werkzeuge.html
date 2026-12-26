@@ -304,6 +304,17 @@
 <p>Buchungen, Karten und Unterlagen liest das <span class="nw">Apple-Modell</span> auf deinem Gerät, nie ein Node oder die Cloud. Was du findest, prüfst du, bevor odAI es sichert. Ohne Apple Intelligence trägst du die Angaben selbst ein.</p>
 <p>Wo die Einträge liegen: Texte und Links im Eingang, Reisen und Buchungen, Stapel, Karten und Lernstand sowie Geräte und Wartung gleicht odAI über deine iCloud ab. Alles andere bleibt nur auf deinem Gerät, etwa Dateien im Eingang, Belege, Quellen zum Lernen und Unterlagen zu Geräten.</p>
 
+<h2 id="chronik-ausschreibungen">Familienchronik und Ausschreibungen</h2>
+<p>Seit Build 87 bringt odAI zwei weitere Module mit. Auch sie sind ab Werk aus. Du schaltest sie unter <b>Alle Module</b> ein, deine Organisation mit <code>EnabledModuleIDs</code>.</p>
+<ul>
+  <li><b>Familienchronik</b>: Erzählungen aus der Familie aufnehmen und bewahren. Vor jeder Aufnahme fragt odAI unter <b>Vorher fragen</b> nach dem Einverständnis der Person, die erzählt. Ohne dieses Ja startet keine Aufnahme. Die Abschrift entsteht auf deinem Gerät, du prüfst sie und kannst sie ändern. Ob die Tondatei danach bleibt, stellst du mit <b>Tondatei behalten</b> ein, per MDM mit <code>ChronicleKeepAudio</code>. Ist es aus, löscht odAI die Tondatei, sobald du die Abschrift geprüft hast. Mit <b>Exportieren</b> sicherst du eine Chronik als Ordner, ZIP oder PDF, Fotos ohne Aufnahmeort. Das Teilen mit der Familie kommt in einem späteren Build.</li>
+  <li><b>Ausschreibungen</b>: Anforderungen und Fristen aus Vergabeunterlagen finden, verteilen und abhaken, jede mit ihrer Stelle in der Unterlage. Die Unterlagen liest das <span class="nw">Apple-Modell</span> auf deinem Gerät, nie ein Node oder die Cloud. Fristen übernimmt odAI erst, wenn du sie bestätigt hast. Die nächste Abgabe steht in „Heute“. Ob und wie viele Tage vorher, stellst du im Modul ein, per MDM mit <code>TendersInToday</code> und <code>TendersLeadDays</code> (ab Werk 7 Tage).</li>
+</ul>
+<p>Wo die Einträge liegen: Texte und Angaben der Chronik sowie Liste, Stand, Termine und Notizen einer Ausschreibung gleicht odAI über deine iCloud ab. Tondateien, Fotos und Unterlagen bleiben auf dem Gerät, mit dem du sie hinzugefügt hast. Tondateien und Fotos der Chronik sind nicht im <span class="nw">odAI-Backup</span>. Sichere sie mit <b>Exportieren</b>.</p>
+<h3 id="geteilte-listen">Ausschreibungen im Team teilen</h3>
+<p>Bist du mit einem Node verbunden, teilst du eine Ausschreibung mit Personen aus deinem Team. Auf den Node gehen dann die ganze Liste mit Stand, Zuständigen, Notizen und Fristen, die wörtlichen Stellen und die Unterlagen. Aus deiner iCloud verschwindet sie. Ändern zwei Personen dasselbe Feld, entscheidest du, welche Fassung gilt. Beendest du das Teilen, gehört die Ausschreibung wieder dir allein, und der Node löscht sie samt Unterlagen. Per MDM: <code>TendersSharing</code>.</p>
+<p>Admins erlauben das am Node unter <b>Routing › Router</b>, Abschnitt <b>Geteilte Listen</b>, per MDM mit <code>SharedLists</code> (ab Werk an). Geteilte Listen liegen auf dem Node und in seinen Backups. Admins sehen dort weder Inhalte noch eine Auswertung.</p>
+
 <div class="pager"><a href="agenten.html">← Agenten und Zeitplan</a><a href="vorlagen.html"><span class="nw">Vorlagen-Galerie</span> →</a></div>
 </article>
 </div>

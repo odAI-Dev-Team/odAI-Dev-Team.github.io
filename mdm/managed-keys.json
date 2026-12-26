@@ -2988,8 +2988,8 @@
         "example": [
           "de.odai.zusagen"
         ],
-        "de": "Mitgelieferte Module, die eingeschaltet sind (ab Werk sind alle aus): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause. Gesetzte Module lassen sich nicht ausschalten; andere Kennungen haben keine Wirkung. BlockedModuleIDs geht vor.",
-        "en": "Built-in modules that are turned on (all are off by default): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause. Listed modules cannot be turned off; other IDs have no effect. BlockedModuleIDs takes precedence."
+        "de": "Mitgelieferte Module, die eingeschaltet sind (ab Werk sind alle aus): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause, de.odai.familienchronik, de.odai.ausschreibungen. Gesetzte Module lassen sich nicht ausschalten; andere Kennungen haben keine Wirkung. BlockedModuleIDs geht vor.",
+        "en": "Built-in modules that are turned on (all are off by default): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause, de.odai.familienchronik, de.odai.ausschreibungen. Listed modules cannot be turned off; other IDs have no effect. BlockedModuleIDs takes precedence."
       },
       {
         "key": "LetterReminderDays",
@@ -3265,6 +3265,79 @@
         "example": 14,
         "de": "„Zuhause“: so viele Tage vor dem Termin steht eine Wartung unter „Bald fällig“ (0 bis 180; 0: erst am Tag selbst). Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt.",
         "en": "Household: how many days before it is due maintenance appears under Coming Up (0 to 180; 0: only on the day itself). If set: the choice in the module's settings is locked."
+      },
+      {
+        "key": "ChronicleKeepAudio",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "true",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": true,
+        "de": "„Familienchronik“: Tondateien neuer Aufnahmen behalten. false: odAI löscht die Tondatei, sobald die Abschrift geprüft ist. Gesetzt: Schalter „Tondatei behalten“ gesperrt.",
+        "en": "Family chronicle: keep the audio files of new recordings. false: odAI deletes the audio file once the transcript has been checked. If set: the Keep Audio File switch is locked."
+      },
+      {
+        "key": "ChronicleSharing",
+        "type": "boolean",
+        "default": null,
+        "defaultNote": "true",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Familienchronik“: Chroniken über iCloud mit der Familie teilen. false: kein Teilen, geteilte Chroniken anderer sind nicht zu sehen; das Modul selbst läuft weiter. Auf Schulgeräten, in Kinderprofilen und ohne AllowICloudSync ist Teilen immer aus.",
+        "en": "Family chronicle: share chronicles with family through iCloud. false: no sharing, and chronicles shared by others are not shown; the module itself keeps working. Sharing is always off on school devices, in child profiles and without AllowICloudSync."
+      },
+      {
+        "key": "TendersInToday",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Ausschreibungen“: bald endende Fristen und eigene offene Anforderungen in „Heute“ zeigen. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Tenders: show deadlines that are about to end and the person's own open requirements in Today. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "TendersLeadDays",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "7",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": 7,
+        "de": "„Ausschreibungen“: so viele Tage vorher steht eine Frist oder eine eigene Anforderung in „Heute“ (0 bis 90; 0: erst am Tag selbst). Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt.",
+        "en": "Tenders: how many days before it is due a deadline or the person's own requirement appears in Today (0 to 90; 0: only on the day itself). If set: the choice in the module's settings is locked."
+      },
+      {
+        "key": "TendersSharing",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Ausschreibungen“: einzelne Ausschreibungen über den Node mit Personen aus dem eigenen Team teilen. false: kein Teilen, geteilte Ausschreibungen anderer sind nicht zu sehen; das Modul selbst läuft weiter. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Tenders: share individual tenders through the Node with people on the same team. false: no sharing, and tenders shared by others are not shown; the module itself keeps working. If set: switch in the module's settings is locked."
       },
       {
         "key": "SkillsDirectory",
@@ -5014,6 +5087,19 @@
         "example": "deviceData",
         "de": "Wann „Automatisch“ für Werkzeuge des Geräts (Kalender, Erinnerungen, Kontakte) ein lokales Modell nimmt, solange sie nicht an Cloud-Modelle dürfen. deviceData: nur, wenn die Frage nach Gerätedaten klingt (im Zweifel lokal). alwaysLocal: immer (wie bis Build 29). category: nie, die Kategorie entscheidet; ein Cloud-Modell antwortet dann ohne Werkzeuge. Gesetzt: im Node-Fenster gesperrt.",
         "en": "When “Automatic” uses a local model for device tools (calendar, reminders, contacts) while they may not go to cloud models. deviceData: only when the question sounds like device data (local when in doubt). alwaysLocal: always (as up to build 29). category: never, the category decides; a cloud model then answers without tools. If set: locked in the node window."
+      },
+      {
+        "key": "SharedLists",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "node"
+        ],
+        "group": "router",
+        "page": "router",
+        "example": false,
+        "de": "Personen dürfen einzelne Listen, etwa „Ausschreibungen“ samt Unterlagen, über diesen Node mit ihrem Team teilen. false: niemand kommt an geteilte Listen heran; vorhandene bleiben auf dem Node liegen. Gesetzt: Schalter im Node-Fenster gesperrt.",
+        "en": "People may share individual lists, such as Tenders with their documents, with their team through this node. false: nobody can reach shared lists; existing ones stay on the node. If set: switch in the node window is locked."
       },
       {
         "key": "ActionToolThreshold",

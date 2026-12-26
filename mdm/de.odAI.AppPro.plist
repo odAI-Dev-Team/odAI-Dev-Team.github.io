@@ -482,6 +482,16 @@
 <integer>4</integer>
 <key>HomeCareLeadDays</key>
 <integer>14</integer>
+<key>ChronicleKeepAudio</key>
+<true/>
+<key>ChronicleSharing</key>
+<false/>
+<key>TendersInToday</key>
+<false/>
+<key>TendersLeadDays</key>
+<integer>7</integer>
+<key>TendersSharing</key>
+<false/>
 <key>SkillsDirectory</key>
 <string>/Library/Application Support/odAI/Skills</string>
 <key>SkillScriptsEnabled</key>

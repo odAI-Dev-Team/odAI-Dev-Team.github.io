@@ -3419,7 +3419,7 @@
     },
     "EnabledModuleIDs": {
       "title": "EnabledModuleIDs",
-      "description": "Built-in modules that are turned on (all are off by default): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause. Listed modules cannot be turned off; other IDs have no effect. BlockedModuleIDs takes precedence. Default: –.",
+      "description": "Built-in modules that are turned on (all are off by default): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause, de.odai.familienchronik, de.odai.ausschreibungen. Listed modules cannot be turned off; other IDs have no effect. BlockedModuleIDs takes precedence. Default: –.",
       "property_order": 810,
       "options": {
         "infoText": "Key: EnabledModuleIDs"
@@ -3798,10 +3798,102 @@
         }
       ]
     },
+    "ChronicleKeepAudio": {
+      "title": "ChronicleKeepAudio",
+      "description": "Family chronicle: keep the audio files of new recordings. false: odAI deletes the audio file once the transcript has been checked. If set: the Keep Audio File switch is locked. Default: true.",
+      "property_order": 910,
+      "options": {
+        "infoText": "Key: ChronicleKeepAudio"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean"
+        }
+      ]
+    },
+    "ChronicleSharing": {
+      "title": "ChronicleSharing",
+      "description": "Family chronicle: share chronicles with family through iCloud. false: no sharing, and chronicles shared by others are not shown; the module itself keeps working. Sharing is always off on school devices, in child profiles and without AllowICloudSync. Default: true.",
+      "property_order": 915,
+      "options": {
+        "infoText": "Key: ChronicleSharing"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean"
+        }
+      ]
+    },
+    "TendersInToday": {
+      "title": "TendersInToday",
+      "description": "Tenders: show deadlines that are about to end and the person's own open requirements in Today. If set: switch in the module's settings is locked. Default: true.",
+      "property_order": 920,
+      "options": {
+        "infoText": "Key: TendersInToday"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "TendersLeadDays": {
+      "title": "TendersLeadDays",
+      "description": "Tenders: how many days before it is due a deadline or the person's own requirement appears in Today (0 to 90; 0: only on the day itself). If set: the choice in the module's settings is locked. Default: 7.",
+      "property_order": 925,
+      "options": {
+        "infoText": "Key: TendersLeadDays"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "integer"
+        }
+      ]
+    },
+    "TendersSharing": {
+      "title": "TendersSharing",
+      "description": "Tenders: share individual tenders through the Node with people on the same team. false: no sharing, and tenders shared by others are not shown; the module itself keeps working. If set: switch in the module's settings is locked. Default: true.",
+      "property_order": 930,
+      "options": {
+        "infoText": "Key: TendersSharing"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
     "SkillsDirectory": {
       "title": "SkillsDirectory",
       "description": "Folder with company skills on the Mac, e.g. distributed by package: one SKILL.md with its files per subfolder. odAI only reads it and checks every skill like an import. Company skills win over own skills with the same name. Default: –.",
-      "property_order": 910,
+      "property_order": 935,
       "options": {
         "infoText": "Key: SkillsDirectory"
       },
@@ -3819,7 +3911,7 @@
     "SkillScriptsEnabled": {
       "title": "SkillScriptsEnabled",
       "description": "Run skill scripts in an isolated Linux VM (Apple's “container”, must be installed). Every run needs approval. If set: switch under Settings › Skills › Scripts is locked. Default: false.",
-      "property_order": 915,
+      "property_order": 940,
       "options": {
         "infoText": "Key: SkillScriptsEnabled"
       },
@@ -3838,7 +3930,7 @@
     "SkillScriptImage": {
       "title": "SkillScriptImage",
       "description": "Container image (OCI) for scripts, e.g. your own with approved libraries. Needs python3, sh and, if required, node, ruby, perl, php. Default: docker.io/library/python:3.13-alpine.",
-      "property_order": 920,
+      "property_order": 945,
       "options": {
         "infoText": "Key: SkillScriptImage"
       },
@@ -3857,7 +3949,7 @@
     "SkillScriptNetwork": {
       "title": "SkillScriptNetwork",
       "description": "Network inside the script container. false: no internet and no local network (only starts if the installed version can turn the network off). Default: false.",
-      "property_order": 925,
+      "property_order": 950,
       "options": {
         "infoText": "Key: SkillScriptNetwork"
       },
@@ -3876,7 +3968,7 @@
     "SkillScriptTimeoutSeconds": {
       "title": "SkillScriptTimeoutSeconds",
       "description": "Maximum run time of a script in seconds (5 to 1800). The VM is stopped afterwards. Default: 60.",
-      "property_order": 930,
+      "property_order": 955,
       "options": {
         "infoText": "Key: SkillScriptTimeoutSeconds"
       },
@@ -3895,7 +3987,7 @@
     "SkillScriptMemoryMB": {
       "title": "SkillScriptMemoryMB",
       "description": "Memory of the script VM in MB (256 to 16384). Default: 1024.",
-      "property_order": 935,
+      "property_order": 960,
       "options": {
         "infoText": "Key: SkillScriptMemoryMB"
       },
@@ -3914,7 +4006,7 @@
     "SkillScriptAutoInstall": {
       "title": "SkillScriptAutoInstall",
       "description": "odAI may set up Apple's “container” itself: download the signed package from GitHub, check signature and Team ID, open the macOS installer (the person enters the admin password there) and start “container”. false: admins distribute the package themselves; odAI then only shows the status. Default: true.",
-      "property_order": 940,
+      "property_order": 965,
       "options": {
         "infoText": "Key: SkillScriptAutoInstall"
       },
@@ -3933,7 +4025,7 @@
     "SkillScriptSaveToProject": {
       "title": "SkillScriptSaveToProject",
       "description": "Save a script's result files (out/) in the chat's project: in the project's work folder, otherwise among the project's files. false: temporary folder only. If set: switch is locked. Default: true.",
-      "property_order": 945,
+      "property_order": 970,
       "options": {
         "infoText": "Key: SkillScriptSaveToProject"
       },
@@ -3952,7 +4044,7 @@
     "SkillScriptCloudModels": {
       "title": "SkillScriptCloudModels",
       "description": "Run skill scripts with cloud models that can call tools, too. The model then only gets run_skill_script and read_skill_file; every run needs approval, output is redacted before it reaches the cloud. If set: switch is locked. Default: false.",
-      "property_order": 950,
+      "property_order": 975,
       "options": {
         "infoText": "Key: SkillScriptCloudModels"
       },
@@ -3971,7 +4063,7 @@
     "SSOIssuer": {
       "title": "SSOIssuer",
       "description": "OpenID Connect issuer for company sign-in. Default: –.",
-      "property_order": 955,
+      "property_order": 980,
       "options": {
         "infoText": "Key: SSOIssuer"
       },
@@ -3989,7 +4081,7 @@
     "SSOClientID": {
       "title": "SSOClientID",
       "description": "Client ID of the app registration (public client, no secret). Default: –.",
-      "property_order": 960,
+      "property_order": 985,
       "options": {
         "infoText": "Key: SSOClientID"
       },
@@ -4007,7 +4099,7 @@
     "SSOGroupClaim": {
       "title": "SSOGroupClaim",
       "description": "Claim that holds the groups. Default: groups.",
-      "property_order": 965,
+      "property_order": 990,
       "options": {
         "infoText": "Key: SSOGroupClaim"
       },
@@ -4026,7 +4118,7 @@
     "SSOScopes": {
       "title": "SSOScopes",
       "description": "Additional scopes. Default for Entra: Files.Read.All and Sites.Read.All. Default: –.",
-      "property_order": 970,
+      "property_order": 995,
       "options": {
         "infoText": "Key: SSOScopes"
       },
@@ -4047,7 +4139,7 @@
     "AllowSharePoint": {
       "title": "AllowSharePoint",
       "description": "false: no SharePoint/OneDrive sources and no Graph permissions; existing sources stop being searchable at once. Default: true.",
-      "property_order": 975,
+      "property_order": 1000,
       "options": {
         "infoText": "Key: AllowSharePoint"
       },
@@ -4066,7 +4158,7 @@
     "BlockedKnowledgeSources": {
       "title": "BlockedKnowledgeSources",
       "description": "Knowledge source kinds that are turned off. Existing sources of these kinds are removed from the index. Default: none.",
-      "property_order": 980,
+      "property_order": 1005,
       "options": {
         "infoText": "Key: BlockedKnowledgeSources"
       },
@@ -4103,7 +4195,7 @@
     "TeamKnowledgeCloudPolicy": {
       "title": "TeamKnowledgeCloudPolicy",
       "description": "Minimum cloud tier for team knowledge from the node: localOnly (hits never go to cloud models), redacted (Cloud with Replacement) or allowed. Can only tighten; the stricter of node and profile applies. Default: the node's tier.",
-      "property_order": 985,
+      "property_order": 1010,
       "options": {
         "infoText": "Key: TeamKnowledgeCloudPolicy"
       },
@@ -4126,7 +4218,7 @@
     "GoogleDriveClientID": {
       "title": "GoogleDriveClientID",
       "description": "Client ID of the Google Drive app registration for OAuth sign-in. Locks the field in odAI. Default: –.",
-      "property_order": 990,
+      "property_order": 1015,
       "options": {
         "infoText": "Key: GoogleDriveClientID"
       },
@@ -4144,7 +4236,7 @@
     "DropboxClientID": {
       "title": "DropboxClientID",
       "description": "Client ID of the Dropbox (App key) app registration for OAuth sign-in. Locks the field in odAI. Default: –.",
-      "property_order": 995,
+      "property_order": 1020,
       "options": {
         "infoText": "Key: DropboxClientID"
       },
@@ -4162,7 +4254,7 @@
     "NotionClientID": {
       "title": "NotionClientID",
       "description": "Client ID of the Notion app registration for OAuth sign-in. Locks the field in odAI. Default: –.",
-      "property_order": 1000,
+      "property_order": 1025,
       "options": {
         "infoText": "Key: NotionClientID"
       },
@@ -4180,7 +4272,7 @@
     "ConfluenceClientID": {
       "title": "ConfluenceClientID",
       "description": "Client ID of the Atlassian (Confluence) app registration for OAuth sign-in. Locks the field in odAI. Default: –.",
-      "property_order": 1005,
+      "property_order": 1030,
       "options": {
         "infoText": "Key: ConfluenceClientID"
       },
@@ -4198,7 +4290,7 @@
     "GitHubClientID": {
       "title": "GitHubClientID",
       "description": "Client ID of the GitHub app registration for OAuth sign-in. Locks the field in odAI. Default: –.",
-      "property_order": 1010,
+      "property_order": 1035,
       "options": {
         "infoText": "Key: GitHubClientID"
       },
@@ -4216,7 +4308,7 @@
     "AllowSameAccountPairing": {
       "title": "AllowSameAccountPairing",
       "description": "false: no code-free pairing with a node, even if device and node use the same private Apple Account. Always off on managed devices. Default: true.",
-      "property_order": 1015,
+      "property_order": 1040,
       "options": {
         "infoText": "Key: AllowSameAccountPairing"
       },
@@ -4235,7 +4327,7 @@
     "AllowCoreAI": {
       "title": "AllowCoreAI",
       "description": "false: Core AI (Preview) stays off and cannot be turned on; Core AI models do not appear in the model picker and cannot be added. Default: people may turn it on themselves. Default: true.",
-      "property_order": 1020,
+      "property_order": 1045,
       "options": {
         "infoText": "Key: AllowCoreAI"
       },
@@ -4254,7 +4346,7 @@
     "CoreAIEnabled": {
       "title": "CoreAIEnabled",
       "description": "Forces Core AI (Preview) on (true) or off (false); the switch is then locked. AllowCoreAI = false and NodeOnly take precedence. Applies immediately, without a restart. Without a suitable system (27.2) or enough memory, Core AI stays off anyway. Default: off, people decide.",
-      "property_order": 1025,
+      "property_order": 1050,
       "options": {
         "infoText": "Key: CoreAIEnabled"
       },
@@ -4272,7 +4364,7 @@
     "CoreAIModels": {
       "title": "CoreAIModels",
       "description": "Only add and use these Core AI models (catalog IDs: qwen3.5-2b, qwen3.5-4b, gemma-4-e2b, qwen3-embedding-0.6b). Empty list: none. Models already added but not allowed disappear from the model picker immediately. Default: all.",
-      "property_order": 1030,
+      "property_order": 1055,
       "options": {
         "infoText": "Key: CoreAIModels"
       },
@@ -4293,7 +4385,7 @@
     "AllowCoreAICommunityBundles": {
       "title": "AllowCoreAICommunityBundles",
       "description": "false: no ready-made community Core AI bundles from Hugging Face (not from Apple). Then only own exports (folders) and bundles the node builds with Apple's recipes and distributes. Otherwise only a fixed, reviewed commit is downloaded; ModelAllowList, ModelBlockList, CoreAIModels and the company mirror apply here too. Default: true.",
-      "property_order": 1035,
+      "property_order": 1060,
       "options": {
         "infoText": "Key: AllowCoreAICommunityBundles"
       },
@@ -4312,7 +4404,7 @@
     "DebugLoggingEnabled": {
       "title": "DebugLoggingEnabled",
       "description": "Verbose logging (debug/info) to the console. odAI always logs errors and warnings. When set, the \"Verbose Logging\" switch under \"Diagnostics & Support\" is locked. Content, codes and keys are never logged. Default: false.",
-      "property_order": 1040,
+      "property_order": 1065,
       "options": {
         "infoText": "Key: DebugLoggingEnabled"
       },
@@ -4331,7 +4423,7 @@
     "AllowDiagnosticsExport": {
       "title": "AllowDiagnosticsExport",
       "description": "false: \"Export Diagnostic Data…\" is hidden. The export is redacted (no content, codes or emails) and only goes to someone if the person shares it. Default: true.",
-      "property_order": 1045,
+      "property_order": 1070,
       "options": {
         "infoText": "Key: AllowDiagnosticsExport"
       },
@@ -4350,7 +4442,7 @@
     "ReplyAutoRetry": {
       "title": "ReplyAutoRetry",
       "description": "Reply errors: how often odAI silently retries after a network or server error (including rate limit 429) before any text is shown: 0 (off), 1 or 2. When set, the setting is locked. Default: 1.",
-      "property_order": 1050,
+      "property_order": 1075,
       "options": {
         "infoText": "Key: ReplyAutoRetry"
       },
@@ -4369,7 +4461,7 @@
     "ReplyRetryDelaySeconds": {
       "title": "ReplyRetryDelaySeconds",
       "description": "Delay before a silent retry in seconds (1 to 30). If the provider asks for longer via Retry-After, that value applies (up to 60 s). Default: 2.",
-      "property_order": 1055,
+      "property_order": 1080,
       "options": {
         "infoText": "Key: ReplyRetryDelaySeconds"
       },
@@ -4388,7 +4480,7 @@
     "ReplyFallback": {
       "title": "ReplyFallback",
       "description": "Fall back to another model: off, sameTier (local only to local, cloud only to cloud), localAllowed (also cloud to local), cloudAllowed (also local to cloud). Never local to cloud when routing tier, Focus, team knowledge, missing consent or MDM forbid it. Default: sameTier.",
-      "property_order": 1060,
+      "property_order": 1085,
       "options": {
         "infoText": "Key: ReplyFallback"
       },
@@ -4413,7 +4505,7 @@
     "ReplyFallbackOrder": {
       "title": "ReplyFallbackOrder",
       "description": "Preferred fallback models in this order (provider IDs, node models such as auto, or display names). Others follow. Default: automatic.",
-      "property_order": 1065,
+      "property_order": 1090,
       "options": {
         "infoText": "Key: ReplyFallbackOrder"
       },
@@ -4434,7 +4526,7 @@
     "ReplyShowResendButton": {
       "title": "ReplyShowResendButton",
       "description": "Show the “Send again” button below the error line. Default: true.",
-      "property_order": 1070,
+      "property_order": 1095,
       "options": {
         "infoText": "Key: ReplyShowResendButton"
       },
@@ -4453,7 +4545,7 @@
     "ReplyKeepPartialAnswer": {
       "title": "ReplyKeepPartialAnswer",
       "description": "If a reply stops midway, the text so far stays. false: the partial reply is removed. Default: true.",
-      "property_order": 1075,
+      "property_order": 1100,
       "options": {
         "infoText": "Key: ReplyKeepPartialAnswer"
       },
@@ -4472,7 +4564,7 @@
     "ReplyFailureReporting": {
       "title": "ReplyFailureReporting",
       "description": "Report reply errors to the node admin: off, countOnly (counts per error kind) or withText (also the shortened error message, never question or answer). The node shows them in its Live view. Default: countOnly.",
-      "property_order": 1080,
+      "property_order": 1105,
       "options": {
         "infoText": "Key: ReplyFailureReporting"
       },

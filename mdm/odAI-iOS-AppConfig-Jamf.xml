@@ -459,6 +459,16 @@
   <integer>4</integer>
   <key>HomeCareLeadDays</key>
   <integer>14</integer>
+  <key>ChronicleKeepAudio</key>
+  <true/>
+  <key>ChronicleSharing</key>
+  <false/>
+  <key>TendersInToday</key>
+  <false/>
+  <key>TendersLeadDays</key>
+  <integer>7</integer>
+  <key>TendersSharing</key>
+  <false/>
   <key>SSOIssuer</key>
   <string>https://login.microsoftonline.com/TENANT-ID/v2.0</string>
   <key>SSOClientID</key>

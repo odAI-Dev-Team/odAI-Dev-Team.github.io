@@ -243,6 +243,8 @@
 <true/>
 <key>DeviceToolsRouting</key>
 <string>deviceData</string>
+<key>SharedLists</key>
+<false/>
 <key>ActionToolThreshold</key>
 <integer>90</integer>
 <key>ActionCategory</key>

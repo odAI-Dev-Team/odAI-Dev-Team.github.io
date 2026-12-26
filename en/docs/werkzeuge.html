@@ -304,6 +304,17 @@
 <p>Bookings, cards and documents are read by the Apple model on your device, never a node or the cloud. You check what it finds before odAI saves it. Without Apple Intelligence, you enter the details yourself.</p>
 <p>Where entries are stored: texts and links in the inbox, trips and bookings, decks, cards and progress, and devices and maintenance sync through your iCloud. Everything else stays on your device only, such as files in the inbox, receipts, learning sources and device documents.</p>
 
+<h2 id="chronicle-tenders">Family Chronicle and Tenders</h2>
+<p>Since Build 87, odAI comes with two more modules. They are off by default too. Turn them on under <b>All Modules</b>, your organization with <code>EnabledModuleIDs</code>.</p>
+<ul>
+  <li><b>Family Chronicle</b>: record and keep stories from your family. Before every recording, odAI asks for the consent of the person telling the story under <b>Ask first</b>. Without that yes, no recording starts. The transcript is made on your device, and you check and edit it. <b>Keep Audio File</b> sets whether the audio stays afterwards, via MDM with <code>ChronicleKeepAudio</code>. If it's off, odAI deletes the audio file once you've checked the transcript. <b>Export</b> saves a chronicle as a folder, ZIP or PDF, with photos without their location. Sharing with family comes in a later build.</li>
+  <li><b>Tenders</b>: find, assign and check off requirements and deadlines from tender documents, each with its place in the document. The documents are read by the Apple model on your device, never a node or the cloud. odAI only takes over deadlines once you've confirmed them. The next submission appears in “Today”. You set in the module whether, and how many days ahead, via MDM with <code>TendersInToday</code> and <code>TendersLeadDays</code> (7 days by default).</li>
+</ul>
+<p>Where entries are stored: the texts and details of a chronicle and a tender's list, status, dates and notes sync through your iCloud. Audio files, photos and documents stay on the device you added them with. Chronicle audio files and photos are not in the odAI backup. Save them with <b>Export</b>.</p>
+<h3 id="shared-lists">Share Tenders with Your Team</h3>
+<p>When you're connected to a node, you can share a tender with people on your team. The whole list then goes to the node: status, people responsible, notes, deadlines, the exact passages and the documents. It is removed from your iCloud. If two people change the same field, you decide which version applies. When you stop sharing, the tender belongs to you alone again, and the node deletes it together with its documents. Via MDM: <code>TendersSharing</code>.</p>
+<p>Admins allow this on the node under <b>Routing › Router</b>, section <b>Shared Lists</b>, via MDM with <code>SharedLists</code> (on by default). Shared lists are stored on the node and in its backups. Admins see neither contents nor any analysis there.</p>
+
 <div class="pager"><a href="agenten.html">← Agents and schedules</a><a href="vorlagen.html">Template gallery →</a></div>
 </article>
 </div>
