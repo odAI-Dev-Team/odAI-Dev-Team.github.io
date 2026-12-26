@@ -292,6 +292,18 @@
 <p>Via MDM: <code>AllowModuleGallery</code>, and with <code>BlockedModuleIDs</code> your organization blocks modules itself. The gallery rules are in the <a href="https://github.com/odAI-Dev-Team/odAI-Gallery"><span class="nw">odAI-Gallery</span></a> repository.</p>
 <p>When you turn modules on, odAI pins the first five in the sidebar.</p>
 
+<h2 id="more-modules">Today, Inbox, Trips, Learn and Household</h2>
+<p>Since Build 86, odAI comes with four more modules, plus the <b>Today</b> page. These modules are off by default too. Turn them on under <b>All Modules</b>, your organization with <code>EnabledModuleIDs</code>.</p>
+<ul>
+  <li><b>Today</b> shows on one page what needs you today, from all modules that are on, and you can ask a question about your day. <b>Customize Today</b> lets you choose the day plan, outlook, sources, hints and a morning notification. These settings stay on your device. Via MDM: <code>TodayPlan</code>, <code>TodayOutlook</code>, <code>TodayHints</code>, <code>TodayHintsMax</code>, <code>TodayMorningNotification</code>, <code>TodayMorningNotificationTime</code>.</li>
+  <li><b>Inbox</b>: whatever you drop in through the share menu, as a file or as a note lands here first. Later you sort it or read it. odAI suggests where an entry fits, for example a letter, a trip or a project.</li>
+  <li><b>Trips</b>: bookings for each trip in one timeline, with local times and the receipt. On the day before and the day of travel, the next booking appears in “Today”. odAI points out gaps, such as a night without accommodation.</li>
+  <li><b>Learn</b>: flashcards from your own documents, each with its place in the source. Your progress is private.</li>
+  <li><b>Household</b>: devices, warranty and maintenance at a glance, from an invoice, warranty card, rating plate or manual. You set in the module how many days ahead maintenance appears under “Coming Up”, via MDM with <code>HomeCareLeadDays</code>. The module doesn't control any devices.</li>
+</ul>
+<p>Bookings, cards and documents are read by the Apple model on your device, never a node or the cloud. You check what it finds before odAI saves it. Without Apple Intelligence, you enter the details yourself.</p>
+<p>Where entries are stored: texts and links in the inbox, trips and bookings, decks, cards and progress, and devices and maintenance sync through your iCloud. Everything else stays on your device only, such as files in the inbox, receipts, learning sources and device documents.</p>
+
 <div class="pager"><a href="agenten.html">← Agents and schedules</a><a href="vorlagen.html">Template gallery →</a></div>
 </article>
 </div>

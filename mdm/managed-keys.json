@@ -2988,8 +2988,8 @@
         "example": [
           "de.odai.zusagen"
         ],
-        "de": "Mitgelieferte Module, die eingeschaltet sind (ab Werk sind alle aus): de.odai.briefe-fristen, de.odai.zusagen. Gesetzte Module lassen sich nicht ausschalten; andere Kennungen haben keine Wirkung. BlockedModuleIDs geht vor.",
-        "en": "Built-in modules that are turned on (all are off by default): de.odai.briefe-fristen, de.odai.zusagen. Listed modules cannot be turned off; other IDs have no effect. BlockedModuleIDs takes precedence."
+        "de": "Mitgelieferte Module, die eingeschaltet sind (ab Werk sind alle aus): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause. Gesetzte Module lassen sich nicht ausschalten; andere Kennungen haben keine Wirkung. BlockedModuleIDs geht vor.",
+        "en": "Built-in modules that are turned on (all are off by default): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause. Listed modules cannot be turned off; other IDs have no effect. BlockedModuleIDs takes precedence."
       },
       {
         "key": "LetterReminderDays",
@@ -3038,6 +3038,233 @@
         "example": false,
         "de": "„Zusagen“: nach einem Meeting Zusagen vorschlagen. Erkannt wird nur mit dem Apple-Modell auf dem Gerät, gespeichert erst nach „Übernehmen“. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Commitments: suggest commitments after a meeting. Detection uses only Apple's on-device model; nothing is saved until “Accept”. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "TodayPlan",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": true,
+        "de": "„Heute“: Tagesplan mit Terminen, fälligen Erinnerungen und heute Fälligem aus Modulen. Ab Werk aus, bis die Person das Angebot annimmt. Den Zugriff auf Kalender und Erinnerungen fragt weiterhin das System. Welche Kalender zählen, regelt CalendarSources. Gesetzt: Schalter in „Heute anpassen“ gesperrt.",
+        "en": "Today: day plan with events, due reminders and module entries due today. Off by default until the person accepts the offer. The system still asks for access to calendars and reminders. CalendarSources controls which calendars count. If set: switch in Customize Today is locked."
+      },
+      {
+        "key": "TodayOutlook",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": true,
+        "de": "„Heute“: Vorausblick auf die nächsten 7 Tage, nur Fristen, Überschneidungen und volle Tage ohne Pause. Ab Werk aus, bis die Person das Angebot annimmt. Gesetzt: Schalter in „Heute anpassen“ gesperrt.",
+        "en": "Today: outlook on the next 7 days, only deadlines, overlaps and full days without a break. Off by default until the person accepts the offer. If set: switch in Customize Today is locked."
+      },
+      {
+        "key": "TodayHints",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Heute“: Hinweise mit Grund, etwa eine überfällige Erinnerung. Feste Regeln auf dem Gerät, ohne Modell. Gesetzt: Schalter in „Heute anpassen“ gesperrt.",
+        "en": "Today: hints with a reason, such as an overdue reminder. Fixed rules on the device, no model. If set: switch in Customize Today is locked."
+      },
+      {
+        "key": "TodayHintsMax",
+        "type": "integer",
+        "default": 3,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": 2,
+        "de": "„Heute“: höchstens so viele Hinweise am Tag (1 bis 3). Gesetzt: Auswahl gesperrt.",
+        "en": "Today: at most this many hints per day (1 to 3). If set: choice is locked."
+      },
+      {
+        "key": "TodayMorningNotification",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Heute“: Mitteilung jeden Morgen, ohne Inhalte. Die Uhrzeit setzt TodayMorningNotificationTime. Die Erlaubnis für Mitteilungen fragt weiterhin das System. Gesetzt: Schalter in „Heute anpassen“ gesperrt.",
+        "en": "Today: notification every morning, without any content. TodayMorningNotificationTime sets the time. The system still asks for permission to notify. If set: switch in Customize Today is locked."
+      },
+      {
+        "key": "TodayMorningNotificationTime",
+        "type": "string",
+        "default": "08:00",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": "07:30",
+        "de": "„Heute“: Uhrzeit der Mitteilung am Morgen in Ortszeit, als HH:MM (00:00 bis 23:59). Schaltet die Mitteilung nicht selbst ein, siehe TodayMorningNotification. Gesetzt: Auswahl gesperrt; eine unlesbare Angabe zählt nicht.",
+        "en": "Today: time of the morning notification in local time, as HH:MM (00:00 to 23:59). Does not turn the notification on by itself, see TodayMorningNotification. If set: choice is locked; an unreadable value is ignored."
+      },
+      {
+        "key": "InboxShareTarget",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Eingang“: beim Teilen auf iPhone und iPad „Eingang“ als Ziel anbieten. Wirkt nur, wenn das Modul an und nicht gesperrt ist; sonst teilt man wie bisher in einen neuen Chat. Auf dem Mac ohne Wirkung. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Inbox: offer “Inbox” as a destination when sharing on iPhone and iPad. Only applies if the module is on and not blocked; otherwise sharing opens a new chat as before. No effect on the Mac. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "InboxSavePageText",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Eingang“: für „Später lesen“ den Text einer abgelegten Seite laden und auf dem Gerät speichern. Nur öffentliche Adressen; auf Schülergeräten, im Kinderprofil und mit NodeOnly lädt das Gerät nie selbst. false: Es bleibt nur der Link; schon gespeicherte Seitentexte bleiben lesbar. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Inbox: for Read Later, load the text of a saved page and store it on the device. Public addresses only; on student devices, in the child profile and with NodeOnly the device never loads pages itself. false: only the link is kept; page texts already stored stay readable. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "TripsInToday",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Reisen“: am Vortag und am Reisetag die nächste Buchung in „Heute“ zeigen. Wirkt nur, wenn das Modul an und nicht gesperrt ist. Steht die Buchung am Reisetag schon als Termin im Tagesplan, erscheint sie nicht doppelt. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Trips: show the next booking in Today on the day before and on the day of travel. Only applies if the module is on and not blocked. If the booking is already an event in the day plan on the day of travel, it is not shown twice. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "TripsShowChecks",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Reisen“: in einer Reise unter „Bitte prüfen“ auf Unstimmigkeiten hinweisen, etwa eine Nacht ohne Unterkunft, eine Überschneidung oder eine Ankunft vor der Abfahrt. odAI rechnet das auf dem Gerät aus den gespeicherten Buchungen. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Trips: point out inconsistencies in a trip under “Please Check”, such as a night without lodging, an overlap or an arrival before the departure. odAI works this out on the device from the saved bookings. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "LearnInToday",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Lernen“: in „Heute“ eine Zeile mit der Zahl der Karten zeigen, die heute dran sind. Wirkt nur, wenn das Modul an und nicht gesperrt ist. Die Zahl bleibt auf dem Gerät. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Learning: show a line in Today with the number of cards due today. Only applies if the module is on and not blocked. The number stays on the device. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "LearnDailyLimit",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "20",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": 20,
+        "de": "„Lernen“: höchstens so viele verschiedene Karten je Stapel und Tag (1 bis 500). Der Rest kommt an den nächsten Tagen dran. Gesetzt: gilt für jeden Stapel, die Auswahl in den Einstellungen und im Stapel ist gesperrt.",
+        "en": "Learning: at most this many different cards per deck and day (1 to 500). The rest follows on the next days. If set: applies to every deck, and the choice in the settings and in the deck is locked."
+      },
+      {
+        "key": "LearnSharing",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Lernen“: einen Stapel als Kopie über das Teilen-Menü weitergeben. Eine Kopie enthält nie den Lernstand, Textstellen aus der Quelle nur, wenn die Person sie dazunimmt. false: „Kopie weitergeben …“ fehlt; der Export als Datei richtet sich weiter nach AllowDataExport. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Learning: share a deck as a copy from the share menu. A copy never contains the learning progress, and passages from the source only if the person includes them. false: “Share a Copy …” is not available; exporting to a file still follows AllowDataExport. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "HomeInToday",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Zuhause“: bald fällige Wartung und endende Garantien in „Heute“ zeigen. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Household: show maintenance that is due soon and warranties that are about to end in Today. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "HomeWarrantyLeadWeeks",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "4",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": 4,
+        "de": "„Zuhause“: so viele Wochen vor dem Ende einer Garantie weist odAI darauf hin (1 bis 52). Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt.",
+        "en": "Household: how many weeks before a warranty ends odAI points it out (1 to 52). If set: the choice in the module's settings is locked."
+      },
+      {
+        "key": "HomeCareLeadDays",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "14",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": 14,
+        "de": "„Zuhause“: so viele Tage vor dem Termin steht eine Wartung unter „Bald fällig“ (0 bis 180; 0: erst am Tag selbst). Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt.",
+        "en": "Household: how many days before it is due maintenance appears under Coming Up (0 to 180; 0: only on the day itself). If set: the choice in the module's settings is locked."
       },
       {
         "key": "SkillsDirectory",

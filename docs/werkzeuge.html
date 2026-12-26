@@ -292,6 +292,18 @@
 <p>Per MDM: <code>AllowModuleGallery</code>, und mit <code>BlockedModuleIDs</code> sperrt deine Organisation Module selbst. Die Regeln der Galerie stehen im Repo <a href="https://github.com/odAI-Dev-Team/odAI-Gallery"><span class="nw">odAI-Gallery</span></a>.</p>
 <p>Wenn du Module einschaltest, heftet odAI die ersten fünf in der Seitenleiste an.</p>
 
+<h2 id="weitere-module">Heute, Eingang, Reisen, Lernen und Zuhause</h2>
+<p>Seit Build 86 bringt odAI vier weitere Module mit, dazu die Seite <b>Heute</b>. Auch diese Module sind ab Werk aus. Du schaltest sie unter <b>Alle Module</b> ein, deine Organisation mit <code>EnabledModuleIDs</code>.</p>
+<ul>
+  <li><b>Heute</b> zeigt auf einer Seite, was dich heute braucht, aus allen eingeschalteten Modulen, und du kannst eine Frage zu deinem Tag stellen. Mit <b>Heute anpassen</b> wählst du Tagesplan, Vorausblick, Quellen, Hinweise und eine Mitteilung am Morgen. Diese Einstellungen bleiben auf deinem Gerät. Per MDM: <code>TodayPlan</code>, <code>TodayOutlook</code>, <code>TodayHints</code>, <code>TodayHintsMax</code>, <code>TodayMorningNotification</code>, <code>TodayMorningNotificationTime</code>.</li>
+  <li><b>Eingang</b>: Was du über das <span class="nw">Teilen-Menü</span>, als Datei oder als Notiz ablegst, landet erst hier. Später sortierst du es ein oder liest es. odAI schlägt vor, wohin ein Eintrag passt, etwa in einen Brief, eine Reise oder ein Projekt.</li>
+  <li><b>Reisen</b>: Buchungen je Reise in einem Ablauf, mit Ortszeiten und Beleg. Am Vortag und am Reisetag steht die nächste Buchung in „Heute“. odAI weist auf Lücken hin, etwa eine Nacht ohne Unterkunft.</li>
+  <li><b>Lernen</b>: Karteikarten aus deinen eigenen Unterlagen, jede mit ihrer Stelle in der Quelle. Dein Lernstand ist privat.</li>
+  <li><b>Zuhause</b>: Geräte, Garantie und Wartung im Blick, aus Rechnung, Garantiekarte, Typenschild oder Handbuch. Wie viele Tage vorher eine Wartung unter „Bald fällig“ steht, stellst du im Modul ein, per MDM mit <code>HomeCareLeadDays</code>. Das Modul steuert keine Geräte.</li>
+</ul>
+<p>Buchungen, Karten und Unterlagen liest das <span class="nw">Apple-Modell</span> auf deinem Gerät, nie ein Node oder die Cloud. Was du findest, prüfst du, bevor odAI es sichert. Ohne Apple Intelligence trägst du die Angaben selbst ein.</p>
+<p>Wo die Einträge liegen: Texte und Links im Eingang, Reisen und Buchungen, Stapel, Karten und Lernstand sowie Geräte und Wartung gleicht odAI über deine iCloud ab. Alles andere bleibt nur auf deinem Gerät, etwa Dateien im Eingang, Belege, Quellen zum Lernen und Unterlagen zu Geräten.</p>
+
 <div class="pager"><a href="agenten.html">← Agenten und Zeitplan</a><a href="vorlagen.html"><span class="nw">Vorlagen-Galerie</span> →</a></div>
 </article>
 </div>
