@@ -135,8 +135,12 @@ instead. The Node then checks the images on the Mac with Apple Vision. A
 classification model chosen by your organization may receive an excerpt
 of the request before pseudonymization. Devices report to the Node how
 often an answer failed, depending on the setting with a shortened error
-message, never with the question or answer. The Node can notify admins
-by email or webhook; the organization chooses the recipients.</p>
+message, never with the question or answer. After each backup, your
+device reports its backup status to the node: the day without the time,
+the test result, the type of lock and location, the size and a short
+error text, never content. Managed devices report this by default,
+private devices only if you turn it on. The Node can notify admins by
+email or webhook; the organization chooses the recipients.</p>
 <p>5.7a School mode. If a school uses odAI in school mode, the school is
 responsible for the processing. Teachers can set assignments and see
 their group’s submissions, but no chats. In the Node’s log, students
