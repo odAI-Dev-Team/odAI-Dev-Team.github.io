@@ -2578,6 +2578,20 @@
         "en": "Include the knowledge search index. Without it, odAI rebuilds the index after a restore."
       },
       {
+        "key": "BackupIncludeLocalModules",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "backup",
+        "page": "backup",
+        "example": false,
+        "de": "Module, die nur auf dem Gerät liegen („Briefe und Fristen“, „Notfallmappe“, Belege und Unterlagen anderer Module), im verschlüsselten Backup mitsichern. Ab Werk aus. Wirkungslos, sobald BackupRecoveryCertificate gesetzt ist: Dann könnte die IT das Backup öffnen. Gesetzt: Schalter in der App gesperrt.",
+        "en": "Include modules that stay on the device (Letters and Deadlines, Emergency Folder, receipts and documents of other modules) in the encrypted backup. Off by default. Has no effect once BackupRecoveryCertificate is set, because IT could then open the backup. If set: switch in the app is locked."
+      },
+      {
         "key": "BackupRecoveryCertificate",
         "type": "string",
         "default": null,
@@ -2988,8 +3002,8 @@
         "example": [
           "de.odai.zusagen"
         ],
-        "de": "Mitgelieferte Module, die eingeschaltet sind (ab Werk sind alle aus): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause, de.odai.familienchronik, de.odai.ausschreibungen. Gesetzte Module lassen sich nicht ausschalten; andere Kennungen haben keine Wirkung. BlockedModuleIDs geht vor.",
-        "en": "Built-in modules that are turned on (all are off by default): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause, de.odai.familienchronik, de.odai.ausschreibungen. Listed modules cannot be turned off; other IDs have no effect. BlockedModuleIDs takes precedence."
+        "de": "Mitgelieferte Module, die eingeschaltet sind (ab Werk sind alle aus): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause, de.odai.familienchronik, de.odai.ausschreibungen, de.odai.unterrichtsreihe, de.odai.einarbeitung, de.odai.bestellungen. Gesetzte Module lassen sich nicht ausschalten; andere Kennungen haben keine Wirkung. BlockedModuleIDs geht vor.",
+        "en": "Built-in modules that are turned on (all are off by default): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause, de.odai.familienchronik, de.odai.ausschreibungen, de.odai.unterrichtsreihe, de.odai.einarbeitung, de.odai.bestellungen. Listed modules cannot be turned off; other IDs have no effect. BlockedModuleIDs takes precedence."
       },
       {
         "key": "LetterReminderDays",
@@ -3150,6 +3164,33 @@
         "example": false,
         "de": "„Eingang“: für „Später lesen“ den Text einer abgelegten Seite laden und auf dem Gerät speichern. Nur öffentliche Adressen; auf Schülergeräten, im Kinderprofil und mit NodeOnly lädt das Gerät nie selbst. false: Es bleibt nur der Link; schon gespeicherte Seitentexte bleiben lesbar. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Inbox: for Read Later, load the text of a saved page and store it on the device. Public addresses only; on student devices, in the child profile and with NodeOnly the device never loads pages itself. false: only the link is kept; page texts already stored stay readable. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "InboxCalendarTarget",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Eingang“: „Kalender“ als Ziel anbieten. odAI erkennt Termine nur auf dem Gerät und trägt erst nach Prüfung und Tippen in Apple Kalender ein; Einladungen und Antworten verschickt es nie. false: Ziel und Vorschlag entfallen. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Inbox: offer Calendar as a destination. odAI recognizes appointments on the device only and adds them to Apple Calendar only after review and a tap; it never sends invitations or replies. false: destination and suggestion are removed. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "InboxMailAppointments",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Eingang“ in odAI Pro: Termine aus Apple Mail vorschlagen. odAI liest nur Postfächer, die die Person selbst wählt (dieselben wie für „Bestellungen“), nur auf diesem Mac, und trägt nichts ohne sie ein. Braucht den Festplattenvollzugriff. false: gesperrt. Ohne Wirkung, wenn InboxCalendarTarget false ist. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Inbox in odAI Pro: suggest appointments from Apple Mail. odAI reads only mailboxes the person chooses (the same as for Orders), only on this Mac, and adds nothing without them. Requires Full Disk Access. false: blocked. No effect if InboxCalendarTarget is false. If set: switch in the module's settings is locked."
       },
       {
         "key": "TripsInToday",
@@ -3338,6 +3379,148 @@
         "example": false,
         "de": "„Ausschreibungen“: einzelne Ausschreibungen über den Node mit Personen aus dem eigenen Team teilen. false: kein Teilen, geteilte Ausschreibungen anderer sind nicht zu sehen; das Modul selbst läuft weiter. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Tenders: share individual tenders through the Node with people on the same team. false: no sharing, and tenders shared by others are not shown; the module itself keeps working. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "LessonsInToday",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Unterrichtsreihe“: die nächste Stunde, bei der noch etwas fehlt, in „Heute“ zeigen. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Lesson series: show the next lesson that still has something missing in Today. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "LessonsSharing",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Unterrichtsreihe“: einzelne Reihen über den Node mit Lehrkräften aus dem eigenen Team teilen. false: kein Teilen, geteilte Reihen anderer sind nicht zu sehen; das Modul selbst läuft weiter. Schülerkonten können Reihen nie sehen, unabhängig von diesem Schlüssel. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Lesson series: share individual series through the Node with teachers on the same team. false: no sharing, and series shared by others are not shown; the module itself keeps working. Student accounts can never see series, regardless of this key. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "OnboardingInToday",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Einarbeitung“: eigene nächste Schritte in „Heute“ zeigen, nie die einer anderen Person. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Onboarding: show the person's own next steps in Today, never those of someone else. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "OnboardingSharing",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Einarbeitung“: Pläne über den Node anlegen und abgleichen. Einen Plan sehen immer nur die neue Person und ihre Patin oder ihr Pate; dieser Schlüssel gibt niemandem sonst Zugriff. false: keine neuen Pläne, vorhandene gleichen nicht mehr ab; Vorlagen bleiben. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Onboarding: create and sync plans through the Node. Only the new person and their buddy can ever see a plan; this key gives no one else access. false: no new plans, and existing ones no longer sync; templates remain. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "OnboardingDeleteDays",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "30",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": 30,
+        "de": "„Einarbeitung“: so viele Tage nach dem letzten Schritt löschen Node und Geräte einen neuen Plan (1 bis 365). Vorhandene Pläne behalten ihre Frist. In Backups des Nodes bleibt ein Plan, bis sie ablaufen. Gesetzt: Auswahl beim Anlegen und in den Einstellungen des Moduls gesperrt.",
+        "en": "Onboarding: how many days after the last step the Node and the devices delete a new plan (1 to 365). Existing plans keep their period. A plan remains in Node backups until those expire. If set: the choice when creating a plan and in the module's settings is locked."
+      },
+      {
+        "key": "OrdersInToday",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Bestellungen“: am erwarteten Liefertag und vor dem Ende einer Rückgabefrist in „Heute“ zeigen. odAI fragt keinen Paketdienst ab. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Orders: show orders in Today on the expected delivery day and before a return period ends. odAI never queries a carrier. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "OrdersReturnLeadDays",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "3",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": 5,
+        "de": "„Bestellungen“: so viele Tage vor dem Ende der Rückgabefrist steht eine Bestellung in „Heute“ (0 bis 60; 0: erst am letzten Tag). Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt.",
+        "en": "Orders: how many days before a return period ends an order appears in Today (0 to 60; 0: only on the last day). If set: the choice in the module's settings is locked."
+      },
+      {
+        "key": "OrdersMailSuggestions",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Bestellungen“ in odAI Pro: Bestellungen aus Apple Mail vorschlagen. odAI liest nur Postfächer, die die Person selbst wählt, nur auf diesem Mac, und trägt nichts ohne sie ein. Braucht den Festplattenvollzugriff. false: gesperrt. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Orders in odAI Pro: suggest orders from Apple Mail. odAI reads only mailboxes the person chooses, only on this Mac, and enters nothing without them. Requires Full Disk Access. false: blocked. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "EmergencyFolderInToday",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": false,
+        "de": "„Notfallmappe“: höchstens einmal im Jahr in „Heute“ daran erinnern, sie durchzusehen, ohne Einzelheiten. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Emergency Folder: remind in Today at most once a year to review it, without any details. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "EmergencyFolderReviewMonths",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "12",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "general",
+        "example": 12,
+        "de": "„Notfallmappe“: nach so vielen Monaten ohne Bestätigung steht ein Punkt auf „Prüfen“ (1 bis 60). Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt. Die IT sieht nie, was in der Mappe steht.",
+        "en": "Emergency Folder: after this many months without confirmation an item is marked Check (1 to 60). If set: the choice in the module's settings is locked. IT never sees what is in the folder."
       },
       {
         "key": "SkillsDirectory",

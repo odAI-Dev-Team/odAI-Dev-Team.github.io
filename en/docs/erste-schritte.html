@@ -230,6 +230,8 @@
 <p><b>Partial backups</b>: since Build 84, odAI backs up everything once a week and only the changes in between. This saves space. To restore, odAI needs both files in the same folder. odAI downloads backups in iCloud Drive when needed.</p>
 
 <p><b>Restoring before Build 88</b>: up to Build 87, odAI could delete the chosen backup when restoring it, usually if it was from the same day. This is fixed since Build 88, so update all devices and the node first. If you need to restore a backup before updating, copy the backup file to another location first.</p>
+
+<p><b>Include Local Modules</b>: since Build 90, the backup can also include modules that live only on the device, such as “Letters and Deadlines”, the “Emergency Folder” and receipts or documents of other modules. Turn this on under <b>Settings › Backup</b>; it's off by default. If your company has set a recovery certificate, local modules stay out, because IT could then open the backup. Via MDM: <code>BackupIncludeLocalModules</code>.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>New chat with <kbd>⌘N</kbd>, model <b>Apple <span class="nw">On-Device</span></b>.</li>
 <li>Type: <code>Explain in three sentences what a home savings plan is.</code></li>

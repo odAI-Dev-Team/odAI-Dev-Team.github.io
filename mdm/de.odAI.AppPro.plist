@@ -380,6 +380,8 @@
 <false/>
 <key>BackupIncludeSearchIndex</key>
 <true/>
+<key>BackupIncludeLocalModules</key>
+<false/>
 <key>BackupRecoveryCertificate</key>
 <string>MIIC…(Base64, DER)</string>
 <key>BackupTestRestoreInterval</key>
@@ -466,6 +468,10 @@
 <false/>
 <key>InboxSavePageText</key>
 <false/>
+<key>InboxCalendarTarget</key>
+<false/>
+<key>InboxMailAppointments</key>
+<false/>
 <key>TripsInToday</key>
 <false/>
 <key>TripsShowChecks</key>
@@ -492,6 +498,26 @@
 <integer>7</integer>
 <key>TendersSharing</key>
 <false/>
+<key>LessonsInToday</key>
+<false/>
+<key>LessonsSharing</key>
+<false/>
+<key>OnboardingInToday</key>
+<false/>
+<key>OnboardingSharing</key>
+<false/>
+<key>OnboardingDeleteDays</key>
+<integer>30</integer>
+<key>OrdersInToday</key>
+<false/>
+<key>OrdersReturnLeadDays</key>
+<integer>5</integer>
+<key>OrdersMailSuggestions</key>
+<false/>
+<key>EmergencyFolderInToday</key>
+<false/>
+<key>EmergencyFolderReviewMonths</key>
+<integer>12</integer>
 <key>SkillsDirectory</key>
 <string>/Library/Application Support/odAI/Skills</string>
 <key>SkillScriptsEnabled</key>
