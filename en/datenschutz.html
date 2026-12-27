@@ -165,10 +165,16 @@ run no server that receives this content and we do not use it to train
 AI models. If you choose a cloud model, the excerpts needed for your
 question are sent to that provider. odAI tells you beforehand and asks
 for your permission; what the provider does with the data is governed by
-its terms. When you disconnect a service, odAI deletes the access token;
-you can delete the collection in Settings. odAI’s use and transfer of
-information received from Google APIs will adhere to the Google API
-Services User Data Policy, including the Limited Use requirements.</p>
+its terms. When you sign out of a service, odAI deletes the access token
+and asks whether to also delete that service’s sources and everything
+read from them from your device; by default it suggests deleting. With
+iCloud sync, deleted sources also disappear on your other devices. If
+the service permanently ends access, odAI deletes the content read from
+it as well. Excerpts in earlier chat answers and older backups remain
+until you delete them yourself. This also applies to Microsoft 365.
+odAI’s use and transfer of information received from Google APIs will
+adhere to the Google API Services User Data Policy, including the
+Limited Use requirements.</p>
 <p>5.9 Updates and model downloads. odAI Pro and odAI Node regularly
 check GitHub for updates, currently every four hours, and download
 updates from GitHub; you can turn this off in settings, organizations
