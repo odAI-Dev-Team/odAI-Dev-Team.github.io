@@ -2251,7 +2251,7 @@
     },
     "RouterDeviceTiers": {
       "title": "RouterDeviceTiers",
-      "description": "Device tiers (8/16/24/32/48 GB): the router does not pick a local model above the start model for this Mac's tier on its own. Explicitly chosen models still apply. The self-test can raise the tier, never automatically. false: no limit. Default: true.",
+      "description": "Device tiers (8/16/24/32/48 GB): the router does not pick a local model above the start model for this Mac's tier (by memory and chip) on its own. Explicitly chosen models still apply. The self-test can raise the tier, never automatically. false: no limit. Default: true.",
       "property_order": 485,
       "options": {
         "infoText": "Key: RouterDeviceTiers"

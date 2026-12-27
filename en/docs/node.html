@@ -257,6 +257,7 @@
 <p>As long as a node has no admin yet, setup via iPhone is open for 15 minutes after each start. Three wrong attempts lock it. Under <b>Launch Mode</b>, <b>Reopen Setup</b> gives you another 15 minutes and three attempts without restarting the Mac (see <a href="#setup">Set up a node with your iPhone</a>).</p>
 
 <h2 id="node-web-search">Web search on the node</h2>
+<p>Since Build 93, the main switch only turns on once web search is set up, that is, once a search service and a key or address are entered. Until then it shows “Not set up”.</p>
 <p>Under <b>Settings › Features › Web Search</b> you offer the <b>Search the Web</b> tool to everyone who works through the node: chats, agents and devices without their own key.</p>
 <ul>
   <li><b>Search Service:</b> Brave Search (USA), Mojeek (UK) or your own SearXNG server. The key is stored in the keychain of the node Mac.</li>
@@ -268,6 +269,7 @@
 <p>With MDM: <code>WebSearchEnabled</code>, <code>WebSearchService</code>, <code>WebSearchRedact</code>, <code>WebSearchConfidential</code>, <code>WebSearchMonthlyLimit</code>, <code>ReadLinksInChat</code>.</p>
 
 <h2 id="node-images">Images on the node</h2>
+<p>Since Build 93, the main switch only turns on once an image generator on this Mac or a cloud provider with an API key is set up. Until then it shows “Not set up”.</p>
 <p>Under <b>Settings › Features › Create Images</b> you offer <b>Create Image</b> to devices that chose “Through the Node” or “Automatic”. The images go back to the device, the node doesn't store them.</p>
 <ul>
   <li><b>Local Image Model:</b> mflux computes with MLX on the node Mac. Alternatively, an image app like Draw Things works through its local interface.</li>
@@ -371,6 +373,7 @@
 <p>Under <b>Settings › Online Services</b>, the <b>No Setup on the Node</b> section lists the services each person signs in to on their own device.</p>
 
 <h2 id="node-backup">Node backup</h2>
+<p>Since Build 93, the main switch only turns on once a location with credentials is entered. Until then it shows “Not set up”, and <b>Finish Setting Up</b> lists the backup as an open item.</p>
 <p>The node backs itself up, daily by default once a location is set. You find everything in the node window under <b>Settings › Backup</b>.</p>
 <ul>
   <li><b>What is backed up</b>: rules, users, teams, admin devices, alerts, cluster, team knowledge, tasks and settings. With <b>Include Keys and TLS Identity</b> the node's keychain is added. The node downloads models again.</li>

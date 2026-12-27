@@ -2016,6 +2016,20 @@
         "en": "“Carry out file requests itself”: when a request sounds like creating, adding to, replacing text in, renaming or deleting a file in the working folder, the Apple model on the Mac reads it into a fixed form and odAI runs the tool itself (with the same approval). The chat model only reports the result. false: the chat model decides alone. If set: switch under Settings › Connections is locked."
       },
       {
+        "key": "DeleteOnlineContentOnSignOut",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "tools",
+        "example": true,
+        "de": "Beim Abmelden von einem Online-Dienst (Google Drive, Dropbox, Notion, Confluence, GitHub, Microsoft 365) fragt odAI, ob dessen Quellen und eingelesene Inhalte vom Gerät gelöscht werden. true schlägt Löschen vor, false schlägt Behalten vor. Die Person entscheidet. Gesetzt: Schalter unter Einstellungen › Anbindungen gesperrt.",
+        "en": "When signing out of an online service (Google Drive, Dropbox, Notion, Confluence, GitHub, Microsoft 365), odAI asks whether its sources and the content read from them should be deleted from the device. true suggests deleting, false suggests keeping. The person decides. If set: switch under Settings › Connections is locked."
+      },
+      {
         "key": "AllowUnattendedTasks",
         "type": "boolean",
         "default": true,
@@ -5840,8 +5854,8 @@
         "group": "router",
         "page": "router",
         "example": false,
-        "de": "Geräte-Stufen (8/16/24/32/48 GB): Der Router wählt von selbst kein lokales Modell über dem Startmodell der Stufe dieses Mac. Ausdrücklich gewählte Modelle gelten weiter. Der Selbsttest kann die Stufe anheben, nie automatisch. false: keine Grenze.",
-        "en": "Device tiers (8/16/24/32/48 GB): the router does not pick a local model above the start model for this Mac's tier on its own. Explicitly chosen models still apply. The self-test can raise the tier, never automatically. false: no limit."
+        "de": "Geräte-Stufen (8/16/24/32/48 GB): Der Router wählt von selbst kein lokales Modell über dem Startmodell der Stufe dieses Mac (nach Speicher und Chip). Ausdrücklich gewählte Modelle gelten weiter. Der Selbsttest kann die Stufe anheben, nie automatisch. false: keine Grenze.",
+        "en": "Device tiers (8/16/24/32/48 GB): the router does not pick a local model above the start model for this Mac's tier (by memory and chip) on its own. Explicitly chosen models still apply. The self-test can raise the tier, never automatically. false: no limit."
       },
       {
         "key": "RouterInjectionThresholdPercent",

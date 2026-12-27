@@ -103,6 +103,10 @@
 
 <h2 id="ruecksicht-mac">Rücksicht auf diesen Mac</h2>
 <p>Am Mac indexiert odAI Pro dein Wissen im Hintergrund. Damit dein Mac dabei kühl und leise bleibt, pausiert das Indexieren, solange der Mac warm ist, vom Akku läuft, im Stromsparmodus ist oder der Speicher knapp wird. Chats laufen immer weiter. Läuft gerade eine Antwort auf diesem Mac, wartet das Indexieren kurz, damit die ersten Wörter fast so schnell kommen wie ohne Indexieren. Du findest den Schalter unter <b>Einstellungen › Allgemein › Anrede &amp; Bedienung › Rücksicht auf diesen Mac</b>, ab Werk ist er an. Per MDM: <code>MacCareEnabled</code>.</p>
+
+<h3 id="abmelden-loeschen">Abmelden von einem <span class="nw">Online-Dienst</span></h3>
+<p>Meldest du dich bei einem <span class="nw">Online-Dienst</span> ab, etwa Google Drive, Dropbox, Notion, Confluence, GitHub oder Microsoft 365, fragt odAI seit Build 93, ob es die Quellen und alles daraus Eingelesene auch vom Gerät löschen soll. Du wählst <b>Abmelden und löschen</b> oder <b>Nur abmelden</b>. Mit iCloud verschwinden gelöschte Quellen auch auf deinen anderen Geräten. Die Originale beim Dienst und <span class="nw">Team-Wissen</span> auf dem Node bleiben. Antworten in Chats behalten ihre Auszüge, ältere Backups ihren Stand.</p>
+<p>Welche Antwort odAI vorschlägt, stellst du mit <b>Beim Abmelden Löschen vorschlagen</b> ein, ab Werk an. Per MDM: <code>DeleteOnlineContentOnSignOut</code>. Beendet ein Dienst den Zugang endgültig, löscht odAI die eingelesenen Inhalte vom Gerät. Die Quellen bleiben eingetragen, und nach dem erneuten Anmelden liest odAI sie wieder ein.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Öffne <b>Wissen</b> (<kbd>⇧⌘K</kbd>) und klick auf <b>Neue Sammlung</b>, Name <code>Handbuch</code>.</li>
 <li>Klick auf <b>+ › Dateien oder Ordner …</b> und wähle ein paar PDFs oder <span class="nw">Word-Dateien</span>, etwa Bedienungsanleitungen.</li>

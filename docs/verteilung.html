@@ -306,14 +306,67 @@
 </table>
 
 <h2 id="sso"><span class="nw">Firmen-Anmeldung</span> (SSO)</h2>
-<p>odAI Pro und die iPhone- und <span class="nw">iPad-App</span> melden sich mit OpenID Connect an, zum Beispiel bei Microsoft Entra ID oder Okta. Das Anmeldefenster kommt vom System, odAI sieht kein Passwort. Das <span class="nw">Anmelde-Token</span> geht an den Node, der daraus einen Zugang macht und das Team nach den Gruppen setzt.</p>
+<p>Mit der <span class="nw">Firmen-Anmeldung</span> melden sich Personen in odAI Pro und in der iPhone- und <span class="nw">iPad-App</span> mit ihrem Firmenkonto am Node an. Das läuft über OpenID Connect. Das Anmeldefenster kommt vom System und vom Anmeldedienst, odAI sieht nie ein Passwort.</p>
 <ol>
-  <li>Bei Microsoft Entra eine App registrieren: Plattform „Mobile und Desktopanwendungen“, <span class="nw">Umleitungs-URI</span> <code>odai://sso/callback</code>, öffentliche Clientflows erlauben.</li>
-  <li>Unter Tokenkonfiguration den <span class="nw">Gruppen-Anspruch</span> hinzufügen. Für SharePoint die delegierten <span class="nw">Graph-Berechtigungen</span> <code>Files.Read.All</code> und <code>Sites.Read.All</code> freigeben (Administratorzustimmung).</li>
-  <li>Auf den Geräten <code>SSOIssuer</code> und <code>SSOClientID</code> setzen, auf dem Node dieselben Werte plus <code>SSOGroupTeams</code> und bei Bedarf <code>SSODefaultTeam</code>.</li>
-  <li>Testen: In odAI anmelden. Im Fenster „odAI Node“ erscheint die Person unter Nutzer im richtigen Team.</li>
+  <li>Du registrierst odAI einmal bei deinem Anmeldedienst als öffentlichen Client ohne Geheimnis.</li>
+  <li>Aussteller und <span class="nw">Client-ID</span> trägst du per MDM auf dem Node und auf den Geräten ein.</li>
+  <li>Auf dem Gerät tippt die Person beim Node auf <b>Mit Firmenkonto anmelden</b> und meldet sich an. Der Node prüft das <span class="nw">Anmelde-Token</span>, legt die Person an und wählt nach ihrer Gruppe das Team.</li>
+</ol>
+<p>Ohne Aussteller und <span class="nw">Client-ID</span> lehnt der Node jede <span class="nw">Firmen-Anmeldung</span> ab. Bis ein gültiger Aussteller (https) und die <span class="nw">Client-ID</span> eingetragen sind, zeigt der Node unter <b>Personen › <span class="nw">Firmen-Anmeldung</span></b> den Hinweis, dass die Anmeldung noch nicht aktiv ist.</p>
+
+<h3 id="sso-gemeinsam">Für alle Anmeldedienste gleich</h3>
+<ul>
+  <li>Art der App: öffentlicher Client (nativ oder mobil), Ablauf „Authorization Code“ mit PKCE, ohne <span class="nw">Client-Geheimnis</span>.</li>
+  <li>Rücksprungadresse (Redirect URI): <code>odai://sso/callback</code></li>
+  <li>odAI fragt <code>openid</code>, <code>profile</code>, <code>email</code> und <code>offline_access</code> an. Weitere Berechtigungen setzt du auf den Geräten mit <code>SSOScopes</code>.</li>
+  <li>Aussteller (Issuer): die Adresse, unter der <code>/.well-known/openid-configuration</code> liegt. Nur https.</li>
+</ul>
+
+<h3 id="sso-entra">Microsoft Entra ID</h3>
+<ol>
+  <li>Im Entra Admin Center unter <span class="nw">App-Registrierungen</span> eine neue App anlegen. Plattform „Mobile und Desktopanwendungen“, <span class="nw">Umleitungs-URI</span> <code>odai://sso/callback</code>. Unter Authentifizierung „Öffentliche Clientflows zulassen“ einschalten.</li>
+  <li>Unter Tokenkonfiguration einen <span class="nw">Gruppen-Anspruch</span> hinzufügen, Sicherheitsgruppen, im <span class="nw">ID-Token</span> als <span class="nw">Gruppen-ID</span>. Im Claim <code>groups</code> stehen dann die <span class="nw">Objekt-IDs</span> der Gruppen.</li>
+  <li>Aussteller: <code>https://login.microsoftonline.com/&lt;Tenant-ID&gt;/v2.0</code>. <span class="nw">Client-ID</span>: die <span class="nw">Anwendungs-ID</span> (<span class="nw">Client-ID</span>) der Registrierung.</li>
+  <li>Für SharePoint und OneDrive die delegierten <span class="nw">Graph-Berechtigungen</span> <code>Files.Read.All</code> und <code>Sites.Read.All</code> freigeben, mit Administratorzustimmung. Ohne <code>SSOScopes</code> fragt odAI sie bei Entra selbst an.</li>
+</ol>
+<p>Ist eine Person in mehr als 200 Gruppen, schickt Entra die Gruppen nicht im Token. Dann kennt der Node ihre Gruppen nicht. Beschränke den Anspruch auf Gruppen, die der Anwendung zugewiesen sind, oder nutze <span class="nw">App-Rollen</span> mit <code>SSOGroupClaim</code> = <code>groups roles</code>.</p>
+
+<h3 id="sso-okta">Okta</h3>
+<ol>
+  <li>Unter Applications eine <span class="nw">App-Integration</span> anlegen: OIDC, Native Application. Grant Types „Authorization Code“ und „Refresh Token“, <span class="nw">Sign-in</span> redirect URI <code>odai://sso/callback</code>, <span class="nw">Client-Authentifizierung</span> ohne Geheimnis (PKCE).</li>
+  <li>Einen <span class="nw">Gruppen-Claim</span> anlegen: in der App unter Sign On beim <span class="nw">ID-Token</span> einen <span class="nw">Gruppen-Filter</span> mit dem Namen <code>groups</code>, etwa alle Gruppen, deren Name mit „odAI“ beginnt.</li>
+  <li>Auf den Geräten <code>SSOScopes</code> = <code>groups</code> setzen, damit Okta die Gruppen mitschickt.</li>
+  <li>Aussteller: <code>https://firma.okta.com</code> (deine <span class="nw">Okta-Adresse</span>). <span class="nw">Client-ID</span>: steht in der <span class="nw">App-Integration</span>. In <code>SSOGroupTeams</code> stehen bei Okta die Gruppennamen.</li>
+</ol>
+
+<h3 id="sso-oidc">Keycloak und andere Dienste mit OpenID Connect</h3>
+<ol>
+  <li>Einen Client vom Typ OpenID Connect anlegen, <span class="nw">Client-Authentifizierung</span> aus, Standard Flow an, gültige Redirect URI <code>odai://sso/callback</code>, PKCE mit S256.</li>
+  <li>Gruppen ins <span class="nw">ID-Token</span> geben: bei Keycloak mit einem Mapper „Group Membership“, Token Claim Name <code>groups</code>, ohne vollen Gruppenpfad. Alternativ <span class="nw">Realm-Rollen</span> mit <code>SSOGroupClaim</code> = <code>realm_access.roles</code>.</li>
+  <li>Aussteller bei Keycloak: <code>https://anmeldung.firma.de/realms/&lt;Realm&gt;</code>.</li>
+</ol>
+<p>Okta, Keycloak und andere Dienste sind nach dem Standard angebunden, aber noch nicht mit einem echten Konto geprüft. Klappt etwas nicht, schreib uns.</p>
+
+<h3 id="sso-teams">Gruppe → Team</h3>
+<p>Welche Gruppe zu welchem Team gehört, legst du im Fenster „odAI Node“ unter <b>Personen › <span class="nw">Firmen-Anmeldung</span></b> bei <b>Gruppe → Team</b> fest, oder per MDM mit <code>SSOGroupTeams</code>, etwa <code>{"&lt;Objekt-ID oder Gruppenname&gt;": "Vertrieb"}</code>. Die Teams müssen auf dem Node existieren. Eine Person ist höchstens in einem Team. Wechselt sie die Gruppe, wechselt odAI beim nächsten Anmelden das Team. Für Personen ohne passende Gruppe gilt <code>SSODefaultTeam</code>, sonst bekommen sie keinen Zugang. Mitglieder der Gruppe in <code>SSOAdminGroup</code> verwalten den Node. Wie lange eine Anmeldung gilt, steht in <code>SSOSessionHours</code> (ab Werk 24 Stunden).</p>
+
+<h3 id="sso-mdm"><span class="nw">MDM-Schlüssel</span></h3>
+<ul>
+  <li>Geräte (odAI Pro, iPhone, iPad): <code>SSOIssuer</code>, <code>SSOClientID</code>, bei Bedarf <code>SSOGroupClaim</code> und <code>SSOScopes</code>.</li>
+  <li>Node: <code>SSOIssuer</code> und <code>SSOClientID</code> mit denselben Werten, dazu <code>SSOGroupClaim</code>, <code>SSOGroupTeams</code>, <code>SSODefaultTeam</code>, <code>SSOAdminGroup</code> und <code>SSOSessionHours</code>.</li>
+</ul>
+<p>Alle Schlüssel mit Erklärung stehen unter <a href="mdm-einstellungen.html#node-sso"><span class="nw">MDM-Einstellungen</span></a>.</p>
+
+<h3 id="sso-test">Testen</h3>
+<ol>
+  <li>Am Node unter <b>Personen › <span class="nw">Firmen-Anmeldung</span></b> auf <b>Verbindung prüfen</b> klicken. Das testet die Anmeldung, ohne jemanden anzulegen.</li>
+  <li>Auf einem Gerät beim Node auf <b>Mit Firmenkonto anmelden</b> tippen und anmelden.</li>
+  <li>Im Fenster „odAI Node“ erscheint die Person unter <b>Personen › Nutzer und Teams</b> im richtigen Team.</li>
 </ol>
 <p>Gesperrte Personen bleiben gesperrt. Einen vorhandenen Zugang ohne SSO übernimmt der Node über die <span class="nw">E-Mail</span> nur, wenn der Anbieter sie als bestätigt meldet.</p>
+
+<h3 id="sso-google">Google Workspace</h3>
+<p>Google Workspace geht direkt noch nicht, denn Google schickt keine Gruppen im Token. Bis dahin schaltest du einen Dienst wie Okta oder Entra dazwischen, der Google als Anmeldung nutzt, oder du gibst Personen <span class="nw">Team-Tokens</span> des Nodes.</p>
 
 <h3 id="sharepoint">SharePoint und OneDrive</h3>
 <p>Mit <span class="nw">Microsoft-Anmeldung</span> gibt es in jeder Wissenssammlung unter „Hinzufügen“ den Punkt <b>SharePoint oder OneDrive …</b>. odAI liest Word, PDF, Text und Markdown im gewählten Ordner und allen Unterordnern, nur lesend und nur, worauf die Person ohnehin Zugriff hat. Änderungen holt odAI alle 15 Minuten. Mit <code>AllowSharePoint</code> = <code>false</code> schaltest du das ab.</p>

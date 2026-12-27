@@ -308,6 +308,8 @@
 <false/>
 <key>ActionDetection</key>
 <true/>
+<key>DeleteOnlineContentOnSignOut</key>
+<true/>
 <key>AllowUnattendedTasks</key>
 <false/>
 <key>AllowDataExport</key>

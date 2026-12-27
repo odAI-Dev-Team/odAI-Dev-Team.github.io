@@ -103,6 +103,10 @@
 
 <h2 id="ruecksicht-mac">Care for This Mac</h2>
 <p>On the Mac, odAI Pro indexes your knowledge in the background. To keep your Mac cool and quiet, indexing pauses while the Mac is warm, on battery, in Low Power Mode or low on memory. Chats always continue. While an answer runs on this Mac, indexing waits briefly, so the first words arrive almost as fast as without indexing. You find the switch under <b>Settings › General › Address &amp; Behavior › Care for This Mac</b>; it's on by default. With MDM: <code>MacCareEnabled</code>.</p>
+
+<h3 id="sign-out-delete">Signing out of an online service</h3>
+<p>When you sign out of an online service such as Google Drive, Dropbox, Notion, Confluence, GitHub or Microsoft 365, odAI asks since Build 93 whether to also delete its sources and everything read from them from the device. Choose <b>Sign Out and Delete</b> or <b>Sign Out Only</b>. With iCloud, deleted sources also disappear on your other devices. The originals at the service and team knowledge on the node stay. Answers in chats keep their excerpts, and older backups keep their state.</p>
+<p><b>Suggest Deleting When Signing Out</b> sets which answer odAI suggests; it's on by default. Via MDM: <code>DeleteOnlineContentOnSignOut</code>. If a service permanently ends access, odAI deletes the content read from it from the device. The sources stay listed, and odAI reads them again after you sign in again.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>Open <b>Knowledge</b> (<kbd>⇧⌘K</kbd>) and click <b>New Collection</b>, name <code>Manuals</code>.</li>
 <li>Click <b>+ › Files or Folders…</b> and pick a few PDFs or Word files, such as user manuals.</li>

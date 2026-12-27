@@ -2251,7 +2251,7 @@
     },
     "RouterDeviceTiers": {
       "title": "RouterDeviceTiers",
-      "description": "Geräte-Stufen (8/16/24/32/48 GB): Der Router wählt von selbst kein lokales Modell über dem Startmodell der Stufe dieses Mac. Ausdrücklich gewählte Modelle gelten weiter. Der Selbsttest kann die Stufe anheben, nie automatisch. false: keine Grenze. Standard: true.",
+      "description": "Geräte-Stufen (8/16/24/32/48 GB): Der Router wählt von selbst kein lokales Modell über dem Startmodell der Stufe dieses Mac (nach Speicher und Chip). Ausdrücklich gewählte Modelle gelten weiter. Der Selbsttest kann die Stufe anheben, nie automatisch. false: keine Grenze. Standard: true.",
       "property_order": 485,
       "options": {
         "infoText": "Key: RouterDeviceTiers"

@@ -287,6 +287,8 @@
   <true/>
   <key>AllowAutomaticApproval</key>
   <false/>
+  <key>DeleteOnlineContentOnSignOut</key>
+  <true/>
   <key>AllowDataExport</key>
   <true/>
   <key>AllowDataDeletion</key>

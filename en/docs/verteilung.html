@@ -306,14 +306,67 @@
 </table>
 
 <h2 id="sso">Company <span class="nw">sign-in</span> (SSO)</h2>
-<p>odAI Pro and the iPhone and iPad app sign in with OpenID Connect, for example with Microsoft Entra ID or Okta. The <span class="nw">sign-in</span> window comes from the system; odAI never sees a password. The ID token goes to the node, which turns it into an account and sets the team from the groups.</p>
+<p>With company <span class="nw">sign-in</span>, people sign in to the node with their company account in odAI Pro and the iPhone and iPad app. This uses OpenID Connect. The <span class="nw">sign-in</span> window comes from the system and the <span class="nw">sign-in</span> service; odAI never sees a password.</p>
 <ol>
-  <li>Register an app in Microsoft Entra: platform “Mobile and desktop applications”, redirect URI <code>odai://sso/callback</code>, allow public client flows.</li>
-  <li>Under token configuration, add the groups claim. For SharePoint, grant the delegated Graph permissions <code>Files.Read.All</code> and <code>Sites.Read.All</code> (admin consent).</li>
-  <li>On the devices, set <code>SSOIssuer</code> and <code>SSOClientID</code>; on the node, the same values plus <code>SSOGroupTeams</code> and, if needed, <code>SSODefaultTeam</code>.</li>
-  <li>Test: sign in to odAI. In the “odAI Node” window, the person appears under Users in the right team.</li>
+  <li>You register odAI once with your <span class="nw">sign-in</span> service as a public client without a secret.</li>
+  <li>You enter the issuer and client ID via MDM on the node and on the devices.</li>
+  <li>On the device, the person taps <b>Sign In with Company Account</b> for the node and signs in. The node checks the ID token, creates the person and picks the team from their group.</li>
+</ol>
+<p>Without an issuer and client ID, the node rejects every company <span class="nw">sign-in</span>. Until a valid issuer (https) and the client ID are entered, the node shows a note under <b>People › Company <span class="nw">Sign-In</span></b> that <span class="nw">sign-in</span> is not active yet.</p>
+
+<h3 id="sso-common">The same for every <span class="nw">sign-in</span> service</h3>
+<ul>
+  <li>App type: public client (native or mobile), “Authorization Code” flow with PKCE, no client secret.</li>
+  <li>Redirect URI: <code>odai://sso/callback</code></li>
+  <li>odAI requests <code>openid</code>, <code>profile</code>, <code>email</code> and <code>offline_access</code>. Set further permissions on the devices with <code>SSOScopes</code>.</li>
+  <li>Issuer: the address where <code>/.well-known/openid-configuration</code> is found. https only.</li>
+</ul>
+
+<h3 id="sso-entra">Microsoft Entra ID</h3>
+<ol>
+  <li>In the Entra admin center, create a new app under App registrations. Platform “Mobile and desktop applications”, redirect URI <code>odai://sso/callback</code>. Under Authentication, turn on “Allow public client flows”.</li>
+  <li>Under Token configuration, add a groups claim: security groups, in the ID token as Group ID. The <code>groups</code> claim then contains the groups' object IDs.</li>
+  <li>Issuer: <code>https://login.microsoftonline.com/&lt;Tenant-ID&gt;/v2.0</code>. Client ID: the registration's application (client) ID.</li>
+  <li>For SharePoint and OneDrive, grant the delegated Graph permissions <code>Files.Read.All</code> and <code>Sites.Read.All</code> with admin consent. Without <code>SSOScopes</code>, odAI requests them from Entra itself.</li>
+</ol>
+<p>If a person is in more than 200 groups, Entra doesn't send the groups in the token, so the node doesn't know them. Limit the claim to groups assigned to the application, or use app roles with <code>SSOGroupClaim</code> = <code>groups roles</code>.</p>
+
+<h3 id="sso-okta">Okta</h3>
+<ol>
+  <li>Under Applications, create an app integration: OIDC, Native Application. Grant types “Authorization Code” and “Refresh Token”, <span class="nw">sign-in</span> redirect URI <code>odai://sso/callback</code>, client authentication without a secret (PKCE).</li>
+  <li>Create a groups claim: in the app under Sign On, add a groups filter named <code>groups</code> to the ID token, for example all groups whose name starts with “odAI”.</li>
+  <li>On the devices, set <code>SSOScopes</code> = <code>groups</code> so Okta sends the groups.</li>
+  <li>Issuer: <code>https://company.okta.com</code> (your Okta address). Client ID: shown in the app integration. With Okta, <code>SSOGroupTeams</code> uses group names.</li>
+</ol>
+
+<h3 id="sso-oidc">Keycloak and other OpenID Connect services</h3>
+<ol>
+  <li>Create an OpenID Connect client with client authentication off, standard flow on, valid redirect URI <code>odai://sso/callback</code> and PKCE with S256.</li>
+  <li>Put groups in the ID token: in Keycloak with a “Group Membership” mapper, token claim name <code>groups</code>, without the full group path. Alternatively, use realm roles with <code>SSOGroupClaim</code> = <code>realm_access.roles</code>.</li>
+  <li>Issuer for Keycloak: <code>https://login.company.com/realms/&lt;Realm&gt;</code>.</li>
+</ol>
+<p>Okta, Keycloak and other services are connected according to the standard but not yet tested with a real account. If something doesn't work, let us know.</p>
+
+<h3 id="sso-teams">Group → Team</h3>
+<p>Set which group belongs to which team in the “odAI Node” window under <b>People › Company <span class="nw">Sign-In</span></b> in <b>Group → Team</b>, or via MDM with <code>SSOGroupTeams</code>, for example <code>{"&lt;object ID or group name&gt;": "Sales"}</code>. The teams must exist on the node. A person is in at most one team. If they change group, odAI changes the team the next time they sign in. People without a matching group get <code>SSODefaultTeam</code>, otherwise no access. Members of the group in <code>SSOAdminGroup</code> manage the node. <code>SSOSessionHours</code> sets how long a <span class="nw">sign-in</span> lasts (24 hours by default).</p>
+
+<h3 id="sso-mdm">MDM keys</h3>
+<ul>
+  <li>Devices (odAI Pro, iPhone, iPad): <code>SSOIssuer</code>, <code>SSOClientID</code>, and if needed <code>SSOGroupClaim</code> and <code>SSOScopes</code>.</li>
+  <li>Node: <code>SSOIssuer</code> and <code>SSOClientID</code> with the same values, plus <code>SSOGroupClaim</code>, <code>SSOGroupTeams</code>, <code>SSODefaultTeam</code>, <code>SSOAdminGroup</code> and <code>SSOSessionHours</code>.</li>
+</ul>
+<p>All keys with explanations are under <a href="mdm-einstellungen.html#node-sso">MDM settings</a>.</p>
+
+<h3 id="sso-test">Testing</h3>
+<ol>
+  <li>On the node, under <b>People › Company <span class="nw">Sign-In</span></b>, click <b>Check Connection</b>. This tests the <span class="nw">sign-in</span> without creating anyone.</li>
+  <li>On a device, tap <b>Sign In with Company Account</b> for the node and sign in.</li>
+  <li>In the “odAI Node” window, the person appears under <b>People › Users and Teams</b> in the right team.</li>
 </ol>
 <p>Blocked people stay blocked. The node only takes over an existing account without SSO by email if the provider reports the email as verified.</p>
+
+<h3 id="sso-google">Google Workspace</h3>
+<p>Google Workspace doesn't work directly yet, because Google doesn't send groups in the token. Until then, put a service such as Okta or Entra in between that uses Google for <span class="nw">sign-in</span>, or give people the node's team tokens.</p>
 
 <h3 id="sharepoint">SharePoint and OneDrive</h3>
 <p>With Microsoft <span class="nw">sign-in</span>, every knowledge collection has <b>SharePoint or OneDrive …</b> under “Add”. odAI reads Word, PDF, text and Markdown in the chosen folder and all subfolders, <span class="nw">read-only</span> and only what the person can already access. odAI picks up changes every 15 minutes. Set <code>AllowSharePoint</code> = <code>false</code> to turn this off.</p>

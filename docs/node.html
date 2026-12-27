@@ -257,6 +257,7 @@
 <p>Solange ein Node noch keinen Admin hat, ist die Einrichtung per iPhone nach jedem Start 15 Minuten lang offen. Drei falsche Versuche sperren sie. Unter <b>Startart</b> gibt <b>Einrichtung erneut öffnen</b> wieder 15 Minuten und drei Versuche, ohne den Mac neu zu starten (siehe <a href="#einrichten">Node per iPhone einrichten</a>).</p>
 
 <h2 id="node-websuche">Websuche im Node</h2>
+<p>Seit Build 93 steht der Hauptschalter erst auf an, wenn die Websuche eingerichtet ist, also Suchdienst und Key oder Adresse eingetragen sind. Vorher steht dort „Nicht eingerichtet“.</p>
 <p>Unter <b>Einstellungen › Funktionen › Websuche</b> bietest du das Werkzeug <b>Im Web suchen</b> für alle an, die über den Node arbeiten: Chats, Agenten und Geräte ohne eigenen Key.</p>
 <ul>
   <li><b>Suchdienst:</b> Brave Search (USA), Mojeek (Großbritannien) oder ein eigener SearXNG-Server. Der Key liegt im Schlüsselbund des Node-Mac.</li>
@@ -268,6 +269,7 @@
 <p>Per MDM: <code>WebSearchEnabled</code>, <code>WebSearchService</code>, <code>WebSearchRedact</code>, <code>WebSearchConfidential</code>, <code>WebSearchMonthlyLimit</code>, <code>ReadLinksInChat</code>.</p>
 
 <h2 id="node-bilder">Bilder im Node</h2>
+<p>Seit Build 93 steht der Hauptschalter erst auf an, wenn ein Bildgenerator auf diesem Mac oder ein Cloud-Anbieter mit API-Key eingerichtet ist. Vorher steht dort „Nicht eingerichtet“.</p>
 <p>Unter <b>Einstellungen › Funktionen › Bilder erstellen</b> bietest du <b>Bild erstellen</b> für Geräte an, die „Über den Node“ oder „Automatisch“ gewählt haben. Die Bilder gehen an das Gerät zurück, der Node speichert sie nicht.</p>
 <ul>
   <li><b>Lokales Bildmodell:</b> mflux rechnet mit MLX auf dem Node-Mac. Alternativ geht eine Bild-App wie Draw Things über ihre lokale Schnittstelle.</li>
@@ -371,6 +373,7 @@
 <p>Unter <b>Einstellungen › Online-Dienste</b> zeigt der Abschnitt <b>Ohne Einrichtung am Node</b> die Dienste, für die sich jede Person selbst auf ihrem Gerät anmeldet.</p>
 
 <h2 id="node-backup">Backup des Node</h2>
+<p>Seit Build 93 steht der Hauptschalter erst auf an, wenn ein Speicherort mit Zugangsdaten eingetragen ist. Vorher steht dort „Nicht eingerichtet“, und <b>Einrichtung abschließen</b> nennt das Backup als offenen Punkt.</p>
 <p>Der Node sichert sich selbst, ab Werk täglich, sobald ein Speicherort gesetzt ist. Du findest alles im Node-Fenster unter <b>Einstellungen › Backup</b>.</p>
 <ul>
   <li><b>Was gesichert wird</b>: Regeln, Nutzer, Teams, Admin-Geräte, Alarme, Cluster, Team-Wissen, Aufgaben und Einstellungen. Mit <b>Schlüssel und TLS-Identität mitsichern</b> kommt der Schlüsselbund des Nodes dazu. Modelle lädt der Node neu.</li>
