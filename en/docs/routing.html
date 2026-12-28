@@ -33,6 +33,7 @@
 <tr><td><b>How hard is it?</b></td><td>The <b>size of the model</b>: small, medium or large on the Mac, or cloud.</td><td><b>Routing › Automatic</b> at <b>Choose Model by Difficulty</b></td></tr>
 </table></div>
 <p>The simplest setup is to use categories only for privacy and leave their model empty. The node then finds the right size by difficulty. A fixed model per category is worth it when you always want the same model for a task.</p>
+<figure class="shot"><img src="../../assets/img/en/b94/automatisch-fenster.jpg" alt="The “Automatic” page in odAI Node: the sections Classification and Get More from the Models." decoding="async"><figcaption>The “Automatic” page in odAI Node: the sections Classification and Get More from the Models.</figcaption></figure>
 
 
 <h2 id="decision">How the node decides</h2>
@@ -126,6 +127,7 @@
 
 <h2 id="difficulty">Model by difficulty and reasoning effort</h2>
 <p>Under <b>Routing › Automatic</b> in the <b>Get More from the Models</b> section, <b>Choose Model by Difficulty</b> is on by default. The node rates each request as easy, medium, hard or a reasoning task and picks the size of the model accordingly. If a category has its own model, that one applies. <b>Options …</b> lets you set:</p>
+<figure class="shot narrow"><img src="../../assets/img/en/b94/schwierigkeit.jpg" alt="Options for “Choose Model by Difficulty”: assessment, focus and the model size for each difficulty." decoding="async"><figcaption>Options for “Choose Model by Difficulty”: assessment, focus and the model size for each difficulty.</figcaption></figure>
 
 <div class="scroll"><table>
 <tr><th>Setting</th><th>Effect</th></tr>
@@ -181,6 +183,8 @@
   <li><b>Customized</b>: you changed the value. The node leaves it alone.</li>
   <li><b>From your organization</b>: set via MDM.</li>
 </ul>
+<figure class="shot"><img src="../../assets/img/en/b94/empfehlungen.jpg" alt="Recommendations › Values on a node from before Build 92: every value shows its origin and the current recommendation." decoding="async"><figcaption>Recommendations › Values on a node from before Build 92: every value shows its origin and the current recommendation.</figcaption></figure>
+
 <p>The arrow next to a value resets only that one, <b>Reset to Recommendation…</b> resets all of them.</p>
 
 <h2 id="device-tiers"><span class="nw">Self-test</span> and device tiers</h2>
@@ -222,9 +226,10 @@
 
 <h2 id="learning-statistics">Learning: suggestions and statistics</h2>
 <p>Under <b>Routing › Automatic › Learning</b> you see how well classification works, even with learning turned off:</p>
+<figure class="shot"><img src="../../assets/img/en/b94/lernen.jpg" alt="Routing › Automatic › Learning › Learning with suggestions and the switch “Learn from feedback”." decoding="async"><figcaption>Routing › Automatic › Learning › Learning with suggestions and the switch “Learn from feedback”.</figcaption></figure>
 
 <ul>
-  <li><b>Suggestions</b>: if someone picks a different category in odAI or gives a thumbs down, the node suggests changes here. Nothing changes without your confirmation.</li>
+  <li><b>Suggestions</b>: if someone picks a different category in odAI or gives a thumbs down, the node suggests changes here. Nothing changes without your confirmation, unless you turn on <b>Apply user corrections without confirmation</b>.</li>
   <li><b>Statistics by Category</b> as a <b>Table</b> or <b>Chart</b>: requests, satisfaction and uncertainty per category. It counts the most recent automatically routed requests. Categories without ratings show “–”.</li>
   <li><b>Calibration</b>: see the <a href="#calibration">next section</a>.</li>
 </ul>
@@ -238,7 +243,7 @@
   <li>The report shows the state per model, such as <b>Too few requests</b>, or <b>Calibrated</b> with the thresholds found and how many requests were misrouted.</li>
 </ul>
 <p>In the <b>Similarity</b> section, you also set what happens <b>When similarity is uncertain</b>: <b>Ask the classifier model</b> or <b>Use the default model right away</b>. The second is faster, the first picks the right category more often.</p>
-<figure class="shot"><img src="../../assets/img/en/b39/kalibrierung.jpg" alt="odAI Node › Routing › Automatic › Learning: Similarity and Calibration." decoding="async"><figcaption>odAI Node › Routing › Automatic › Learning: Similarity and Calibration.</figcaption></figure>
+<figure class="shot"><img src="../../assets/img/en/b94/kalibrierung.jpg" alt="odAI Node › Routing › Automatic › Learning: Similarity and Calibration." decoding="async"><figcaption>odAI Node › Routing › Automatic › Learning: Similarity and Calibration.</figcaption></figure>
 
 <p>With MDM, set both in the node key <code>RouterConfig</code> under <code>autoRouting</code>: <code>usesCalibration</code> (<code>true</code> or <code>false</code>) and <code>uncertainRoute</code> (<code>classifier</code> or <code>standard</code>).</p>
 
