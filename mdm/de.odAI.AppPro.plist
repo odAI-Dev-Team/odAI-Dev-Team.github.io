@@ -63,6 +63,37 @@
 <false/>
 <key>ImageGenerationEnabled</key>
 <true/>
+<key>WebSearchEnabled</key>
+<true/>
+<key>WebSearchRoute</key>
+<string>node</string>
+<key>WebSearchService</key>
+<string>searxng</string>
+<key>WebSearchAddress</key>
+<string>https://suche.firma.de</string>
+<key>WebSearchRedact</key>
+<true/>
+<key>ReadLinksInChat</key>
+<true/>
+<key>StreamLargeModels</key>
+<false/>
+<key>XcodeBridgeEnabled</key>
+<false/>
+<key>XcodeBridgePort</key>
+<integer>11500</integer>
+<key>WeeklyReviewEnabled</key>
+<false/>
+<key>SpotlightIndexing</key>
+<false/>
+<key>AirPodsHeadGestures</key>
+<true/>
+<key>AirPodsStemControl</key>
+<true/>
+<key>AppleApps</key>
+<array>
+  <string>calendar</string>
+  <string>reminders</string>
+</array>
 <key>M365RetrievalEnabled</key>
 <true/>
 <key>M365WorkIQEnabled</key>

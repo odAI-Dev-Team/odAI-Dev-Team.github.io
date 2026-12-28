@@ -302,7 +302,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "modelKnowledge",
+        "pageIOS": "local",
         "example": false,
         "de": "Modell-Steckbriefe (Klasse, Stärken je Aufgabe, Datenort) einmal pro Woche signiert aktualisieren. Aus: nur das Paket ab Werk. Gesendet wird dabei nichts außer der Abfrage selbst. Gesetzt: Schalter unter Modelle gesperrt.",
         "en": "Update the model profiles (class, strengths per task, data location) once a week, signed. Off: only the built-in pack. Nothing is sent except the request itself. If set: switch under Models is locked."
@@ -316,7 +317,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "modelKnowledge",
+        "pageIOS": "local",
         "example": "https://intranet.example.com/odai/modellwissen.json",
         "de": "Eigene Adresse für die Modell-Steckbriefe, etwa ein Spiegel im Firmennetz. Das Paket muss mit dem odAI-Schlüssel signiert sein. Ohne Angabe: GitHub Pages des odAI-Teams.",
         "en": "Own address for the model profiles, e.g. a mirror on the company network. The pack must be signed with the odAI key. If unset: the odAI team's GitHub Pages."
@@ -393,7 +395,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "downloadSources",
+        "pageIOS": "local",
         "example": [
           "node",
           "mirror"
@@ -409,7 +412,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "downloadSources",
+        "pageIOS": "local",
         "example": false,
         "de": "ModelScope (modelscope.cn, Alibaba) als Ausweichquelle, wenn ein MLX-Modell von Hugging Face nicht lädt. Ab Werk aus. Nie mit Firmen-Spiegel oder NodeOnly; AllowedModelSources muss modelscope enthalten, wenn die Liste gesetzt ist. odAI prüft jede Datei mit ihrer SHA-256 von ModelScope. Gesetzt: Schalter gesperrt.",
         "en": "ModelScope (modelscope.cn, Alibaba) as a fallback when an MLX model does not download from Hugging Face. Off by default. Never with a company mirror or NodeOnly; AllowedModelSources must contain modelscope if the list is set. odAI checks every file against its SHA-256 from ModelScope. If set: switch is locked."
@@ -484,7 +488,7 @@
           "pro"
         ],
         "group": "models",
-        "page": "local",
+        "page": "storage",
         "example": "/Volumes/Modelle/odAI",
         "de": "Speicherort für Modelle (Pfad, ~ für den Benutzerordner, auch externe Laufwerke). Gesetzt: Auswahl in Einstellungen › Modelle gesperrt. Modelle am bisherigen Ort werden nicht automatisch verschoben oder gelöscht; die Person kann sie per Knopf übernehmen. Fehlt der Ordner, sind die Modelle dort nicht verfügbar und odAI lädt nicht ersatzweise in den Standardordner.",
         "en": "Model storage location (path, ~ for the home folder, external drives allowed). Set: the choice in Settings › Models is locked. Models at the previous location are never moved or deleted automatically; people can bring them over with a button. If the folder is missing, models there are unavailable and odAI does not fall back to downloading into the default folder."
@@ -497,7 +501,7 @@
           "pro"
         ],
         "group": "models",
-        "page": "local",
+        "page": "otherApps",
         "example": false,
         "de": "false: keine Modelle aus anderen Apps (LM Studio, Ollama, Hugging-Face-Cache) übernehmen. Schon übernommene Modelle sind dann nicht verfügbar; ihre Dateien bleiben unberührt. Mit NodeOnly immer aus.",
         "en": "false: do not use models from other apps (LM Studio, Ollama, Hugging Face cache). Models already added become unavailable; their files stay untouched. Always off with NodeOnly."
@@ -516,7 +520,7 @@
           "pro"
         ],
         "group": "models",
-        "page": "local",
+        "page": "otherApps",
         "example": [
           "lmstudio",
           "huggingface"
@@ -532,7 +536,7 @@
           "pro"
         ],
         "group": "models",
-        "page": "local",
+        "page": "otherApps",
         "example": false,
         "de": "false: Modelle anderer Apps nur als Verweis nutzen (sie bleiben an ihrem Ort), nicht in den Speicherort von odAI kopieren.",
         "en": "false: use models from other apps only by reference (they stay where they are), never copy them into odAI's model storage."
@@ -550,6 +554,220 @@
         "example": true,
         "de": "„Bild erstellen“ im Chat (Plus-Menü und Werkzeug für das Modell). Gesetzt: Schalter unter Einstellungen › Funktionen › Bilder erstellen gesperrt.",
         "en": "“Create image” in chat (plus menu and tool for the model). If set: switch under Settings › Features › Create Images is locked."
+      },
+      {
+        "key": "WebSearchEnabled",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "webSearch",
+        "example": true,
+        "de": "Websuche im Chat und in Aufgaben. Gesetzt: Schalter unter Einstellungen › Funktionen › Websuche gesperrt.",
+        "en": "Web search in chat and tasks. If set: switch under Settings › Features › Web Search is locked."
+      },
+      {
+        "key": "WebSearchRoute",
+        "type": "string",
+        "enum": [
+          "node",
+          "device"
+        ],
+        "default": "node",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "webSearch",
+        "example": "node",
+        "de": "Weg der Websuche. node: über den Node, mit dessen Suchdienst, Bereinigung und Budget. device: vom Gerät mit eigenem Dienst. Gesetzt: Auswahl gesperrt.",
+        "en": "Route for web search. node: through the node, with its search service, cleaning and budget. device: from the device with your own service. If set: choice is locked."
+      },
+      {
+        "key": "WebSearchService",
+        "type": "string",
+        "enum": [
+          "brave",
+          "mojeek",
+          "searxng"
+        ],
+        "default": "brave",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "webSearch",
+        "example": "searxng",
+        "de": "Suchdienst für die Suche vom Gerät (WebSearchRoute = device). Brave und Mojeek brauchen einen eigenen Key; mit AllowOwnAPIKeys = false geht nur searxng. Gesetzt: Auswahl gesperrt.",
+        "en": "Search service for searching from the device (WebSearchRoute = device). Brave and Mojeek need your own key; with AllowOwnAPIKeys = false only searxng works. If set: choice is locked."
+      },
+      {
+        "key": "WebSearchAddress",
+        "type": "string",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "webSearch",
+        "example": "https://suche.firma.de",
+        "de": "Adresse des SearXNG-Servers für die Suche vom Gerät (WebSearchService = searxng). Gesetzt: Feld gesperrt.",
+        "en": "Address of the SearXNG server for searching from the device (WebSearchService = searxng). If set: field is locked."
+      },
+      {
+        "key": "WebSearchRedact",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "webSearch",
+        "example": true,
+        "de": "Suchanfragen vom Gerät vor dem Senden bereinigen (Namen, Adressen, Nummern). Gesetzt: Schalter gesperrt.",
+        "en": "Clean search queries from the device before sending them (names, addresses, numbers). If set: switch is locked."
+      },
+      {
+        "key": "ReadLinksInChat",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "webSearch",
+        "example": true,
+        "de": "Links in Fragen lesen: odAI ruft die Seite ab und gibt ihren Text mit. Gesetzt: Schalter gesperrt.",
+        "en": "Read links in questions: odAI fetches the page and includes its text. If set: switch is locked."
+      },
+      {
+        "key": "StreamLargeModels",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro"
+        ],
+        "group": "models",
+        "page": "local",
+        "example": false,
+        "de": "Große Modelle mit wenig Speicher: Mixture-of-Experts-Modelle laufen, auch wenn sie nicht ganz in den Arbeitsspeicher passen; odAI lädt Teile von der SSD. Gesetzt: Schalter unter Einstellungen › Modelle gesperrt.",
+        "en": "Large models with little memory: mixture-of-experts models run even if they do not fully fit in memory; odAI loads parts from the SSD. If set: switch under Settings › Models is locked."
+      },
+      {
+        "key": "XcodeBridgeEnabled",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "page": "xcode",
+        "example": false,
+        "de": "Node-Modelle für Xcode auf diesem Mac bereitstellen (nur über localhost). Solange es an ist, können auch andere Programme dieses Mac den Node darüber nutzen. Gesetzt: Schalter unter Einstellungen › Nodes › Xcode gesperrt.",
+        "en": "Provide node models to Xcode on this Mac (localhost only). While it is on, other programs on this Mac can use the node through it too. If set: switch under Settings › Nodes › Xcode is locked."
+      },
+      {
+        "key": "XcodeBridgePort",
+        "type": "integer",
+        "default": 11500,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "page": "xcode",
+        "example": 11500,
+        "de": "Port für Xcode auf diesem Mac, 1024 bis 65535. Gesetzt: Feld gesperrt.",
+        "en": "Port for Xcode on this Mac, 1024 to 65535. If set: field is locked."
+      },
+      {
+        "key": "WeeklyReviewEnabled",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "weeklyReview",
+        "example": false,
+        "de": "Wochenrückblick: einmal pro Woche eine Zusammenfassung der Projekte als Chat. Tag, Uhrzeit, Projekte und Modell wählt die Person. Gesetzt: Schalter gesperrt.",
+        "en": "Weekly review: once a week a summary of the projects as a chat. The user chooses day, time, projects and model. If set: switch is locked."
+      },
+      {
+        "key": "SpotlightIndexing",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "privacy",
+        "example": false,
+        "de": "Chats und Projekte in Spotlight: Titel und Anfang der ersten Frage, nur auf dem Gerät. false entfernt alles aus dem Index. Gesetzt: Schalter gesperrt.",
+        "en": "Chats and projects in Spotlight: title and start of the first question, only on the device. false removes everything from the index. If set: switch is locked."
+      },
+      {
+        "key": "AirPodsHeadGestures",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "airpods",
+        "example": true,
+        "de": "Freigaben per Kopfgeste mit AirPods (nicken oder Kopf schütteln). Gesetzt: Schalter gesperrt.",
+        "en": "Approvals by head gesture with AirPods (nod or shake your head). If set: switch is locked."
+      },
+      {
+        "key": "AirPodsStemControl",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "airpods",
+        "example": true,
+        "de": "Stiel der AirPods drücken im Sprachmodus: Antwort unterbrechen oder Frage sofort senden. Gesetzt: Schalter gesperrt.",
+        "en": "Press the AirPods stem in voice mode: interrupt the answer or send the question right away. If set: switch is locked."
+      },
+      {
+        "key": "AppleApps",
+        "type": "array<string>",
+        "enum": [
+          "calendar",
+          "reminders",
+          "contacts",
+          "mail",
+          "notes",
+          "shortcuts"
+        ],
+        "default": null,
+        "defaultNote": "die Person wählt / user chooses",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "tools",
+        "example": [
+          "calendar",
+          "reminders"
+        ],
+        "de": "Eingeschaltete Apple-Apps für Aufgaben, je App: calendar, reminders, contacts, mail, dazu am Mac notes und shortcuts. Nicht genannte sind aus, eine leere Liste schaltet alle aus. Im Chat bleiben Kalender, Erinnerungen und Kontakte wie bisher dabei. Gesetzt: Schalter unter Einstellungen › Anbindungen gesperrt.",
+        "en": "Apple apps turned on for tasks, per app: calendar, reminders, contacts, mail, and on the Mac notes and shortcuts. Apps not listed are off, an empty list turns all off. In chat, calendar, reminders and contacts stay available as before. If set: switches under Settings › Connections are locked."
       },
       {
         "key": "M365RetrievalEnabled",
@@ -701,7 +919,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "downloadSources",
+        "pageIOS": "local",
         "example": "https://modelle.firma.de",
         "de": "Firmen-Spiegel für Modelle. Gesetzt heißt: nie Hugging Face, auch nicht als Ersatz.",
         "en": "Company model mirror. If set, odAI never downloads from Hugging Face, not even as a fallback."
@@ -721,7 +940,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "downloadSources",
+        "pageIOS": "local",
         "example": "s3",
         "de": "Art des Firmen-Spiegels: http (Webserver, auch vorsignierte oder öffentliche S3-/Azure-Adressen über ModelMirrorURL), s3 (Amazon S3 oder S3-kompatibel), azureBlob (Azure Blob Storage), sharePoint (SharePoint/OneDrive über Microsoft Graph). Fehlt der Schlüssel, gilt http bei gesetzter ModelMirrorURL, sonst die Art, deren Ziel gesetzt ist. Unvollständige Angaben: odAI lädt nichts aus dem Internet.",
         "en": "Kind of company mirror: http (web server, also pre-signed or public S3/Azure URLs via ModelMirrorURL), s3 (Amazon S3 or S3-compatible), azureBlob (Azure Blob Storage), sharePoint (SharePoint/OneDrive via Microsoft Graph). If missing: http when ModelMirrorURL is set, otherwise the kind whose target is set. Incomplete settings: odAI downloads nothing from the internet."
@@ -735,7 +955,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "downloadSources",
+        "pageIOS": "local",
         "example": "odai-modelle",
         "de": "S3-Bucket des Spiegels (3–63 Zeichen: Kleinbuchstaben, Ziffern, Punkt, Bindestrich).",
         "en": "S3 bucket of the mirror (3–63 characters: lowercase letters, digits, dot, hyphen)."
@@ -749,7 +970,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "downloadSources",
+        "pageIOS": "local",
         "example": "eu-central-1",
         "de": "Region des Buckets für die Signatur (SigV4). Standard: us-east-1.",
         "en": "Bucket region for the signature (SigV4). Default: us-east-1."
@@ -763,7 +985,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "downloadSources",
+        "pageIOS": "local",
         "example": "https://fsn1.your-objectstorage.com",
         "de": "Eigener Endpunkt für S3-kompatible Speicher (MinIO, Wasabi, Hetzner …). Leer: AWS (https://s3.<Region>.amazonaws.com).",
         "en": "Own endpoint for S3-compatible storage (MinIO, Wasabi, Hetzner …). Empty: AWS (https://s3.<region>.amazonaws.com)."
@@ -777,7 +1000,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "downloadSources",
+        "pageIOS": "local",
         "example": "modelle",
         "de": "Ordner (Präfix) im Bucket, unter dem <org>/<name>/manifest.json liegt.",
         "en": "Folder (prefix) in the bucket that holds <org>/<name>/manifest.json."
@@ -791,7 +1015,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "downloadSources",
+        "pageIOS": "local",
         "example": true,
         "de": "true: path-style (Endpunkt/Bucket/Schlüssel), false: virtual-hosted-style (Bucket.Endpunkt/Schlüssel). Fehlt: AWS virtual-hosted, eigener Endpunkt oder Bucket mit Punkt path-style.",
         "en": "true: path-style (endpoint/bucket/key), false: virtual-hosted style (bucket.endpoint/key). Missing: AWS virtual-hosted, own endpoint or bucket with a dot path-style."
@@ -805,7 +1030,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "downloadSources",
+        "pageIOS": "local",
         "example": "AKIAIOSFODNN7EXAMPLE",
         "de": "Zugriffsschlüssel-ID (nur Lesen). Gesetzt: odAI signiert jede Anfrage mit SigV4. Leer: unsignierte Anfragen (öffentlicher Bucket).",
         "en": "Access key ID (read-only). If set: odAI signs every request with SigV4. Empty: unsigned requests (public bucket)."
@@ -819,7 +1045,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "downloadSources",
+        "pageIOS": "local",
         "example": "firmamodelle",
         "de": "Azure-Speicherkonto (Name; mit Punkt ein vollständiger Blob-Host, z. B. für andere Azure-Clouds).",
         "en": "Azure storage account (name; with a dot a full blob host, e.g. for other Azure clouds)."
@@ -833,7 +1060,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "downloadSources",
+        "pageIOS": "local",
         "example": "modelle",
         "de": "Container im Speicherkonto.",
         "en": "Container in the storage account."
@@ -847,7 +1075,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "downloadSources",
+        "pageIOS": "local",
         "example": "mlx",
         "de": "Ordner (Präfix) im Container, unter dem <org>/<name>/manifest.json liegt.",
         "en": "Folder (prefix) in the container that holds <org>/<name>/manifest.json."
@@ -861,7 +1090,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "downloadSources",
+        "pageIOS": "local",
         "example": true,
         "de": "true: Anmeldung mit Entra ID über die Firmen-Anmeldung (Scope https://storage.azure.com/.default, Rolle „Storage Blob Data Reader“). Nur mit SSO bei Microsoft; nicht auf dem Node.",
         "en": "true: sign in with Entra ID through company sign-in (scope https://storage.azure.com/.default, role \"Storage Blob Data Reader\"). Microsoft SSO only; not on the node."
@@ -875,7 +1105,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "downloadSources",
+        "pageIOS": "local",
         "example": "firma.sharepoint.com/sites/KI",
         "de": "SharePoint-Website des Spiegels (Host/Pfad, volle Adresse oder Graph-Site-ID). Zugriff delegiert über die Firmen-Anmeldung mit Microsoft (Files.Read.All, Sites.Read.All); nicht auf dem Node.",
         "en": "SharePoint site of the mirror (host/path, full URL or Graph site ID). Delegated access through company sign-in with Microsoft (Files.Read.All, Sites.Read.All); not on the node."
@@ -889,7 +1120,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "downloadSources",
+        "pageIOS": "local",
         "example": "Modelle",
         "de": "Dokumentbibliothek der Website (Name). Leer: Standardbibliothek.",
         "en": "Document library of the site (name). Empty: default library."
@@ -903,7 +1135,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "downloadSources",
+        "pageIOS": "local",
         "example": "Spiegel/mlx",
         "de": "Ordner in der Bibliothek, unter dem <org>/<name>/manifest.json liegt.",
         "en": "Folder in the library that holds <org>/<name>/manifest.json."
@@ -946,7 +1179,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "redaction",
+        "pageIOS": "privacy",
         "example": true,
         "de": "Vor dem Senden an ein Cloud-Modell Namen, E-Mail-Adressen, Telefonnummern, IBAN und Ähnliches durch Platzhalter ersetzen und in der Antwort wieder einsetzen. Gesetzt: Schalter unter Einstellungen › Datenschutz & Sicherheit › Persönliche Angaben ersetzen gesperrt.",
         "en": "Before sending to a cloud model, replace names, email addresses, phone numbers, IBANs and similar with placeholders and put them back into the reply. If set: switch under Settings › Privacy & Security › Replace Personal Details is locked."
@@ -1003,7 +1237,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "redaction",
+        "pageIOS": "privacy",
         "example": [
           "PERSON",
           "EMAIL",
@@ -1068,7 +1303,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "redaction",
+        "pageIOS": "privacy",
         "example": [
           "ORT",
           "FIRMA"
@@ -1090,7 +1326,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "specialContent",
+        "pageIOS": "privacy",
         "example": "localOnly",
         "de": "Was die App tut, wenn eine Frage an ein Cloud-Modell besondere Inhalte enthält (Gesundheit, Strafsachen, Förderbedarf …): ask fragt vor dem Senden („Auf diesem Gerät beantworten“ oder „Trotzdem senden“), localOnly beantwortet sie ohne Frage auf dem Gerät, off greift nicht ein. Über den Node entscheidet NodeSensitiveTopicsAction.",
         "en": "What the app does when a question to a cloud model contains special categories (health, criminal matters, special educational needs …): ask asks before sending (“Answer on This Device” or “Send Anyway”), localOnly answers on the device without asking, off does not intervene. Through the node, NodeSensitiveTopicsAction decides."
@@ -1117,7 +1354,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "specialContent",
+        "pageIOS": "privacy",
         "example": [
           "GESUNDHEIT",
           "STRAFSACHEN",
@@ -1142,7 +1380,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "redaction",
+        "pageIOS": "privacy",
         "example": "business",
         "de": "Wie streng ersetzt wird. standard und business ersetzen ab mittlerer Sicherheit (Muster mit Prüfziffer oder Kontextwort); school und strict auch bei niedriger (z. B. 11 Ziffern ohne gültige Steuer-ID-Prüfziffer, Orte ohne Person in der Nähe, BIC ohne Kontextwort). Gesetzt: in der App gesperrt.",
         "en": "How strictly details are replaced. standard and business replace from medium confidence (pattern with check digit or context word); school and strict also at low confidence (e.g. 11 digits without a valid tax ID check digit, places without a person nearby, BIC without a context word). If set: locked in the app."
@@ -1156,7 +1395,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "redaction",
+        "pageIOS": "privacy",
         "itemProperties": {
           "name": {
             "type": "string",
@@ -1219,7 +1459,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "redaction",
+        "pageIOS": "privacy",
         "example": "{\"KUNDENNR\": [\"Debitor-Nr.\", \"Kundenkonto\"], \"MANDANT\": [\"Mandantenkennung\"]}",
         "de": "Zusätzliche Kontextwörter je Platzhalter (eingebaute wie KUNDENNR oder eigene). Die Zahl nach dem Wort wird ersetzt, auch in Tabellenspalten mit diesem Kopf.",
         "en": "Additional context words per placeholder (built-in like KUNDENNR or own). The number after the word is replaced, also in table columns with this header."
@@ -1233,7 +1474,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "redaction",
+        "pageIOS": "privacy",
         "itemProperties": {
           "term": {
             "type": "string",
@@ -1274,7 +1516,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "redaction",
+        "pageIOS": "privacy",
         "example": [
           "Musterfirma GmbH",
           "odAI"
@@ -1290,7 +1533,7 @@
           "pro"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "redaction",
         "example": true,
         "de": "Das lokale Apple-Modell sucht vor dem Senden an die Cloud zusätzlich Namen, die die Muster übersehen. Kostet pro Anfrage etwas Zeit, der Text bleibt dafür auf dem Gerät. Ab Werk aus.",
         "en": "Before sending to the cloud, the local Apple model also looks for names the patterns miss. Takes a little time per request; the text stays on the device for this. Off by default."
@@ -1304,7 +1547,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "redaction",
+        "pageIOS": "privacy",
         "example": true,
         "de": "Vor jedem Senden an ein Cloud-Modell zeigen, was ersetzt wurde, und erst nach Bestätigung senden. Ab Werk aus. Gesetzt: Schalter in der App gesperrt.",
         "en": "Before every send to a cloud model, show what was replaced and send only after confirmation. Off by default. If set: switch in the app is locked."
@@ -1326,7 +1570,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "redaction",
+        "pageIOS": "privacy",
         "example": "redact",
         "de": "Wie Bilder direkt in die Cloud gehen: auto (ab Werk, erkannte Angaben geschwärzt; Dokumente und Ausweise nur als Beschreibung, wenn das Gerät Bilder beschreiben kann), redact (immer geschwärzt), describe (nur eine Beschreibung; ohne passendes Modell auf dem Gerät geschwärzt), block (nie), ask (vor jedem Bild fragen; ohne Aufsicht geht das Bild nicht mit) oder off (unverändert). Erkannt wird auf dem Gerät mit Apple Vision. Gilt nur, solange „Ersetzen vor der Cloud“ an ist. Gesetzt: Auswahl in der App gesperrt.",
         "en": "How images go directly to the cloud: auto (default, detected details blacked out; documents and ID cards only as a description if the device can describe images), redact (always blacked out), describe (only a description; blacked out if no suitable on-device model), block (never), ask (ask before each image; without anyone watching the image is not sent) or off (unchanged). Detection runs on the device with Apple Vision. Applies only while “Replace before the cloud” is on. If set: choice in the app is locked."
@@ -1346,7 +1591,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "redaction",
+        "pageIOS": "privacy",
         "example": "block",
         "de": "Gesichter in Bildern für die Cloud: pixelate (verpixeln, ab Werk), person (ganze Person verpixeln), block (schwarz abdecken) oder off (unverändert). Gesetzt: Auswahl in der App gesperrt.",
         "en": "Faces in images for the cloud: pixelate (default), person (pixelate the whole person), block (cover in black) or off (unchanged). If set: choice in the app is locked."
@@ -1360,7 +1606,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "redaction",
+        "pageIOS": "privacy",
         "example": false,
         "de": "Platzhalter wie [PERSON_1] auf die schwarzen Balken drucken, damit das Modell weiß, was dort stand, und die Antwort die echten Werte zurückbekommt. Ab Werk an. Gesetzt: Schalter in der App gesperrt.",
         "en": "Print placeholders such as [PERSON_1] on the black bars so the model knows what was there and the answer gets the real values back. On by default. If set: switch in the app is locked."
@@ -1374,7 +1621,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "redaction",
+        "pageIOS": "privacy",
         "example": false,
         "de": "false: Bilder gehen nie unverändert in die Cloud, auch nicht nach Freigabe je Bild. Ab Werk erlaubt (nur nach Freigabe je Bild).",
         "en": "false: images never go to the cloud unchanged, not even after per-image approval. Allowed by default (only after per-image approval)."
@@ -1388,7 +1636,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "redaction",
+        "pageIOS": "privacy",
         "example": false,
         "de": "Siri, Kurzbefehle und die Apple Watch zeigen keine Vorschau. Ab Werk sagt odAI bei persönlichen Angaben in einer Frage, die direkt in die Cloud ginge: „Öffne odAI, um zu senden“. true: solche Fragen gehen ersetzt ohne Vorschau. false: Schalter in der App gesperrt.",
         "en": "Siri, Shortcuts and Apple Watch show no preview. By default, odAI answers “Open odAI to send” when a question that would go directly to the cloud contains personal details. true: such questions go out replaced, without a preview. false: switch in the app locked."
@@ -1407,7 +1656,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "redaction",
+        "pageIOS": "privacy",
         "example": "block",
         "de": "Wenn Text in einem Bild nicht sicher lesbar ist (Handschrift, sehr kleine Schrift) und deshalb Angaben übersehen werden könnten: ask (ab Werk; fragen, ohne Aufsicht geht das Bild nicht mit), block (Bild geht nie mit) oder allowWithNotice (so gut es geht geschwärzt senden, mit dem Hinweis an das Modell, dass Text darin unsicher erkannt wurde). Gesetzt: Auswahl in der App gesperrt.",
         "en": "When text in an image cannot be read reliably (handwriting, very small print) and details could be missed: ask (default; ask, without anyone watching the image is not sent), block (image is never sent) or allowWithNotice (send blacked out as well as possible, telling the model that text in it was recognized unreliably). If set: choice in the app is locked."
@@ -1460,7 +1710,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "cloudConsent",
+        "pageIOS": "privacy",
         "example": [
           "anthropic"
         ],
@@ -1481,7 +1732,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "modelKnowledge",
+        "pageIOS": "local",
         "example": [
           "llama-3.2"
         ],
@@ -1502,7 +1754,8 @@
           "mobile"
         ],
         "group": "cloud",
-        "page": "privacy",
+        "page": "askFirst",
+        "pageIOS": "privacy",
         "example": "everyTime",
         "de": "Nachfrage, bevor die Websuche vom Gerät (Brave, Mojeek, SearXNG) oder Bilder aus der Cloud (OpenAI, Gemini) etwas an diesen Dienst schicken: firstUse (einmal je Dienst), everyTime (jedes Mal) oder never (nie, die Organisation hat zugestimmt). Gesetzt: Auswahl gesperrt. Websuche und Bilder über den Node regelt der Node.",
         "en": "Ask before web search from the device (Brave, Mojeek, SearXNG) or cloud images (OpenAI, Gemini) send anything to that service: firstUse (once per service), everyTime (every time) or never (never, the organization has consented). If set: choice is locked. Web search and images via the node are governed by the node."
@@ -2378,7 +2631,7 @@
           "pro"
         ],
         "group": "features",
-        "page": "general",
+        "page": "softwareUpdate",
         "example": false,
         "de": "Nur Mac. false: eingebauter Updater aus, Updates nur per MDM-Paket.",
         "en": "Mac only. false: built-in updater off, updates only via MDM package."
@@ -2396,7 +2649,7 @@
           "pro"
         ],
         "group": "features",
-        "page": "general",
+        "page": "softwareUpdate",
         "example": "stable",
         "de": "Welche Versionen der eingebaute Updater anbietet: stable (nur Releases ohne Vorab-Kennzeichen) oder prerelease. Nicht gesetzt: Vorabversionen, solange die installierte Version selbst eine ist. Gesetzt: Auswahl gesperrt.",
         "en": "Which versions the built-in updater offers: stable (releases without the pre-release flag) or prerelease. Unset: pre-releases while the installed version is one. If set, the choice is locked."
@@ -2410,7 +2663,7 @@
           "pro"
         ],
         "group": "features",
-        "page": "general",
+        "page": "softwareUpdate",
         "example": 14,
         "de": "Ein Release wird erst angeboten, wenn es so viele Tage veröffentlicht ist (0 bis 90). Gesetzt: Auswahl gesperrt.",
         "en": "A release is offered only once it has been published for this many days (0 to 90). If set, the choice is locked."
@@ -2424,7 +2677,7 @@
           "pro"
         ],
         "group": "features",
-        "page": "general",
+        "page": "softwareUpdate",
         "example": true,
         "de": "Als Sicherheitsupdate gekennzeichnete Releases ([security] im Release-Text) kommen ohne Aufschub. Gesetzt: Schalter gesperrt.",
         "en": "Releases marked as security updates ([security] in the release notes) skip the deferral. If set, the toggle is locked."
@@ -2437,7 +2690,7 @@
           "pro"
         ],
         "group": "features",
-        "page": "general",
+        "page": "softwareUpdate",
         "example": "0.1.0-81",
         "de": "Höchste Version, die der Updater anbietet, z. B. 0.1.0 (jeder Build davon) oder 0.1.0-81. Gesetzt: Feld gesperrt.",
         "en": "Highest version the updater offers, for example 0.1.0 (any build of it) or 0.1.0-81. If set, the field is locked."
@@ -2965,7 +3218,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": [
           "de.odai.briefe-fristen",
           "de.odai.bestellungen"
@@ -2982,7 +3235,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "Module-Galerie: Module der Community prüfen, einreichen und melden. Aus: Werkstatt und Galerie sind ausgeblendet, eingebaute und Firmenmodule laufen weiter. odAI lädt dann weder Katalog noch Sperrliste: Bereits installierte Galerie-Module erhalten keine neuen Sperren mehr, zuletzt bekannte Sperren bleiben. Sperren kann die Organisation weiter mit BlockedModuleIDs. Gesetzt: Schalter unter Einstellungen › Allgemein gesperrt.",
         "en": "Module gallery: check, submit and report community modules. Off: workshop and gallery are hidden; built-in and company modules keep working. odAI then loads neither the directory nor the block list: installed gallery modules receive no new blocks; blocks already known stay. The organization can still block modules with BlockedModuleIDs. If set: switch under Settings › General is locked."
@@ -2996,7 +3249,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": [
           "de.beispiel.newsletter"
         ],
@@ -3012,7 +3265,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": [
           "de.odai.zusagen"
         ],
@@ -3029,7 +3282,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": [
           "14",
           "7",
@@ -3048,7 +3301,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": 8,
         "de": "„Briefe und Fristen“: Stunde der Erinnerungen in Ortszeit (0 bis 23). Gesetzt: Auswahl gesperrt.",
         "en": "Letters and Deadlines: hour of the reminders in local time (0 to 23). If set: choice is locked."
@@ -3062,7 +3315,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Zusagen“: nach einem Meeting Zusagen vorschlagen. Erkannt wird nur mit dem Apple-Modell auf dem Gerät, gespeichert erst nach „Übernehmen“. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Commitments: suggest commitments after a meeting. Detection uses only Apple's on-device model; nothing is saved until “Accept”. If set: switch in the module's settings is locked."
@@ -3076,7 +3329,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": true,
         "de": "„Heute“: Tagesplan mit Terminen, fälligen Erinnerungen und heute Fälligem aus Modulen. Ab Werk aus, bis die Person das Angebot annimmt. Den Zugriff auf Kalender und Erinnerungen fragt weiterhin das System. Welche Kalender zählen, regelt CalendarSources. Gesetzt: Schalter in „Heute anpassen“ gesperrt.",
         "en": "Today: day plan with events, due reminders and module entries due today. Off by default until the person accepts the offer. The system still asks for access to calendars and reminders. CalendarSources controls which calendars count. If set: switch in Customize Today is locked."
@@ -3090,7 +3343,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": true,
         "de": "„Heute“: Vorausblick auf die nächsten 7 Tage, nur Fristen, Überschneidungen und volle Tage ohne Pause. Ab Werk aus, bis die Person das Angebot annimmt. Gesetzt: Schalter in „Heute anpassen“ gesperrt.",
         "en": "Today: outlook on the next 7 days, only deadlines, overlaps and full days without a break. Off by default until the person accepts the offer. If set: switch in Customize Today is locked."
@@ -3104,7 +3357,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Heute“: Hinweise mit Grund, etwa eine überfällige Erinnerung. Feste Regeln auf dem Gerät, ohne Modell. Gesetzt: Schalter in „Heute anpassen“ gesperrt.",
         "en": "Today: hints with a reason, such as an overdue reminder. Fixed rules on the device, no model. If set: switch in Customize Today is locked."
@@ -3118,7 +3371,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": 2,
         "de": "„Heute“: höchstens so viele Hinweise am Tag (1 bis 3). Gesetzt: Auswahl gesperrt.",
         "en": "Today: at most this many hints per day (1 to 3). If set: choice is locked."
@@ -3132,7 +3385,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Heute“: Mitteilung jeden Morgen, ohne Inhalte. Die Uhrzeit setzt TodayMorningNotificationTime. Die Erlaubnis für Mitteilungen fragt weiterhin das System. Gesetzt: Schalter in „Heute anpassen“ gesperrt.",
         "en": "Today: notification every morning, without any content. TodayMorningNotificationTime sets the time. The system still asks for permission to notify. If set: switch in Customize Today is locked."
@@ -3146,7 +3399,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": "07:30",
         "de": "„Heute“: Uhrzeit der Mitteilung am Morgen in Ortszeit, als HH:MM (00:00 bis 23:59). Schaltet die Mitteilung nicht selbst ein, siehe TodayMorningNotification. Gesetzt: Auswahl gesperrt; eine unlesbare Angabe zählt nicht.",
         "en": "Today: time of the morning notification in local time, as HH:MM (00:00 to 23:59). Does not turn the notification on by itself, see TodayMorningNotification. If set: choice is locked; an unreadable value is ignored."
@@ -3160,7 +3413,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Eingang“: beim Teilen auf iPhone und iPad „Eingang“ als Ziel anbieten. Wirkt nur, wenn das Modul an und nicht gesperrt ist; sonst teilt man wie bisher in einen neuen Chat. Auf dem Mac ohne Wirkung. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Inbox: offer “Inbox” as a destination when sharing on iPhone and iPad. Only applies if the module is on and not blocked; otherwise sharing opens a new chat as before. No effect on the Mac. If set: switch in the module's settings is locked."
@@ -3174,7 +3427,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Eingang“: für „Später lesen“ den Text einer abgelegten Seite laden und auf dem Gerät speichern. Nur öffentliche Adressen; auf Schülergeräten, im Kinderprofil und mit NodeOnly lädt das Gerät nie selbst. false: Es bleibt nur der Link; schon gespeicherte Seitentexte bleiben lesbar. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Inbox: for Read Later, load the text of a saved page and store it on the device. Public addresses only; on student devices, in the child profile and with NodeOnly the device never loads pages itself. false: only the link is kept; page texts already stored stay readable. If set: switch in the module's settings is locked."
@@ -3188,7 +3441,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Eingang“: „Kalender“ als Ziel anbieten. odAI erkennt Termine nur auf dem Gerät und trägt erst nach Prüfung und Tippen in Apple Kalender ein; Einladungen und Antworten verschickt es nie. false: Ziel und Vorschlag entfallen. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Inbox: offer Calendar as a destination. odAI recognizes appointments on the device only and adds them to Apple Calendar only after review and a tap; it never sends invitations or replies. false: destination and suggestion are removed. If set: switch in the module's settings is locked."
@@ -3201,7 +3454,7 @@
           "pro"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Eingang“ in odAI Pro: Termine aus Apple Mail vorschlagen. odAI liest nur Postfächer, die die Person selbst wählt (dieselben wie für „Bestellungen“), nur auf diesem Mac, und trägt nichts ohne sie ein. Braucht den Festplattenvollzugriff. false: gesperrt. Ohne Wirkung, wenn InboxCalendarTarget false ist. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Inbox in odAI Pro: suggest appointments from Apple Mail. odAI reads only mailboxes the person chooses (the same as for Orders), only on this Mac, and adds nothing without them. Requires Full Disk Access. false: blocked. No effect if InboxCalendarTarget is false. If set: switch in the module's settings is locked."
@@ -3215,7 +3468,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Reisen“: am Vortag und am Reisetag die nächste Buchung in „Heute“ zeigen. Wirkt nur, wenn das Modul an und nicht gesperrt ist. Steht die Buchung am Reisetag schon als Termin im Tagesplan, erscheint sie nicht doppelt. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Trips: show the next booking in Today on the day before and on the day of travel. Only applies if the module is on and not blocked. If the booking is already an event in the day plan on the day of travel, it is not shown twice. If set: switch in the module's settings is locked."
@@ -3229,7 +3482,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Reisen“: in einer Reise unter „Bitte prüfen“ auf Unstimmigkeiten hinweisen, etwa eine Nacht ohne Unterkunft, eine Überschneidung oder eine Ankunft vor der Abfahrt. odAI rechnet das auf dem Gerät aus den gespeicherten Buchungen. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Trips: point out inconsistencies in a trip under “Please Check”, such as a night without lodging, an overlap or an arrival before the departure. odAI works this out on the device from the saved bookings. If set: switch in the module's settings is locked."
@@ -3243,7 +3496,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Lernen“: in „Heute“ eine Zeile mit der Zahl der Karten zeigen, die heute dran sind. Wirkt nur, wenn das Modul an und nicht gesperrt ist. Die Zahl bleibt auf dem Gerät. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Learning: show a line in Today with the number of cards due today. Only applies if the module is on and not blocked. The number stays on the device. If set: switch in the module's settings is locked."
@@ -3258,7 +3511,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": 20,
         "de": "„Lernen“: höchstens so viele verschiedene Karten je Stapel und Tag (1 bis 500). Der Rest kommt an den nächsten Tagen dran. Gesetzt: gilt für jeden Stapel, die Auswahl in den Einstellungen und im Stapel ist gesperrt.",
         "en": "Learning: at most this many different cards per deck and day (1 to 500). The rest follows on the next days. If set: applies to every deck, and the choice in the settings and in the deck is locked."
@@ -3272,7 +3525,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Lernen“: einen Stapel als Kopie über das Teilen-Menü weitergeben. Eine Kopie enthält nie den Lernstand, Textstellen aus der Quelle nur, wenn die Person sie dazunimmt. false: „Kopie weitergeben …“ fehlt; der Export als Datei richtet sich weiter nach AllowDataExport. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Learning: share a deck as a copy from the share menu. A copy never contains the learning progress, and passages from the source only if the person includes them. false: “Share a Copy …” is not available; exporting to a file still follows AllowDataExport. If set: switch in the module's settings is locked."
@@ -3286,7 +3539,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Zuhause“: bald fällige Wartung und endende Garantien in „Heute“ zeigen. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Household: show maintenance that is due soon and warranties that are about to end in Today. If set: switch in the module's settings is locked."
@@ -3301,7 +3554,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": 4,
         "de": "„Zuhause“: so viele Wochen vor dem Ende einer Garantie weist odAI darauf hin (1 bis 52). Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt.",
         "en": "Household: how many weeks before a warranty ends odAI points it out (1 to 52). If set: the choice in the module's settings is locked."
@@ -3316,7 +3569,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": 14,
         "de": "„Zuhause“: so viele Tage vor dem Termin steht eine Wartung unter „Bald fällig“ (0 bis 180; 0: erst am Tag selbst). Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt.",
         "en": "Household: how many days before it is due maintenance appears under Coming Up (0 to 180; 0: only on the day itself). If set: the choice in the module's settings is locked."
@@ -3331,7 +3584,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": true,
         "de": "„Familienchronik“: Tondateien neuer Aufnahmen behalten. false: odAI löscht die Tondatei, sobald die Abschrift geprüft ist. Gesetzt: Schalter „Tondatei behalten“ gesperrt.",
         "en": "Family chronicle: keep the audio files of new recordings. false: odAI deletes the audio file once the transcript has been checked. If set: the Keep Audio File switch is locked."
@@ -3346,7 +3599,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Familienchronik“: Chroniken über iCloud mit der Familie teilen. false: kein Teilen, geteilte Chroniken anderer sind nicht zu sehen; das Modul selbst läuft weiter. Auf Schulgeräten, in Kinderprofilen und ohne AllowICloudSync ist Teilen immer aus.",
         "en": "Family chronicle: share chronicles with family through iCloud. false: no sharing, and chronicles shared by others are not shown; the module itself keeps working. Sharing is always off on school devices, in child profiles and without AllowICloudSync."
@@ -3360,7 +3613,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Ausschreibungen“: bald endende Fristen und eigene offene Anforderungen in „Heute“ zeigen. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Tenders: show deadlines that are about to end and the person's own open requirements in Today. If set: switch in the module's settings is locked."
@@ -3375,7 +3628,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": 7,
         "de": "„Ausschreibungen“: so viele Tage vorher steht eine Frist oder eine eigene Anforderung in „Heute“ (0 bis 90; 0: erst am Tag selbst). Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt.",
         "en": "Tenders: how many days before it is due a deadline or the person's own requirement appears in Today (0 to 90; 0: only on the day itself). If set: the choice in the module's settings is locked."
@@ -3389,7 +3642,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Ausschreibungen“: einzelne Ausschreibungen über den Node mit Personen aus dem eigenen Team teilen. false: kein Teilen, geteilte Ausschreibungen anderer sind nicht zu sehen; das Modul selbst läuft weiter. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Tenders: share individual tenders through the Node with people on the same team. false: no sharing, and tenders shared by others are not shown; the module itself keeps working. If set: switch in the module's settings is locked."
@@ -3403,7 +3656,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Unterrichtsreihe“: die nächste Stunde, bei der noch etwas fehlt, in „Heute“ zeigen. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Lesson series: show the next lesson that still has something missing in Today. If set: switch in the module's settings is locked."
@@ -3417,7 +3670,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Unterrichtsreihe“: einzelne Reihen über den Node mit Lehrkräften aus dem eigenen Team teilen. false: kein Teilen, geteilte Reihen anderer sind nicht zu sehen; das Modul selbst läuft weiter. Schülerkonten können Reihen nie sehen, unabhängig von diesem Schlüssel. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Lesson series: share individual series through the Node with teachers on the same team. false: no sharing, and series shared by others are not shown; the module itself keeps working. Student accounts can never see series, regardless of this key. If set: switch in the module's settings is locked."
@@ -3431,7 +3684,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Einarbeitung“: eigene nächste Schritte in „Heute“ zeigen, nie die einer anderen Person. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Onboarding: show the person's own next steps in Today, never those of someone else. If set: switch in the module's settings is locked."
@@ -3445,7 +3698,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Einarbeitung“: Pläne über den Node anlegen und abgleichen. Einen Plan sehen immer nur die neue Person und ihre Patin oder ihr Pate; dieser Schlüssel gibt niemandem sonst Zugriff. false: keine neuen Pläne, vorhandene gleichen nicht mehr ab; Vorlagen bleiben. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Onboarding: create and sync plans through the Node. Only the new person and their buddy can ever see a plan; this key gives no one else access. false: no new plans, and existing ones no longer sync; templates remain. If set: switch in the module's settings is locked."
@@ -3460,7 +3713,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": 30,
         "de": "„Einarbeitung“: so viele Tage nach dem letzten Schritt löschen Node und Geräte einen neuen Plan (1 bis 365). Vorhandene Pläne behalten ihre Frist. In Backups des Nodes bleibt ein Plan, bis sie ablaufen. Gesetzt: Auswahl beim Anlegen und in den Einstellungen des Moduls gesperrt.",
         "en": "Onboarding: how many days after the last step the Node and the devices delete a new plan (1 to 365). Existing plans keep their period. A plan remains in Node backups until those expire. If set: the choice when creating a plan and in the module's settings is locked."
@@ -3474,7 +3727,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Bestellungen“: am erwarteten Liefertag und vor dem Ende einer Rückgabefrist in „Heute“ zeigen. odAI fragt keinen Paketdienst ab. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Orders: show orders in Today on the expected delivery day and before a return period ends. odAI never queries a carrier. If set: switch in the module's settings is locked."
@@ -3489,7 +3742,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": 5,
         "de": "„Bestellungen“: so viele Tage vor dem Ende der Rückgabefrist steht eine Bestellung in „Heute“ (0 bis 60; 0: erst am letzten Tag). Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt.",
         "en": "Orders: how many days before a return period ends an order appears in Today (0 to 60; 0: only on the last day). If set: the choice in the module's settings is locked."
@@ -3502,7 +3755,7 @@
           "pro"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Bestellungen“ in odAI Pro: Bestellungen aus Apple Mail vorschlagen. odAI liest nur Postfächer, die die Person selbst wählt, nur auf diesem Mac, und trägt nichts ohne sie ein. Braucht den Festplattenvollzugriff. false: gesperrt. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Orders in odAI Pro: suggest orders from Apple Mail. odAI reads only mailboxes the person chooses, only on this Mac, and enters nothing without them. Requires Full Disk Access. false: blocked. If set: switch in the module's settings is locked."
@@ -3516,7 +3769,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": false,
         "de": "„Notfallmappe“: höchstens einmal im Jahr in „Heute“ daran erinnern, sie durchzusehen, ohne Einzelheiten. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Emergency Folder: remind in Today at most once a year to review it, without any details. If set: switch in the module's settings is locked."
@@ -3531,7 +3784,7 @@
           "mobile"
         ],
         "group": "features",
-        "page": "general",
+        "page": "modules",
         "example": 12,
         "de": "„Notfallmappe“: nach so vielen Monaten ohne Bestätigung steht ein Punkt auf „Prüfen“ (1 bis 60). Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt. Die IT sieht nie, was in der Mappe steht.",
         "en": "Emergency Folder: after this many months without confirmation an item is marked Check (1 to 60). If set: the choice in the module's settings is locked. IT never sees what is in the folder."
@@ -3872,7 +4125,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "coreAI",
+        "pageIOS": "local",
         "example": false,
         "de": "false: Core AI (Vorschau) bleibt aus und lässt sich nicht einschalten; Core-AI-Modelle erscheinen nicht in der Modellauswahl und lassen sich nicht übernehmen. Standard: Die Person darf es selbst einschalten.",
         "en": "false: Core AI (Preview) stays off and cannot be turned on; Core AI models do not appear in the model picker and cannot be added. Default: people may turn it on themselves."
@@ -3887,7 +4141,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "coreAI",
+        "pageIOS": "local",
         "example": true,
         "de": "Erzwingt Core AI (Vorschau) an (true) oder aus (false); der Schalter ist dann gesperrt. AllowCoreAI = false und NodeOnly gehen vor. Wirkt sofort, ohne Neustart. Ohne passendes System (27.2) oder genug Arbeitsspeicher bleibt Core AI trotzdem aus.",
         "en": "Forces Core AI (Preview) on (true) or off (false); the switch is then locked. AllowCoreAI = false and NodeOnly take precedence. Applies immediately, without a restart. Without a suitable system (27.2) or enough memory, Core AI stays off anyway."
@@ -3902,7 +4157,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "coreAI",
+        "pageIOS": "local",
         "example": [
           "qwen3.5-2b",
           "qwen3.5-4b"
@@ -3919,7 +4175,8 @@
           "mobile"
         ],
         "group": "models",
-        "page": "local",
+        "page": "coreAI",
+        "pageIOS": "local",
         "example": false,
         "de": "false: keine fertigen Core-AI-Bündel der Community von Hugging Face (nicht von Apple). Dann nur eigene Exporte (Ordner) und Bündel, die der Node mit Apples Rezepten baut und verteilt. Geladen wird sonst nur ein fest geprüfter Commit; ModelAllowList, ModelBlockList, CoreAIModels und der Firmen-Spiegel gelten auch hier.",
         "en": "false: no ready-made community Core AI bundles from Hugging Face (not from Apple). Then only own exports (folders) and bundles the node builds with Apple's recipes and distributes. Otherwise only a fixed, reviewed commit is downloaded; ModelAllowList, ModelBlockList, CoreAIModels and the company mirror apply here too."
