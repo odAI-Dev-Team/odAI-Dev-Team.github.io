@@ -1,0 +1,66 @@
+/* Doku: Suche und aufklappbare Seitenleiste (Quelle: build/docs.css) */
+article :is(h2, h3, tr, [id]) { scroll-margin-top: 76px; }
+article tr:target { background: rgba(0,122,255,.08); }
+
+.side { position: sticky; top: 72px; align-self: start; display: flex; flex-direction: column; max-height: calc(100vh - 88px); min-width: 0; }
+.side .sidebar { position: relative; top: 0; max-height: none; min-height: 0; flex: 1 1 auto; }
+
+/* Seite + Pfeil */
+.nv { display: flex; align-items: stretch; border-radius: 8px; }
+.sidebar .nv > a, .toc .nv > a { flex: 1; min-width: 0; }
+.nv button { flex: none; width: 30px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--secondary); cursor: pointer; display: grid; place-items: center; }
+.nv button:hover { background: var(--fill); color: var(--label); }
+.nv button svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.nv button[aria-expanded=true] svg { transform: rotate(90deg); }
+.nv-sub { list-style: none; margin: 2px 0 8px 10px; padding: 0 0 0 6px; border-left: 1px solid var(--separator); }
+.nv-sub[hidden] { display: none; }
+.sidebar .nv-sub a { font-size: 13px; line-height: 1.35; padding: 4px 8px; color: var(--secondary); }
+.sidebar .nv-sub a:hover { color: var(--label); }
+.sidebar .nv-sub a[aria-current] { color: var(--blue); background: none; font-weight: 600; }
+.side a:focus-visible, .toc a:focus-visible, .nv button:focus-visible, .ds-open:focus-visible, .ds button:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+
+/* Suchfeld (öffnet das Suchfenster) */
+.ds-open { display: flex; align-items: center; gap: 8px; width: 100%; height: 36px; margin: 0 0 16px; padding: 0 10px; border: 0; border-radius: 10px; background: #ececf0; color: var(--secondary); font: inherit; font-size: 15px; text-align: left; cursor: pointer; flex: none; }
+.ds-open[hidden] { display: none; }
+.ds-open:hover { background: #e4e4e9; }
+.ds-open span { flex: 1; }
+.ds-open kbd { border: 0; padding: 0; font: 12px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; color: var(--secondary); }
+.ds-open svg, .ds-bar > svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.ds-open.ds-m { display: none; }
+
+/* Suchfenster */
+.ds { width: min(680px, calc(100vw - 32px)); max-height: min(640px, calc(100vh - 140px)); margin: 76px auto auto; padding: 0; border: 0; border-radius: 16px; background: #fff; color: var(--label); box-shadow: 0 24px 70px rgba(0,0,0,.28), 0 0 0 1px rgba(0,0,0,.08); overflow: hidden; }
+.ds[open] { display: flex; flex-direction: column; }
+.ds::backdrop { background: rgba(0,0,0,.28); }
+.ds-bar { display: flex; align-items: center; gap: 10px; padding: 0 16px; height: 56px; flex: none; border-bottom: 1px solid var(--separator); color: var(--secondary); }
+.ds-bar input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--label); font: inherit; font-size: 19px; }
+.ds-bar input::placeholder { color: #6e6e73; opacity: 1; }
+.ds-bar button { border: 0; background: none; font: inherit; cursor: pointer; flex: none; }
+.ds-clear { width: 20px; height: 20px; padding: 0; border-radius: 50%; background: #8e8e93 !important; display: grid; place-items: center; }
+.ds-clear[hidden] { display: none; }
+.ds-clear svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
+.ds-close { color: var(--blue); font-size: 15px !important; padding: 6px 0; }
+.ds-msg { margin: 0; padding: 12px 18px 6px; font-size: 13px; color: var(--secondary); flex: none; }
+.ds-msg b { display: block; font-size: 17px; color: var(--label); margin-bottom: 2px; }
+.ds-list { overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 8px; }
+.ds-list a { display: block; padding: 9px 10px; border-radius: 10px; color: var(--label); }
+.ds-list a:hover { text-decoration: none; background: var(--fill); }
+.ds-list a[aria-selected=true] { background: #e5f1ff; }
+.ds-list .c { display: block; font-size: 12px; color: var(--secondary); }
+.ds-list .t { display: block; font-weight: 600; font-size: 16px; line-height: 1.3; overflow-wrap: anywhere; }
+.ds-list .s { display: block; font-size: 14px; line-height: 1.4; color: var(--body); margin-top: 2px; overflow-wrap: break-word; }
+.ds-list mark { background: none; color: #0066d6; font-weight: 600; }
+
+@media (max-width: 820px) {
+  .side { display: none; }
+  .ds-open.ds-m:not([hidden]) { display: flex; height: 44px; margin: 0; border-radius: 12px; font-size: 17px; }
+  .ds-m kbd { display: none; }
+  .nv button { width: 44px; }
+  .toc .nv > a { padding: 10px 8px; }
+  .toc .nv-sub { margin-left: 14px; }
+  .toc .nv-sub a { font-size: 15px; line-height: 1.35; padding: 9px 8px; color: var(--secondary); }
+  .toc .nv-sub a[aria-current] { background: none; color: var(--blue); }
+  .ds { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border-radius: 0; box-shadow: none; }
+  .ds-bar input { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .nv button svg { transition: none; } }
