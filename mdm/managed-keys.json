@@ -5788,8 +5788,8 @@
         "group": "router",
         "page": "router",
         "example": "apple",
-        "de": "Wer die Schwierigkeit einschätzt: heuristic (Regeln, ohne Modell), apple (Apple On-Device), decision (Router-Modell, sobald geladen).",
-        "en": "Who estimates difficulty: heuristic (rules, no model), apple (Apple on-device), decision (router model once loaded)."
+        "de": "Wer die Schwierigkeit einschätzt: heuristic (Regeln, ohne Modell), apple (Apple On-Device), decision (Router-Modell Decision 3.0, eigenes Paket von etwa 1,5 GB, ab macOS 27.2). Fehlt das Paket, schätzt Apple On-Device ein, und die Übersicht zeigt „Router-Modell fehlt“.",
+        "en": "Who estimates difficulty: heuristic (rules, no model), apple (Apple on-device), decision (Decision 3.0 router model, a separate package of about 1.5 GB, macOS 27.2 or later). If the package is missing, Apple on-device estimates and the overview shows “Router model missing”."
       },
       {
         "key": "RouterQualityBias",
