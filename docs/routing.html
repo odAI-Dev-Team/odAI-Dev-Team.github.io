@@ -25,25 +25,190 @@
 <h1>Router und <span class="nw">Auto-Routing</span></h1>
 <p class="intro">Mit „Automatisch“ entscheidet der Node für jede Anfrage, welches Modell antwortet.</p>
 
-<h2>Kategorien</h2>
-<p>Unter <b>Routing › Kategorien</b> legst du fest, welche Art von Anfrage an welches Modell geht. Beispiele:</p>
-<table>
-<tr><th>Kategorie</th><th>Modell</th><th>Cloud</th></tr>
-<tr><td>Personal und Gehalt</td><td>lokales <span class="nw">MLX-Modell</span></td><td>nur lokal</td></tr>
-<tr><td>Kundenkorrespondenz</td><td>Claude</td><td>nur bereinigt</td></tr>
-<tr><td>Allgemeines</td><td>Apple <span class="nw">On-Device</span></td><td>erlaubt</td></tr>
-</table>
-<p>Jede Kategorie hat eine von drei Stufen: <b>nur lokal</b>, <b>Cloud mit Ersetzen</b> (siehe <a href="datenschutz-funktionen.html#pseudonymisierung">Pseudonymisierung</a>) oder <b>Cloud erlaubt</b>.</p>
+<h2 id="ueberblick">Auf einen Blick</h2>
+<p>Wählt jemand in odAI das Modell <b>Automatisch</b>, beantwortet der Node für jede Anfrage zwei Fragen:</p>
+<div class="scroll"><table>
+<tr><th>Frage</th><th>Was sie festlegt</th><th>Wo du sie einstellst</th></tr>
+<tr><td><b>Worum geht es?</b></td><td>Die <b>Kategorie</b>. Sie bestimmt, ob die Anfrage in die Cloud darf, und auf Wunsch ein festes Modell.</td><td><b>Routing › Kategorien</b></td></tr>
+<tr><td><b>Wie schwer ist es?</b></td><td>Die <b>Größe des Modells</b>: klein, mittel oder groß auf dem Mac, oder Cloud.</td><td><b>Routing › Automatisch</b> bei <b>Modell nach Schwierigkeit wählen</b></td></tr>
+</table></div>
+<p>Am einfachsten ist es, wenn du mit Kategorien nur den Datenschutz regelst und dort kein Modell einträgst. Die passende Größe findet der Node dann über die Schwierigkeit. Ein festes Modell je Kategorie lohnt sich, wenn du für eine Aufgabe immer dasselbe Modell willst.</p>
 
-<h2>Wie der Node entscheidet</h2>
+
+<h2 id="entscheidung">Wie der Node entscheidet</h2>
+<h3>Erst die Kategorie</h3>
+<p>Der Node geht diese Schritte der Reihe nach durch und hört beim ersten klaren Ergebnis auf:</p>
 <ol>
-  <li><b>Regeln</b>: Stichwörter und feste Zuordnungen greifen zuerst.</li>
-  <li><b>Ähnlichkeit</b>: Greift keine Regel, vergleicht der Node die Anfrage mit Beispielen jeder Kategorie, lokal und ohne Cloud.</li>
+  <li><b>Als vertraulich markiert:</b> Die Anfrage gehört zu <b>Vertraulich</b>.</li>
+  <li><b>Stichwörter:</b> Der Node prüft die Kategorien von oben nach unten. Der erste Treffer gewinnt.</li>
+  <li><b>Ähnlichkeit:</b> Er vergleicht die Anfrage nach ihrer Bedeutung mit den Beispielen und der Beschreibung jeder Kategorie, auf dem Mac und ohne Cloud.</li>
+  <li><b>Ein Modell:</b> Ist es noch unklar, zählt der Vorschlag aus der Einschätzung der Schwierigkeit, wenn er sicher genug ist. Sonst entscheidet das Modell bei <b>Einordnung durch</b>.</li>
 </ol>
-<p>Die Antwort trägt ein Etikett mit Kategorie und Modell, damit nachvollziehbar bleibt, wer geantwortet hat.</p>
+<p>Passt nichts, bleibt die Anfrage ohne Kategorie. Gibt es bei dir Kategorien mit <b>Nur lokal</b> oder <b>Cloud mit Ersetzen</b>, beantwortet sie dann vorsichtshalber ein lokales Modell.</p>
+<h3>Dann das Modell</h3>
+<ol>
+  <li><b>Eigenes Modell der Kategorie:</b> Ist dort eins eingetragen, antwortet es. Die Schwierigkeit zählt dann nicht.</li>
+  <li><b>Modell nach Schwierigkeit:</b> Sonst wählt der Node die Größe, die zur Aufgabe passt.</li>
+  <li><b>Ersatz:</b> Ist dieses Modell nicht verfügbar oder nicht erlaubt, folgen das Ersatzmodell der Kategorie, das Standardmodell und das lokale Standardmodell.</li>
+</ol>
+<p>Darf eine Anfrage nicht in die Cloud und hast du ein <b>Standardmodell (lokal)</b> ausgewählt, nimmt der Node dieses statt der Größe nach Schwierigkeit.</p>
+<p>Bei jedem Schritt gelten die Grenzen: der Datenschutz der Kategorie, die für Person und Team freigegebenen Modelle, Budgets und Kostengrenzen. Außerdem muss das Modell Bilder oder Werkzeuge verarbeiten können, wenn die Anfrage sie braucht. Keine Einstellung zur Schwierigkeit macht aus <b>Nur lokal</b> eine <span class="nw">Cloud-Anfrage</span>.</p>
+<p>Die Antwort trägt ein Etikett mit Kategorie und Modell. So bleibt nachvollziehbar, wer geantwortet hat.</p>
+
+
+<h2 id="automatisch">Die Seite „Automatisch“</h2>
+<p>Unter <b>Routing › Automatisch</b> stellst du ein, wie der Node Anfragen verteilt. Mit dem Schalter ganz oben schaltest du das automatische Routing ein oder aus.</p>
+<div class="scroll"><table>
+<tr><th>Abschnitt</th><th>Was du einstellst</th></tr>
+<tr><td><b>Antworten</b></td><td><b>Antworten mit</b>: <b>Lokal und Cloud</b> oder <b>Nur Cloud</b>. Dazu <b>Standardmodell</b>, <b>Standardmodell (lokal)</b> und <b>Bei <span class="nw">Cloud-Ausfall</span> lokal antworten</b>.</td></tr>
+<tr><td><b>Einordnung</b></td><td><b>Einordnung durch</b>: welches Modell unklare Anfragen einer Kategorie zuordnet. <b>Anfragen nach Bedeutung zuordnen</b>: Der Node erkennt ähnliche Fragen auch, wenn andere Wörter benutzt werden.</td></tr>
+<tr><td><b>Mehr aus den Modellen holen</b></td><td><b>Modell nach Schwierigkeit wählen</b> und <b>Große Aufgaben in Teilaufgaben zerlegen</b>, je mit <b>Optionen …</b>.</td></tr>
+<tr><td><b>Geräte</b></td><td><b>Nutzer dürfen Modelle auch direkt wählen</b> (sonst sehen Personen nur „Automatisch“), <b>Kalender, Erinnerungen und Kontakte auch an <span class="nw">Cloud-Modelle</span></b> und <b>Fragen von Geräten mit Werkzeugen</b>.</td></tr>
+<tr><td><b>Geteilte Listen</b></td><td>Ob Personen Listen mit ihrem Team teilen dürfen.</td></tr>
+<tr><td><b>Aktionen</b></td><td>Die <a href="#aktion">Kategorie „Aktion“</a> und ab welcher Trefferquote ein Modell dafür infrage kommt.</td></tr>
+<tr><td><b>Mehr</b></td><td><a href="#empfehlungen">Empfehlungen</a>, <a href="#lernen">Lernen</a> und <b>Bei Fehlern</b> als eigene Seiten.</td></tr>
+<tr><td><b>Auf andere Nodes übertragen</b></td><td>Kategorien, Modellprofile und <span class="nw">Routing-Einstellungen</span> exportieren und importieren oder per MDM (<code>RouterConfigURL</code>) stündlich von einer Adresse laden. Personen, Schlüssel und Protokolle bleiben auf diesem Node.</td></tr>
+</table></div>
+<h3 id="standardmodell">Standardmodelle</h3>
+<ul>
+  <li><b>Standardmodell</b> antwortet, wenn weder eine Kategorie noch die Schwierigkeit ein Modell ergibt. Ist <b>Modell nach Schwierigkeit wählen</b> an, ist es also meist nur der Ersatz. Ohne Auswahl gilt das lokale Standardmodell.</li>
+  <li><b>Standardmodell (lokal)</b> antwortet, wenn eine Anfrage nicht in die Cloud darf und die Kategorie kein eigenes Modell nennt. Ohne Auswahl richtet sich der Node auch hier nach der Schwierigkeit und nimmt sonst das stärkste lokale Modell.</li>
+</ul>
+
+<h2 id="nur-cloud">Nur Cloud</h2>
+<p>Hat dein <span class="nw">Node-Mac</span> wenig Speicher, kann er ganz ohne eigene Modelle arbeiten. Wähle dazu unter <b>Routing › Automatisch</b> bei <b>Antworten mit</b> die Option <b>Nur Cloud</b> (per MDM: <code>LocalModelsEnabled</code>).</p>
+<ul>
+  <li>Der Node antwortet dann nur mit <span class="nw">Cloud-Modellen</span> und springt bei leerem Budget nicht lokal ein.</li>
+  <li>Geräte sehen keine Modelle dieses Mac.</li>
+  <li>Kategorien „nur lokal“ wie <b>Vertraulich</b> bekommen eine klare Absage und gehen nie in die Cloud.</li>
+  <li>Der Jugendschutz prüft weiter mit Apple <span class="nw">On-Device</span> auf dem Mac.</li>
+</ul>
+
+
+<h2 id="cloud-ausfall">Wenn die Cloud nicht antwortet</h2>
+<p>Unter <b>Routing › Automatisch</b> ist <b>Bei <span class="nw">Cloud-Ausfall</span> lokal antworten</b> ab Werk an. Scheitert ein <span class="nw">Cloud-Modell</span>, bevor Text kam, etwa bei einem Ausfall oder einer Zeitüberschreitung, versucht der Node es einmal neu und antwortet dann mit einem geladenen lokalen Modell. In der Antwort steht „lokales Modell, weil die Cloud nicht antwortete“. Ist der Schalter aus, bekommt die Person den Fehler mit <b>Nochmal senden</b>. Im <span class="nw">Nur-Cloud-Modus</span> gilt das nie. Per MDM: <code>CloudFailureFallsBackLocal</code>.</p>
+
+
+
+<h2 id="kategorien">Kategorien</h2>
+<p><span id="kategorien-liste"></span>Unter <b>Routing › Kategorien</b> legst du fest, welche Art von Anfrage wohin darf. Ab Werk gibt es unter anderem <b>Vertraulich</b> (nur lokal), <b>Code</b>, <b>Zusammenfassung</b> und <b>Allgemein</b>. Der Node prüft von oben nach unten. Die Reihenfolge änderst du mit Rechtsklick › <b>Nach oben</b> oder <b>Nach unten</b>. Beispiele:</p>
+<div class="scroll"><table>
+<tr><th>Kategorie</th><th>Modell</th><th>Cloud</th></tr>
+<tr><td>Personal und Gehalt</td><td>ein festes lokales Modell</td><td>Nur lokal</td></tr>
+<tr><td>Kundenkorrespondenz</td><td>keins, die Schwierigkeit entscheidet</td><td>Cloud mit Ersetzen</td></tr>
+<tr><td>Allgemeines</td><td>keins, die Schwierigkeit entscheidet</td><td>Cloud erlaubt</td></tr>
+</table></div>
+
+<p>Ein Klick auf eine Zeile öffnet die Kategorie:</p>
+<ul>
+  <li><b>Beschreibung</b>: Wofür die Kategorie ist. Das hilft dem Node beim Einordnen.</li>
+  <li><b>Wer antwortet</b>: <b>Modell</b>, <b>Ersatzmodell</b> und die Stufe bei <b>Cloud</b>: <b>Nur lokal</b>, <b>Cloud mit Ersetzen</b> (siehe <a href="datenschutz-funktionen.html#pseudonymisierung">Persönliche Angaben ersetzen</a>) oder <b>Cloud erlaubt</b>.</li>
+  <li><b>Erkennung</b>: <b>Stichwörter</b> greifen sofort. <b>Beispiele</b> sind typische Anfragen, an denen der Node ähnliche Fragen auch ohne Stichwort erkennt.</li>
+</ul>
+
+<h3 id="kategorie-entfernen">Kategorie hinzufügen und entfernen</h3>
+<p>Mit <b>Kategorie hinzufügen …</b> legst du eine <b>Leere Kategorie</b> an oder nimmst eine der Vorlagen, etwa für Übersetzungen oder Recht. Mit Rechtsklick › <b>Kategorie entfernen …</b> oder über den Knopf unten in der Kategorie entfernst du eine. Anfragen dieser Art ordnet der Node dann einer anderen Kategorie oder dem Standardmodell zu.</p>
+<h3 id="modellprofile">Modellprofile</h3>
+<p>Ein Modellprofil unter <b>Routing › Modellprofile</b> verteilt keine Anfragen. Es ist ein eigenes Modell in der Auswahl der Geräte, zusammengesetzt aus einem Grundmodell und deinen Anweisungen, mit Temperatur, Länge der Antwort, Wissen und Freigabe je Team. Mit <b>Profil hinzufügen …</b> legst du eins an.</p>
+
+
+<h2 id="einordnung">Wer die Anfragen einordnet</h2>
+<p>Meist reichen Stichwörter und die Ähnlichkeit zu Beispielen. Was unklar bleibt, ordnet ein Modell einer Kategorie zu. Welches, wählst du unter <b>Routing › Automatisch</b> im Abschnitt <b>Einordnung</b> bei <b>Einordnung durch</b>:</p>
+<div class="scroll"><table>
+<tr><th>Einordnung durch</th><th>Was passiert</th></tr>
+<tr><td><b>Apple <span class="nw">On-Device</span></b></td><td>Das <span class="nw">Apple-Modell</span> auf dem <span class="nw">Node-Mac</span> ordnet ein. Nichts verlässt den Mac. Das ist die Vorgabe.</td></tr>
+<tr><td><b>Lokales Modell</b></td><td>Ein Modell deiner Wahl auf dem <span class="nw">Node-Mac</span> ordnet ein. Nichts verlässt den Mac.</td></tr>
+<tr><td><b><span class="nw">Cloud-Modell</span></b></td><td>Unklare Anfragen gehen zum Einordnen in die Cloud, auch bei „Nur lokal“-Kategorien. Die Antwort folgt danach wieder den Regeln der Kategorie.</td></tr>
+</table></div>
+<p>Per MDM legst du das mit <code>CloudClassification</code> fest.</p>
+<div class="note"><p><b>Einordnung</b> und <b>Einschätzung</b> sind zwei verschiedene Dinge. <b>Einordnung durch</b> bestimmt die Kategorie. <b>Einschätzung durch</b> in den Optionen zu <b>Modell nach Schwierigkeit wählen</b> bestimmt, wie schwer die Anfrage ist.</p></div>
+
+
+<h2 id="schwierigkeit">Modell nach Schwierigkeit und Denkaufwand</h2>
+<p>Unter <b>Routing › Automatisch</b> im Abschnitt <b>Mehr aus den Modellen holen</b> ist <b>Modell nach Schwierigkeit wählen</b> ab Werk an. Der Node schätzt jede Anfrage als einfach, mittel, schwer oder als Aufgabe zum Nachdenken ein und wählt danach die Größe des Modells. Hat eine Kategorie ein eigenes Modell, gilt dieses. Über <b>Optionen …</b> stellst du ein:</p>
+
+<div class="scroll"><table>
+<tr><th>Einstellung</th><th>Wirkung</th></tr>
+<tr><td><b>Einschätzung durch</b></td><td>Wer die Schwierigkeit bestimmt. <b>Regeln (ohne Modell)</b> urteilt nach festen Merkmalen und ist am schnellsten. <b>Apple <span class="nw">On-Device</span></b> liest die Anfrage auf dem Mac und ist die Vorgabe. <b><span class="nw">Router-Modell</span> (Decision 3.0)</b> ist vorbereitet, aber noch nicht enthalten. Bis dahin schätzt auch bei dieser Auswahl Apple <span class="nw">On-Device</span> ein.</td></tr>
+<tr><td><b>Ausrichtung</b></td><td><b>Ausgewogen</b> nimmt die Tabelle, wie sie ist. <b>Sparsam</b> geht eine Größe nach unten, aus Cloud wird Groß (lokal). <b>Qualität</b> geht eine Größe nach oben, aus Groß (lokal) wird Cloud.</td></tr>
+<tr><td><b>Denkaufwand je Aufgabe</b></td><td>Gibt dem gewählten Modell niedrigen, mittleren oder hohen Denkaufwand mit, wo der Anbieter das kann.</td></tr>
+<tr><td><b>Einfach</b>, <b>Mittel</b>, <b>Schwer</b>, <b>Nachdenken</b></td><td>Je <b>Klein (lokal)</b>, <b>Mittel (lokal)</b>, <b>Groß (lokal)</b> oder <b>Cloud</b>. Klein, mittel und groß meint das kleinste, mittlere und größte Modell, das auf diesem Mac bereitsteht.</td></tr>
+<tr><td><b>Größe des <span class="nw">Cloud-Modells</span> nach Schwierigkeit</b></td><td>An: Einfache Fragen gehen an ein kleines <span class="nw">Cloud-Modell</span>, mittlere und schwere an ein mittleres, Nachdenken an ein starkes. Aus: Die Aufgabe entscheidet.</td></tr>
+<tr><td><b>Verdacht auf <span class="nw">Prompt-Injection</span> ab</b></td><td>Ab diesem Wert bleibt eine verdächtige Anfrage lokal. Ab Werk sind es 80&nbsp;%.</td></tr>
+<tr><td><b>Tauschvorschläge</b></td><td>Kennt neues Modellwissen ein stärkeres Modell gleicher Art, steht es unter <b>Routing › Automatisch › Lernen</b> bei <b>Vorschläge</b>. Lokal bleibt dabei lokal. Getauscht wird nur auf deinen Klick.</td></tr>
+<tr><td><b><span class="nw">Geräte-Stufen</span></b></td><td>Der Router wählt von selbst kein lokales Modell, das für diesen Mac zu groß ist. Siehe <a href="#geraete-stufen"><span class="nw">Geräte-Stufen</span></a>.</td></tr>
+</table></div>
+<p>Welche Größe ab Werk zu welcher Schwierigkeit gehört, hängt vom Node ab. Das steht unter <a href="#empfehlungen">Empfehlungen</a>. Ist keine Cloud eingerichtet oder erlaubt, antwortet statt der Cloud ein passendes lokales Modell.</p>
+<div class="note"><p><b>Auf Empfehlung zurücksetzen</b> in diesem Blatt stellt die Vorgaben von vor Build 92 her: Klein, Mittel, Groß, Cloud. Willst du die Empfehlung für deinen Mac, nimm <b>Auf Empfehlung zurücksetzen …</b> unter <b>Routing › Automatisch › Empfehlungen</b>.</p></div>
+<h3 id="grosse-aufgaben">Große Aufgaben zerlegen</h3>
+<p>Mit <b>Große Aufgaben in Teilaufgaben zerlegen</b> teilt der Node eine Anfrage aus mehreren Arbeiten auf passende Modelle auf und setzt die Antworten wieder zusammen. Unter <b>Optionen …</b> legst du fest, wie viele Teilaufgaben es höchstens sind (2 bis 8, ab Werk 5) und welches Modell plant und zusammenführt.</p>
+
+<h2 id="routing-assistent"><span class="nw">Routing-Assistent</span> und Vorlagen</h2>
+<p>Statt jede Kategorie einzeln einzustellen, öffnest du im selben Blatt über <b>Assistent …</b> den <span class="nw">Routing-Assistenten</span>. Er fragt zuerst <b>Wie soll der Node wählen?</b>:</p>
+<ul>
+  <li><b>Datenschutz</b>: <b>Alles bleibt im Haus</b>, <b>Cloud nur mit Ersetzen</b> oder <b>Cloud erlaubt</b></li>
+  <li><b>Kosten</b>: <b>Sparsam</b>, <b>Ausgewogen</b> oder <b>Qualität</b></li>
+  <li><b>Antworten</b>: <b>Schnell</b>, <b>Ausgewogen</b> oder <b>Gründlich</b></li>
+</ul>
+<p>Dann wählst du unter <b>Woran arbeitet das Team vor allem?</b> die Aufgaben, aus denen Kategorien werden. <b>Was sich ändert</b> zeigt vorher, was der Assistent umstellt. Kategorien werden dabei nur strenger, nie lockerer, und Modelle, die du je Kategorie festgelegt hast, bleiben. <b>Übernehmen</b> setzt es um.</p>
+<p>Unter <b>Vorlagen</b> stehen fertige Pakete, etwa für eine Kanzlei, eine Schule oder ein <span class="nw">Software-Team</span>. Mit <b>Als Paket exportieren …</b> sicherst du deine eigenen Regeln als Datei, mit <b>Paket importieren …</b> holst du sie auf einen anderen Node. Ein Paket enthält nur Regeln, keine Modellnamen.</p>
+
+
+
+<h2 id="empfehlungen">Empfehlungen: der Node stellt sich selbst ein</h2>
+<p>Seit Build 92 bringt der Node für die wichtigsten <span class="nw">Routing-Werte</span> Empfehlungen mit, passend zu dem, was dein Mac kann. Du findest sie unter <b>Routing › Automatisch › Empfehlungen</b>. Bei <b>Modelle und Routing</b> wählst du, wie der Node damit umgeht:</p>
+<div class="scroll"><table>
+<tr><th>Auswahl</th><th>Was passiert</th></tr>
+<tr><td><b>Automatisch</b></td><td>Der Node wendet Empfehlungen an, meldet sie und bietet <b>Rückgängig</b>. Vorgabe bei neuen Nodes.</td></tr>
+<tr><td><b>Vorher fragen</b></td><td>Der Node bereitet eine Empfehlung vor und wartet auf <b>Übernehmen</b>. Vorgabe bei Nodes, die es schon vor Build 92 gab.</td></tr>
+<tr><td><b>Manuell</b></td><td>Der Node ändert nichts und schlägt nichts vor.</td></tr>
+</table></div>
+
+<p><b>Möglich mit diesem Mac</b> richtet sich nach dem Arbeitsspeicher: <b>Klein</b> unter 32 GB, <b>Mittel</b> ab 32 GB, <b>Groß</b> ab 48 GB, <b>Sehr groß</b> ab 128 GB. Die <b>Aktive Stufe</b> beginnt bei <b>Klein</b>. Sie steigt erst, wenn ein größeres Modell geladen ist und seine Prüfung im Leerlauf besteht. Je aktiver Stufe empfiehlt der Node:</p>
+<div class="scroll"><table>
+<tr><th>Aktive Stufe</th><th>Einfach</th><th>Mittel</th><th>Schwer</th><th>Nachdenken</th></tr>
+<tr><td><b>Klein</b></td><td>Cloud</td><td>Cloud</td><td>Cloud</td><td>Cloud</td></tr>
+<tr><td><b>Mittel</b></td><td>Groß (lokal)</td><td>Cloud</td><td>Cloud</td><td>Cloud</td></tr>
+<tr><td><b>Groß</b></td><td>Groß (lokal)</td><td>Groß (lokal)</td><td>Cloud</td><td>Cloud</td></tr>
+<tr><td><b>Sehr groß</b></td><td>Klein (lokal)</td><td>Groß (lokal)</td><td>Groß (lokal)</td><td>Cloud</td></tr>
+<tr><td>Node von vor Build 92</td><td>Klein (lokal)</td><td>Mittel (lokal)</td><td>Groß (lokal)</td><td>Cloud</td></tr>
+</table></div>
+<p>Zur Empfehlung gehören außerdem: persönliche Angaben vor der Cloud ersetzen, höchstens 20 <span class="nw">Cloud-Anfragen</span> pro Minute und Person und ab 20 € im Monat ein günstigeres <span class="nw">Cloud-Modell</span>. „Nur lokal“-Kategorien bleiben in jeder Stufe lokal.</p>
+<p>Unter <b>Werte</b> siehst du zu jedem Wert, woher er kommt:</p>
+<ul>
+  <li><b>Empfohlen</b>: entspricht der Empfehlung für die aktive Stufe.</li>
+  <li><b>Frühere Vorgabe</b>: stammt vom Node, inzwischen lautet die Empfehlung anders.</li>
+  <li><b>Angepasst</b>: Du hast den Wert geändert. Der Node lässt ihn stehen.</li>
+  <li><b>Von deiner Organisation</b>: per MDM festgelegt.</li>
+</ul>
+<p>Der Pfeil neben einem Wert setzt nur diesen zurück, <b>Auf Empfehlung zurücksetzen …</b> alle.</p>
+
+<h2 id="geraete-stufen">Selbsttest und <span class="nw">Geräte-Stufen</span></h2>
+<p>Seit Build 79 richtet sich der Router nach dem Speicher des <span class="nw">Node-Mac</span>. Unter <b>Routing › Automatisch</b> bei <b>Optionen …</b> ist <b><span class="nw">Geräte-Stufen</span></b> ab Werk an. Der Router wählt dann von selbst kein lokales Modell, das größer ist als das Startmodell für diesen Speicher (Stufen für 8, 16, 24, 32 und ab 48 GB). Modelle, die du ausdrücklich gewählt hast, gelten weiter. Per MDM: <code>RouterDeviceTiers</code>.</p>
+<p>Wie gut ein Mac wirklich ist, misst der <b>Selbsttest</b> unter <b>Einstellungen › Modelle</b>. <b>Selbsttest starten</b> misst in ein bis zwei Minuten das <span class="nw">Apple-Modell</span>, den Router, die Ladezeit, das erste Wort, Token pro Sekunde und den Speicher. Das Ergebnis lautet <b>Schnell genug für die nächste Stufe</b>, <b>Passt zur <span class="nw">Geräte-Stufe</span></b> oder <b>Kleineres Modell empfohlen</b>. Ist der Mac schneller als seine Stufe, bietet der Node <b>Stufe anheben</b> an. Mit <b>Ergebnis exportieren …</b> sicherst du es als Datei. Sie enthält keinen <span class="nw">Mac-Namen</span>, keine Seriennummer und keine Fragen, und nichts wird gesendet. Die Schwellen sind noch vorläufig.</p>
+
+
+<h2 id="aktion">Kategorie „Aktion“</h2>
+<p>Seit Build 82 gibt es unter <b>Routing › Automatisch</b> im Abschnitt <b>Aktionen</b> die <b>Kategorie „Aktion“</b>. Anfragen, die etwas anlegen, ergänzen, umbenennen oder löschen, gehen dann nur an Modelle, die im <span class="nw">Werkzeug-Prüfsatz</span> oft genug richtig liegen, ab Werk in mindestens 90 Prozent der Fälle. Die Schwelle stellst du bei <b>Nur an Modelle ab</b> ein. Das <span class="nw">Apple-Modell</span> auf dem Gerät gilt dafür erst mit einem Messwert als zuverlässig. Per MDM: <code>ActionCategory</code> und <code>ActionToolThreshold</code>.</p>
+
+
+<h2 id="openrouter-auto">OpenRouter Auto</h2>
+<p>Seit Build 79 kannst du <b>OpenRouter Auto</b> als Modell einer Kategorie wählen, wenn die Kategorie die Cloud erlaubt. OpenRouter wählt dann je Anfrage ein Modell aus deiner Liste erlaubter Modelle. Ohne erlaubte Modelle bleibt OpenRouter Auto aus. Dazu legst du eine Kostenstufe fest. In odAI auf Mac, iPhone, iPad und Vision Pro findest du die Einstellung bei OpenRouter unter <b>Einstellungen › <span class="nw">Cloud-Anbieter</span></b>. Ab Werk ist sie aus.</p>
+<p>Beachte: Bei OpenRouter Auto entscheidet ein Modell von OpenRouter über das Ziel. Es sieht die Anfrage und läuft außerhalb deiner <span class="nw">Anbieter-Einstellungen</span>. Abgerechnet wird der Preis des Modells, das antwortet. Per MDM: <code>OpenRouterAuto</code>, <code>OpenRouterAutoAllowedModels</code>, <code>OpenRouterAutoCostTier</code>.</p>
+
+<h2 id="testen">Routing testen</h2>
+<p>Mit <b>Testen …</b> siehst du, wohin der Node eine Frage schicken würde. Gib eine Frage ein, etwa „Übersetze diese Mail ins Englische“, und klick auf <b>Prüfen</b>. Der Node zeigt:</p>
+<ul>
+  <li><b>Kategorie</b> und <b>Entschieden durch</b>: feste Regel, Stichwort, Ähnlichkeit, Einordnungsmodell oder Standardmodell</li>
+  <li><b>Weg</b> und <b>Modell</b></li>
+  <li><b>Ersetzt würde</b>: welche Angaben mit Ersetzen als Platzhalter in die Cloud gingen</li>
+  <li><b>Begründung</b> und die <b>ähnlichsten Kategorien</b></li>
+</ul>
+<p>Beim Testen wird nichts gesendet und nichts gezählt.</p>
+
 
 <h2 id="lernen">Aus Rückmeldungen lernen</h2>
-<p>Wenn du willst, lernt der Node mit der Zeit, welches Modell je Kategorie reicht. Das ist standardmäßig aus. Du schaltest es unter <b>Routing</b> mit <b>Aus Rückmeldungen lernen</b> ein.</p>
+<p>Wenn du willst, lernt der Node mit der Zeit, welches Modell je Kategorie reicht. Das ist standardmäßig aus. Du schaltest es unter <b>Routing › Automatisch › Lernen</b> mit <b>Aus Rückmeldungen lernen</b> ein.</p>
 <ul>
   <li><b>Was zählt:</b> Daumen hoch oder runter, Rückfragen im selben Chat, abgebrochene Antworten und <b>Mit stärkerem Modell neu</b>. Diesen Knopf sieht man nach einem Daumen runter unter der Antwort. Er stellt die Frage noch einmal, und der Node nimmt dafür ein stärkeres Modell.</li>
   <li><b>Kleineres Modell, wenn es reicht:</b> Ein kleiner Teil der Anfragen geht probeweise an das nächstkleinere lokale Modell. Ist es nach genug Bewertungen (Standard 50) auch bei vorsichtiger Schätzung nicht schlechter, wird es Standard der Kategorie. Das spart Speicher und Wartezeit.</li>
@@ -53,33 +218,30 @@
 </ul>
 <p>Die Grenzwerte setzt du im Fenster oder per MDM, siehe <a href="verteilung.html#routing-lernen">Schlüssel fürs Lernen</a>.</p>
 
-<h2><span class="nw">Routing-Statistik</span></h2>
-<p>Für die Statistik speichert der Node standardmäßig keine Anfragetexte. Das Speichern von Texten lässt sich nur per <span class="nw">Firmen-Schalter</span> einschalten, mit Löschfrist und Hinweis an die Nutzer.</p>
 
-<h2 id="einordnung">Wer die Anfragen einordnet</h2>
-<p>Der Node ordnet jede Anfrage einer Kategorie zu. Meist reichen Stichwörter und die Ähnlichkeit zu Beispielen. Was so nicht klar wird, ordnet ein Modell ein. Welches, stellst du unter <b>Routing › Automatisch</b> im Abschnitt <b>Lokal oder Cloud</b> bei <b>Einordnung durch</b> ein:</p>
-<div class="scroll"><table>
-<tr><th>Einordnung durch</th><th>Was passiert</th></tr>
-<tr><td><b>Apple <span class="nw">On-Device</span></b></td><td>Apples Modell auf dem <span class="nw">Node-Mac</span> ordnet ein. Nichts verlässt den Mac. Das ist die Vorgabe.</td></tr>
-<tr><td><b>Lokales Modell</b></td><td>Ein Modell deiner Wahl auf dem <span class="nw">Node-Mac</span> ordnet ein. Nichts verlässt den Mac.</td></tr>
-<tr><td><b><span class="nw">Cloud-Modell</span></b></td><td>Unklare Anfragen gehen zur Einordnung in die Cloud, auch bei Kategorien „nur lokal“. Die Antwort folgt danach wieder den Regeln der Kategorie.</td></tr>
-</table></div>
-<p>Per MDM legst du das mit <code>CloudClassification</code> fest.</p>
 
-<h2 id="nur-cloud">Nur Cloud</h2>
-<p>Hat dein <span class="nw">Node-Mac</span> wenig Speicher, kann er ganz ohne eigene Modelle arbeiten. Schalte dazu <b>Lokale Modelle verwenden</b> aus (per MDM: <code>LocalModelsEnabled</code>).</p>
+<h2 id="lernen-statistik">Lernen: Vorschläge und Statistik</h2>
+<p>Unter <b>Routing › Automatisch › Lernen</b> siehst du auch ohne das Lernen, wie gut die Einordnung klappt:</p>
+
 <ul>
-  <li>Der Node antwortet dann nur mit <span class="nw">Cloud-Modellen</span> und springt bei leerem Budget nicht lokal ein.</li>
-  <li>Geräte sehen keine Modelle dieses Mac.</li>
-  <li>Kategorien „nur lokal“ wie <b>Vertraulich</b> bekommen eine klare Absage und gehen nie in die Cloud.</li>
-  <li>Der Jugendschutz prüft weiter mit Apple <span class="nw">On-Device</span> auf dem Mac.</li>
+  <li><b>Vorschläge</b>: Wählt jemand in odAI eine andere Kategorie oder gibt Daumen runter, schlägt der Node hier Änderungen vor. Ohne deine Bestätigung ändert sich nichts.</li>
+  <li><b>Statistik je Kategorie</b> als <b>Tabelle</b> oder <b>Diagramm</b>: Anfragen, Zufriedenheit und Unsicherheit je Kategorie. Gezählt werden die letzten automatisch gerouteten Anfragen. Kategorien ohne Bewertung zeigen „–“.</li>
+  <li><b>Kalibrierung</b>: siehe <a href="#kalibrierung">nächster Abschnitt</a>.</li>
 </ul>
+<p>Für die Statistik speichert der Node ab Werk keine Anfragetexte. Das Speichern von Texten lässt sich nur per <span class="nw">Firmen-Schalter</span> einschalten, mit Löschfrist und Hinweis an die Nutzer.</p>
 
-<h2 id="standardmodell">Standardmodell und Vertraulich</h2>
+<h2 id="kalibrierung">Kalibrierung</h2>
+<p>Jedes Einbettungsmodell verteilt seine Ähnlichkeitswerte anders. 60 % Ähnlichkeit kann bei einem Modell sicher sein und bei einem anderen nur geraten. Deshalb findet der Node die Schwellen selbst. <b>Schwellen aus der Statistik anpassen</b> unter <b>Routing › Automatisch › Lernen › Kalibrierung</b> ist ab Werk an.</p>
 <ul>
-  <li><b>Lokales Standardmodell:</b> Erlaubt eine Kategorie keine Cloud und nennt sie kein eigenes Modell, nimmt der Node das hier eingestellte lokale Modell. Ohne Einstellung nimmt er das stärkste lokale Modell.</li>
-  <li><b>Vertraulich</b> erkennt jetzt auch Kunden-, Adress- und Bewerberlisten. Fragen zu deinen eigenen Terminen gelten als <b>Allgemein</b>. Bestehende Nodes übernehmen das beim Update.</li>
+  <li>Ab 40 ausgewerteten Anfragen sucht der Node je Einbettungsmodell die Schwellen für Ähnlichkeit und Abstand, bei denen höchstens 10 % der Zuordnungen falsch sind.</li>
+  <li>Gelingt das nicht, steht dort <b>Nicht verlässlich, Einordnungsmodell entscheidet</b>. Für dieses Einbettungsmodell ordnet dann das Einordnungsmodell ein.</li>
+  <li>Der Bericht zeigt je Modell den Stand, etwa <b>Zu wenige Anfragen</b>, <b>Kalibriert</b> mit den gefundenen Schwellen und wie viele Anfragen falsch zugeordnet waren.</li>
 </ul>
+<p>Im Abschnitt <b>Ähnlichkeit</b> legst du außerdem fest, was passiert, <b>Wenn die Ähnlichkeit unsicher ist</b>: <b>Einordnungsmodell fragen</b> oder <b>Gleich das Standardmodell nehmen</b>. Das zweite ist schneller, das erste trifft öfter die richtige Kategorie.</p>
+<figure class="shot"><img src="../assets/img/b39/kalibrierung.jpg" alt="odAI Node › Routing › Automatisch › Lernen: Ähnlichkeit und Kalibrierung." decoding="async"><figcaption>odAI Node › Routing › Automatisch › Lernen: Ähnlichkeit und Kalibrierung.</figcaption></figure>
+
+<p>Per MDM legst du beides im <span class="nw">Node-Schlüssel</span> <code>RouterConfig</code> unter <code>autoRouting</code> fest: <code>usesCalibration</code> (<code>true</code> oder <code>false</code>) und <code>uncertainRoute</code> (<code>classifier</code> oder <code>standard</code>).</p>
+
 
 <h2 id="leistung">Leistung verteilen</h2>
 <p>Ein Node teilt seine Rechenleistung zwischen Menschen, Agenten und Hintergrundarbeit. Ist er voll, weist er Anfragen nicht ab, sondern stellt sie in eine Schlange. Wer Vorrang hat und wie viel jedes Team bekommt, stellst du unter <b>Rechenleistung › Cluster › Vorrang und Anteile</b> ein. Alle Werte sind eine Empfehlung ab Werk. <b>Auf Empfehlung zurücksetzen</b> holt sie zurück.</p>
@@ -131,6 +293,7 @@
 &lt;/dict&gt;</code></pre>
 <p>Eigene Programme können dem Node sagen, was sie sind: <code>odai_kind</code> mit <code>interactive</code>, <code>agent</code> oder <code>background</code> im <span class="nw">Anfrage-JSON</span>. Ohne Angabe gilt eine Anfrage als interaktiv.</p>
 
+
 <h2 id="freier-mac">Auf einen freien Mac warten</h2>
 <p>Im Cluster kannst du einzelne Mac nur für Menschen reservieren: unter <b>Rechenleistung › Cluster › (ein Mac) › Was</b> mit <b>Nur für Menschen</b> (per MDM <code>ClusterInteractiveOnly</code>). So ein Mac rechnet Chats, Sprache, CarPlay und Watch, aber keine Agenten und keine Hintergrundarbeit, auch nachts nicht.</p>
 <figure class="shot"><img src="../assets/img/b34/warten-freier-mac.jpg" alt="Rechenleistung › Cluster › Vorrang und Anteile › Aufgaben: Auf einen freien Mac warten." decoding="async"><figcaption>Rechenleistung › Cluster › Vorrang und Anteile › Aufgaben: Auf einen freien Mac warten.</figcaption></figure>
@@ -141,17 +304,6 @@
 </ul>
 <p>Auf dem Node zeigen solche Aufgaben „wartet auf freie Leistung“. Per MDM: <code>ComputePolicy</code> mit <code>WaitsForOpenMac</code>.</p>
 
-<h2 id="kalibrierung">Kalibrierung</h2>
-<p>Jedes Einbettungsmodell verteilt seine Ähnlichkeitswerte anders. 60 % Ähnlichkeit kann bei einem Modell sicher sein und bei einem anderen nur geraten. Deshalb kann der Node die Schwellen selbst finden. Du schaltest das in odAI Node unter <b>Routing › Automatisch › Lernen</b> im Abschnitt <b>Kalibrierung</b> mit <b>Schwellen aus der Statistik anpassen</b> ein.</p>
-<ul>
-  <li>Ab 40 ausgewerteten Anfragen sucht der Node je Einbettungsmodell die Schwellen für Ähnlichkeit und Abstand, bei denen höchstens 10 % der Zuordnungen falsch sind.</li>
-  <li>Gelingt das nicht, steht dort <b>Nicht verlässlich, Einordnungsmodell entscheidet</b>. Für dieses Einbettungsmodell ordnet dann das Einordnungsmodell ein.</li>
-  <li>Der Bericht zeigt je Modell den Stand, etwa <b>Zu wenige Anfragen</b>, <b>Kalibriert</b> mit den gefundenen Schwellen und wie viele Anfragen falsch zugeordnet waren.</li>
-</ul>
-<p>Im Abschnitt <b>Ähnlichkeit</b> legst du außerdem fest, was passiert, <b>Wenn die Ähnlichkeit unsicher ist</b>: <b>Einordnungsmodell fragen</b> oder <b>Gleich das Standardmodell nehmen</b>. Das zweite ist schneller, das erste trifft öfter die richtige Kategorie.</p>
-<figure class="shot"><img src="../assets/img/b39/kalibrierung.jpg" alt="odAI Node › Routing › Automatisch › Lernen: Ähnlichkeit und Kalibrierung." decoding="async"><figcaption>odAI Node › Routing › Automatisch › Lernen: Ähnlichkeit und Kalibrierung.</figcaption></figure>
-
-<p>Per MDM legst du beides im <span class="nw">Node-Schlüssel</span> <code>RouterConfig</code> unter <code>autoRouting</code> fest: <code>usesCalibration</code> (<code>true</code> oder <code>false</code>) und <code>uncertainRoute</code> (<code>classifier</code> oder <code>standard</code>).</p>
 
 <h2 id="ruecksicht">Rücksicht auf diesen Mac</h2>
 <p>Ein Node läuft oft auf einem Mac, an dem auch jemand arbeitet, oder auf einem MacBook. Unter <b>Rechenleistung › Cluster › Rücksicht auf diesen Mac</b> legst du fest, wann der Node sich zurücknimmt: wenn der Mac warm wird, vom Akku läuft, im Stromsparmodus ist, der Speicher knapp wird oder jemand am Mac arbeitet. Ab Werk ist das an. Die Zeile <b>Gerade</b> zeigt, ob und warum der Node gerade bremst, zum Beispiel „Läuft ohne Bremse“.</p>
@@ -174,6 +326,7 @@
   <li>Jede Änderung steht im <b>Protokoll</b>. <b>Auf Empfehlung zurücksetzen</b> holt die Werte ab Werk zurück.</li>
   <li>Die Einstellung gilt je Mac. Per MDM: <code>MacCarePolicy</code>.</li>
 </ul>
+
 
 <h2 id="kosten">Kosten in Euro</h2>
 <p>Unter <b>Kosten</b> siehst du, was <span class="nw">Cloud-Modelle</span> im Monat kosten und wie viel lokale Antworten gespart haben. Dort setzt du auch Grenzen in Euro.</p>
@@ -198,7 +351,7 @@
   <li>Budgets in <span class="nw">Cloud-Tokens</span> unter <b>Nutzer</b> und <b>Teams</b> gelten weiter daneben.</li>
   <li><b>Ratenlimits</b>: Auf Wunsch höchstens so viele <span class="nw">Cloud-Anfragen</span> je Person oder Team und Minute. Darüber wartet niemand, die Anfrage geht an ein lokales Modell.</li>
   <li>Grenzen gelten bei jeder Anfrage, auch für <span class="nw">Admin-Codes</span>. Schülerinnen und Schüler erscheinen im Kostenbericht nicht einzeln.</li>
-  <li>Ohne Grenzen zählt der Node nur. Per MDM: <code>CostPolicy</code>.</li>
+  <li>Ohne Grenzen zählt der Node nur. Nodes, die du ab Build 92 einrichtest, starten mit den Grenzen aus den <a href="#empfehlungen">Empfehlungen</a>. Per MDM: <code>CostPolicy</code>.</li>
 </ul>
 <div class="try"><h3>Probier es aus: Monatsgrenze für ein Team</h3><ol>
 <li>Öffne im Node <b>Kosten</b> und wähle <b>Grenze hinzufügen …</b></li>
@@ -206,45 +359,6 @@
 <li>Stell eine Frage aus diesem Team, die in die Cloud geht.</li></ol>
 <p class="expect"><b>Das sollte passieren:</b> Die Grenze zeigt den verbrauchten Betrag in Euro. Ab 80 % steht ein Hinweis unter <b>Alarme</b>, ab 100 % antworten lokale Modelle.</p></div>
 
-<h2 id="kategorie-entfernen">Kategorie entfernen</h2>
-<p>Unter <b>Routing › Kategorien</b> entfernst du eine Kategorie mit Rechtsklick › <b>Kategorie entfernen …</b>, mit der Taste ⌫ oder mit <b>−</b>. Anfragen dieser Art ordnet der Node dann einer anderen Kategorie oder dem Standardmodell zu. Mitgelieferte Kategorien holst du über <b>＋ › Vorlagen</b> zurück.</p>
-
-<h2 id="cloud-ausfall">Wenn die Cloud nicht antwortet</h2>
-<p>Unter <b>Routing › Automatisch</b> ist <b>Bei <span class="nw">Cloud-Ausfall</span> lokal antworten</b> ab Werk an. Scheitert ein <span class="nw">Cloud-Modell</span>, bevor Text kam, etwa bei einem Ausfall oder einer Zeitüberschreitung, versucht der Node es einmal neu und antwortet dann mit einem geladenen lokalen Modell. In der Antwort steht „lokales Modell, weil die Cloud nicht antwortete“. Ist der Schalter aus, bekommt die Person den Fehler mit <b>Nochmal senden</b>. Im <span class="nw">Nur-Cloud-Modus</span> gilt das nie. Per MDM: <code>CloudFailureFallsBackLocal</code>.</p>
-
-<h2 id="automatisch">Die Seite „Automatisch“</h2>
-<p>Unter <b>Routing › Automatisch</b> stellst du ein, wie der Node Anfragen verteilt. Die Seite hat vier Abschnitte:</p>
-<div class="scroll"><table>
-<tr><th>Abschnitt</th><th>Was du einstellst</th></tr>
-<tr><td><b>Antworten</b></td><td><b>Antworten mit</b>: <b>Lokal und Cloud</b> oder <b>Nur Cloud</b>. Dazu das Standardmodell und <b>Bei <span class="nw">Cloud-Ausfall</span> lokal antworten</b>.</td></tr>
-<tr><td><b>Einordnung</b></td><td><b>Anfragen nach Bedeutung zuordnen</b>: Der Node erkennt ähnliche Fragen auch, wenn andere Wörter benutzt werden. Wer einordnet und mit welchen Schwellen, steht unter <b>Optionen …</b>.</td></tr>
-<tr><td><b>Mehr aus den Modellen holen</b></td><td><b>Modell nach Schwierigkeit wählen</b>: Leichte Fragen gehen an kleine, schnelle Modelle, schwierige an große. <b>Große Aufgaben in Teilaufgaben zerlegen</b>: Der Node teilt eine Anfrage aus mehreren Arbeiten auf passende Modelle auf und setzt die Antworten wieder zusammen.</td></tr>
-<tr><td><b>Geräte</b></td><td><b>Nutzer dürfen Modelle auch direkt wählen</b> (sonst sehen Personen nur „Automatisch“), <b>Kalender, Erinnerungen und Kontakte auch an <span class="nw">Cloud-Modelle</span></b> und <b>Fragen von Geräten mit Werkzeugen</b>.</td></tr>
-</table></div>
-<p>Darunter führen <b>Lernen</b> und <b>Bei Fehlern</b> auf eigene Seiten. Unter <b>Mehr</b> exportierst und importierst du die Regeln oder überträgst Kategorien, Modellprofile und <span class="nw">Routing-Einstellungen</span> auf andere Nodes. Personen, Schlüssel und Protokolle bleiben dabei auf diesem Node.</p>
-
-<h2 id="testen">Routing testen</h2>
-<p>Mit <b>Testen …</b> siehst du, wohin der Node eine Frage schicken würde. Gib eine Frage ein, etwa „Übersetze diese Mail ins Englische“, und klick auf <b>Prüfen</b>. Der Node zeigt:</p>
-<ul>
-  <li><b>Kategorie</b> und <b>Entschieden durch</b>: feste Regel, Stichwort, Ähnlichkeit, Einordnungsmodell oder Standardmodell</li>
-  <li><b>Weg</b> und <b>Modell</b></li>
-  <li><b>Ersetzt würde</b>: welche Angaben mit Ersetzen als Platzhalter in die Cloud gingen</li>
-  <li><b>Begründung</b> und die <b>ähnlichsten Kategorien</b></li>
-</ul>
-<p>Beim Testen wird nichts gesendet und nichts gezählt.</p>
-
-<h2 id="lernen-statistik">Lernen: Statistik je Kategorie</h2>
-<p>Unter <b>Routing › Automatisch › Lernen</b> siehst du, wie gut die Einordnung klappt:</p>
-<ul>
-  <li><b>Statistik je Kategorie</b> als <b>Tabelle</b> oder <b>Diagramm</b>: Anfragen, Zufriedenheit und Unsicherheit je Kategorie. Gezählt werden die letzten automatisch gerouteten Anfragen. Kategorien ohne Bewertung zeigen „–“.</li>
-  <li><b>Kalibrierung</b>: Der Node prüft regelmäßig, ob die Einordnung noch zu den Beispielen passt, und schlägt mit <b>Schwellen aus der Statistik anpassen</b> neue Werte vor.</li>
-  <li><b>Vorschläge</b>: Wählt jemand in odAI eine andere Kategorie oder gibt Daumen runter, schlägt der Node hier Änderungen vor. Ohne deine Bestätigung ändert sich nichts.</li>
-  <li><b>Automatische Änderungen</b>: Jede Änderung der Lernschleife steht mit Begründung da. <b>Zurücknehmen</b> macht sie rückgängig.</li>
-</ul>
-<p>Lernen wechselt nie von lokal zur Cloud. Vertrauliche Kategorien und Teams mit Jugendschutz sind ausgenommen.</p>
-
-<h2 id="kategorien-liste">Kategorien und Modellprofile</h2>
-<p>Unter <b>Routing › Kategorien</b> und <b>Routing › Modellprofile</b> steht je eine Liste. Ein Klick öffnet die Detailseite, etwa einer Kategorie mit Stichwörtern, Beispielen, <span class="nw">Datenschutz-Stufe</span>, <b>Modell</b> und <b>Ersatzmodell</b>. Mit dem Pfeil links neben dem Titel kommst du zurück zur Liste.</p>
 
 <h2 id="kosten-auswertung">Kosten auswerten</h2>
 <p>Unter <b>Kosten</b> in der Seitenleiste siehst du, was <span class="nw">Cloud-Modelle</span> gekostet haben und wie viel lokale Modelle gespart haben. Oben wählst du den <b>Zeitraum</b> (mit Vergleich zum Vorzeitraum) und Filter wie Teams, Personen, Modelle, Anbieter oder Kategorien. Sie gelten für alle Unterseiten:</p>
@@ -257,39 +371,21 @@
 </table></div>
 <p>Die Beträge sind eine Schätzung nach Preisdatei. Der Node hebt die Zahlen ab Werk 25 Monate auf. Personen erscheinen in Exporten und Schnittstellen ab Werk nur als Kürzel, nie offener als in der App. Schülerinnen, Schüler und Kinder erscheinen nie einzeln. Per MDM: <code>CostReporting</code>.</p>
 
-<h2 id="schwierigkeit">Modell nach Schwierigkeit und Denkaufwand</h2>
-<p>Unter <b>Routing › Automatisch</b> im Abschnitt <b>Mehr aus den Modellen holen</b> ist <b>Modell nach Schwierigkeit wählen</b> ab Werk an. Leichte Fragen gehen an ein kleines lokales Modell, schwere an ein großes, Fragen zum Nachdenken in die Cloud, wo die Kategorie das erlaubt. Über <b>Optionen …</b> stellst du ein:</p>
+
+
+<h2 id="mdm-routing">Routing per MDM festlegen</h2>
+<p>Gesetzte Werte sind im Node grau und tragen den Hinweis, dass deine Organisation sie festlegt.</p>
 <div class="scroll"><table>
-<tr><th>Einstellung</th><th>Auswahl</th></tr>
-<tr><td><b>Einschätzung durch</b></td><td><b>Regeln (ohne Modell)</b>, <b>Apple <span class="nw">On-Device</span></b> oder <b><span class="nw">Router-Modell</span></b></td></tr>
-<tr><td><b>Ausrichtung</b></td><td><b>Sparsam</b>, <b>Ausgewogen</b> oder <b>Qualität</b>. Sparsam und Qualität verschieben jede Stufe um eins nach unten oder oben.</td></tr>
-<tr><td><b>Einfach</b>, <b>Mittel</b>, <b>Schwer</b>, <b>Nachdenken</b></td><td>je <b>Klein (lokal)</b>, <b>Mittel (lokal)</b>, <b>Groß (lokal)</b> oder <b>Cloud</b></td></tr>
-<tr><td><b>Denkaufwand je Aufgabe</b></td><td>Gibt dem gewählten Modell niedrigen, mittleren oder hohen Denkaufwand mit, je nach Aufgabe, wo der Anbieter das kann. MDM <code>ReasoningEffortAuto</code>.</td></tr>
-<tr><td><b>Verdacht auf <span class="nw">Prompt-Injection</span> ab</b></td><td>Ab diesem Wert bleibt eine verdächtige Anfrage lokal.</td></tr>
-<tr><td><b>Tauschvorschläge</b></td><td>Kennt neues Modellwissen ein stärkeres Modell gleicher Art, steht es unter <b>Routing › Automatisch › Lernen</b> bei <b>Vorschläge</b>. Lokal bleibt dabei lokal. Getauscht wird nur auf deinen Klick. MDM <code>AutoModelSwapSuggestions</code>.</td></tr>
+<tr><th>Einstellung</th><th>Schlüssel</th></tr>
+<tr><td>Alle Regeln auf einmal, fest oder von einer Adresse</td><td><code>RouterConfig</code>, <code>RouterConfigURL</code></td></tr>
+<tr><td>Antworten mit, Bei <span class="nw">Cloud-Ausfall</span> lokal antworten</td><td><code>LocalModelsEnabled</code>, <code>CloudFailureFallsBackLocal</code></td></tr>
+<tr><td>Einordnung durch</td><td><code>CloudClassification</code></td></tr>
+<tr><td>Modell nach Schwierigkeit wählen, Einschätzung durch, Ausrichtung</td><td><code>RouterTiers</code>, <code>RouterDecider</code>, <code>RouterQualityBias</code></td></tr>
+<tr><td>Modellgröße je Schwierigkeit, Denkaufwand, <span class="nw">Prompt-Injection</span></td><td><code>RouterDifficultyTable</code>, <code>ReasoningEffortAuto</code>, <code>RouterInjectionThresholdPercent</code></td></tr>
+<tr><td>Tauschvorschläge, <span class="nw">Geräte-Stufen</span></td><td><code>AutoModelSwapSuggestions</code>, <code>RouterDeviceTiers</code></td></tr>
+<tr><td>Fragen von Geräten mit Werkzeugen, Aktionen</td><td><code>DeviceToolsRouting</code>, <code>ActionCategory</code>, <code>ActionToolThreshold</code></td></tr>
 </table></div>
-<p><b>Auf Empfehlung zurücksetzen</b> stellt alle Werte wieder auf die Vorgabe.</p>
-
-<h2 id="routing-assistent"><span class="nw">Routing-Assistent</span> und Vorlagen</h2>
-<p>Statt jede Kategorie einzeln einzustellen, öffnest du im selben Blatt über <b>Assistent …</b> den <span class="nw">Routing-Assistenten</span>. Er fragt zuerst <b>Wie soll der Node wählen?</b>:</p>
-<ul>
-  <li><b>Datenschutz</b>: <b>Alles bleibt im Haus</b>, <b>Cloud nur mit Ersetzen</b> oder <b>Cloud erlaubt</b></li>
-  <li><b>Kosten</b>: <b>Sparsam</b>, <b>Ausgewogen</b> oder <b>Qualität</b></li>
-  <li><b>Antworten</b>: <b>Schnell</b>, <b>Ausgewogen</b> oder <b>Gründlich</b></li>
-</ul>
-<p>Dann wählst du unter <b>Woran arbeitet das Team vor allem?</b> die Aufgaben, aus denen Kategorien werden. <b>Was sich ändert</b> zeigt vorher, was der Assistent umstellt. Kategorien werden dabei nur strenger, nie lockerer, und Modelle, die du je Kategorie festgelegt hast, bleiben. <b>Übernehmen</b> setzt es um.</p>
-<p>Unter <b>Vorlagen</b> stehen fertige Pakete, etwa für eine Kanzlei, eine Schule oder ein <span class="nw">Software-Team</span>. Mit <b>Als Paket exportieren …</b> sicherst du deine eigenen Regeln als Datei, mit <b>Paket importieren …</b> holst du sie auf einen anderen Node. Ein Paket enthält nur Regeln, keine Modellnamen.</p>
-
-<h2 id="geraete-stufen">Selbsttest und <span class="nw">Geräte-Stufen</span></h2>
-<p>Seit Build 79 richtet sich der Router nach dem Speicher des <span class="nw">Node-Mac</span>. Unter <b>Routing › Automatisch</b> bei <b>Optionen …</b> ist <b><span class="nw">Geräte-Stufen</span></b> ab Werk an. Der Router wählt dann von selbst kein lokales Modell, das größer ist als das Startmodell für diesen Speicher (Stufen für 8, 16, 24, 32 und ab 48 GB). Modelle, die du ausdrücklich gewählt hast, gelten weiter. Per MDM: <code>RouterDeviceTiers</code>.</p>
-<p>Wie gut ein Mac wirklich ist, misst der <b>Selbsttest</b> unter <b>Einstellungen › Modelle</b>. <b>Selbsttest starten</b> misst in ein bis zwei Minuten das <span class="nw">Apple-Modell</span>, den Router, die Ladezeit, das erste Wort, Token pro Sekunde und den Speicher. Das Ergebnis lautet <b>Schnell genug für die nächste Stufe</b>, <b>Passt zur <span class="nw">Geräte-Stufe</span></b> oder <b>Kleineres Modell empfohlen</b>. Ist der Mac schneller als seine Stufe, bietet der Node <b>Stufe anheben</b> an. Mit <b>Ergebnis exportieren …</b> sicherst du es als Datei. Sie enthält keinen <span class="nw">Mac-Namen</span>, keine Seriennummer und keine Fragen, und nichts wird gesendet. Die Schwellen sind noch vorläufig.</p>
-
-<h2 id="aktion">Kategorie „Aktion“</h2>
-<p>Seit Build 82 gibt es unter <b>Routing › Automatisch</b> im Abschnitt <b>Aktionen</b> die <b>Kategorie „Aktion“</b>. Anfragen, die etwas anlegen, ergänzen, umbenennen oder löschen, gehen dann nur an Modelle, die im <span class="nw">Werkzeug-Prüfsatz</span> oft genug richtig liegen, ab Werk in mindestens 90 Prozent der Fälle. Die Schwelle stellst du bei <b>Nur an Modelle ab</b> ein. Das <span class="nw">Apple-Modell</span> auf dem Gerät gilt dafür erst mit einem Messwert als zuverlässig. Per MDM: <code>ActionCategory</code> und <code>ActionToolThreshold</code>.</p>
-
-<h2 id="openrouter-auto">OpenRouter Auto</h2>
-<p>Seit Build 79 kannst du <b>OpenRouter Auto</b> als Modell einer Kategorie wählen, wenn die Kategorie die Cloud erlaubt. OpenRouter wählt dann je Anfrage ein Modell aus deiner Liste erlaubter Modelle. Ohne erlaubte Modelle bleibt OpenRouter Auto aus. Dazu legst du eine Kostenstufe fest. In odAI auf Mac, iPhone, iPad und Vision Pro findest du die Einstellung bei OpenRouter unter <b>Einstellungen › <span class="nw">Cloud-Anbieter</span></b>. Ab Werk ist sie aus.</p>
-<p>Beachte: Bei OpenRouter Auto entscheidet ein Modell von OpenRouter über das Ziel. Es sieht die Anfrage und läuft außerhalb deiner <span class="nw">Anbieter-Einstellungen</span>. Abgerechnet wird der Preis des Modells, das antwortet. Per MDM: <code>OpenRouterAuto</code>, <code>OpenRouterAutoAllowedModels</code>, <code>OpenRouterAutoCostTier</code>.</p>
+<p>Werte und Beispiele stehen unter <a href="mdm-einstellungen.html">Alle <span class="nw">MDM-Einstellungen</span></a>.</p>
 <div class="try"><h2>Probier es aus</h2><ol>
 <li>Leg im Node unter <b>Routing › Kategorien</b> die Kategorie <code>Personal</code> an, Stichwörter <code>Gehalt, Kündigung, Krankmeldung</code>, Modell: ein lokales Modell, Stufe <b>nur lokal</b>.</li>
 <li>Frag in odAI mit dem Modell <b>Automatisch</b>: <code>Wie hoch ist das Gehalt von Max laut Liste?</code></li>

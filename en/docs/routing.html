@@ -25,25 +25,190 @@
 <h1>Router and <span class="nw">auto-routing</span></h1>
 <p class="intro">With “Automatic”, the node decides for every request which model answers.</p>
 
-<h2>Categories</h2>
-<p>Under <b>Routing › Categories</b> you decide which kind of request goes to which model. Examples:</p>
-<table>
-<tr><th>Category</th><th>Model</th><th>Cloud</th></tr>
-<tr><td>HR and payroll</td><td>local MLX model</td><td>local only</td></tr>
-<tr><td>Customer correspondence</td><td>Claude</td><td>cleaned only</td></tr>
-<tr><td>General</td><td>Apple <span class="nw">On-Device</span></td><td>allowed</td></tr>
-</table>
-<p>Each category has one of three levels: <b>local only</b>, <b>Cloud with Replacement</b> (see <a href="datenschutz-funktionen.html#pseudonymisierung">Pseudonymization</a>) or <b>cloud allowed</b>.</p>
+<h2 id="overview">At a glance</h2>
+<p>When someone picks the model <b>Automatic</b> in odAI, the node answers two questions for every request:</p>
+<div class="scroll"><table>
+<tr><th>Question</th><th>What it decides</th><th>Where you set it</th></tr>
+<tr><td><b>What is it about?</b></td><td>The <b>category</b>. It decides whether the request may go to the cloud and, if you like, a fixed model.</td><td><b>Routing › Categories</b></td></tr>
+<tr><td><b>How hard is it?</b></td><td>The <b>size of the model</b>: small, medium or large on the Mac, or cloud.</td><td><b>Routing › Automatic</b> at <b>Choose Model by Difficulty</b></td></tr>
+</table></div>
+<p>The simplest setup is to use categories only for privacy and leave their model empty. The node then finds the right size by difficulty. A fixed model per category is worth it when you always want the same model for a task.</p>
 
-<h2>How the node decides</h2>
+
+<h2 id="decision">How the node decides</h2>
+<h3>First the category</h3>
+<p>The node goes through these steps in order and stops at the first clear result:</p>
 <ol>
-  <li><b>Rules</b>: keywords and fixed assignments apply first.</li>
-  <li><b>Similarity</b>: if no rule applies, the node compares the request with examples for each category, locally and without the cloud.</li>
+  <li><b>Marked as confidential:</b> The request belongs to <b>Confidential</b>.</li>
+  <li><b>Keywords:</b> The node checks the categories from top to bottom. The first match wins.</li>
+  <li><b>Similarity:</b> It compares the meaning of the request with the examples and description of each category, on the Mac and without the cloud.</li>
+  <li><b>A model:</b> If it's still unclear, the suggestion from the difficulty assessment counts if it is certain enough. Otherwise the model at <b>Classified By</b> decides.</li>
 </ol>
+<p>If nothing fits, the request stays without a category. If you have categories with <b>Local only</b> or <b>Cloud with Replacement</b>, a local model then answers to be on the safe side.</p>
+<h3>Then the model</h3>
+<ol>
+  <li><b>The category's own model:</b> If one is set, it answers. Difficulty doesn't count then.</li>
+  <li><b>Model by difficulty:</b> Otherwise the node picks the size that fits the task.</li>
+  <li><b>Fallback:</b> If that model isn't available or allowed, the category's fallback model, the default model and the local default model follow.</li>
+</ol>
+<p>If a request may not go to the cloud and you have chosen a local default model, the node uses that one instead of the size by difficulty.</p>
+<p>Limits apply at every step: the category's privacy level, the models approved for the person and team, budgets and cost limits. The model also has to handle images or tools if the request needs them. No difficulty setting ever turns <b>Local only</b> into a cloud request.</p>
 <p>The answer carries a label with category and model, so it's always clear who replied.</p>
 
+
+<h2 id="automatic">The “Automatic” page</h2>
+<p>Under <b>Routing › Automatic</b> you set how the node distributes requests. The switch at the very top turns automatic routing on or off.</p>
+<div class="scroll"><table>
+<tr><th>Section</th><th>What you set</th></tr>
+<tr><td><b>Answers</b></td><td><b>Answer with</b>: <b>Local and cloud</b> or <b>Cloud only</b>. Plus the default model, the local default model and <b>Answer locally if the cloud fails</b>.</td></tr>
+<tr><td><b>Classification</b></td><td><b>Classified By</b>: which model assigns unclear requests to a category. <b>Route requests by meaning</b>: the node recognizes similar questions even when different words are used.</td></tr>
+<tr><td><b>Get More from the Models</b></td><td><b>Choose Model by Difficulty</b> and <b>Split Large Tasks into Subtasks</b>, each with <b>Options …</b>.</td></tr>
+<tr><td><b>Devices</b></td><td><b>Users may also choose models directly</b> (otherwise people only see “Automatic”), <b>Calendar, Reminders and Contacts for Cloud Models Too</b> and <b>Questions from Devices with Tools</b>.</td></tr>
+<tr><td><b>Shared Lists</b></td><td>Whether people can share lists with their team.</td></tr>
+<tr><td><b>Actions</b></td><td>The <a href="#action">“Action” category</a> and how reliable a model has to be for it.</td></tr>
+<tr><td><b>More</b></td><td><a href="#recommendations">Recommendations</a>, <a href="#learning">Learning</a> and <b>When Errors Occur</b> as separate pages.</td></tr>
+<tr><td><b>Transfer to other nodes</b></td><td>Export and import categories, model profiles and routing settings, or load them hourly from an address via MDM (<code>RouterConfigURL</code>). People, keys and logs stay on this node.</td></tr>
+</table></div>
+<h3 id="default-model">Default models</h3>
+<ul>
+  <li>The <b>Default Model</b> answers when neither a category nor the difficulty yields a model. With <b>Choose Model by Difficulty</b> on, it is therefore mostly just the fallback. If you don't choose one, the local default model applies.</li>
+  <li>The <b>local default model</b> answers when a request may not go to the cloud and the category names no model of its own. If you don't choose one, the node goes by difficulty here too and otherwise uses the strongest local model.</li>
+</ul>
+
+<h2 id="cloud-only">Cloud only</h2>
+<p>If your node Mac has little memory, it can work without any models of its own. Under <b>Routing › Automatic</b>, set <b>Answer with</b> to <b>Cloud only</b> (via MDM: <code>LocalModelsEnabled</code>).</p>
+<ul>
+  <li>The node then answers only with cloud models and doesn't fall back to local ones when the budget runs out.</li>
+  <li>Devices don't see any models on this Mac.</li>
+  <li>“Local only” categories such as <b>Confidential</b> get a clear refusal and never go to the cloud.</li>
+  <li>Parental Controls keep checking with Apple <span class="nw">On-Device</span> on the Mac.</li>
+</ul>
+
+
+<h2 id="cloud-failure">When the cloud doesn't respond</h2>
+<p>Under <b>Routing › Automatic</b>, <b>Answer locally if the cloud fails</b> is on by default. If a cloud model fails before any text arrives, for example during an outage or a timeout, the node tries once more and then answers with a loaded local model. The answer says “local model because the cloud did not respond”. If the switch is off, the person gets the error with <b>Send Again</b>. This never applies in <span class="nw">cloud-only</span> mode. With MDM: <code>CloudFailureFallsBackLocal</code>.</p>
+
+
+
+<h2 id="categories">Categories</h2>
+<p><span id="categories-list"></span>Under <b>Routing › Categories</b> you decide which kind of request may go where. Out of the box there are categories such as Confidential (local only), Code, Summary and General. The node checks from top to bottom. Change the order with <span class="nw">Control-click</span> › <b>Move Up</b> or <b>Move Down</b>. Examples:</p>
+<div class="scroll"><table>
+<tr><th>Category</th><th>Model</th><th>Cloud</th></tr>
+<tr><td>HR and payroll</td><td>a fixed local model</td><td>Local only</td></tr>
+<tr><td>Customer correspondence</td><td>none, difficulty decides</td><td>Cloud with Replacement</td></tr>
+<tr><td>General</td><td>none, difficulty decides</td><td>Cloud allowed</td></tr>
+</table></div>
+
+<p>A click on a row opens the category:</p>
+<ul>
+  <li><b>Description</b>: what the category is for. It helps the node classify requests.</li>
+  <li><b>Who Answers</b>: the model, a fallback model and the level at <b>Cloud</b>: <b>Local only</b>, <b>Cloud with Replacement</b> (see <a href="datenschutz-funktionen.html#pseudonymisierung">Replace personal data</a>) or <b>Cloud allowed</b>.</li>
+  <li><b>Detection</b>: <b>Keywords</b> apply immediately. <b>Examples</b> are typical requests that help the node recognize similar questions without a keyword.</li>
+</ul>
+
+<h3 id="kategorie-entfernen">Add and remove a category</h3>
+<p>With <b>Add Category …</b> you create an <b>Empty category</b> or use one of the templates, for example for translations or legal texts. Remove a category with <span class="nw">Control-click</span> › <b>Remove Category…</b> or the button at the bottom of the category. The node then assigns such requests to another category or the default model.</p>
+<h3 id="model-profiles">Model profiles</h3>
+<p>A model profile under <b>Routing › Model Profiles</b> doesn't route requests. It is a model of its own in the devices' model menu, made of a base model and your instructions, with temperature, answer length, knowledge and access per team. Create one with <b>Add Profile …</b>.</p>
+
+
+<h2 id="classification">Who classifies requests</h2>
+<p>Keywords and similarity to examples are usually enough. Whatever stays unclear is assigned to a category by a model. You choose which one under <b>Routing › Automatic</b> in the <b>Classification</b> section at <b>Classified By</b>:</p>
+<div class="scroll"><table>
+<tr><th>Classified By</th><th>What happens</th></tr>
+<tr><td><b>Apple <span class="nw">On-Device</span></b></td><td>Apple's model on the node Mac classifies. Nothing leaves the Mac. This is the default.</td></tr>
+<tr><td><b>Local Model</b></td><td>A model of your choice on the node Mac classifies. Nothing leaves the Mac.</td></tr>
+<tr><td><b>Cloud Model</b></td><td>Unclear requests go to the cloud for classification, even for “Local only” categories. The answer then follows the category's rules again.</td></tr>
+</table></div>
+<p>Via MDM, set this with <code>CloudClassification</code>.</p>
+<div class="note"><p><b>Classified By</b> and <b>Assessed By</b> are two different things. <b>Classified By</b> determines the category. <b>Assessed By</b> in the options for <b>Choose Model by Difficulty</b> determines how hard the request is.</p></div>
+
+
+<h2 id="difficulty">Model by difficulty and reasoning effort</h2>
+<p>Under <b>Routing › Automatic</b> in the <b>Get More from the Models</b> section, <b>Choose Model by Difficulty</b> is on by default. The node rates each request as easy, medium, hard or a reasoning task and picks the size of the model accordingly. If a category has its own model, that one applies. <b>Options …</b> lets you set:</p>
+
+<div class="scroll"><table>
+<tr><th>Setting</th><th>Effect</th></tr>
+<tr><td><b>Assessed By</b></td><td>Who determines the difficulty. <b>Rules (no model)</b> goes by fixed features and is the fastest. <b>Apple <span class="nw">On-Device</span></b> reads the request on the Mac and is the default. <b>Router Model (Decision 3.0)</b> is prepared but not included yet. Until then, Apple <span class="nw">On-Device</span> does the assessment with this choice too.</td></tr>
+<tr><td><b>Focus</b></td><td><b>Balanced</b> uses the table as it is. <b>Saving</b> goes one size down, cloud becomes Large (local). <b>Quality</b> goes one size up, Large (local) becomes cloud.</td></tr>
+<tr><td><b>Reasoning Effort per Task</b></td><td>Gives the chosen model low, medium or high reasoning effort where the provider supports it.</td></tr>
+<tr><td><b>Easy</b>, <b>Medium</b>, <b>Hard</b>, <b>Reasoning</b></td><td>Each <b>Small (local)</b>, <b>Medium (local)</b>, <b>Large (local)</b> or <b>Cloud</b>. Small, medium and large mean the smallest, middle and largest model available on this Mac.</td></tr>
+<tr><td><b>Cloud Model Size by Difficulty</b></td><td>On: easy questions go to a small cloud model, medium and hard ones to a medium one, reasoning to a strong one. Off: the task decides.</td></tr>
+<tr><td><b>Suspect Prompt Injection From</b></td><td>From this value on, a suspicious request stays local. The default is 80%.</td></tr>
+<tr><td><b>Swap Suggestions</b></td><td>If new model knowledge knows a stronger model of the same kind, it appears under <b>Routing › Automatic › Learning</b> in <b>Suggestions</b>. Local stays local. Models are only swapped when you click.</td></tr>
+<tr><td><b>Device tiers</b></td><td>The router won't pick a local model on its own that is too large for this Mac. See <a href="#device-tiers">Device tiers</a>.</td></tr>
+</table></div>
+<p>Which size belongs to which difficulty out of the box depends on the node. See <a href="#recommendations">Recommendations</a>. If no cloud is set up or allowed, a suitable local model answers instead of the cloud.</p>
+<div class="note"><p><b>Reset to Recommendation</b> in this sheet restores the defaults from before Build 92: small, medium, large, cloud. For the recommendation that fits your Mac, use <b>Reset to Recommendation…</b> under <b>Routing › Automatic › Recommendations</b>.</p></div>
+<h3 id="large-tasks">Split large tasks</h3>
+<p>With <b>Split Large Tasks into Subtasks</b>, the node splits a request with several jobs across suitable models and merges the answers. Under <b>Options …</b> you set the maximum number of subtasks (2 to 8, 5 by default) and which model plans and merges.</p>
+
+<h2 id="routing-assistant">Routing assistant and templates</h2>
+<p>Instead of setting each category by hand, open the routing assistant with <b>Assistant…</b> in the same sheet. It first asks <b>How should the Node choose?</b>:</p>
+<ul>
+  <li><b>Privacy</b>: <b>Everything stays <span class="nw">in-house</span></b>, <b>Cloud Only with Replacement</b> or <b>Cloud allowed</b></li>
+  <li><b>Costs</b>: <b>Saving</b>, <b>Balanced</b> or <b>Quality</b></li>
+  <li><b>Answers</b>: <b>Fast</b>, <b>Balanced</b> or <b>Thorough</b></li>
+</ul>
+<p>Then, under <b>What does the team mainly work on?</b>, you pick the tasks that become categories. <b>What Changes</b> shows beforehand what the assistant will change. Categories only get stricter, never looser, and models you set per category stay. <b>Import</b> applies it.</p>
+<p><b>Templates</b> holds <span class="nw">ready-made</span> packs, for example for a law firm, a school or a software team. <b>Export as Pack…</b> saves your own rules as a file, <b>Import Pack…</b> brings them to another node. A pack contains only rules, no model names.</p>
+
+
+
+<h2 id="recommendations">Recommendations: the node sets itself up</h2>
+<p>Since Build 92, the node brings recommendations for the most important routing values that match what your Mac can do. You find them under <b>Routing › Automatic › Recommendations</b>. At <b>Models and Routing</b> you choose how the node handles them:</p>
+<div class="scroll"><table>
+<tr><th>Choice</th><th>What happens</th></tr>
+<tr><td><b>Automatic</b></td><td>The node applies recommendations, reports them and offers <b>Undo</b>. Default for new nodes.</td></tr>
+<tr><td><b>Ask First</b></td><td>The node prepares a recommendation and waits for you to accept it. Default for nodes that existed before Build 92.</td></tr>
+<tr><td><b>Manual</b></td><td>The node changes nothing and suggests nothing.</td></tr>
+</table></div>
+
+<p><b>Possible with This Mac</b> depends on memory: <b>Small</b> below 32 GB, <b>Medium</b> from 32 GB, <b>Large</b> from 48 GB, <b>Very large</b> from 128 GB. The <b>Active Level</b> starts at <b>Small</b>. It only rises once a larger model is loaded and passes its check while the Mac is idle. For each active level the node recommends:</p>
+<div class="scroll"><table>
+<tr><th>Active level</th><th>Easy</th><th>Medium</th><th>Hard</th><th>Reasoning</th></tr>
+<tr><td><b>Small</b></td><td>Cloud</td><td>Cloud</td><td>Cloud</td><td>Cloud</td></tr>
+<tr><td><b>Medium</b></td><td>Large (local)</td><td>Cloud</td><td>Cloud</td><td>Cloud</td></tr>
+<tr><td><b>Large</b></td><td>Large (local)</td><td>Large (local)</td><td>Cloud</td><td>Cloud</td></tr>
+<tr><td><b>Very large</b></td><td>Small (local)</td><td>Large (local)</td><td>Large (local)</td><td>Cloud</td></tr>
+<tr><td>Node from before Build 92</td><td>Small (local)</td><td>Medium (local)</td><td>Large (local)</td><td>Cloud</td></tr>
+</table></div>
+<p>The recommendation also includes: replace personal details before the cloud, at most 20 cloud requests per minute and person, and a cheaper cloud model from €20 a month. “Local only” categories stay local at every level.</p>
+<p>Under <b>Values</b> you see where each value comes from:</p>
+<ul>
+  <li><b>Recommended</b>: matches the recommendation for the active level.</li>
+  <li><b>Earlier Default</b>: set by the node, but the recommendation has changed since.</li>
+  <li><b>Customized</b>: you changed the value. The node leaves it alone.</li>
+  <li><b>From your organization</b>: set via MDM.</li>
+</ul>
+<p>The arrow next to a value resets only that one, <b>Reset to Recommendation…</b> resets all of them.</p>
+
+<h2 id="device-tiers"><span class="nw">Self-test</span> and device tiers</h2>
+<p>Since Build 79, the router takes the node Mac's memory into account. Under <b>Routing › Automatic</b>, in <b>Options …</b>, <b>Device tiers</b> is on by default. The router then won't pick a local model on its own that is larger than the start model for this memory (tiers for 8, 16, 24, 32 and 48 GB and up). Models you chose explicitly still apply. Via MDM: <code>RouterDeviceTiers</code>.</p>
+<p>How capable a Mac really is, the <b><span class="nw">Self-test</span></b> under <b>Settings › Models</b> measures. <b>Start <span class="nw">self-test</span></b> measures the Apple model, the router, load time, first word, tokens per second and memory in one to two minutes. The result is <b>Fast enough for the next tier</b>, <b>Matches the device tier</b> or <b>Smaller model recommended</b>. If the Mac is faster than its tier, the node offers <b>Raise tier</b>. <b>Export result …</b> saves it as a file. It contains no Mac name, no serial number and no questions, and nothing is sent. The thresholds are still provisional.</p>
+
+
+<h2 id="action">“Action” category</h2>
+<p>Since Build 82, <b>Routing › Automatic</b> has the <b>“Action” category</b> in the <b>Actions</b> section. Requests that create, append, rename or delete something then only go to models that get the tool test set right often enough, by default at least 90 percent of the time. Set the threshold under <b>Only to models from</b>. The Apple model on the device only counts as reliable for this once it has a measurement. Via MDM: <code>ActionCategory</code> and <code>ActionToolThreshold</code>.</p>
+
+
+<h2 id="openrouter-auto">OpenRouter Auto</h2>
+<p>Since Build 79, you can choose <b>OpenRouter Auto</b> as a category's model if the category allows the cloud. OpenRouter then picks a model for each request from your list of allowed models. Without allowed models, OpenRouter Auto stays off. You also set a cost tier. In odAI on Mac, iPhone, iPad and Vision Pro, you find the setting with OpenRouter under <b>Settings › Cloud Providers</b>. It is off by default.</p>
+<p>Note: with OpenRouter Auto, a model run by OpenRouter decides the destination. It sees the request and runs outside your provider settings. You're billed the price of the model that answers. Via MDM: <code>OpenRouterAuto</code>, <code>OpenRouterAutoAllowedModels</code>, <code>OpenRouterAutoCostTier</code>.</p>
+
+<h2 id="test-routing">Test routing</h2>
+<p><b>Test…</b> shows where the node would send a question. Enter a question, for example “Translate this email into German”, and click <b>Check</b>. The node shows:</p>
+<ul>
+  <li><b>Category</b> and <b>Decided by</b>: fixed rule, keyword, similarity, classification model or default model</li>
+  <li><b>Path</b> and <b>Model</b></li>
+  <li><b>Would Replace</b>: which details would go to the cloud as placeholders</li>
+  <li><b>Reason</b> and the <b>Most similar categories</b></li>
+</ul>
+<p>Testing sends nothing and counts nothing.</p>
+
+
 <h2 id="learning">Learn from feedback</h2>
-<p>If you want, the node learns over time which model is enough for each category. This is off by default. Turn it on under <b>Routing</b> with <b>Learn from feedback</b>.</p>
+<p>If you want, the node learns over time which model is enough for each category. This is off by default. Turn it on under <b>Routing › Automatic › Learning</b> with <b>Learn from feedback</b>.</p>
 <ul>
   <li><b>What counts:</b> thumbs up or down, <span class="nw">follow-up</span> questions in the same chat, stopped answers and <b>Retry with stronger model</b>. This button appears below an answer after a thumbs down. It asks the question again, and the node uses a stronger model.</li>
   <li><b>Smaller model when it's enough:</b> A small share of requests goes on trial to the next smaller local model. If, after enough ratings (50 by default), it isn't worse even by a cautious estimate, it becomes the category's default. That saves memory and waiting time.</li>
@@ -53,33 +218,30 @@
 </ul>
 <p>Set the thresholds in the window or via MDM, see <a href="verteilung.html#routing-learning">Keys for learning</a>.</p>
 
-<h2>Routing statistics</h2>
+
+
+<h2 id="learning-statistics">Learning: suggestions and statistics</h2>
+<p>Under <b>Routing › Automatic › Learning</b> you see how well classification works, even with learning turned off:</p>
+
+<ul>
+  <li><b>Suggestions</b>: if someone picks a different category in odAI or gives a thumbs down, the node suggests changes here. Nothing changes without your confirmation.</li>
+  <li><b>Statistics by Category</b> as a <b>Table</b> or <b>Chart</b>: requests, satisfaction and uncertainty per category. It counts the most recent automatically routed requests. Categories without ratings show “–”.</li>
+  <li><b>Calibration</b>: see the <a href="#calibration">next section</a>.</li>
+</ul>
 <p>By default, the node stores no request texts for statistics. Storing texts can only be turned on with a company switch, with a deletion period and a notice to users.</p>
 
-<h2 id="classification">Who classifies requests</h2>
-<p>The node assigns every request to a category. Keywords and similarity to examples are usually enough. Whatever stays unclear is classified by a model. You choose which one under <b>Routing › Automatic</b> in the section <b>Local or Cloud</b> at <b>Classified By</b>:</p>
-<div class="scroll"><table>
-<tr><th>Classified By</th><th>What happens</th></tr>
-<tr><td><b>Apple <span class="nw">On-Device</span></b></td><td>Apple's model on the node Mac classifies. Nothing leaves the Mac. This is the default.</td></tr>
-<tr><td><b>Local Model</b></td><td>A model of your choice on the node Mac classifies. Nothing leaves the Mac.</td></tr>
-<tr><td><b>Cloud Model</b></td><td>Unclear requests go to the cloud for classification, even for “local only” categories. The answer then follows the category's rules again.</td></tr>
-</table></div>
-<p>Via MDM, set this with <code>CloudClassification</code>.</p>
-
-<h2 id="cloud-only">Cloud only</h2>
-<p>If your node Mac has little memory, it can work without any models of its own. Turn off <b>Use Local Models</b> (via MDM: <code>LocalModelsEnabled</code>).</p>
+<h2 id="calibration">Calibration</h2>
+<p>Each embedding model spreads its similarity scores differently. 60 % similarity can be a safe match with one model and a guess with another. So the node finds the thresholds itself. <b>Adjust thresholds from statistics</b> under <b>Routing › Automatic › Learning › Calibration</b> is on by default.</p>
 <ul>
-  <li>The node then answers only with cloud models and doesn't fall back to local ones when the budget runs out.</li>
-  <li>Devices don't see any models on this Mac.</li>
-  <li>“Local only” categories such as <b>Confidential</b> get a clear refusal and never go to the cloud.</li>
-  <li>Parental Controls keep checking with Apple <span class="nw">On-Device</span> on the Mac.</li>
+  <li>From 40 evaluated requests on, the node looks for the similarity and margin thresholds per embedding model at which at most 10 % of assignments are wrong.</li>
+  <li>If that fails, it says <b>Not reliable, classifier model decides</b>. For that embedding model, the classifier model then does the routing.</li>
+  <li>The report shows the state per model, such as <b>Too few requests</b>, or <b>Calibrated</b> with the thresholds found and how many requests were misrouted.</li>
 </ul>
+<p>In the <b>Similarity</b> section, you also set what happens <b>When similarity is uncertain</b>: <b>Ask the classifier model</b> or <b>Use the default model right away</b>. The second is faster, the first picks the right category more often.</p>
+<figure class="shot"><img src="../../assets/img/en/b39/kalibrierung.jpg" alt="odAI Node › Routing › Automatic › Learning: Similarity and Calibration." decoding="async"><figcaption>odAI Node › Routing › Automatic › Learning: Similarity and Calibration.</figcaption></figure>
 
-<h2 id="default-model">Default model and Confidential</h2>
-<ul>
-  <li><b>Local default model:</b> If a category doesn't allow the cloud and names no model of its own, the node uses the local model set here. Without a setting, it uses the strongest local model.</li>
-  <li><b>Confidential</b> now also recognizes customer, address and applicant lists. Questions about your own appointments count as <b>General</b>. Existing nodes pick this up when they update.</li>
-</ul>
+<p>With MDM, set both in the node key <code>RouterConfig</code> under <code>autoRouting</code>: <code>usesCalibration</code> (<code>true</code> or <code>false</code>) and <code>uncertainRoute</code> (<code>classifier</code> or <code>standard</code>).</p>
+
 
 <h2 id="compute">Share compute</h2>
 <p>A node shares its computing power between people, agents and background work. When it's full, it doesn't turn requests away but puts them in a queue. You set who goes first and how much each team gets under <b>Compute › Cluster › Priority and Shares</b>. All values are a recommendation out of the box. <b>Reset to Recommendation</b> brings them back.</p>
@@ -131,6 +293,7 @@
 &lt;/dict&gt;</code></pre>
 <p>Your own programs can tell the node what they are: <code>odai_kind</code> with <code>interactive</code>, <code>agent</code> or <code>background</code> in the request JSON. Without it, a request counts as interactive.</p>
 
+
 <h2 id="open-mac">Wait for a free Mac</h2>
 <p>In a cluster you can reserve single Macs for people only: under <b>Compute › Cluster › (a Mac) › What</b> with <b>People only (interactive)</b> (with MDM <code>ClusterInteractiveOnly</code>). Such a Mac computes chats, voice, CarPlay and Watch, but no agents and no background work, not even at night.</p>
 <figure class="shot"><img src="../../assets/img/b34/warten-freier-mac.jpg" alt="Compute › Cluster › Priority and Shares › Tasks: wait for a free Mac." decoding="async"><figcaption>Compute › Cluster › Priority and Shares › Tasks: wait for a free Mac.</figcaption></figure>
@@ -141,17 +304,6 @@
 </ul>
 <p>On the node, such tasks show “waiting for free compute”. With MDM: <code>ComputePolicy</code> with <code>WaitsForOpenMac</code>.</p>
 
-<h2 id="calibration">Calibration</h2>
-<p>Each embedding model spreads its similarity scores differently. 60 % similarity can be a safe match with one model and a guess with another. So the node can find the thresholds itself. In odAI Node, turn on <b>Adjust thresholds from statistics</b> under <b>Routing › Automatic › Learning</b> in the <b>Calibration</b> section.</p>
-<ul>
-  <li>From 40 evaluated requests on, the node looks for the similarity and margin thresholds per embedding model at which at most 10 % of assignments are wrong.</li>
-  <li>If that fails, it says <b>Not reliable, classifier model decides</b>. For that embedding model, the classifier model then does the routing.</li>
-  <li>The report shows the state per model, such as <b>Too few requests</b>, or <b>Calibrated</b> with the thresholds found and how many requests were misrouted.</li>
-</ul>
-<p>In the <b>Similarity</b> section, you also set what happens <b>When similarity is uncertain</b>: <b>Ask the classifier model</b> or <b>Use the default model right away</b>. The second is faster, the first picks the right category more often.</p>
-<figure class="shot"><img src="../../assets/img/en/b39/kalibrierung.jpg" alt="odAI Node › Routing › Automatic › Learning: Similarity and Calibration." decoding="async"><figcaption>odAI Node › Routing › Automatic › Learning: Similarity and Calibration.</figcaption></figure>
-
-<p>With MDM, set both in the node key <code>RouterConfig</code> under <code>autoRouting</code>: <code>usesCalibration</code> (<code>true</code> or <code>false</code>) and <code>uncertainRoute</code> (<code>classifier</code> or <code>standard</code>).</p>
 
 <h2 id="ruecksicht">Care for This Mac</h2>
 <p>A node often runs on a Mac that someone also works on, or on a MacBook. Under <b>Compute › Cluster › Care for This Mac</b> you decide when the node steps back: when the Mac gets warm, runs on battery, is in Low Power Mode, runs low on memory or someone is using it. It's on by default. The <b>Right Now</b> row shows whether and why the node is holding back, for example “Running at Full Speed”.</p>
@@ -174,6 +326,7 @@
   <li>Every change is listed in the <b>Log</b>. <b>Reset to Recommendation</b> brings back the factory values.</li>
   <li>The setting applies per Mac. With MDM: <code>MacCarePolicy</code>.</li>
 </ul>
+
 
 <h2 id="kosten">Costs in euros</h2>
 <p>Under <b>Costs</b> you see what cloud models cost per month and how much local answers saved. You also set limits in euros there.</p>
@@ -198,7 +351,7 @@
   <li>Budgets in cloud tokens under <b>Users</b> and <b>Teams</b> still apply alongside.</li>
   <li><b>Rate Limits</b>: optionally at most this many cloud requests per person or team per minute. Nobody waits above that; the request goes to a local model.</li>
   <li>Limits apply to every request, including admin codes. Students don't appear individually in the cost report.</li>
-  <li>Without limits the node only counts. With MDM: <code>CostPolicy</code>.</li>
+  <li>Without limits the node only counts. Nodes set up with Build 92 or later start with the limits from the <a href="#recommendations">recommendations</a>. With MDM: <code>CostPolicy</code>.</li>
 </ul>
 <div class="try"><h3>Try it: a monthly limit for a team</h3><ol>
 <li>In the node, open <b>Costs</b> and choose <b>Add Limit…</b></li>
@@ -206,45 +359,6 @@
 <li>Ask a question from this team that goes to the cloud.</li></ol>
 <p class="expect"><b>What should happen:</b> The limit shows the amount used in euros. From 80% there's a notice under <b>Alerts</b>, from 100% local models answer.</p></div>
 
-<h2 id="kategorie-entfernen">Remove a category</h2>
-<p>Under <b>Routing › Categories</b> you remove a category with <span class="nw">Control-click</span> › <b>Remove Category…</b>, with the ⌫ key or with <b>−</b>. The node then assigns such requests to another category or the default model. You add <span class="nw">built-in</span> categories again under <b>＋ › Templates</b>.</p>
-
-<h2 id="cloud-failure">When the cloud doesn't respond</h2>
-<p>Under <b>Routing › Automatic</b>, <b>Answer locally if the cloud fails</b> is on by default. If a cloud model fails before any text arrives, for example during an outage or a timeout, the node tries once more and then answers with a loaded local model. The answer says “local model because the cloud did not respond”. If the switch is off, the person gets the error with <b>Send Again</b>. This never applies in <span class="nw">cloud-only</span> mode. With MDM: <code>CloudFailureFallsBackLocal</code>.</p>
-
-<h2 id="automatic">The “Automatic” page</h2>
-<p>Under <b>Routing › Automatic</b> you set how the node distributes requests. The page has four sections:</p>
-<div class="scroll"><table>
-<tr><th>Section</th><th>What you set</th></tr>
-<tr><td><b>Reply</b></td><td><b>Answer with</b>: <b>Local and cloud</b> or <b>Cloud only</b>. Plus the default model and <b>Answer locally if the cloud fails</b>.</td></tr>
-<tr><td><b>Classification</b></td><td><b>Route requests by meaning</b>: the node recognizes similar questions even when different words are used. Who classifies and with which thresholds is under <b>Options …</b>.</td></tr>
-<tr><td><b>Get More from the Models</b></td><td><b>Choose Model by Difficulty</b>: easy questions go to small, fast models, hard ones to large models. <b>Split Large Tasks into Subtasks</b>: the node splits a request with several jobs across suitable models and merges the answers.</td></tr>
-<tr><td><b>Devices</b></td><td><b>Users may also choose models directly</b> (otherwise people only see “Automatic”), <b>Calendar, Reminders and Contacts for Cloud Models Too</b> and <b>Questions from Devices with Tools</b>.</td></tr>
-</table></div>
-<p>Below, <b>Learning</b> and <b>When Errors Occur</b> lead to their own pages. Under <b>More</b> you export and import the rules or copy categories, model profiles and routing settings to other nodes. People, keys and logs stay on this node.</p>
-
-<h2 id="test-routing">Test routing</h2>
-<p><b>Test…</b> shows where the node would send a question. Enter a question, for example “Translate this email into German”, and click <b>Check</b>. The node shows:</p>
-<ul>
-  <li><b>Category</b> and <b>Decided by</b>: fixed rule, keyword, similarity, classification model or default model</li>
-  <li><b>Path</b> and <b>Model</b></li>
-  <li><b>Would Replace</b>: which details would go to the cloud as placeholders</li>
-  <li><b>Reason</b> and the <b>Most similar categories</b></li>
-</ul>
-<p>Testing sends nothing and counts nothing.</p>
-
-<h2 id="learning-statistics">Learning: statistics by category</h2>
-<p>Under <b>Routing › Automatic › Learning</b> you see how well classification works:</p>
-<ul>
-  <li><b>Statistics by Category</b> as a <b>Table</b> or <b>Chart</b>: requests, satisfaction and uncertainty per category. It counts the most recent automatically routed requests. Categories without ratings show “–”.</li>
-  <li><b>Calibration</b>: the node regularly checks whether classification still fits the examples and suggests new values with <b>Adjust thresholds from statistics</b>.</li>
-  <li><b>Suggestions</b>: if someone picks a different category in odAI or gives a thumbs down, the node suggests changes here. Nothing changes without your confirmation.</li>
-  <li><b>Automatic Changes</b>: every change made by the learning loop is listed with its reason. <b>Undo</b> reverts it.</li>
-</ul>
-<p>Learning never switches from local to cloud. Confidential categories and teams with parental controls are excluded.</p>
-
-<h2 id="categories-list">Categories and model profiles</h2>
-<p><b>Routing › Categories</b> and <b>Routing › Model Profiles</b> each show a list. A click opens the detail page, for example a category with keywords, examples, privacy level, model and fallback model. The arrow to the left of the title takes you back to the list.</p>
 
 <h2 id="cost-reporting">Cost reporting</h2>
 <p>Under <b>Costs</b> in the sidebar you see what cloud models cost and how much local models saved. At the top you choose the <b>Period</b> (with comparison to the previous period) and filters such as teams, people, models, providers or categories. They apply to all subpages:</p>
@@ -257,39 +371,21 @@
 </table></div>
 <p>Amounts are estimates based on the price file. By default the node keeps the figures for 25 months. In exports and interfaces, people appear only as initials by default, never more openly than in the app. Pupils and children never appear individually. Via MDM: <code>CostReporting</code>.</p>
 
-<h2 id="difficulty">Model by difficulty and reasoning effort</h2>
-<p>Under <b>Routing › Automatic</b> in the <b>Get More from the Models</b> section, <b>Choose Model by Difficulty</b> is on by default. Easy questions go to a small local model, hard ones to a large one, questions that need reasoning to the cloud where the category allows it. <b>Options …</b> lets you set:</p>
+
+
+<h2 id="mdm-routing">Set routing via MDM</h2>
+<p>Values you set are grayed out in the node, with a note that your organization manages them.</p>
 <div class="scroll"><table>
-<tr><th>Setting</th><th>Choice</th></tr>
-<tr><td><b>Assessed By</b></td><td><b>Rules (no model)</b>, <b>Apple <span class="nw">On-Device</span></b> or <b>Router Model</b></td></tr>
-<tr><td><b>Focus</b></td><td><b>Saving</b>, <b>Balanced</b> or <b>Quality</b>. Saving and Quality shift each level down or up by one.</td></tr>
-<tr><td><b>Simple</b>, <b>Medium</b>, <b>Hard</b>, <b>Reasoning</b></td><td>each <b>Small (local)</b>, <b>Medium (local)</b>, <b>Large (local)</b> or <b>Cloud</b></td></tr>
-<tr><td><b>Reasoning Effort per Task</b></td><td>Gives the chosen model low, medium or high reasoning effort, depending on the task, where the provider supports it. MDM <code>ReasoningEffortAuto</code>.</td></tr>
-<tr><td><b>Suspect Prompt Injection From</b></td><td>From this value on, a suspicious request stays local.</td></tr>
-<tr><td><b>Swap Suggestions</b></td><td>If new model knowledge knows a stronger model of the same kind, it appears under <b>Routing › Automatic › Learning</b> in <b>Suggestions</b>. Local stays local. Models are only swapped when you click. MDM <code>AutoModelSwapSuggestions</code>.</td></tr>
+<tr><th>Setting</th><th>Key</th></tr>
+<tr><td>All rules at once, fixed or from an address</td><td><code>RouterConfig</code>, <code>RouterConfigURL</code></td></tr>
+<tr><td>Answer with, Answer locally if the cloud fails</td><td><code>LocalModelsEnabled</code>, <code>CloudFailureFallsBackLocal</code></td></tr>
+<tr><td>Classified By</td><td><code>CloudClassification</code></td></tr>
+<tr><td>Choose Model by Difficulty, Assessed By, Focus</td><td><code>RouterTiers</code>, <code>RouterDecider</code>, <code>RouterQualityBias</code></td></tr>
+<tr><td>Model size per difficulty, reasoning effort, prompt injection</td><td><code>RouterDifficultyTable</code>, <code>ReasoningEffortAuto</code>, <code>RouterInjectionThresholdPercent</code></td></tr>
+<tr><td>Swap Suggestions, Device tiers</td><td><code>AutoModelSwapSuggestions</code>, <code>RouterDeviceTiers</code></td></tr>
+<tr><td>Questions from Devices with Tools, Actions</td><td><code>DeviceToolsRouting</code>, <code>ActionCategory</code>, <code>ActionToolThreshold</code></td></tr>
 </table></div>
-<p><b>Reset to Recommendation</b> restores all values.</p>
-
-<h2 id="routing-assistant">Routing assistant and templates</h2>
-<p>Instead of setting each category by hand, open the routing assistant with <b>Assistant…</b> in the same sheet. It first asks <b>How should the Node choose?</b>:</p>
-<ul>
-  <li><b>Privacy</b>: <b>Everything stays <span class="nw">in-house</span></b>, <b>Cloud Only with Replacement</b> or <b>Cloud allowed</b></li>
-  <li><b>Costs</b>: <b>Saving</b>, <b>Balanced</b> or <b>Quality</b></li>
-  <li><b>Answers</b>: <b>Fast</b>, <b>Balanced</b> or <b>Thorough</b></li>
-</ul>
-<p>Then, under <b>What does the team mainly work on?</b>, you pick the tasks that become categories. <b>What Changes</b> shows beforehand what the assistant will change. Categories only get stricter, never looser, and models you set per category stay. <b>Import</b> applies it.</p>
-<p><b>Templates</b> holds <span class="nw">ready-made</span> packs, for example for a law firm, a school or a software team. <b>Export as Pack…</b> saves your own rules as a file, <b>Import Pack…</b> brings them to another node. A pack contains only rules, no model names.</p>
-
-<h2 id="device-tiers"><span class="nw">Self-test</span> and device tiers</h2>
-<p>Since Build 79, the router takes the node Mac's memory into account. Under <b>Routing › Automatic</b>, in <b>Options …</b>, <b>Device tiers</b> is on by default. The router then won't pick a local model on its own that is larger than the start model for this memory (tiers for 8, 16, 24, 32 and 48 GB and up). Models you chose explicitly still apply. Via MDM: <code>RouterDeviceTiers</code>.</p>
-<p>How capable a Mac really is, the <b><span class="nw">Self-test</span></b> under <b>Settings › Models</b> measures. <b>Start <span class="nw">self-test</span></b> measures the Apple model, the router, load time, first word, tokens per second and memory in one to two minutes. The result is <b>Fast enough for the next tier</b>, <b>Matches the device tier</b> or <b>Smaller model recommended</b>. If the Mac is faster than its tier, the node offers <b>Raise tier</b>. <b>Export result …</b> saves it as a file. It contains no Mac name, no serial number and no questions, and nothing is sent. The thresholds are still provisional.</p>
-
-<h2 id="action">“Action” category</h2>
-<p>Since Build 82, <b>Routing › Automatic</b> has the <b>“Action” category</b> in the <b>Actions</b> section. Requests that create, append, rename or delete something then only go to models that get the tool test set right often enough, by default at least 90 percent of the time. Set the threshold under <b>Only to models from</b>. The Apple model on the device only counts as reliable for this once it has a measurement. Via MDM: <code>ActionCategory</code> and <code>ActionToolThreshold</code>.</p>
-
-<h2 id="openrouter-auto">OpenRouter Auto</h2>
-<p>Since Build 79, you can choose <b>OpenRouter Auto</b> as a category's model if the category allows the cloud. OpenRouter then picks a model for each request from your list of allowed models. Without allowed models, OpenRouter Auto stays off. You also set a cost tier. In odAI on Mac, iPhone, iPad and Vision Pro, you find the setting with OpenRouter under <b>Settings › Cloud Providers</b>. It is off by default.</p>
-<p>Note: with OpenRouter Auto, a model run by OpenRouter decides the destination. It sees the request and runs outside your provider settings. You're billed the price of the model that answers. Via MDM: <code>OpenRouterAuto</code>, <code>OpenRouterAutoAllowedModels</code>, <code>OpenRouterAutoCostTier</code>.</p>
+<p>Values and examples are under <a href="mdm-einstellungen.html">All MDM settings</a>.</p>
 <div class="try"><h2>Try it</h2><ol>
 <li>In the node under <b>Routing › Categories</b>, create the category <code>HR</code> with keywords <code>salary, termination, sick note</code>, a local model and the level <b>local only</b>.</li>
 <li>In odAI, using the model <b>Automatic</b>, ask: <code>What is Max's salary according to the list?</code></li>
