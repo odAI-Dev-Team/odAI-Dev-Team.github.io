@@ -135,7 +135,7 @@
 
 <div class="scroll"><table>
 <tr><th>Einstellung</th><th>Wirkung</th></tr>
-<tr><td><b>Einschätzung durch</b></td><td>Wer die Schwierigkeit bestimmt. <b>Regeln (ohne Modell)</b> urteilt nach festen Merkmalen und ist am schnellsten. <b>Apple <span class="nw">On-Device</span></b> liest die Anfrage auf dem Mac und ist die Vorgabe. <b><span class="nw">Router-Modell</span> (Decision 3.0)</b> ist ein kleines Modell nur für diese Aufgabe, das du einmal lädst. Siehe <a href="#router-modell"><span class="nw">Router-Modell</span> laden</a>.</td></tr>
+<tr><td><b>Einschätzung durch</b></td><td>Wer die Schwierigkeit bestimmt. <b>Regeln (ohne Modell)</b> urteilt nach festen Merkmalen und ist am schnellsten. <b>Apple <span class="nw">On-Device</span></b> liest die Anfrage auf dem Mac und ist die Vorgabe. <b><span class="nw">Router-Modell</span></b> ist ein kleines Modell nur für diese Aufgabe, das du einmal lädst. Siehe <a href="#router-modell"><span class="nw">Router-Modell</span> laden</a>.</td></tr>
 <tr><td><b>Ausrichtung</b></td><td><b>Ausgewogen</b> nimmt die Tabelle, wie sie ist. <b>Sparsam</b> geht eine Größe nach unten, aus Cloud wird Groß (lokal). <b>Qualität</b> geht eine Größe nach oben, aus Groß (lokal) wird Cloud.</td></tr>
 <tr><td><b>Denkaufwand je Aufgabe</b></td><td>Gibt dem gewählten Modell niedrigen, mittleren oder hohen Denkaufwand mit, wo der Anbieter das kann.</td></tr>
 <tr><td><b>Einfach</b>, <b>Mittel</b>, <b>Schwer</b>, <b>Nachdenken</b></td><td>Je <b>Klein (lokal)</b>, <b>Mittel (lokal)</b>, <b>Groß (lokal)</b> oder <b>Cloud</b>. Klein, mittel und groß meint das kleinste, mittlere und größte Modell, das auf diesem Mac bereitsteht.</td></tr>
@@ -146,10 +146,10 @@
 </table></div>
 <p>Welche Größe ab Werk zu welcher Schwierigkeit gehört, hängt vom Node ab. Das steht unter <a href="#empfehlungen">Empfehlungen</a>. Ist keine Cloud eingerichtet oder erlaubt, antwortet statt der Cloud ein passendes lokales Modell.</p>
 <p><b>Auf Empfehlung zurücksetzen</b> stellt in diesem Blatt alles auf die Vorgabe zurück. Für die Modellgrößen gelten seit Build 95 dieselben Werte wie unter <a href="#empfehlungen">Empfehlungen</a>, passend zur aktiven Stufe deines Nodes.</p>
-<h3 id="router-modell"><span class="nw">Router-Modell</span> (Decision 3.0) laden</h3>
+<h3 id="router-modell"><span class="nw">Router-Modell</span> laden</h3>
 <p>Seit Build 95 kann ein eigenes kleines Modell die Anfragen einschätzen. Es beantwortet keine Fragen und erscheint in keiner Modellauswahl. Es läuft auf dem <span class="nw">Node-Mac</span>, die Anfragen verlassen ihn dafür nicht.</p>
 <ol>
-  <li>Wähle unter <b>Routing › Automatisch</b> bei <b>Modell nach Schwierigkeit wählen</b> die <b>Optionen …</b> und dort bei <b>Einschätzung durch</b> das <b><span class="nw">Router-Modell</span> (Decision 3.0)</b>.</li>
+  <li>Wähle unter <b>Routing › Automatisch</b> bei <b>Modell nach Schwierigkeit wählen</b> die <b>Optionen …</b> und dort bei <b>Einschätzung durch</b> das <b><span class="nw">Router-Modell</span></b>.</li>
   <li>Klicke in der Zeile darunter auf <b>Laden …</b>. Der Node zeigt Quelle, Größe und Lizenz.</li>
   <li>Klicke auf <b>Laden</b>. Ein abgebrochener Download macht beim nächsten Mal dort weiter, wo er aufgehört hat.</li>
 </ol>
@@ -158,7 +158,7 @@
 <ul>
   <li><b>Voraussetzungen:</b> macOS 27.2, mindestens 8 GB Arbeitsspeicher und rund 7 GB freier Platz. Der Download hat 1,5 GB, danach belegt das Modell rund 5 GB.</li>
   <li><b>Solange es fehlt</b>, schätzt Apple <span class="nw">On-Device</span> ein, oder die Regeln, wenn Apple <span class="nw">On-Device</span> nicht verfügbar ist. Die Übersicht zeigt dann <b><span class="nw">Router-Modell</span> fehlt</b>. Wer wirklich eingeschätzt hat, steht unter <b>Testen …</b> bei <b>Eingeschätzt durch</b>.</li>
-  <li><b>Strenger, nie lockerer:</b> Hat ein Stichwort eine Kategorie gewählt, die in die Cloud darf, kann Decision 3.0 die Anfrage trotzdem einer geschützten Kategorie wie <b>Vertraulich</b> zuordnen. Umgekehrt geht es nicht.</li>
+  <li><b>Strenger, nie lockerer:</b> Hat ein Stichwort eine Kategorie gewählt, die in die Cloud darf, kann das <span class="nw">Router-Modell</span> die Anfrage trotzdem einer geschützten Kategorie wie <b>Vertraulich</b> zuordnen. Umgekehrt geht es nicht.</li>
   <li><b>Wird der Arbeitsspeicher knapp</b>, pausiert das Modell und lädt später von selbst wieder.</li>
   <li><b>Entfernen …</b> in derselben Zeile gibt den Platz wieder frei.</li>
 </ul>
@@ -419,7 +419,7 @@
 <div class="pager"><a href="node.html">← odAI Node einrichten</a><a href="datenschutz-funktionen.html">Freigaben, Jugendschutz und Pseudonymisierung →</a></div>
 </article>
 </div>
-<dialog class="ds" aria-label="Dokumentation durchsuchen" data-index="../assets/suche-de.js?v=abcdc0d3" data-ui="{&quot;hint&quot;: &quot;Such nach einem Thema, einer Einstellung oder einem MDM-Schlüssel.&quot;, &quot;none&quot;: &quot;Keine Treffer für „{q}“&quot;, &quot;none2&quot;: &quot;Prüf die Schreibweise oder nimm ein allgemeineres Wort.&quot;, &quot;some&quot;: &quot;Nicht alle Wörter gefunden. Das passt am ehesten:&quot;, &quot;count1&quot;: &quot;1 Treffer&quot;, &quot;count&quot;: &quot;{n} Treffer&quot;, &quot;error&quot;: &quot;Die Suche konnte nicht geladen werden. Lade die Seite neu.&quot;, &quot;loading&quot;: &quot;Suche wird geladen …&quot;}">
+<dialog class="ds" aria-label="Dokumentation durchsuchen" data-index="../assets/suche-de.js?v=258691aa" data-ui="{&quot;hint&quot;: &quot;Such nach einem Thema, einer Einstellung oder einem MDM-Schlüssel.&quot;, &quot;none&quot;: &quot;Keine Treffer für „{q}“&quot;, &quot;none2&quot;: &quot;Prüf die Schreibweise oder nimm ein allgemeineres Wort.&quot;, &quot;some&quot;: &quot;Nicht alle Wörter gefunden. Das passt am ehesten:&quot;, &quot;count1&quot;: &quot;1 Treffer&quot;, &quot;count&quot;: &quot;{n} Treffer&quot;, &quot;error&quot;: &quot;Die Suche konnte nicht geladen werden. Lade die Seite neu.&quot;, &quot;loading&quot;: &quot;Suche wird geladen …&quot;}">
 <div class="ds-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="text" role="combobox" aria-expanded="false" aria-controls="ds-list" aria-autocomplete="list" aria-label="Dokumentation durchsuchen" placeholder="Dokumentation durchsuchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" class="ds-clear" aria-label="Eingabe löschen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg></button><button type="button" class="ds-close">Schließen</button></div>
 <p class="ds-msg" role="status"></p>
 <div class="ds-list" id="ds-list" role="listbox" aria-label="Dokumentation durchsuchen"></div>

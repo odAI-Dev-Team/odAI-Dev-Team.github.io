@@ -135,7 +135,7 @@
 
 <div class="scroll"><table>
 <tr><th>Setting</th><th>Effect</th></tr>
-<tr><td><b>Assessed By</b></td><td>Who determines the difficulty. <b>Rules (no model)</b> goes by fixed features and is the fastest. <b>Apple <span class="nw">On-Device</span></b> reads the request on the Mac and is the default. <b>Router Model (Decision 3.0)</b> is a small model just for this job that you load once. See <a href="#router-model">Load the router model</a>.</td></tr>
+<tr><td><b>Assessed By</b></td><td>Who determines the difficulty. <b>Rules (no model)</b> goes by fixed features and is the fastest. <b>Apple <span class="nw">On-Device</span></b> reads the request on the Mac and is the default. <b>Router Model</b> is a small model just for this job that you load once. See <a href="#router-model">Load the router model</a>.</td></tr>
 <tr><td><b>Focus</b></td><td><b>Balanced</b> uses the table as it is. <b>Saving</b> goes one size down, cloud becomes Large (local). <b>Quality</b> goes one size up, Large (local) becomes cloud.</td></tr>
 <tr><td><b>Reasoning Effort per Task</b></td><td>Gives the chosen model low, medium or high reasoning effort where the provider supports it.</td></tr>
 <tr><td><b>Easy</b>, <b>Medium</b>, <b>Hard</b>, <b>Reasoning</b></td><td>Each <b>Small (local)</b>, <b>Medium (local)</b>, <b>Large (local)</b> or <b>Cloud</b>. Small, medium and large mean the smallest, middle and largest model available on this Mac.</td></tr>
@@ -146,10 +146,10 @@
 </table></div>
 <p>Which size belongs to which difficulty out of the box depends on the node. See <a href="#recommendations">Recommendations</a>. If no cloud is set up or allowed, a suitable local model answers instead of the cloud.</p>
 <p><b>Reset to Recommendation</b> sets everything in this sheet back to the defaults. Since Build 95, the model sizes use the same values as under <a href="#recommendations">Recommendations</a>, matching your node's active level.</p>
-<h3 id="router-model">Load the router model (Decision 3.0)</h3>
+<h3 id="router-model">Load the router model</h3>
 <p>Since Build 95, a small model of its own can assess requests. It doesn't answer questions and doesn't appear in any model picker. It runs on the node Mac, and requests don't leave it for this.</p>
 <ol>
-  <li>Under <b>Routing › Automatic</b>, open <b>Options …</b> at <b>Choose Model by Difficulty</b> and set <b>Assessed By</b> to <b>Router Model (Decision 3.0)</b>.</li>
+  <li>Under <b>Routing › Automatic</b>, open <b>Options …</b> at <b>Choose Model by Difficulty</b> and set <b>Assessed By</b> to <b>Router Model</b>.</li>
   <li>Click <b>Load…</b> in the row below. The node shows the source, size and license.</li>
   <li>Click <b>Download</b>. If a download is interrupted, it continues where it left off next time.</li>
 </ol>
@@ -158,7 +158,7 @@
 <ul>
   <li><b>Requirements:</b> macOS 27.2, at least 8 GB of memory and about 7 GB of free space. The download is 1.5 GB; the model then takes up about 5 GB.</li>
   <li><b>While it is missing</b>, Apple <span class="nw">On-Device</span> does the assessment, or the rules if Apple <span class="nw">On-Device</span> isn't available. The overview then shows <b>Router model missing</b>. <b>Test …</b> tells you who actually did the assessment, at <b>Assessed By</b>.</li>
-  <li><b>Stricter, never looser:</b> If a keyword picked a category that may use the cloud, Decision 3.0 can still assign the request to a protected category such as <b>Confidential</b>. It can't do the reverse.</li>
+  <li><b>Stricter, never looser:</b> If a keyword picked a category that may use the cloud, the router model can still assign the request to a protected category such as <b>Confidential</b>. It can't do the reverse.</li>
   <li><b>When memory runs low</b>, the model pauses and loads again by itself later.</li>
   <li><b>Remove…</b> in the same row frees up the space.</li>
 </ul>
@@ -419,7 +419,7 @@
 <div class="pager"><a href="node.html">← Set up odAI Node</a><a href="datenschutz-funktionen.html">Approvals, youth protection and pseudonymization →</a></div>
 </article>
 </div>
-<dialog class="ds" aria-label="Search documentation" data-index="../../assets/suche-en.js?v=656a0197" data-ui="{&quot;hint&quot;: &quot;Search for a topic, a setting or an MDM key.&quot;, &quot;none&quot;: &quot;No results for “{q}”&quot;, &quot;none2&quot;: &quot;Check the spelling or try a more general word.&quot;, &quot;some&quot;: &quot;Not every word was found. Closest matches:&quot;, &quot;count1&quot;: &quot;1 result&quot;, &quot;count&quot;: &quot;{n} results&quot;, &quot;error&quot;: &quot;Search could not be loaded. Reload the page.&quot;, &quot;loading&quot;: &quot;Loading search …&quot;}">
+<dialog class="ds" aria-label="Search documentation" data-index="../../assets/suche-en.js?v=a272b933" data-ui="{&quot;hint&quot;: &quot;Search for a topic, a setting or an MDM key.&quot;, &quot;none&quot;: &quot;No results for “{q}”&quot;, &quot;none2&quot;: &quot;Check the spelling or try a more general word.&quot;, &quot;some&quot;: &quot;Not every word was found. Closest matches:&quot;, &quot;count1&quot;: &quot;1 result&quot;, &quot;count&quot;: &quot;{n} results&quot;, &quot;error&quot;: &quot;Search could not be loaded. Reload the page.&quot;, &quot;loading&quot;: &quot;Loading search …&quot;}">
 <div class="ds-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="text" role="combobox" aria-expanded="false" aria-controls="ds-list" aria-autocomplete="list" aria-label="Search documentation" placeholder="Search documentation" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" class="ds-clear" aria-label="Clear text" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg></button><button type="button" class="ds-close">Close</button></div>
 <p class="ds-msg" role="status"></p>
 <div class="ds-list" id="ds-list" role="listbox" aria-label="Search documentation"></div>
