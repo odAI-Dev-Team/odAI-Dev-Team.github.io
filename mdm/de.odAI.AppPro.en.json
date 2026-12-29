@@ -2442,7 +2442,7 @@
     },
     "BusinessSystems": {
       "title": "BusinessSystems",
-      "description": "Business systems odAI sets up for everyone. They cannot be removed or changed; each person signs in themselves. Redirect at the provider: http://127.0.0.1:53682/callback. Default: –.",
+      "description": "Business systems odAI sets up for everyone. They cannot be removed or changed; each person signs in themselves. Redirect at the provider: http://127.0.0.1:53682/callback, for Salesforce http://localhost:53682/callback. If Salesforce still has the address with 127.0.0.1, add the one with localhost on another line. Default: –.",
       "property_order": 565,
       "options": {
         "infoText": "Key: BusinessSystems"
@@ -3699,10 +3699,71 @@
         }
       ]
     },
+    "ModulesOnlyOnThisDevice": {
+      "title": "ModulesOnlyOnThisDevice",
+      "description": "Modules whose new items stay on the device and never go to iCloud (fixed IDs from the manifest, “*” for all). If set: storage location of these modules is locked. odAI moves existing items only after the person confirms. Takes precedence over ModulesOnAllDevices. Default: –.",
+      "property_order": 880,
+      "options": {
+        "infoText": "Key: ModulesOnlyOnThisDevice"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "ModulesOnAllDevices": {
+      "title": "ModulesOnAllDevices",
+      "description": "Modules whose new items are on all of the person's devices once iCloud sync is on (fixed IDs from the manifest, “*” for all). If set: storage location is locked. Does not turn on iCloud sync and never applies to Emergency Folder. Default: –.",
+      "property_order": 885,
+      "options": {
+        "infoText": "Key: ModulesOnAllDevices"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "ModuleOriginalsInICloud": {
+      "title": "ModuleOriginalsInICloud",
+      "description": "Originals from modules (PDF, photos, audio files) and their passages in iCloud too, once iCloud sync is on. If set: switch is locked, for all modules. Off: this device puts no originals in iCloud and loads none from there. Never applies to Emergency Folder. Default: false.",
+      "property_order": 890,
+      "options": {
+        "infoText": "Key: ModuleOriginalsInICloud"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
     "AllowModuleGallery": {
       "title": "AllowModuleGallery",
-      "description": "Module gallery: check, submit and report community modules. Off: workshop and gallery are hidden; built-in and company modules keep working. odAI then loads neither the directory nor the block list: installed gallery modules receive no new blocks; blocks already known stay. The organization can still block modules with BlockedModuleIDs. If set: switch under Settings › General is locked. Default: true.",
-      "property_order": 880,
+      "description": "Module gallery: check, submit and report community modules. Off: workshop and gallery are hidden; built-in and company modules keep working. odAI then loads neither the directory nor the block list: installed gallery modules receive no new blocks; blocks already known stay. The organization can still block modules with BlockedModuleIDs. If set: the switch in Settings is locked. Default: true.",
+      "property_order": 895,
       "options": {
         "infoText": "Key: AllowModuleGallery"
       },
@@ -3721,7 +3782,7 @@
     "BlockedModuleIDs": {
       "title": "BlockedModuleIDs",
       "description": "Blocked modules (fixed IDs from the manifest). Installed ones are turned off; their entries are kept and can be exported. Applies in addition to the gallery's blocklist; the stricter rule wins. Default: –.",
-      "property_order": 885,
+      "property_order": 900,
       "options": {
         "infoText": "Key: BlockedModuleIDs"
       },
@@ -3741,8 +3802,8 @@
     },
     "EnabledModuleIDs": {
       "title": "EnabledModuleIDs",
-      "description": "Built-in modules that are turned on (all are off by default): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause, de.odai.familienchronik, de.odai.ausschreibungen, de.odai.unterrichtsreihe, de.odai.einarbeitung, de.odai.bestellungen. Listed modules cannot be turned off; other IDs have no effect. BlockedModuleIDs takes precedence. Default: –.",
-      "property_order": 890,
+      "description": "Built-in modules that are turned on (all are off by default): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause, de.odai.familienchronik, de.odai.ausschreibungen, de.odai.unterrichtsreihe, de.odai.einarbeitung, de.odai.bestellungen, de.odai.belege, de.odai.zeitnachweis, de.odai.auftraege, de.odai.rueckmeldungen, de.odai.veroeffentlichungen, de.odai.meineleute, de.odai.notfallmappe. Listed modules cannot be turned off; other IDs have no effect. BlockedModuleIDs takes precedence. Default: –.",
+      "property_order": 905,
       "options": {
         "infoText": "Key: EnabledModuleIDs"
       },
@@ -3763,7 +3824,7 @@
     "LetterReminderDays": {
       "title": "LetterReminderDays",
       "description": "Letters and Deadlines: how many days before a confirmed deadline odAI reminds (0 to 60, 0 = on the day). Empty list: no reminders. If set: the choice in the module's settings and per letter is locked. Default: 7, 1, 0.",
-      "property_order": 895,
+      "property_order": 910,
       "options": {
         "infoText": "Key: LetterReminderDays"
       },
@@ -3784,7 +3845,7 @@
     "LetterReminderHour": {
       "title": "LetterReminderHour",
       "description": "Letters and Deadlines: hour of the reminders in local time (0 to 23). If set: choice is locked. Default: 9.",
-      "property_order": 900,
+      "property_order": 915,
       "options": {
         "infoText": "Key: LetterReminderHour"
       },
@@ -3800,10 +3861,29 @@
         }
       ]
     },
+    "LetterRemindHere": {
+      "title": "LetterRemindHere",
+      "description": "Letters and Deadlines: send reminders on this device. Each device schedules its own notifications. If set: switch is locked. Default: true.",
+      "property_order": 920,
+      "options": {
+        "infoText": "Key: LetterRemindHere"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
     "CommitmentSuggestions": {
       "title": "CommitmentSuggestions",
       "description": "Commitments: suggest commitments after a meeting. Detection uses only Apple's on-device model; nothing is saved until “Accept”. If set: switch in the module's settings is locked. Default: true.",
-      "property_order": 905,
+      "property_order": 925,
       "options": {
         "infoText": "Key: CommitmentSuggestions"
       },
@@ -3822,7 +3902,7 @@
     "TodayPlan": {
       "title": "TodayPlan",
       "description": "Today: day plan with events, due reminders and module entries due today. Off by default until the person accepts the offer. The system still asks for access to calendars and reminders. CalendarSources controls which calendars count. If set: switch in Customize Today is locked. Default: false.",
-      "property_order": 910,
+      "property_order": 930,
       "options": {
         "infoText": "Key: TodayPlan"
       },
@@ -3841,7 +3921,7 @@
     "TodayOutlook": {
       "title": "TodayOutlook",
       "description": "Today: outlook on the next 7 days, only deadlines, overlaps and full days without a break. Off by default until the person accepts the offer. If set: switch in Customize Today is locked. Default: false.",
-      "property_order": 915,
+      "property_order": 935,
       "options": {
         "infoText": "Key: TodayOutlook"
       },
@@ -3860,9 +3940,28 @@
     "TodayHints": {
       "title": "TodayHints",
       "description": "Today: hints with a reason, such as an overdue reminder. Fixed rules on the device, no model. If set: switch in Customize Today is locked. Default: false.",
-      "property_order": 920,
+      "property_order": 940,
       "options": {
         "infoText": "Key: TodayHints"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "RoutineSuggestions": {
+      "title": "RoutineSuggestions",
+      "description": "Detect routines: odAI looks on the device for recurring questions in the person's own chats of the last 8 weeks and suggests a task at most once a week. No model; only references are stored. Never available in child profiles or school mode. If set, the switch is locked. Default: false.",
+      "property_order": 945,
+      "options": {
+        "infoText": "Key: RoutineSuggestions"
       },
       "anyOf": [
         {
@@ -3879,7 +3978,7 @@
     "TodayHintsMax": {
       "title": "TodayHintsMax",
       "description": "Today: at most this many hints per day (1 to 3). If set: choice is locked. Default: 3.",
-      "property_order": 925,
+      "property_order": 950,
       "options": {
         "infoText": "Key: TodayHintsMax"
       },
@@ -3898,7 +3997,7 @@
     "TodayMorningNotification": {
       "title": "TodayMorningNotification",
       "description": "Today: notification every morning, without any content. TodayMorningNotificationTime sets the time. The system still asks for permission to notify. If set: switch in Customize Today is locked. Default: false.",
-      "property_order": 930,
+      "property_order": 955,
       "options": {
         "infoText": "Key: TodayMorningNotification"
       },
@@ -3917,7 +4016,7 @@
     "TodayMorningNotificationTime": {
       "title": "TodayMorningNotificationTime",
       "description": "Today: time of the morning notification in local time, as HH:MM (00:00 to 23:59). Does not turn the notification on by itself, see TodayMorningNotification. If set: choice is locked; an unreadable value is ignored. Default: 08:00.",
-      "property_order": 935,
+      "property_order": 960,
       "options": {
         "infoText": "Key: TodayMorningNotificationTime"
       },
@@ -3936,7 +4035,7 @@
     "InboxShareTarget": {
       "title": "InboxShareTarget",
       "description": "Inbox: offer “Inbox” as a destination when sharing on iPhone and iPad. Only applies if the module is on and not blocked; otherwise sharing opens a new chat as before. No effect on the Mac. If set: switch in the module's settings is locked. Default: true.",
-      "property_order": 940,
+      "property_order": 965,
       "options": {
         "infoText": "Key: InboxShareTarget"
       },
@@ -3955,7 +4054,7 @@
     "InboxSavePageText": {
       "title": "InboxSavePageText",
       "description": "Inbox: for Read Later, load the text of a saved page and store it on the device. Public addresses only; on student devices, in the child profile and with NodeOnly the device never loads pages itself. false: only the link is kept; page texts already stored stay readable. If set: switch in the module's settings is locked. Default: true.",
-      "property_order": 945,
+      "property_order": 970,
       "options": {
         "infoText": "Key: InboxSavePageText"
       },
@@ -3974,7 +4073,7 @@
     "InboxCalendarTarget": {
       "title": "InboxCalendarTarget",
       "description": "Inbox: offer Calendar as a destination. odAI recognizes appointments on the device only and adds them to Apple Calendar only after review and a tap; it never sends invitations or replies. false: destination and suggestion are removed. If set: switch in the module's settings is locked. Default: true.",
-      "property_order": 950,
+      "property_order": 975,
       "options": {
         "infoText": "Key: InboxCalendarTarget"
       },
@@ -3993,7 +4092,7 @@
     "InboxMailAppointments": {
       "title": "InboxMailAppointments",
       "description": "Inbox in odAI Pro: suggest appointments from Apple Mail. odAI reads only mailboxes the person chooses (the same as for Orders), only on this Mac, and adds nothing without them. Requires Full Disk Access. false: blocked. No effect if InboxCalendarTarget is false. If set: switch in the module's settings is locked. Default: false.",
-      "property_order": 955,
+      "property_order": 980,
       "options": {
         "infoText": "Key: InboxMailAppointments"
       },
@@ -4012,7 +4111,7 @@
     "TripsInToday": {
       "title": "TripsInToday",
       "description": "Trips: show the next booking in Today on the day before and on the day of travel. Only applies if the module is on and not blocked. If the booking is already an event in the day plan on the day of travel, it is not shown twice. If set: switch in the module's settings is locked. Default: true.",
-      "property_order": 960,
+      "property_order": 985,
       "options": {
         "infoText": "Key: TripsInToday"
       },
@@ -4031,7 +4130,7 @@
     "TripsShowChecks": {
       "title": "TripsShowChecks",
       "description": "Trips: point out inconsistencies in a trip under “Please Check”, such as a night without lodging, an overlap or an arrival before the departure. odAI works this out on the device from the saved bookings. If set: switch in the module's settings is locked. Default: true.",
-      "property_order": 965,
+      "property_order": 990,
       "options": {
         "infoText": "Key: TripsShowChecks"
       },
@@ -4050,7 +4149,7 @@
     "LearnInToday": {
       "title": "LearnInToday",
       "description": "Learning: show a line in Today with the number of cards due today. Only applies if the module is on and not blocked. The number stays on the device. If set: switch in the module's settings is locked. Default: true.",
-      "property_order": 970,
+      "property_order": 995,
       "options": {
         "infoText": "Key: LearnInToday"
       },
@@ -4069,7 +4168,7 @@
     "LearnDailyLimit": {
       "title": "LearnDailyLimit",
       "description": "Learning: at most this many different cards per deck and day (1 to 500). The rest follows on the next days. If set: applies to every deck, and the choice in the settings and in the deck is locked. Default: 20.",
-      "property_order": 975,
+      "property_order": 1000,
       "options": {
         "infoText": "Key: LearnDailyLimit"
       },
@@ -4087,7 +4186,7 @@
     "LearnSharing": {
       "title": "LearnSharing",
       "description": "Learning: share a deck as a copy from the share menu. A copy never contains the learning progress, and passages from the source only if the person includes them. false: “Share a Copy …” is not available; exporting to a file still follows AllowDataExport. If set: switch in the module's settings is locked. Default: true.",
-      "property_order": 980,
+      "property_order": 1005,
       "options": {
         "infoText": "Key: LearnSharing"
       },
@@ -4106,7 +4205,7 @@
     "HomeInToday": {
       "title": "HomeInToday",
       "description": "Household: show maintenance that is due soon and warranties that are about to end in Today. If set: switch in the module's settings is locked. Default: true.",
-      "property_order": 985,
+      "property_order": 1010,
       "options": {
         "infoText": "Key: HomeInToday"
       },
@@ -4125,7 +4224,7 @@
     "HomeWarrantyLeadWeeks": {
       "title": "HomeWarrantyLeadWeeks",
       "description": "Household: how many weeks before a warranty ends odAI points it out (1 to 52). If set: the choice in the module's settings is locked. Default: 4.",
-      "property_order": 990,
+      "property_order": 1015,
       "options": {
         "infoText": "Key: HomeWarrantyLeadWeeks"
       },
@@ -4143,7 +4242,7 @@
     "HomeCareLeadDays": {
       "title": "HomeCareLeadDays",
       "description": "Household: how many days before it is due maintenance appears under Coming Up (0 to 180; 0: only on the day itself). If set: the choice in the module's settings is locked. Default: 14.",
-      "property_order": 995,
+      "property_order": 1020,
       "options": {
         "infoText": "Key: HomeCareLeadDays"
       },
@@ -4161,7 +4260,7 @@
     "ChronicleKeepAudio": {
       "title": "ChronicleKeepAudio",
       "description": "Family chronicle: keep the audio files of new recordings. false: odAI deletes the audio file once the transcript has been checked. If set: the Keep Audio File switch is locked. Default: true.",
-      "property_order": 1000,
+      "property_order": 1025,
       "options": {
         "infoText": "Key: ChronicleKeepAudio"
       },
@@ -4179,7 +4278,7 @@
     "ChronicleSharing": {
       "title": "ChronicleSharing",
       "description": "Family chronicle: share chronicles with family through iCloud. false: no sharing, and chronicles shared by others are not shown; the module itself keeps working. Sharing is always off on school devices, in child profiles and without AllowICloudSync. Default: true.",
-      "property_order": 1005,
+      "property_order": 1030,
       "options": {
         "infoText": "Key: ChronicleSharing"
       },
@@ -4197,7 +4296,7 @@
     "TendersInToday": {
       "title": "TendersInToday",
       "description": "Tenders: show deadlines that are about to end and the person's own open requirements in Today. If set: switch in the module's settings is locked. Default: true.",
-      "property_order": 1010,
+      "property_order": 1035,
       "options": {
         "infoText": "Key: TendersInToday"
       },
@@ -4216,7 +4315,7 @@
     "TendersLeadDays": {
       "title": "TendersLeadDays",
       "description": "Tenders: how many days before it is due a deadline or the person's own requirement appears in Today (0 to 90; 0: only on the day itself). If set: the choice in the module's settings is locked. Default: 7.",
-      "property_order": 1015,
+      "property_order": 1040,
       "options": {
         "infoText": "Key: TendersLeadDays"
       },
@@ -4234,7 +4333,7 @@
     "TendersSharing": {
       "title": "TendersSharing",
       "description": "Tenders: share individual tenders through the Node with people on the same team. false: no sharing, and tenders shared by others are not shown; the module itself keeps working. If set: switch in the module's settings is locked. Default: true.",
-      "property_order": 1020,
+      "property_order": 1045,
       "options": {
         "infoText": "Key: TendersSharing"
       },
@@ -4253,7 +4352,7 @@
     "LessonsInToday": {
       "title": "LessonsInToday",
       "description": "Lesson series: show the next lesson that still has something missing in Today. If set: switch in the module's settings is locked. Default: true.",
-      "property_order": 1025,
+      "property_order": 1050,
       "options": {
         "infoText": "Key: LessonsInToday"
       },
@@ -4272,7 +4371,7 @@
     "LessonsSharing": {
       "title": "LessonsSharing",
       "description": "Lesson series: share individual series through the Node with teachers on the same team. false: no sharing, and series shared by others are not shown; the module itself keeps working. Student accounts can never see series, regardless of this key. If set: switch in the module's settings is locked. Default: true.",
-      "property_order": 1030,
+      "property_order": 1055,
       "options": {
         "infoText": "Key: LessonsSharing"
       },
@@ -4291,7 +4390,7 @@
     "OnboardingInToday": {
       "title": "OnboardingInToday",
       "description": "Onboarding: show the person's own next steps in Today, never those of someone else. If set: switch in the module's settings is locked. Default: true.",
-      "property_order": 1035,
+      "property_order": 1060,
       "options": {
         "infoText": "Key: OnboardingInToday"
       },
@@ -4310,7 +4409,7 @@
     "OnboardingSharing": {
       "title": "OnboardingSharing",
       "description": "Onboarding: create and sync plans through the Node. Only the new person and their buddy can ever see a plan; this key gives no one else access. false: no new plans, and existing ones no longer sync; templates remain. If set: switch in the module's settings is locked. Default: true.",
-      "property_order": 1040,
+      "property_order": 1065,
       "options": {
         "infoText": "Key: OnboardingSharing"
       },
@@ -4329,7 +4428,7 @@
     "OnboardingDeleteDays": {
       "title": "OnboardingDeleteDays",
       "description": "Onboarding: how many days after the last step the Node and the devices delete a new plan (1 to 365). Existing plans keep their period. A plan remains in Node backups until those expire. If set: the choice when creating a plan and in the module's settings is locked. Default: 30.",
-      "property_order": 1045,
+      "property_order": 1070,
       "options": {
         "infoText": "Key: OnboardingDeleteDays"
       },
@@ -4347,7 +4446,7 @@
     "OrdersInToday": {
       "title": "OrdersInToday",
       "description": "Orders: show orders in Today on the expected delivery day and before a return period ends. odAI never queries a carrier. If set: switch in the module's settings is locked. Default: true.",
-      "property_order": 1050,
+      "property_order": 1075,
       "options": {
         "infoText": "Key: OrdersInToday"
       },
@@ -4366,7 +4465,7 @@
     "OrdersReturnLeadDays": {
       "title": "OrdersReturnLeadDays",
       "description": "Orders: how many days before a return period ends an order appears in Today (0 to 60; 0: only on the last day). If set: the choice in the module's settings is locked. Default: 3.",
-      "property_order": 1055,
+      "property_order": 1080,
       "options": {
         "infoText": "Key: OrdersReturnLeadDays"
       },
@@ -4384,9 +4483,290 @@
     "OrdersMailSuggestions": {
       "title": "OrdersMailSuggestions",
       "description": "Orders in odAI Pro: suggest orders from Apple Mail. odAI reads only mailboxes the person chooses, only on this Mac, and enters nothing without them. Requires Full Disk Access. false: blocked. If set: switch in the module's settings is locked. Default: false.",
-      "property_order": 1060,
+      "property_order": 1085,
       "options": {
         "infoText": "Key: OrdersMailSuggestions"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "ReceiptsInToday": {
+      "title": "ReceiptsInToday",
+      "description": "Receipts and Tax: show in Today, at most once a week, how many receipts are still open. No filing deadlines. If set: switch in the module's settings is locked. Default: true.",
+      "property_order": 1090,
+      "options": {
+        "infoText": "Key: ReceiptsInToday"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "ReceiptsSuggestCategory": {
+      "title": "ReceiptsSuggestCategory",
+      "description": "Receipts and Tax: odAI suggests a category based on earlier receipts and words in the receipt, and the person confirms it. The suggestion is only for organizing. If set: switch in the module's settings is locked. Default: true.",
+      "property_order": 1095,
+      "options": {
+        "infoText": "Key: ReceiptsSuggestCategory"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "TimesCalendarSuggestions": {
+      "title": "TimesCalendarSuggestions",
+      "description": "Time Report: suggest times from the calendars the person chooses. No calendar is chosen by default. false: blocked, times by hand only. If set: switch in the module's settings is locked. Default: true.",
+      "property_order": 1100,
+      "options": {
+        "infoText": "Key: TimesCalendarSuggestions"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "TimesInToday": {
+      "title": "TimesInToday",
+      "description": "Time Report: show in Today, at most once a week, how many times of the week are not confirmed yet. Only on the person's device. If set: switch in the module's settings is locked. Default: true.",
+      "property_order": 1105,
+      "options": {
+        "infoText": "Key: TimesInToday"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "TimesTodayWeekday": {
+      "title": "TimesTodayWeekday",
+      "description": "Time Report: weekday for the note in Today (1: Monday to 7: Sunday). Other values are ignored. If set: the choice in the module's settings is locked. Default: 5.",
+      "property_order": 1110,
+      "options": {
+        "infoText": "Key: TimesTodayWeekday"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "integer"
+        }
+      ]
+    },
+    "TimesRoundingMinutes": {
+      "title": "TimesRoundingMinutes",
+      "description": "Time Report: round every time to 5, 10, 15 or 30 minutes, to the nearest step and at least one step (0: no rounding). Other values are ignored. If set: the choice in the module's settings is locked. Default: 0.",
+      "property_order": 1115,
+      "options": {
+        "infoText": "Key: TimesRoundingMinutes"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "integer"
+        }
+      ]
+    },
+    "JobsInToday": {
+      "title": "JobsInToday",
+      "description": "Jobs: show in Today where the person could follow up, at most three entries. Only on the person's device. If set: switch in the module's settings is locked. Default: true.",
+      "property_order": 1120,
+      "options": {
+        "infoText": "Key: JobsInToday"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "JobsFollowUpDays": {
+      "title": "JobsFollowUpDays",
+      "description": "Jobs: days after the quote before odAI suggests following up, and the gap between two reminders (1 to 90). Other values are ignored. If set: the choice in the module's settings is locked. Default: 14.",
+      "property_order": 1125,
+      "options": {
+        "infoText": "Key: JobsFollowUpDays"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "integer"
+        }
+      ]
+    },
+    "JobsOverdueDays": {
+      "title": "JobsOverdueDays",
+      "description": "Jobs: days after an invoice is due before odAI suggests following up (1 to 60). Other values are ignored. If set: the choice in the module's settings is locked. Default: 1.",
+      "property_order": 1130,
+      "options": {
+        "infoText": "Key: JobsOverdueDays"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "integer"
+        }
+      ]
+    },
+    "FeedbackInToday": {
+      "title": "FeedbackInToday",
+      "description": "Feedback: show in Today that unsorted feedback has been waiting for more than 7 days, at most once a week. Only on the person's device. If set: switch in the module's settings is locked. Default: true.",
+      "property_order": 1135,
+      "options": {
+        "infoText": "Key: FeedbackInToday"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "FeedbackSharing": {
+      "title": "FeedbackSharing",
+      "description": "Feedback: share lists through the company's node. Off: no sharing, and lists already shared can only be read. Student accounts can never share. Default: true.",
+      "property_order": 1140,
+      "options": {
+        "infoText": "Key: FeedbackSharing"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "PublicationsOnDeviceOnly": {
+      "title": "PublicationsOnDeviceOnly",
+      "description": "Publications: drafts and image descriptions are written only by a model on the device. Off: the same model as in chat. If set, the switch in the module's settings is locked. Default: false.",
+      "property_order": 1145,
+      "options": {
+        "infoText": "Key: PublicationsOnDeviceOnly"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "PublicationsInToday": {
+      "title": "PublicationsInToday",
+      "description": "Publications: show one line in Today on the planned day. Only on the person's device. If set, the switch in the module's settings is locked. Default: true.",
+      "property_order": 1150,
+      "options": {
+        "infoText": "Key: PublicationsInToday"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "PeopleInToday": {
+      "title": "PeopleInToday",
+      "description": "My People: show birthdays in the next 7 days in Today unless they are already in the calendar. Only on the person's device. If set, the switch in the module's settings is locked. Default: true.",
+      "property_order": 1155,
+      "options": {
+        "infoText": "Key: PeopleInToday"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Not Configured"
+        },
+        {
+          "title": "Configured",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "BankAmountsHidden": {
+      "title": "BankAmountsHidden",
+      "description": "Accounts and Banking (module from the gallery): hide amounts, for VoiceOver too. The check before saving a statement and the export still show them. If set: the “Hide Amounts” switch in the module is locked. IT never sees what is in the module. Default: false.",
+      "property_order": 1160,
+      "options": {
+        "infoText": "Key: BankAmountsHidden"
       },
       "anyOf": [
         {
@@ -4403,7 +4783,7 @@
     "EmergencyFolderInToday": {
       "title": "EmergencyFolderInToday",
       "description": "Emergency Folder: remind in Today at most once a year to review it, without any details. If set: switch in the module's settings is locked. Default: true.",
-      "property_order": 1065,
+      "property_order": 1165,
       "options": {
         "infoText": "Key: EmergencyFolderInToday"
       },
@@ -4422,7 +4802,7 @@
     "EmergencyFolderReviewMonths": {
       "title": "EmergencyFolderReviewMonths",
       "description": "Emergency Folder: after this many months without confirmation an item is marked Check (1 to 60). If set: the choice in the module's settings is locked. IT never sees what is in the folder. Default: 12.",
-      "property_order": 1070,
+      "property_order": 1170,
       "options": {
         "infoText": "Key: EmergencyFolderReviewMonths"
       },
@@ -4440,7 +4820,7 @@
     "SkillsDirectory": {
       "title": "SkillsDirectory",
       "description": "Folder with company skills on the Mac, e.g. distributed by package: one SKILL.md with its files per subfolder. odAI only reads it and checks every skill like an import. Company skills win over own skills with the same name. Default: –.",
-      "property_order": 1075,
+      "property_order": 1175,
       "options": {
         "infoText": "Key: SkillsDirectory"
       },
@@ -4458,7 +4838,7 @@
     "SkillScriptsEnabled": {
       "title": "SkillScriptsEnabled",
       "description": "Run skill scripts in an isolated Linux VM (Apple's “container”, must be installed). Every run needs approval. If set: switch under Settings › Skills › Scripts is locked. Default: false.",
-      "property_order": 1080,
+      "property_order": 1180,
       "options": {
         "infoText": "Key: SkillScriptsEnabled"
       },
@@ -4477,7 +4857,7 @@
     "SkillScriptImage": {
       "title": "SkillScriptImage",
       "description": "Container image (OCI) for scripts, e.g. your own with approved libraries. Needs python3, sh and, if required, node, ruby, perl, php. Default: docker.io/library/python:3.13-alpine.",
-      "property_order": 1085,
+      "property_order": 1185,
       "options": {
         "infoText": "Key: SkillScriptImage"
       },
@@ -4496,7 +4876,7 @@
     "SkillScriptNetwork": {
       "title": "SkillScriptNetwork",
       "description": "Network inside the script container. false: no internet and no local network (only starts if the installed version can turn the network off). Default: false.",
-      "property_order": 1090,
+      "property_order": 1190,
       "options": {
         "infoText": "Key: SkillScriptNetwork"
       },
@@ -4515,7 +4895,7 @@
     "SkillScriptTimeoutSeconds": {
       "title": "SkillScriptTimeoutSeconds",
       "description": "Maximum run time of a script in seconds (5 to 1800). The VM is stopped afterwards. Default: 60.",
-      "property_order": 1095,
+      "property_order": 1195,
       "options": {
         "infoText": "Key: SkillScriptTimeoutSeconds"
       },
@@ -4534,7 +4914,7 @@
     "SkillScriptMemoryMB": {
       "title": "SkillScriptMemoryMB",
       "description": "Memory of the script VM in MB (256 to 16384). Default: 1024.",
-      "property_order": 1100,
+      "property_order": 1200,
       "options": {
         "infoText": "Key: SkillScriptMemoryMB"
       },
@@ -4553,7 +4933,7 @@
     "SkillScriptAutoInstall": {
       "title": "SkillScriptAutoInstall",
       "description": "odAI may set up Apple's “container” itself: download the signed package from GitHub, check signature and Team ID, open the macOS installer (the person enters the admin password there) and start “container”. false: admins distribute the package themselves; odAI then only shows the status. Default: true.",
-      "property_order": 1105,
+      "property_order": 1205,
       "options": {
         "infoText": "Key: SkillScriptAutoInstall"
       },
@@ -4572,7 +4952,7 @@
     "SkillScriptSaveToProject": {
       "title": "SkillScriptSaveToProject",
       "description": "Save a script's result files (out/) in the chat's project: in the project's work folder, otherwise among the project's files. false: temporary folder only. If set: switch is locked. Default: true.",
-      "property_order": 1110,
+      "property_order": 1210,
       "options": {
         "infoText": "Key: SkillScriptSaveToProject"
       },
@@ -4591,7 +4971,7 @@
     "SkillScriptCloudModels": {
       "title": "SkillScriptCloudModels",
       "description": "Run skill scripts with cloud models that can call tools, too. The model then only gets run_skill_script and read_skill_file; every run needs approval, output is redacted before it reaches the cloud. If set: switch is locked. Default: false.",
-      "property_order": 1115,
+      "property_order": 1215,
       "options": {
         "infoText": "Key: SkillScriptCloudModels"
       },
@@ -4610,7 +4990,7 @@
     "SSOIssuer": {
       "title": "SSOIssuer",
       "description": "OpenID Connect issuer for company sign-in. Default: –.",
-      "property_order": 1120,
+      "property_order": 1220,
       "options": {
         "infoText": "Key: SSOIssuer"
       },
@@ -4628,7 +5008,7 @@
     "SSOClientID": {
       "title": "SSOClientID",
       "description": "Client ID of the app registration (public client, no secret). Default: –.",
-      "property_order": 1125,
+      "property_order": 1225,
       "options": {
         "infoText": "Key: SSOClientID"
       },
@@ -4646,7 +5026,7 @@
     "SSOGroupClaim": {
       "title": "SSOGroupClaim",
       "description": "Claim that holds the groups. Default: groups.",
-      "property_order": 1130,
+      "property_order": 1230,
       "options": {
         "infoText": "Key: SSOGroupClaim"
       },
@@ -4665,7 +5045,7 @@
     "SSOScopes": {
       "title": "SSOScopes",
       "description": "Additional scopes. Default for Entra: Files.Read.All and Sites.Read.All. Default: –.",
-      "property_order": 1135,
+      "property_order": 1235,
       "options": {
         "infoText": "Key: SSOScopes"
       },
@@ -4686,7 +5066,7 @@
     "AllowSharePoint": {
       "title": "AllowSharePoint",
       "description": "false: no SharePoint/OneDrive sources and no Graph permissions; existing sources stop being searchable at once. Default: true.",
-      "property_order": 1140,
+      "property_order": 1240,
       "options": {
         "infoText": "Key: AllowSharePoint"
       },
@@ -4705,7 +5085,7 @@
     "BlockedKnowledgeSources": {
       "title": "BlockedKnowledgeSources",
       "description": "Knowledge source kinds that are turned off. Existing sources of these kinds are removed from the index. Default: none.",
-      "property_order": 1145,
+      "property_order": 1245,
       "options": {
         "infoText": "Key: BlockedKnowledgeSources"
       },
@@ -4742,7 +5122,7 @@
     "TeamKnowledgeCloudPolicy": {
       "title": "TeamKnowledgeCloudPolicy",
       "description": "Minimum cloud tier for team knowledge from the node: localOnly (hits never go to cloud models), redacted (Cloud with Replacement) or allowed. Can only tighten; the stricter of node and profile applies. Default: the node's tier.",
-      "property_order": 1150,
+      "property_order": 1250,
       "options": {
         "infoText": "Key: TeamKnowledgeCloudPolicy"
       },
@@ -4765,7 +5145,7 @@
     "GoogleDriveClientID": {
       "title": "GoogleDriveClientID",
       "description": "Client ID of the Google Drive app registration for OAuth sign-in. Locks the field in odAI. Default: –.",
-      "property_order": 1155,
+      "property_order": 1255,
       "options": {
         "infoText": "Key: GoogleDriveClientID"
       },
@@ -4783,7 +5163,7 @@
     "DropboxClientID": {
       "title": "DropboxClientID",
       "description": "Client ID of the Dropbox (App key) app registration for OAuth sign-in. Locks the field in odAI. Default: –.",
-      "property_order": 1160,
+      "property_order": 1260,
       "options": {
         "infoText": "Key: DropboxClientID"
       },
@@ -4801,7 +5181,7 @@
     "NotionClientID": {
       "title": "NotionClientID",
       "description": "Client ID of the Notion app registration for OAuth sign-in. Locks the field in odAI. Default: –.",
-      "property_order": 1165,
+      "property_order": 1265,
       "options": {
         "infoText": "Key: NotionClientID"
       },
@@ -4819,7 +5199,7 @@
     "ConfluenceClientID": {
       "title": "ConfluenceClientID",
       "description": "Client ID of the Atlassian (Confluence) app registration for OAuth sign-in. Locks the field in odAI. Default: –.",
-      "property_order": 1170,
+      "property_order": 1270,
       "options": {
         "infoText": "Key: ConfluenceClientID"
       },
@@ -4837,7 +5217,7 @@
     "GitHubClientID": {
       "title": "GitHubClientID",
       "description": "Client ID of the GitHub app registration for OAuth sign-in. Locks the field in odAI. Default: –.",
-      "property_order": 1175,
+      "property_order": 1275,
       "options": {
         "infoText": "Key: GitHubClientID"
       },
@@ -4855,7 +5235,7 @@
     "AllowSameAccountPairing": {
       "title": "AllowSameAccountPairing",
       "description": "false: no code-free pairing with a node, even if device and node use the same private Apple Account. Always off on managed devices. Default: true.",
-      "property_order": 1180,
+      "property_order": 1280,
       "options": {
         "infoText": "Key: AllowSameAccountPairing"
       },
@@ -4874,7 +5254,7 @@
     "AllowCoreAI": {
       "title": "AllowCoreAI",
       "description": "false: Core AI (Preview) stays off and cannot be turned on; Core AI models do not appear in the model picker and cannot be added. Default: people may turn it on themselves. Default: true.",
-      "property_order": 1185,
+      "property_order": 1285,
       "options": {
         "infoText": "Key: AllowCoreAI"
       },
@@ -4893,7 +5273,7 @@
     "CoreAIEnabled": {
       "title": "CoreAIEnabled",
       "description": "Forces Core AI (Preview) on (true) or off (false); the switch is then locked. AllowCoreAI = false and NodeOnly take precedence. Applies immediately, without a restart. Without a suitable system (27.2) or enough memory, Core AI stays off anyway. Default: off, people decide.",
-      "property_order": 1190,
+      "property_order": 1290,
       "options": {
         "infoText": "Key: CoreAIEnabled"
       },
@@ -4911,7 +5291,7 @@
     "CoreAIModels": {
       "title": "CoreAIModels",
       "description": "Only add and use these Core AI models (catalog IDs: qwen3.5-2b, qwen3.5-4b, gemma-4-e2b, qwen3-embedding-0.6b). Empty list: none. Models already added but not allowed disappear from the model picker immediately. Default: all.",
-      "property_order": 1195,
+      "property_order": 1295,
       "options": {
         "infoText": "Key: CoreAIModels"
       },
@@ -4932,7 +5312,7 @@
     "AllowCoreAICommunityBundles": {
       "title": "AllowCoreAICommunityBundles",
       "description": "false: no ready-made community Core AI bundles from Hugging Face (not from Apple). Then only own exports (folders) and bundles the node builds with Apple's recipes and distributes. Otherwise only a fixed, reviewed commit is downloaded; ModelAllowList, ModelBlockList, CoreAIModels and the company mirror apply here too. Default: true.",
-      "property_order": 1200,
+      "property_order": 1300,
       "options": {
         "infoText": "Key: AllowCoreAICommunityBundles"
       },
@@ -4951,7 +5331,7 @@
     "DebugLoggingEnabled": {
       "title": "DebugLoggingEnabled",
       "description": "Verbose logging (debug/info) to the console. odAI always logs errors and warnings. When set, the \"Verbose Logging\" switch under \"Diagnostics & Support\" is locked. Content, codes and keys are never logged. Default: false.",
-      "property_order": 1205,
+      "property_order": 1305,
       "options": {
         "infoText": "Key: DebugLoggingEnabled"
       },
@@ -4970,7 +5350,7 @@
     "AllowDiagnosticsExport": {
       "title": "AllowDiagnosticsExport",
       "description": "false: \"Export Diagnostic Data…\" is hidden. The export is redacted (no content, codes or emails) and only goes to someone if the person shares it. Default: true.",
-      "property_order": 1210,
+      "property_order": 1310,
       "options": {
         "infoText": "Key: AllowDiagnosticsExport"
       },
@@ -4989,7 +5369,7 @@
     "ReplyAutoRetry": {
       "title": "ReplyAutoRetry",
       "description": "Reply errors: how often odAI silently retries after a network or server error (including rate limit 429) before any text is shown: 0 (off), 1 or 2. When set, the setting is locked. Default: 1.",
-      "property_order": 1215,
+      "property_order": 1315,
       "options": {
         "infoText": "Key: ReplyAutoRetry"
       },
@@ -5008,7 +5388,7 @@
     "ReplyRetryDelaySeconds": {
       "title": "ReplyRetryDelaySeconds",
       "description": "Delay before a silent retry in seconds (1 to 30). If the provider asks for longer via Retry-After, that value applies (up to 60 s). Default: 2.",
-      "property_order": 1220,
+      "property_order": 1320,
       "options": {
         "infoText": "Key: ReplyRetryDelaySeconds"
       },
@@ -5027,7 +5407,7 @@
     "ReplyFallback": {
       "title": "ReplyFallback",
       "description": "Fall back to another model: off, sameTier (local only to local, cloud only to cloud), localAllowed (also cloud to local), cloudAllowed (also local to cloud). Never local to cloud when routing tier, Focus, team knowledge, missing consent or MDM forbid it. Default: sameTier.",
-      "property_order": 1225,
+      "property_order": 1325,
       "options": {
         "infoText": "Key: ReplyFallback"
       },
@@ -5052,7 +5432,7 @@
     "ReplyFallbackOrder": {
       "title": "ReplyFallbackOrder",
       "description": "Preferred fallback models in this order (provider IDs, node models such as auto, or display names). Others follow. Default: automatic.",
-      "property_order": 1230,
+      "property_order": 1330,
       "options": {
         "infoText": "Key: ReplyFallbackOrder"
       },
@@ -5073,7 +5453,7 @@
     "ReplyShowResendButton": {
       "title": "ReplyShowResendButton",
       "description": "Show the “Send again” button below the error line. Default: true.",
-      "property_order": 1235,
+      "property_order": 1335,
       "options": {
         "infoText": "Key: ReplyShowResendButton"
       },
@@ -5092,7 +5472,7 @@
     "ReplyKeepPartialAnswer": {
       "title": "ReplyKeepPartialAnswer",
       "description": "If a reply stops midway, the text so far stays. false: the partial reply is removed. Default: true.",
-      "property_order": 1240,
+      "property_order": 1340,
       "options": {
         "infoText": "Key: ReplyKeepPartialAnswer"
       },
@@ -5111,7 +5491,7 @@
     "ReplyFailureReporting": {
       "title": "ReplyFailureReporting",
       "description": "Report reply errors to the node admin: off, countOnly (counts per error kind) or withText (also the shortened error message, never question or answer). The node shows them in its Live view. Default: countOnly.",
-      "property_order": 1245,
+      "property_order": 1345,
       "options": {
         "infoText": "Key: ReplyFailureReporting"
       },

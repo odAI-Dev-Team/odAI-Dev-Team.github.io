@@ -2157,7 +2157,7 @@
     },
     "RouterDecider": {
       "title": "RouterDecider",
-      "description": "Wer die Schwierigkeit einschätzt: heuristic (Regeln, ohne Modell), apple (Apple On-Device), decision (Router-Modell Decision 3.0, eigenes Paket von etwa 1,5 GB, ab macOS 27.2). Fehlt das Paket, schätzt Apple On-Device ein, und die Übersicht zeigt „Router-Modell fehlt“. Standard: apple.",
+      "description": "Wer die Schwierigkeit einschätzt: heuristic (Regeln, ohne Modell), apple (Apple On-Device), decision (Router-Modell, eigenes Paket von etwa 1,5 GB, ab macOS 27.2). Fehlt das Paket, schätzt Apple On-Device ein, und die Übersicht zeigt „Router-Modell fehlt“. Standard: apple.",
       "property_order": 460,
       "options": {
         "infoText": "Key: RouterDecider"

@@ -2197,8 +2197,8 @@
             ]
           }
         ],
-        "de": "Business-Systeme, die odAI für alle einrichtet. Sie lassen sich nicht entfernen oder ändern; anmelden muss sich jede Person selbst. Rückleitung beim Anbieter: http://127.0.0.1:53682/callback.",
-        "en": "Business systems odAI sets up for everyone. They cannot be removed or changed; each person signs in themselves. Redirect at the provider: http://127.0.0.1:53682/callback."
+        "de": "Business-Systeme, die odAI für alle einrichtet. Sie lassen sich nicht entfernen oder ändern; anmelden muss sich jede Person selbst. Rückleitung beim Anbieter: http://127.0.0.1:53682/callback, bei Salesforce http://localhost:53682/callback. Steht in Salesforce noch die Adresse mit 127.0.0.1, die mit localhost in einer weiteren Zeile ergänzen.",
+        "en": "Business systems odAI sets up for everyone. They cannot be removed or changed; each person signs in themselves. Redirect at the provider: http://127.0.0.1:53682/callback, for Salesforce http://localhost:53682/callback. If Salesforce still has the address with 127.0.0.1, add the one with localhost on another line."
       },
       {
         "key": "BusinessSystemPrivacy",
@@ -3227,6 +3227,53 @@
         "en": "Modules pinned in the sidebar (fixed IDs from the manifest), in this order ahead of the person's own. This does not install them. Listed modules cannot be unpinned; the order of the others stays with the person."
       },
       {
+        "key": "ModulesOnlyOnThisDevice",
+        "type": "array<string>",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": [
+          "de.odai.briefe-fristen",
+          "de.odai.belege"
+        ],
+        "de": "Module, deren neue Einträge nur auf dem Gerät liegen und nie in iCloud (feste Kennungen aus dem Manifest, „*“ für alle). Gesetzt: Speicherort dieser Module gesperrt. Vorhandene Einträge verschiebt odAI erst, wenn die Person es bestätigt. Geht vor ModulesOnAllDevices.",
+        "en": "Modules whose new items stay on the device and never go to iCloud (fixed IDs from the manifest, “*” for all). If set: storage location of these modules is locked. odAI moves existing items only after the person confirms. Takes precedence over ModulesOnAllDevices."
+      },
+      {
+        "key": "ModulesOnAllDevices",
+        "type": "array<string>",
+        "default": null,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": [
+          "de.odai.zusagen"
+        ],
+        "de": "Module, deren neue Einträge auf allen Geräten der Person liegen, sobald iCloud-Sync an ist (feste Kennungen aus dem Manifest, „*“ für alle). Gesetzt: Speicherort gesperrt. Schaltet iCloud-Sync nicht ein und gilt nie für „Notfallmappe“.",
+        "en": "Modules whose new items are on all of the person's devices once iCloud sync is on (fixed IDs from the manifest, “*” for all). If set: storage location is locked. Does not turn on iCloud sync and never applies to Emergency Folder."
+      },
+      {
+        "key": "ModuleOriginalsInICloud",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": false,
+        "de": "Originale der Module (PDF, Fotos, Tondateien) samt Textstellen auch in iCloud, sobald iCloud-Sync an ist. Gesetzt: Schalter gesperrt, für alle Module. Aus: Dieses Gerät gibt keine Originale in iCloud und lädt keine von dort. Gilt nie für „Notfallmappe“.",
+        "en": "Originals from modules (PDF, photos, audio files) and their passages in iCloud too, once iCloud sync is on. If set: switch is locked, for all modules. Off: this device puts no originals in iCloud and loads none from there. Never applies to Emergency Folder."
+      },
+      {
         "key": "AllowModuleGallery",
         "type": "boolean",
         "default": true,
@@ -3237,8 +3284,8 @@
         "group": "features",
         "page": "modules",
         "example": false,
-        "de": "Module-Galerie: Module der Community prüfen, einreichen und melden. Aus: Werkstatt und Galerie sind ausgeblendet, eingebaute und Firmenmodule laufen weiter. odAI lädt dann weder Katalog noch Sperrliste: Bereits installierte Galerie-Module erhalten keine neuen Sperren mehr, zuletzt bekannte Sperren bleiben. Sperren kann die Organisation weiter mit BlockedModuleIDs. Gesetzt: Schalter unter Einstellungen › Allgemein gesperrt.",
-        "en": "Module gallery: check, submit and report community modules. Off: workshop and gallery are hidden; built-in and company modules keep working. odAI then loads neither the directory nor the block list: installed gallery modules receive no new blocks; blocks already known stay. The organization can still block modules with BlockedModuleIDs. If set: switch under Settings › General is locked."
+        "de": "Module-Galerie: Module der Community prüfen, einreichen und melden. Aus: Werkstatt und Galerie sind ausgeblendet, eingebaute und Firmenmodule laufen weiter. odAI lädt dann weder Katalog noch Sperrliste: Bereits installierte Galerie-Module erhalten keine neuen Sperren mehr, zuletzt bekannte Sperren bleiben. Sperren kann die Organisation weiter mit BlockedModuleIDs. Gesetzt: Schalter in den Einstellungen gesperrt.",
+        "en": "Module gallery: check, submit and report community modules. Off: workshop and gallery are hidden; built-in and company modules keep working. odAI then loads neither the directory nor the block list: installed gallery modules receive no new blocks; blocks already known stay. The organization can still block modules with BlockedModuleIDs. If set: the switch in Settings is locked."
       },
       {
         "key": "BlockedModuleIDs",
@@ -3269,8 +3316,8 @@
         "example": [
           "de.odai.zusagen"
         ],
-        "de": "Mitgelieferte Module, die eingeschaltet sind (ab Werk sind alle aus): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause, de.odai.familienchronik, de.odai.ausschreibungen, de.odai.unterrichtsreihe, de.odai.einarbeitung, de.odai.bestellungen. Gesetzte Module lassen sich nicht ausschalten; andere Kennungen haben keine Wirkung. BlockedModuleIDs geht vor.",
-        "en": "Built-in modules that are turned on (all are off by default): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause, de.odai.familienchronik, de.odai.ausschreibungen, de.odai.unterrichtsreihe, de.odai.einarbeitung, de.odai.bestellungen. Listed modules cannot be turned off; other IDs have no effect. BlockedModuleIDs takes precedence."
+        "de": "Mitgelieferte Module, die eingeschaltet sind (ab Werk sind alle aus): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause, de.odai.familienchronik, de.odai.ausschreibungen, de.odai.unterrichtsreihe, de.odai.einarbeitung, de.odai.bestellungen, de.odai.belege, de.odai.zeitnachweis, de.odai.auftraege, de.odai.rueckmeldungen, de.odai.veroeffentlichungen, de.odai.meineleute, de.odai.notfallmappe. Gesetzte Module lassen sich nicht ausschalten; andere Kennungen haben keine Wirkung. BlockedModuleIDs geht vor.",
+        "en": "Built-in modules that are turned on (all are off by default): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause, de.odai.familienchronik, de.odai.ausschreibungen, de.odai.unterrichtsreihe, de.odai.einarbeitung, de.odai.bestellungen, de.odai.belege, de.odai.zeitnachweis, de.odai.auftraege, de.odai.rueckmeldungen, de.odai.veroeffentlichungen, de.odai.meineleute, de.odai.notfallmappe. Listed modules cannot be turned off; other IDs have no effect. BlockedModuleIDs takes precedence."
       },
       {
         "key": "LetterReminderDays",
@@ -3305,6 +3352,20 @@
         "example": 8,
         "de": "„Briefe und Fristen“: Stunde der Erinnerungen in Ortszeit (0 bis 23). Gesetzt: Auswahl gesperrt.",
         "en": "Letters and Deadlines: hour of the reminders in local time (0 to 23). If set: choice is locked."
+      },
+      {
+        "key": "LetterRemindHere",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": false,
+        "de": "„Briefe und Fristen“: auf diesem Gerät erinnern. Jedes Gerät plant seine Mitteilungen selbst. Gesetzt: Schalter gesperrt.",
+        "en": "Letters and Deadlines: send reminders on this device. Each device schedules its own notifications. If set: switch is locked."
       },
       {
         "key": "CommitmentSuggestions",
@@ -3361,6 +3422,20 @@
         "example": false,
         "de": "„Heute“: Hinweise mit Grund, etwa eine überfällige Erinnerung. Feste Regeln auf dem Gerät, ohne Modell. Gesetzt: Schalter in „Heute anpassen“ gesperrt.",
         "en": "Today: hints with a reason, such as an overdue reminder. Fixed rules on the device, no model. If set: switch in Customize Today is locked."
+      },
+      {
+        "key": "RoutineSuggestions",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "privacy",
+        "example": false,
+        "de": "„Routinen erkennen“: odAI sucht auf dem Gerät in den eigenen Fragen der letzten 8 Wochen nach Wiederkehrendem und schlägt höchstens einmal pro Woche eine Aufgabe vor. Ohne Modell; gespeichert werden nur Verweise. In Kinderprofilen und im Schulmodus nie verfügbar. Gesetzt: Schalter gesperrt.",
+        "en": "Detect routines: odAI looks on the device for recurring questions in the person's own chats of the last 8 weeks and suggests a task at most once a week. No model; only references are stored. Never available in child profiles or school mode. If set, the switch is locked."
       },
       {
         "key": "TodayHintsMax",
@@ -3759,6 +3834,219 @@
         "example": false,
         "de": "„Bestellungen“ in odAI Pro: Bestellungen aus Apple Mail vorschlagen. odAI liest nur Postfächer, die die Person selbst wählt, nur auf diesem Mac, und trägt nichts ohne sie ein. Braucht den Festplattenvollzugriff. false: gesperrt. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
         "en": "Orders in odAI Pro: suggest orders from Apple Mail. odAI reads only mailboxes the person chooses, only on this Mac, and enters nothing without them. Requires Full Disk Access. false: blocked. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "ReceiptsInToday",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": false,
+        "de": "„Belege und Steuer“: höchstens einmal je Woche in „Heute“ zeigen, wie viele Belege noch offen sind. Keine Abgabefristen. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Receipts and Tax: show in Today, at most once a week, how many receipts are still open. No filing deadlines. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "ReceiptsSuggestCategory",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": false,
+        "de": "„Belege und Steuer“: odAI schlägt nach früheren Belegen und Wörtern im Beleg eine Kategorie vor, die Person bestätigt sie. Der Vorschlag dient nur der Ordnung. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Receipts and Tax: odAI suggests a category based on earlier receipts and words in the receipt, and the person confirms it. The suggestion is only for organizing. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "TimesCalendarSuggestions",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": false,
+        "de": "„Zeitnachweis“: Zeiten aus den Kalendern vorschlagen, die die Person selbst auswählt. Ab Werk ist kein Kalender ausgewählt. false: gesperrt, Zeiten nur von Hand. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Time Report: suggest times from the calendars the person chooses. No calendar is chosen by default. false: blocked, times by hand only. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "TimesInToday",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": false,
+        "de": "„Zeitnachweis“: höchstens einmal je Woche in „Heute“ zeigen, wie viele Zeiten der Woche noch nicht bestätigt sind. Nur auf dem Gerät der Person. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Time Report: show in Today, at most once a week, how many times of the week are not confirmed yet. Only on the person's device. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "TimesTodayWeekday",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "5",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": 5,
+        "de": "„Zeitnachweis“: Wochentag für den Hinweis in „Heute“ (1: Montag bis 7: Sonntag). Andere Werte zählen nicht. Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt.",
+        "en": "Time Report: weekday for the note in Today (1: Monday to 7: Sunday). Other values are ignored. If set: the choice in the module's settings is locked."
+      },
+      {
+        "key": "TimesRoundingMinutes",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "0",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": 15,
+        "de": "„Zeitnachweis“: jede Zeit auf 5, 10, 15 oder 30 Minuten runden, kaufmännisch und mindestens auf einen Schritt (0: nicht runden). Andere Werte zählen nicht. Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt.",
+        "en": "Time Report: round every time to 5, 10, 15 or 30 minutes, to the nearest step and at least one step (0: no rounding). Other values are ignored. If set: the choice in the module's settings is locked."
+      },
+      {
+        "key": "JobsInToday",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": false,
+        "de": "„Aufträge“: in „Heute“ zeigen, wo die Person nachfassen könnte, höchstens drei Einträge. Nur auf dem Gerät der Person. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Jobs: show in Today where the person could follow up, at most three entries. Only on the person's device. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "JobsFollowUpDays",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "14",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": 14,
+        "de": "„Aufträge“: Tage nach dem Angebot, bis odAI ans Nachfassen erinnert, und Abstand zwischen zwei Erinnerungen (1 bis 90). Andere Werte zählen nicht. Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt.",
+        "en": "Jobs: days after the quote before odAI suggests following up, and the gap between two reminders (1 to 90). Other values are ignored. If set: the choice in the module's settings is locked."
+      },
+      {
+        "key": "JobsOverdueDays",
+        "type": "integer",
+        "default": null,
+        "defaultNote": "1",
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": 3,
+        "de": "„Aufträge“: Tage nach der Fälligkeit einer Rechnung, bis odAI ans Nachfassen erinnert (1 bis 60). Andere Werte zählen nicht. Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt.",
+        "en": "Jobs: days after an invoice is due before odAI suggests following up (1 to 60). Other values are ignored. If set: the choice in the module's settings is locked."
+      },
+      {
+        "key": "FeedbackInToday",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": false,
+        "de": "„Rückmeldungen“: in „Heute“ zeigen, dass Unsortiertes länger als 7 Tage liegt, höchstens einmal je Woche. Nur auf dem Gerät der Person. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Feedback: show in Today that unsorted feedback has been waiting for more than 7 days, at most once a week. Only on the person's device. If set: switch in the module's settings is locked."
+      },
+      {
+        "key": "FeedbackSharing",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": false,
+        "de": "„Rückmeldungen“: Listen über den Node der Firma teilen. Aus: kein Teilen, schon geteilte Listen lassen sich nur noch lesen. Schülerkonten teilen nie.",
+        "en": "Feedback: share lists through the company's node. Off: no sharing, and lists already shared can only be read. Student accounts can never share."
+      },
+      {
+        "key": "PublicationsOnDeviceOnly",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": true,
+        "de": "„Veröffentlichungen“: Entwürfe und Bildbeschreibungen schreibt nur ein Modell auf dem Gerät. Aus: das Modell wie im Chat. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Publications: drafts and image descriptions are written only by a model on the device. Off: the same model as in chat. If set, the switch in the module's settings is locked."
+      },
+      {
+        "key": "PublicationsInToday",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": false,
+        "de": "„Veröffentlichungen“: am geplanten Tag eine Zeile in „Heute“ zeigen. Nur auf dem Gerät der Person. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "Publications: show one line in Today on the planned day. Only on the person's device. If set, the switch in the module's settings is locked."
+      },
+      {
+        "key": "PeopleInToday",
+        "type": "boolean",
+        "default": true,
+        "apps": [
+          "pro",
+          "mobile"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": false,
+        "de": "„Meine Leute“: Geburtstage der nächsten 7 Tage in „Heute“ zeigen, wenn sie nicht schon im Kalender stehen. Nur auf dem Gerät der Person. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt.",
+        "en": "My People: show birthdays in the next 7 days in Today unless they are already in the calendar. Only on the person's device. If set, the switch in the module's settings is locked."
+      },
+      {
+        "key": "BankAmountsHidden",
+        "type": "boolean",
+        "default": false,
+        "apps": [
+          "pro"
+        ],
+        "group": "features",
+        "page": "modules",
+        "example": true,
+        "de": "„Konten und Bank“ (Modul aus der Galerie): Beträge verbergen, auch für VoiceOver. Die Prüfung vor dem Sichern eines Auszugs und der Export zeigen sie weiter. Gesetzt: Schalter „Beträge verbergen“ im Modul gesperrt. Die IT sieht nie, was im Modul steht.",
+        "en": "Accounts and Banking (module from the gallery): hide amounts, for VoiceOver too. The check before saving a statement and the export still show them. If set: the “Hide Amounts” switch in the module is locked. IT never sees what is in the module."
       },
       {
         "key": "EmergencyFolderInToday",
@@ -6045,8 +6333,8 @@
         "group": "router",
         "page": "router",
         "example": "apple",
-        "de": "Wer die Schwierigkeit einschätzt: heuristic (Regeln, ohne Modell), apple (Apple On-Device), decision (Router-Modell Decision 3.0, eigenes Paket von etwa 1,5 GB, ab macOS 27.2). Fehlt das Paket, schätzt Apple On-Device ein, und die Übersicht zeigt „Router-Modell fehlt“.",
-        "en": "Who estimates difficulty: heuristic (rules, no model), apple (Apple on-device), decision (Decision 3.0 router model, a separate package of about 1.5 GB, macOS 27.2 or later). If the package is missing, Apple on-device estimates and the overview shows “Router model missing”."
+        "de": "Wer die Schwierigkeit einschätzt: heuristic (Regeln, ohne Modell), apple (Apple On-Device), decision (Router-Modell, eigenes Paket von etwa 1,5 GB, ab macOS 27.2). Fehlt das Paket, schätzt Apple On-Device ein, und die Übersicht zeigt „Router-Modell fehlt“.",
+        "en": "Who estimates difficulty: heuristic (rules, no model), apple (Apple on-device), decision (router model, a separate package of about 1.5 GB, macOS 27.2 or later). If the package is missing, Apple on-device estimates and the overview shows “Router model missing”."
       },
       {
         "key": "RouterQualityBias",

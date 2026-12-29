@@ -435,6 +435,17 @@
     <string>de.odai.briefe-fristen</string>
     <string>de.odai.bestellungen</string>
   </array>
+  <key>ModulesOnlyOnThisDevice</key>
+  <array>
+    <string>de.odai.briefe-fristen</string>
+    <string>de.odai.belege</string>
+  </array>
+  <key>ModulesOnAllDevices</key>
+  <array>
+    <string>de.odai.zusagen</string>
+  </array>
+  <key>ModuleOriginalsInICloud</key>
+  <false/>
   <key>AllowModuleGallery</key>
   <false/>
   <key>BlockedModuleIDs</key>
@@ -454,6 +465,8 @@
   </array>
   <key>LetterReminderHour</key>
   <integer>8</integer>
+  <key>LetterRemindHere</key>
+  <false/>
   <key>CommitmentSuggestions</key>
   <false/>
   <key>TodayPlan</key>
@@ -461,6 +474,8 @@
   <key>TodayOutlook</key>
   <true/>
   <key>TodayHints</key>
+  <false/>
+  <key>RoutineSuggestions</key>
   <false/>
   <key>TodayHintsMax</key>
   <integer>2</integer>
@@ -514,6 +529,34 @@
   <false/>
   <key>OrdersReturnLeadDays</key>
   <integer>5</integer>
+  <key>ReceiptsInToday</key>
+  <false/>
+  <key>ReceiptsSuggestCategory</key>
+  <false/>
+  <key>TimesCalendarSuggestions</key>
+  <false/>
+  <key>TimesInToday</key>
+  <false/>
+  <key>TimesTodayWeekday</key>
+  <integer>5</integer>
+  <key>TimesRoundingMinutes</key>
+  <integer>15</integer>
+  <key>JobsInToday</key>
+  <false/>
+  <key>JobsFollowUpDays</key>
+  <integer>14</integer>
+  <key>JobsOverdueDays</key>
+  <integer>3</integer>
+  <key>FeedbackInToday</key>
+  <false/>
+  <key>FeedbackSharing</key>
+  <false/>
+  <key>PublicationsOnDeviceOnly</key>
+  <true/>
+  <key>PublicationsInToday</key>
+  <false/>
+  <key>PeopleInToday</key>
+  <false/>
   <key>EmergencyFolderInToday</key>
   <false/>
   <key>EmergencyFolderReviewMonths</key>

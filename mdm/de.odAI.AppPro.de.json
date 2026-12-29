@@ -2442,7 +2442,7 @@
     },
     "BusinessSystems": {
       "title": "BusinessSystems",
-      "description": "Business-Systeme, die odAI für alle einrichtet. Sie lassen sich nicht entfernen oder ändern; anmelden muss sich jede Person selbst. Rückleitung beim Anbieter: http://127.0.0.1:53682/callback. Standard: –.",
+      "description": "Business-Systeme, die odAI für alle einrichtet. Sie lassen sich nicht entfernen oder ändern; anmelden muss sich jede Person selbst. Rückleitung beim Anbieter: http://127.0.0.1:53682/callback, bei Salesforce http://localhost:53682/callback. Steht in Salesforce noch die Adresse mit 127.0.0.1, die mit localhost in einer weiteren Zeile ergänzen. Standard: –.",
       "property_order": 565,
       "options": {
         "infoText": "Key: BusinessSystems"
@@ -3699,10 +3699,71 @@
         }
       ]
     },
+    "ModulesOnlyOnThisDevice": {
+      "title": "ModulesOnlyOnThisDevice",
+      "description": "Module, deren neue Einträge nur auf dem Gerät liegen und nie in iCloud (feste Kennungen aus dem Manifest, „*“ für alle). Gesetzt: Speicherort dieser Module gesperrt. Vorhandene Einträge verschiebt odAI erst, wenn die Person es bestätigt. Geht vor ModulesOnAllDevices. Standard: –.",
+      "property_order": 880,
+      "options": {
+        "infoText": "Key: ModulesOnlyOnThisDevice"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "ModulesOnAllDevices": {
+      "title": "ModulesOnAllDevices",
+      "description": "Module, deren neue Einträge auf allen Geräten der Person liegen, sobald iCloud-Sync an ist (feste Kennungen aus dem Manifest, „*“ für alle). Gesetzt: Speicherort gesperrt. Schaltet iCloud-Sync nicht ein und gilt nie für „Notfallmappe“. Standard: –.",
+      "property_order": 885,
+      "options": {
+        "infoText": "Key: ModulesOnAllDevices"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "ModuleOriginalsInICloud": {
+      "title": "ModuleOriginalsInICloud",
+      "description": "Originale der Module (PDF, Fotos, Tondateien) samt Textstellen auch in iCloud, sobald iCloud-Sync an ist. Gesetzt: Schalter gesperrt, für alle Module. Aus: Dieses Gerät gibt keine Originale in iCloud und lädt keine von dort. Gilt nie für „Notfallmappe“. Standard: false.",
+      "property_order": 890,
+      "options": {
+        "infoText": "Key: ModuleOriginalsInICloud"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
     "AllowModuleGallery": {
       "title": "AllowModuleGallery",
-      "description": "Module-Galerie: Module der Community prüfen, einreichen und melden. Aus: Werkstatt und Galerie sind ausgeblendet, eingebaute und Firmenmodule laufen weiter. odAI lädt dann weder Katalog noch Sperrliste: Bereits installierte Galerie-Module erhalten keine neuen Sperren mehr, zuletzt bekannte Sperren bleiben. Sperren kann die Organisation weiter mit BlockedModuleIDs. Gesetzt: Schalter unter Einstellungen › Allgemein gesperrt. Standard: true.",
-      "property_order": 880,
+      "description": "Module-Galerie: Module der Community prüfen, einreichen und melden. Aus: Werkstatt und Galerie sind ausgeblendet, eingebaute und Firmenmodule laufen weiter. odAI lädt dann weder Katalog noch Sperrliste: Bereits installierte Galerie-Module erhalten keine neuen Sperren mehr, zuletzt bekannte Sperren bleiben. Sperren kann die Organisation weiter mit BlockedModuleIDs. Gesetzt: Schalter in den Einstellungen gesperrt. Standard: true.",
+      "property_order": 895,
       "options": {
         "infoText": "Key: AllowModuleGallery"
       },
@@ -3721,7 +3782,7 @@
     "BlockedModuleIDs": {
       "title": "BlockedModuleIDs",
       "description": "Gesperrte Module (feste Kennungen aus dem Manifest). Installierte werden abgeschaltet, ihre Einträge bleiben erhalten und lassen sich exportieren. Gilt zusätzlich zur Sperrliste der Galerie; die strengere Regel gewinnt. Standard: –.",
-      "property_order": 885,
+      "property_order": 900,
       "options": {
         "infoText": "Key: BlockedModuleIDs"
       },
@@ -3741,8 +3802,8 @@
     },
     "EnabledModuleIDs": {
       "title": "EnabledModuleIDs",
-      "description": "Mitgelieferte Module, die eingeschaltet sind (ab Werk sind alle aus): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause, de.odai.familienchronik, de.odai.ausschreibungen, de.odai.unterrichtsreihe, de.odai.einarbeitung, de.odai.bestellungen. Gesetzte Module lassen sich nicht ausschalten; andere Kennungen haben keine Wirkung. BlockedModuleIDs geht vor. Standard: –.",
-      "property_order": 890,
+      "description": "Mitgelieferte Module, die eingeschaltet sind (ab Werk sind alle aus): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause, de.odai.familienchronik, de.odai.ausschreibungen, de.odai.unterrichtsreihe, de.odai.einarbeitung, de.odai.bestellungen, de.odai.belege, de.odai.zeitnachweis, de.odai.auftraege, de.odai.rueckmeldungen, de.odai.veroeffentlichungen, de.odai.meineleute, de.odai.notfallmappe. Gesetzte Module lassen sich nicht ausschalten; andere Kennungen haben keine Wirkung. BlockedModuleIDs geht vor. Standard: –.",
+      "property_order": 905,
       "options": {
         "infoText": "Key: EnabledModuleIDs"
       },
@@ -3763,7 +3824,7 @@
     "LetterReminderDays": {
       "title": "LetterReminderDays",
       "description": "„Briefe und Fristen“: So viele Tage vor einer bestätigten Frist erinnert odAI (0 bis 60, 0 = am Tag selbst). Leere Liste: keine Erinnerungen. Gesetzt: Auswahl in den Einstellungen des Moduls und je Brief gesperrt. Standard: 7, 1, 0.",
-      "property_order": 895,
+      "property_order": 910,
       "options": {
         "infoText": "Key: LetterReminderDays"
       },
@@ -3784,7 +3845,7 @@
     "LetterReminderHour": {
       "title": "LetterReminderHour",
       "description": "„Briefe und Fristen“: Stunde der Erinnerungen in Ortszeit (0 bis 23). Gesetzt: Auswahl gesperrt. Standard: 9.",
-      "property_order": 900,
+      "property_order": 915,
       "options": {
         "infoText": "Key: LetterReminderHour"
       },
@@ -3800,10 +3861,29 @@
         }
       ]
     },
+    "LetterRemindHere": {
+      "title": "LetterRemindHere",
+      "description": "„Briefe und Fristen“: auf diesem Gerät erinnern. Jedes Gerät plant seine Mitteilungen selbst. Gesetzt: Schalter gesperrt. Standard: true.",
+      "property_order": 920,
+      "options": {
+        "infoText": "Key: LetterRemindHere"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
     "CommitmentSuggestions": {
       "title": "CommitmentSuggestions",
       "description": "„Zusagen“: nach einem Meeting Zusagen vorschlagen. Erkannt wird nur mit dem Apple-Modell auf dem Gerät, gespeichert erst nach „Übernehmen“. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
-      "property_order": 905,
+      "property_order": 925,
       "options": {
         "infoText": "Key: CommitmentSuggestions"
       },
@@ -3822,7 +3902,7 @@
     "TodayPlan": {
       "title": "TodayPlan",
       "description": "„Heute“: Tagesplan mit Terminen, fälligen Erinnerungen und heute Fälligem aus Modulen. Ab Werk aus, bis die Person das Angebot annimmt. Den Zugriff auf Kalender und Erinnerungen fragt weiterhin das System. Welche Kalender zählen, regelt CalendarSources. Gesetzt: Schalter in „Heute anpassen“ gesperrt. Standard: false.",
-      "property_order": 910,
+      "property_order": 930,
       "options": {
         "infoText": "Key: TodayPlan"
       },
@@ -3841,7 +3921,7 @@
     "TodayOutlook": {
       "title": "TodayOutlook",
       "description": "„Heute“: Vorausblick auf die nächsten 7 Tage, nur Fristen, Überschneidungen und volle Tage ohne Pause. Ab Werk aus, bis die Person das Angebot annimmt. Gesetzt: Schalter in „Heute anpassen“ gesperrt. Standard: false.",
-      "property_order": 915,
+      "property_order": 935,
       "options": {
         "infoText": "Key: TodayOutlook"
       },
@@ -3860,9 +3940,28 @@
     "TodayHints": {
       "title": "TodayHints",
       "description": "„Heute“: Hinweise mit Grund, etwa eine überfällige Erinnerung. Feste Regeln auf dem Gerät, ohne Modell. Gesetzt: Schalter in „Heute anpassen“ gesperrt. Standard: false.",
-      "property_order": 920,
+      "property_order": 940,
       "options": {
         "infoText": "Key: TodayHints"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "RoutineSuggestions": {
+      "title": "RoutineSuggestions",
+      "description": "„Routinen erkennen“: odAI sucht auf dem Gerät in den eigenen Fragen der letzten 8 Wochen nach Wiederkehrendem und schlägt höchstens einmal pro Woche eine Aufgabe vor. Ohne Modell; gespeichert werden nur Verweise. In Kinderprofilen und im Schulmodus nie verfügbar. Gesetzt: Schalter gesperrt. Standard: false.",
+      "property_order": 945,
+      "options": {
+        "infoText": "Key: RoutineSuggestions"
       },
       "anyOf": [
         {
@@ -3879,7 +3978,7 @@
     "TodayHintsMax": {
       "title": "TodayHintsMax",
       "description": "„Heute“: höchstens so viele Hinweise am Tag (1 bis 3). Gesetzt: Auswahl gesperrt. Standard: 3.",
-      "property_order": 925,
+      "property_order": 950,
       "options": {
         "infoText": "Key: TodayHintsMax"
       },
@@ -3898,7 +3997,7 @@
     "TodayMorningNotification": {
       "title": "TodayMorningNotification",
       "description": "„Heute“: Mitteilung jeden Morgen, ohne Inhalte. Die Uhrzeit setzt TodayMorningNotificationTime. Die Erlaubnis für Mitteilungen fragt weiterhin das System. Gesetzt: Schalter in „Heute anpassen“ gesperrt. Standard: false.",
-      "property_order": 930,
+      "property_order": 955,
       "options": {
         "infoText": "Key: TodayMorningNotification"
       },
@@ -3917,7 +4016,7 @@
     "TodayMorningNotificationTime": {
       "title": "TodayMorningNotificationTime",
       "description": "„Heute“: Uhrzeit der Mitteilung am Morgen in Ortszeit, als HH:MM (00:00 bis 23:59). Schaltet die Mitteilung nicht selbst ein, siehe TodayMorningNotification. Gesetzt: Auswahl gesperrt; eine unlesbare Angabe zählt nicht. Standard: 08:00.",
-      "property_order": 935,
+      "property_order": 960,
       "options": {
         "infoText": "Key: TodayMorningNotificationTime"
       },
@@ -3936,7 +4035,7 @@
     "InboxShareTarget": {
       "title": "InboxShareTarget",
       "description": "„Eingang“: beim Teilen auf iPhone und iPad „Eingang“ als Ziel anbieten. Wirkt nur, wenn das Modul an und nicht gesperrt ist; sonst teilt man wie bisher in einen neuen Chat. Auf dem Mac ohne Wirkung. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
-      "property_order": 940,
+      "property_order": 965,
       "options": {
         "infoText": "Key: InboxShareTarget"
       },
@@ -3955,7 +4054,7 @@
     "InboxSavePageText": {
       "title": "InboxSavePageText",
       "description": "„Eingang“: für „Später lesen“ den Text einer abgelegten Seite laden und auf dem Gerät speichern. Nur öffentliche Adressen; auf Schülergeräten, im Kinderprofil und mit NodeOnly lädt das Gerät nie selbst. false: Es bleibt nur der Link; schon gespeicherte Seitentexte bleiben lesbar. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
-      "property_order": 945,
+      "property_order": 970,
       "options": {
         "infoText": "Key: InboxSavePageText"
       },
@@ -3974,7 +4073,7 @@
     "InboxCalendarTarget": {
       "title": "InboxCalendarTarget",
       "description": "„Eingang“: „Kalender“ als Ziel anbieten. odAI erkennt Termine nur auf dem Gerät und trägt erst nach Prüfung und Tippen in Apple Kalender ein; Einladungen und Antworten verschickt es nie. false: Ziel und Vorschlag entfallen. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
-      "property_order": 950,
+      "property_order": 975,
       "options": {
         "infoText": "Key: InboxCalendarTarget"
       },
@@ -3993,7 +4092,7 @@
     "InboxMailAppointments": {
       "title": "InboxMailAppointments",
       "description": "„Eingang“ in odAI Pro: Termine aus Apple Mail vorschlagen. odAI liest nur Postfächer, die die Person selbst wählt (dieselben wie für „Bestellungen“), nur auf diesem Mac, und trägt nichts ohne sie ein. Braucht den Festplattenvollzugriff. false: gesperrt. Ohne Wirkung, wenn InboxCalendarTarget false ist. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: false.",
-      "property_order": 955,
+      "property_order": 980,
       "options": {
         "infoText": "Key: InboxMailAppointments"
       },
@@ -4012,7 +4111,7 @@
     "TripsInToday": {
       "title": "TripsInToday",
       "description": "„Reisen“: am Vortag und am Reisetag die nächste Buchung in „Heute“ zeigen. Wirkt nur, wenn das Modul an und nicht gesperrt ist. Steht die Buchung am Reisetag schon als Termin im Tagesplan, erscheint sie nicht doppelt. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
-      "property_order": 960,
+      "property_order": 985,
       "options": {
         "infoText": "Key: TripsInToday"
       },
@@ -4031,7 +4130,7 @@
     "TripsShowChecks": {
       "title": "TripsShowChecks",
       "description": "„Reisen“: in einer Reise unter „Bitte prüfen“ auf Unstimmigkeiten hinweisen, etwa eine Nacht ohne Unterkunft, eine Überschneidung oder eine Ankunft vor der Abfahrt. odAI rechnet das auf dem Gerät aus den gespeicherten Buchungen. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
-      "property_order": 965,
+      "property_order": 990,
       "options": {
         "infoText": "Key: TripsShowChecks"
       },
@@ -4050,7 +4149,7 @@
     "LearnInToday": {
       "title": "LearnInToday",
       "description": "„Lernen“: in „Heute“ eine Zeile mit der Zahl der Karten zeigen, die heute dran sind. Wirkt nur, wenn das Modul an und nicht gesperrt ist. Die Zahl bleibt auf dem Gerät. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
-      "property_order": 970,
+      "property_order": 995,
       "options": {
         "infoText": "Key: LearnInToday"
       },
@@ -4069,7 +4168,7 @@
     "LearnDailyLimit": {
       "title": "LearnDailyLimit",
       "description": "„Lernen“: höchstens so viele verschiedene Karten je Stapel und Tag (1 bis 500). Der Rest kommt an den nächsten Tagen dran. Gesetzt: gilt für jeden Stapel, die Auswahl in den Einstellungen und im Stapel ist gesperrt. Standard: 20.",
-      "property_order": 975,
+      "property_order": 1000,
       "options": {
         "infoText": "Key: LearnDailyLimit"
       },
@@ -4087,7 +4186,7 @@
     "LearnSharing": {
       "title": "LearnSharing",
       "description": "„Lernen“: einen Stapel als Kopie über das Teilen-Menü weitergeben. Eine Kopie enthält nie den Lernstand, Textstellen aus der Quelle nur, wenn die Person sie dazunimmt. false: „Kopie weitergeben …“ fehlt; der Export als Datei richtet sich weiter nach AllowDataExport. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
-      "property_order": 980,
+      "property_order": 1005,
       "options": {
         "infoText": "Key: LearnSharing"
       },
@@ -4106,7 +4205,7 @@
     "HomeInToday": {
       "title": "HomeInToday",
       "description": "„Zuhause“: bald fällige Wartung und endende Garantien in „Heute“ zeigen. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
-      "property_order": 985,
+      "property_order": 1010,
       "options": {
         "infoText": "Key: HomeInToday"
       },
@@ -4125,7 +4224,7 @@
     "HomeWarrantyLeadWeeks": {
       "title": "HomeWarrantyLeadWeeks",
       "description": "„Zuhause“: so viele Wochen vor dem Ende einer Garantie weist odAI darauf hin (1 bis 52). Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt. Standard: 4.",
-      "property_order": 990,
+      "property_order": 1015,
       "options": {
         "infoText": "Key: HomeWarrantyLeadWeeks"
       },
@@ -4143,7 +4242,7 @@
     "HomeCareLeadDays": {
       "title": "HomeCareLeadDays",
       "description": "„Zuhause“: so viele Tage vor dem Termin steht eine Wartung unter „Bald fällig“ (0 bis 180; 0: erst am Tag selbst). Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt. Standard: 14.",
-      "property_order": 995,
+      "property_order": 1020,
       "options": {
         "infoText": "Key: HomeCareLeadDays"
       },
@@ -4161,7 +4260,7 @@
     "ChronicleKeepAudio": {
       "title": "ChronicleKeepAudio",
       "description": "„Familienchronik“: Tondateien neuer Aufnahmen behalten. false: odAI löscht die Tondatei, sobald die Abschrift geprüft ist. Gesetzt: Schalter „Tondatei behalten“ gesperrt. Standard: true.",
-      "property_order": 1000,
+      "property_order": 1025,
       "options": {
         "infoText": "Key: ChronicleKeepAudio"
       },
@@ -4179,7 +4278,7 @@
     "ChronicleSharing": {
       "title": "ChronicleSharing",
       "description": "„Familienchronik“: Chroniken über iCloud mit der Familie teilen. false: kein Teilen, geteilte Chroniken anderer sind nicht zu sehen; das Modul selbst läuft weiter. Auf Schulgeräten, in Kinderprofilen und ohne AllowICloudSync ist Teilen immer aus. Standard: true.",
-      "property_order": 1005,
+      "property_order": 1030,
       "options": {
         "infoText": "Key: ChronicleSharing"
       },
@@ -4197,7 +4296,7 @@
     "TendersInToday": {
       "title": "TendersInToday",
       "description": "„Ausschreibungen“: bald endende Fristen und eigene offene Anforderungen in „Heute“ zeigen. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
-      "property_order": 1010,
+      "property_order": 1035,
       "options": {
         "infoText": "Key: TendersInToday"
       },
@@ -4216,7 +4315,7 @@
     "TendersLeadDays": {
       "title": "TendersLeadDays",
       "description": "„Ausschreibungen“: so viele Tage vorher steht eine Frist oder eine eigene Anforderung in „Heute“ (0 bis 90; 0: erst am Tag selbst). Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt. Standard: 7.",
-      "property_order": 1015,
+      "property_order": 1040,
       "options": {
         "infoText": "Key: TendersLeadDays"
       },
@@ -4234,7 +4333,7 @@
     "TendersSharing": {
       "title": "TendersSharing",
       "description": "„Ausschreibungen“: einzelne Ausschreibungen über den Node mit Personen aus dem eigenen Team teilen. false: kein Teilen, geteilte Ausschreibungen anderer sind nicht zu sehen; das Modul selbst läuft weiter. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
-      "property_order": 1020,
+      "property_order": 1045,
       "options": {
         "infoText": "Key: TendersSharing"
       },
@@ -4253,7 +4352,7 @@
     "LessonsInToday": {
       "title": "LessonsInToday",
       "description": "„Unterrichtsreihe“: die nächste Stunde, bei der noch etwas fehlt, in „Heute“ zeigen. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
-      "property_order": 1025,
+      "property_order": 1050,
       "options": {
         "infoText": "Key: LessonsInToday"
       },
@@ -4272,7 +4371,7 @@
     "LessonsSharing": {
       "title": "LessonsSharing",
       "description": "„Unterrichtsreihe“: einzelne Reihen über den Node mit Lehrkräften aus dem eigenen Team teilen. false: kein Teilen, geteilte Reihen anderer sind nicht zu sehen; das Modul selbst läuft weiter. Schülerkonten können Reihen nie sehen, unabhängig von diesem Schlüssel. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
-      "property_order": 1030,
+      "property_order": 1055,
       "options": {
         "infoText": "Key: LessonsSharing"
       },
@@ -4291,7 +4390,7 @@
     "OnboardingInToday": {
       "title": "OnboardingInToday",
       "description": "„Einarbeitung“: eigene nächste Schritte in „Heute“ zeigen, nie die einer anderen Person. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
-      "property_order": 1035,
+      "property_order": 1060,
       "options": {
         "infoText": "Key: OnboardingInToday"
       },
@@ -4310,7 +4409,7 @@
     "OnboardingSharing": {
       "title": "OnboardingSharing",
       "description": "„Einarbeitung“: Pläne über den Node anlegen und abgleichen. Einen Plan sehen immer nur die neue Person und ihre Patin oder ihr Pate; dieser Schlüssel gibt niemandem sonst Zugriff. false: keine neuen Pläne, vorhandene gleichen nicht mehr ab; Vorlagen bleiben. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
-      "property_order": 1040,
+      "property_order": 1065,
       "options": {
         "infoText": "Key: OnboardingSharing"
       },
@@ -4329,7 +4428,7 @@
     "OnboardingDeleteDays": {
       "title": "OnboardingDeleteDays",
       "description": "„Einarbeitung“: so viele Tage nach dem letzten Schritt löschen Node und Geräte einen neuen Plan (1 bis 365). Vorhandene Pläne behalten ihre Frist. In Backups des Nodes bleibt ein Plan, bis sie ablaufen. Gesetzt: Auswahl beim Anlegen und in den Einstellungen des Moduls gesperrt. Standard: 30.",
-      "property_order": 1045,
+      "property_order": 1070,
       "options": {
         "infoText": "Key: OnboardingDeleteDays"
       },
@@ -4347,7 +4446,7 @@
     "OrdersInToday": {
       "title": "OrdersInToday",
       "description": "„Bestellungen“: am erwarteten Liefertag und vor dem Ende einer Rückgabefrist in „Heute“ zeigen. odAI fragt keinen Paketdienst ab. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
-      "property_order": 1050,
+      "property_order": 1075,
       "options": {
         "infoText": "Key: OrdersInToday"
       },
@@ -4366,7 +4465,7 @@
     "OrdersReturnLeadDays": {
       "title": "OrdersReturnLeadDays",
       "description": "„Bestellungen“: so viele Tage vor dem Ende der Rückgabefrist steht eine Bestellung in „Heute“ (0 bis 60; 0: erst am letzten Tag). Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt. Standard: 3.",
-      "property_order": 1055,
+      "property_order": 1080,
       "options": {
         "infoText": "Key: OrdersReturnLeadDays"
       },
@@ -4384,9 +4483,290 @@
     "OrdersMailSuggestions": {
       "title": "OrdersMailSuggestions",
       "description": "„Bestellungen“ in odAI Pro: Bestellungen aus Apple Mail vorschlagen. odAI liest nur Postfächer, die die Person selbst wählt, nur auf diesem Mac, und trägt nichts ohne sie ein. Braucht den Festplattenvollzugriff. false: gesperrt. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: false.",
-      "property_order": 1060,
+      "property_order": 1085,
       "options": {
         "infoText": "Key: OrdersMailSuggestions"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "ReceiptsInToday": {
+      "title": "ReceiptsInToday",
+      "description": "„Belege und Steuer“: höchstens einmal je Woche in „Heute“ zeigen, wie viele Belege noch offen sind. Keine Abgabefristen. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
+      "property_order": 1090,
+      "options": {
+        "infoText": "Key: ReceiptsInToday"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "ReceiptsSuggestCategory": {
+      "title": "ReceiptsSuggestCategory",
+      "description": "„Belege und Steuer“: odAI schlägt nach früheren Belegen und Wörtern im Beleg eine Kategorie vor, die Person bestätigt sie. Der Vorschlag dient nur der Ordnung. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
+      "property_order": 1095,
+      "options": {
+        "infoText": "Key: ReceiptsSuggestCategory"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "TimesCalendarSuggestions": {
+      "title": "TimesCalendarSuggestions",
+      "description": "„Zeitnachweis“: Zeiten aus den Kalendern vorschlagen, die die Person selbst auswählt. Ab Werk ist kein Kalender ausgewählt. false: gesperrt, Zeiten nur von Hand. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
+      "property_order": 1100,
+      "options": {
+        "infoText": "Key: TimesCalendarSuggestions"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "TimesInToday": {
+      "title": "TimesInToday",
+      "description": "„Zeitnachweis“: höchstens einmal je Woche in „Heute“ zeigen, wie viele Zeiten der Woche noch nicht bestätigt sind. Nur auf dem Gerät der Person. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
+      "property_order": 1105,
+      "options": {
+        "infoText": "Key: TimesInToday"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "TimesTodayWeekday": {
+      "title": "TimesTodayWeekday",
+      "description": "„Zeitnachweis“: Wochentag für den Hinweis in „Heute“ (1: Montag bis 7: Sonntag). Andere Werte zählen nicht. Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt. Standard: 5.",
+      "property_order": 1110,
+      "options": {
+        "infoText": "Key: TimesTodayWeekday"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer"
+        }
+      ]
+    },
+    "TimesRoundingMinutes": {
+      "title": "TimesRoundingMinutes",
+      "description": "„Zeitnachweis“: jede Zeit auf 5, 10, 15 oder 30 Minuten runden, kaufmännisch und mindestens auf einen Schritt (0: nicht runden). Andere Werte zählen nicht. Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt. Standard: 0.",
+      "property_order": 1115,
+      "options": {
+        "infoText": "Key: TimesRoundingMinutes"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer"
+        }
+      ]
+    },
+    "JobsInToday": {
+      "title": "JobsInToday",
+      "description": "„Aufträge“: in „Heute“ zeigen, wo die Person nachfassen könnte, höchstens drei Einträge. Nur auf dem Gerät der Person. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
+      "property_order": 1120,
+      "options": {
+        "infoText": "Key: JobsInToday"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "JobsFollowUpDays": {
+      "title": "JobsFollowUpDays",
+      "description": "„Aufträge“: Tage nach dem Angebot, bis odAI ans Nachfassen erinnert, und Abstand zwischen zwei Erinnerungen (1 bis 90). Andere Werte zählen nicht. Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt. Standard: 14.",
+      "property_order": 1125,
+      "options": {
+        "infoText": "Key: JobsFollowUpDays"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer"
+        }
+      ]
+    },
+    "JobsOverdueDays": {
+      "title": "JobsOverdueDays",
+      "description": "„Aufträge“: Tage nach der Fälligkeit einer Rechnung, bis odAI ans Nachfassen erinnert (1 bis 60). Andere Werte zählen nicht. Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt. Standard: 1.",
+      "property_order": 1130,
+      "options": {
+        "infoText": "Key: JobsOverdueDays"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "integer"
+        }
+      ]
+    },
+    "FeedbackInToday": {
+      "title": "FeedbackInToday",
+      "description": "„Rückmeldungen“: in „Heute“ zeigen, dass Unsortiertes länger als 7 Tage liegt, höchstens einmal je Woche. Nur auf dem Gerät der Person. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
+      "property_order": 1135,
+      "options": {
+        "infoText": "Key: FeedbackInToday"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "FeedbackSharing": {
+      "title": "FeedbackSharing",
+      "description": "„Rückmeldungen“: Listen über den Node der Firma teilen. Aus: kein Teilen, schon geteilte Listen lassen sich nur noch lesen. Schülerkonten teilen nie. Standard: true.",
+      "property_order": 1140,
+      "options": {
+        "infoText": "Key: FeedbackSharing"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "PublicationsOnDeviceOnly": {
+      "title": "PublicationsOnDeviceOnly",
+      "description": "„Veröffentlichungen“: Entwürfe und Bildbeschreibungen schreibt nur ein Modell auf dem Gerät. Aus: das Modell wie im Chat. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: false.",
+      "property_order": 1145,
+      "options": {
+        "infoText": "Key: PublicationsOnDeviceOnly"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "PublicationsInToday": {
+      "title": "PublicationsInToday",
+      "description": "„Veröffentlichungen“: am geplanten Tag eine Zeile in „Heute“ zeigen. Nur auf dem Gerät der Person. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
+      "property_order": 1150,
+      "options": {
+        "infoText": "Key: PublicationsInToday"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "PeopleInToday": {
+      "title": "PeopleInToday",
+      "description": "„Meine Leute“: Geburtstage der nächsten 7 Tage in „Heute“ zeigen, wenn sie nicht schon im Kalender stehen. Nur auf dem Gerät der Person. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
+      "property_order": 1155,
+      "options": {
+        "infoText": "Key: PeopleInToday"
+      },
+      "anyOf": [
+        {
+          "type": "null",
+          "title": "Nicht konfiguriert"
+        },
+        {
+          "title": "Konfiguriert",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "BankAmountsHidden": {
+      "title": "BankAmountsHidden",
+      "description": "„Konten und Bank“ (Modul aus der Galerie): Beträge verbergen, auch für VoiceOver. Die Prüfung vor dem Sichern eines Auszugs und der Export zeigen sie weiter. Gesetzt: Schalter „Beträge verbergen“ im Modul gesperrt. Die IT sieht nie, was im Modul steht. Standard: false.",
+      "property_order": 1160,
+      "options": {
+        "infoText": "Key: BankAmountsHidden"
       },
       "anyOf": [
         {
@@ -4403,7 +4783,7 @@
     "EmergencyFolderInToday": {
       "title": "EmergencyFolderInToday",
       "description": "„Notfallmappe“: höchstens einmal im Jahr in „Heute“ daran erinnern, sie durchzusehen, ohne Einzelheiten. Gesetzt: Schalter in den Einstellungen des Moduls gesperrt. Standard: true.",
-      "property_order": 1065,
+      "property_order": 1165,
       "options": {
         "infoText": "Key: EmergencyFolderInToday"
       },
@@ -4422,7 +4802,7 @@
     "EmergencyFolderReviewMonths": {
       "title": "EmergencyFolderReviewMonths",
       "description": "„Notfallmappe“: nach so vielen Monaten ohne Bestätigung steht ein Punkt auf „Prüfen“ (1 bis 60). Gesetzt: Auswahl in den Einstellungen des Moduls gesperrt. Die IT sieht nie, was in der Mappe steht. Standard: 12.",
-      "property_order": 1070,
+      "property_order": 1170,
       "options": {
         "infoText": "Key: EmergencyFolderReviewMonths"
       },
@@ -4440,7 +4820,7 @@
     "SkillsDirectory": {
       "title": "SkillsDirectory",
       "description": "Ordner mit Firmen-Fähigkeiten auf dem Mac, etwa per Paket verteilt: je Unterordner eine SKILL.md mit Dateien. odAI liest ihn nur und prüft jede Fähigkeit wie beim Import. Firmen-Fähigkeiten gehen vor eigenen mit gleichem Namen. Standard: –.",
-      "property_order": 1075,
+      "property_order": 1175,
       "options": {
         "infoText": "Key: SkillsDirectory"
       },
@@ -4458,7 +4838,7 @@
     "SkillScriptsEnabled": {
       "title": "SkillScriptsEnabled",
       "description": "Skripte von Fähigkeiten in einer abgeschotteten Linux-VM ausführen (Apples „container“, muss installiert sein). Jeder Lauf braucht eine Freigabe. Gesetzt: Schalter unter Einstellungen › Fähigkeiten › Skripte gesperrt. Standard: false.",
-      "property_order": 1080,
+      "property_order": 1180,
       "options": {
         "infoText": "Key: SkillScriptsEnabled"
       },
@@ -4477,7 +4857,7 @@
     "SkillScriptImage": {
       "title": "SkillScriptImage",
       "description": "Container-Image (OCI) für Skripte, etwa ein eigenes mit freigegebenen Bibliotheken. Braucht python3, sh und bei Bedarf node, ruby, perl, php. Standard: docker.io/library/python:3.13-alpine.",
-      "property_order": 1085,
+      "property_order": 1185,
       "options": {
         "infoText": "Key: SkillScriptImage"
       },
@@ -4496,7 +4876,7 @@
     "SkillScriptNetwork": {
       "title": "SkillScriptNetwork",
       "description": "Netz im Container für Skripte. false: kein Internet und kein eigenes Netz (startet nur, wenn die installierte Version das Netz abschalten kann). Standard: false.",
-      "property_order": 1090,
+      "property_order": 1190,
       "options": {
         "infoText": "Key: SkillScriptNetwork"
       },
@@ -4515,7 +4895,7 @@
     "SkillScriptTimeoutSeconds": {
       "title": "SkillScriptTimeoutSeconds",
       "description": "Höchstlaufzeit eines Skripts in Sekunden (5 bis 1800). Danach wird die VM beendet. Standard: 60.",
-      "property_order": 1095,
+      "property_order": 1195,
       "options": {
         "infoText": "Key: SkillScriptTimeoutSeconds"
       },
@@ -4534,7 +4914,7 @@
     "SkillScriptMemoryMB": {
       "title": "SkillScriptMemoryMB",
       "description": "Arbeitsspeicher der Skript-VM in MB (256 bis 16384). Standard: 1024.",
-      "property_order": 1100,
+      "property_order": 1200,
       "options": {
         "infoText": "Key: SkillScriptMemoryMB"
       },
@@ -4553,7 +4933,7 @@
     "SkillScriptAutoInstall": {
       "title": "SkillScriptAutoInstall",
       "description": "odAI darf Apples „container“ selbst einrichten: signiertes Paket von GitHub laden, Signatur und Team-ID prüfen, den macOS-Installer öffnen (Admin-Passwort gibt die Person dort ein) und „container“ starten. false: Admins verteilen das Paket selbst; odAI zeigt dann nur den Zustand. Standard: true.",
-      "property_order": 1105,
+      "property_order": 1205,
       "options": {
         "infoText": "Key: SkillScriptAutoInstall"
       },
@@ -4572,7 +4952,7 @@
     "SkillScriptSaveToProject": {
       "title": "SkillScriptSaveToProject",
       "description": "Ergebnisdateien eines Skripts (out/) im Projekt des Chats speichern: im Arbeitsordner des Projekts, sonst unter den Dateien des Projekts. false: nur im temporären Ordner. Gesetzt: Schalter gesperrt. Standard: true.",
-      "property_order": 1110,
+      "property_order": 1210,
       "options": {
         "infoText": "Key: SkillScriptSaveToProject"
       },
@@ -4591,7 +4971,7 @@
     "SkillScriptCloudModels": {
       "title": "SkillScriptCloudModels",
       "description": "Skripte von Fähigkeiten auch mit Cloud-Modellen ausführen, die Werkzeuge aufrufen können. Das Modell bekommt dann nur run_skill_script und read_skill_file; jeder Lauf braucht eine Freigabe, Ausgaben werden vor der Cloud bereinigt. Gesetzt: Schalter gesperrt. Standard: false.",
-      "property_order": 1115,
+      "property_order": 1215,
       "options": {
         "infoText": "Key: SkillScriptCloudModels"
       },
@@ -4610,7 +4990,7 @@
     "SSOIssuer": {
       "title": "SSOIssuer",
       "description": "OpenID-Connect-Aussteller für die Firmen-Anmeldung. Standard: –.",
-      "property_order": 1120,
+      "property_order": 1220,
       "options": {
         "infoText": "Key: SSOIssuer"
       },
@@ -4628,7 +5008,7 @@
     "SSOClientID": {
       "title": "SSOClientID",
       "description": "Client-ID der App-Registrierung (öffentlicher Client, ohne Geheimnis). Standard: –.",
-      "property_order": 1125,
+      "property_order": 1225,
       "options": {
         "infoText": "Key: SSOClientID"
       },
@@ -4646,7 +5026,7 @@
     "SSOGroupClaim": {
       "title": "SSOGroupClaim",
       "description": "Claim mit den Gruppen. Standard: groups.",
-      "property_order": 1130,
+      "property_order": 1230,
       "options": {
         "infoText": "Key: SSOGroupClaim"
       },
@@ -4665,7 +5045,7 @@
     "SSOScopes": {
       "title": "SSOScopes",
       "description": "Zusätzliche Berechtigungen. Ohne Angabe bei Entra: Files.Read.All und Sites.Read.All. Standard: –.",
-      "property_order": 1135,
+      "property_order": 1235,
       "options": {
         "infoText": "Key: SSOScopes"
       },
@@ -4686,7 +5066,7 @@
     "AllowSharePoint": {
       "title": "AllowSharePoint",
       "description": "false: keine SharePoint/OneDrive-Quellen und keine Graph-Berechtigungen; vorhandene Quellen sind sofort nicht mehr durchsuchbar. Standard: true.",
-      "property_order": 1140,
+      "property_order": 1240,
       "options": {
         "infoText": "Key: AllowSharePoint"
       },
@@ -4705,7 +5085,7 @@
     "BlockedKnowledgeSources": {
       "title": "BlockedKnowledgeSources",
       "description": "Quellarten für Wissenssammlungen, die abgeschaltet sind. Vorhandene Quellen dieser Art fallen aus dem Index. Standard: keine.",
-      "property_order": 1145,
+      "property_order": 1245,
       "options": {
         "infoText": "Key: BlockedKnowledgeSources"
       },
@@ -4742,7 +5122,7 @@
     "TeamKnowledgeCloudPolicy": {
       "title": "TeamKnowledgeCloudPolicy",
       "description": "Mindest-Cloud-Stufe für Team-Wissen vom Node: localOnly (Treffer nie an Cloud-Modelle), redacted (Cloud mit Ersetzen) oder allowed. Verschärft nur; gilt die strengere Stufe aus Node und Profil. Standard: Stufe des Nodes.",
-      "property_order": 1150,
+      "property_order": 1250,
       "options": {
         "infoText": "Key: TeamKnowledgeCloudPolicy"
       },
@@ -4765,7 +5145,7 @@
     "GoogleDriveClientID": {
       "title": "GoogleDriveClientID",
       "description": "Client-ID der App-Registrierung bei Google Drive für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
-      "property_order": 1155,
+      "property_order": 1255,
       "options": {
         "infoText": "Key: GoogleDriveClientID"
       },
@@ -4783,7 +5163,7 @@
     "DropboxClientID": {
       "title": "DropboxClientID",
       "description": "Client-ID der App-Registrierung bei Dropbox (App key) für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
-      "property_order": 1160,
+      "property_order": 1260,
       "options": {
         "infoText": "Key: DropboxClientID"
       },
@@ -4801,7 +5181,7 @@
     "NotionClientID": {
       "title": "NotionClientID",
       "description": "Client-ID der App-Registrierung bei Notion für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
-      "property_order": 1165,
+      "property_order": 1265,
       "options": {
         "infoText": "Key: NotionClientID"
       },
@@ -4819,7 +5199,7 @@
     "ConfluenceClientID": {
       "title": "ConfluenceClientID",
       "description": "Client-ID der App-Registrierung bei Atlassian (Confluence) für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
-      "property_order": 1170,
+      "property_order": 1270,
       "options": {
         "infoText": "Key: ConfluenceClientID"
       },
@@ -4837,7 +5217,7 @@
     "GitHubClientID": {
       "title": "GitHubClientID",
       "description": "Client-ID der App-Registrierung bei GitHub für die Anmeldung per OAuth. Sperrt das Feld in odAI. Standard: –.",
-      "property_order": 1175,
+      "property_order": 1275,
       "options": {
         "infoText": "Key: GitHubClientID"
       },
@@ -4855,7 +5235,7 @@
     "AllowSameAccountPairing": {
       "title": "AllowSameAccountPairing",
       "description": "false: keine Kopplung mit einem Node ohne Code, auch wenn Gerät und Node denselben privaten Apple Account nutzen. Auf verwalteten Geräten ohnehin aus. Standard: true.",
-      "property_order": 1180,
+      "property_order": 1280,
       "options": {
         "infoText": "Key: AllowSameAccountPairing"
       },
@@ -4874,7 +5254,7 @@
     "AllowCoreAI": {
       "title": "AllowCoreAI",
       "description": "false: Core AI (Vorschau) bleibt aus und lässt sich nicht einschalten; Core-AI-Modelle erscheinen nicht in der Modellauswahl und lassen sich nicht übernehmen. Standard: Die Person darf es selbst einschalten. Standard: true.",
-      "property_order": 1185,
+      "property_order": 1285,
       "options": {
         "infoText": "Key: AllowCoreAI"
       },
@@ -4893,7 +5273,7 @@
     "CoreAIEnabled": {
       "title": "CoreAIEnabled",
       "description": "Erzwingt Core AI (Vorschau) an (true) oder aus (false); der Schalter ist dann gesperrt. AllowCoreAI = false und NodeOnly gehen vor. Wirkt sofort, ohne Neustart. Ohne passendes System (27.2) oder genug Arbeitsspeicher bleibt Core AI trotzdem aus. Standard: aus, die Person entscheidet.",
-      "property_order": 1190,
+      "property_order": 1290,
       "options": {
         "infoText": "Key: CoreAIEnabled"
       },
@@ -4911,7 +5291,7 @@
     "CoreAIModels": {
       "title": "CoreAIModels",
       "description": "Nur diese Core-AI-Modelle übernehmen und nutzen (Katalog-IDs: qwen3.5-2b, qwen3.5-4b, gemma-4-e2b, qwen3-embedding-0.6b). Leere Liste: keines. Schon übernommene, nicht erlaubte Modelle verschwinden sofort aus der Modellauswahl. Standard: alle.",
-      "property_order": 1195,
+      "property_order": 1295,
       "options": {
         "infoText": "Key: CoreAIModels"
       },
@@ -4932,7 +5312,7 @@
     "AllowCoreAICommunityBundles": {
       "title": "AllowCoreAICommunityBundles",
       "description": "false: keine fertigen Core-AI-Bündel der Community von Hugging Face (nicht von Apple). Dann nur eigene Exporte (Ordner) und Bündel, die der Node mit Apples Rezepten baut und verteilt. Geladen wird sonst nur ein fest geprüfter Commit; ModelAllowList, ModelBlockList, CoreAIModels und der Firmen-Spiegel gelten auch hier. Standard: true.",
-      "property_order": 1200,
+      "property_order": 1300,
       "options": {
         "infoText": "Key: AllowCoreAICommunityBundles"
       },
@@ -4951,7 +5331,7 @@
     "DebugLoggingEnabled": {
       "title": "DebugLoggingEnabled",
       "description": "Ausführliche Protokolle (Debug/Info) in der Konsole. Fehler und Warnungen protokolliert odAI immer. Gesetzt: Schalter „Ausführliche Protokolle“ unter „Diagnose und Support“ gesperrt. Inhalte, Codes und Schlüssel stehen nie im Protokoll. Standard: false.",
-      "property_order": 1205,
+      "property_order": 1305,
       "options": {
         "infoText": "Key: DebugLoggingEnabled"
       },
@@ -4970,7 +5350,7 @@
     "AllowDiagnosticsExport": {
       "title": "AllowDiagnosticsExport",
       "description": "false: „Diagnosedaten exportieren …“ ist ausgeblendet. Der Export ist geschwärzt (keine Inhalte, Codes, E-Mails) und geht nur an jemanden, wenn die Person ihn selbst teilt. Standard: true.",
-      "property_order": 1210,
+      "property_order": 1310,
       "options": {
         "infoText": "Key: AllowDiagnosticsExport"
       },
@@ -4989,7 +5369,7 @@
     "ReplyAutoRetry": {
       "title": "ReplyAutoRetry",
       "description": "Fehler bei Antworten: Wie oft odAI nach einem Netz- oder Serverfehler (auch Limit 429) still wiederholt, bevor Text zu sehen ist: 0 (aus), 1 oder 2. Gesetzt: in den Einstellungen gesperrt. Standard: 1.",
-      "property_order": 1215,
+      "property_order": 1315,
       "options": {
         "infoText": "Key: ReplyAutoRetry"
       },
@@ -5008,7 +5388,7 @@
     "ReplyRetryDelaySeconds": {
       "title": "ReplyRetryDelaySeconds",
       "description": "Wartezeit vor dem stillen Wiederholen in Sekunden (1 bis 30). Verlangt der Anbieter mit Retry-After länger, gilt dessen Wert (bis 60 s). Standard: 2.",
-      "property_order": 1220,
+      "property_order": 1320,
       "options": {
         "infoText": "Key: ReplyRetryDelaySeconds"
       },
@@ -5027,7 +5407,7 @@
     "ReplyFallback": {
       "title": "ReplyFallback",
       "description": "Rückfall auf ein anderes Modell: off (aus), sameTier (lokal nur auf lokal, Cloud nur auf Cloud), localAllowed (zusätzlich Cloud auf lokal), cloudAllowed (auch lokal auf Cloud). Lokal auf Cloud nie, wenn Routing-Stufe, Fokus, Team-Wissen, fehlende Zustimmung oder MDM das verbieten. Standard: sameTier.",
-      "property_order": 1225,
+      "property_order": 1325,
       "options": {
         "infoText": "Key: ReplyFallback"
       },
@@ -5052,7 +5432,7 @@
     "ReplyFallbackOrder": {
       "title": "ReplyFallbackOrder",
       "description": "Bevorzugte Ausweichmodelle in dieser Reihenfolge (Anbieter-IDs, Node-Modelle wie auto oder Anzeigenamen). Nicht genannte folgen danach. Standard: automatisch.",
-      "property_order": 1230,
+      "property_order": 1330,
       "options": {
         "infoText": "Key: ReplyFallbackOrder"
       },
@@ -5073,7 +5453,7 @@
     "ReplyShowResendButton": {
       "title": "ReplyShowResendButton",
       "description": "Knopf „Nochmal senden“ unter der Fehlerzeile zeigen. Standard: true.",
-      "property_order": 1235,
+      "property_order": 1335,
       "options": {
         "infoText": "Key: ReplyShowResendButton"
       },
@@ -5092,7 +5472,7 @@
     "ReplyKeepPartialAnswer": {
       "title": "ReplyKeepPartialAnswer",
       "description": "Bricht eine Antwort mittendrin ab, bleibt der bisherige Text stehen. false: Die Teilantwort wird entfernt. Standard: true.",
-      "property_order": 1240,
+      "property_order": 1340,
       "options": {
         "infoText": "Key: ReplyKeepPartialAnswer"
       },
@@ -5111,7 +5491,7 @@
     "ReplyFailureReporting": {
       "title": "ReplyFailureReporting",
       "description": "Fehler an den Admin des Nodes melden: off, countOnly (nur Zähler je Fehlerart) oder withText (zusätzlich die gekürzte Fehlermeldung, nie Frage oder Antwort). Der Node zeigt sie in der Live-Ansicht. Standard: countOnly.",
-      "property_order": 1245,
+      "property_order": 1345,
       "options": {
         "infoText": "Key: ReplyFailureReporting"
       },

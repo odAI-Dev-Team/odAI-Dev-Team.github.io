@@ -2157,7 +2157,7 @@
     },
     "RouterDecider": {
       "title": "RouterDecider",
-      "description": "Who estimates difficulty: heuristic (rules, no model), apple (Apple on-device), decision (Decision 3.0 router model, a separate package of about 1.5 GB, macOS 27.2 or later). If the package is missing, Apple on-device estimates and the overview shows “Router model missing”. Default: apple.",
+      "description": "Who estimates difficulty: heuristic (rules, no model), apple (Apple on-device), decision (router model, a separate package of about 1.5 GB, macOS 27.2 or later). If the package is missing, Apple on-device estimates and the overview shows “Router model missing”. Default: apple.",
       "property_order": 460,
       "options": {
         "infoText": "Key: RouterDecider"
