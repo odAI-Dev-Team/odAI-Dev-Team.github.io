@@ -19,7 +19,7 @@
 </div></header>
 <main>
 <div class="wrap docs" style="grid-template-columns:1fr"><article><h1>Privacy Policy</h1>
-<p>Last updated: 28 December 2026</p>
+<p>Last updated: 29 December 2026</p>
 <h2 id="controller">1. Controller</h2>
 <p>Alexander Wolpert, Teisnacher Str. 10, 10318 Berlin, Germany, email:
 odAIDevTeam@icloud.com. No data protection officer is appointed, as none
@@ -279,80 +279,117 @@ organization’s agreements with that provider.</p>
 <p>5.16 Modules. Modules add views, instructions and fixed data sources
 to odAI. odAI comes with the modules “Letters and Deadlines”,
 “Commitments”, “Inbox”, “Trips”, “Learn”, “Household”, “Family
-Chronicle”, “Tenders”, “Lesson Series”, “Onboarding”, “Orders” and
-“Emergency Folder”; all are off by default. odAI stores their entries on
-your device. If iCloud sync is on, Apple syncs your commitments, texts
-and links in the inbox, trips and bookings, flashcards and learning
-progress, devices and maintenance, and your module layout through your
-private iCloud (see 5.2). Files in the inbox, travel receipts, learning
-sources and device documents stay on this device only. Bookings,
-documents and learning sources are read by the Apple model on your
-device, never by a node or the cloud. Letters, their questions, drafts
-and reminders stay on this device only; they never go to a node or the
-cloud and are only included in backups if you turn on “Include Local
-Modules”. If you add a deadline to your calendar, its title and day
-leave odAI. After a meeting, Apple’s model on your device reads the
-transcript and suggests commitments; suggestions stay on the device
-only, for 14 days. If you ask about your commitments, odAI uses a model
-on your device where possible, otherwise it asks before sending. Family
-Chronicle: a recording only starts once you enter the consent of the
-person telling the story; odAI records when. The transcript is made on
-your device. Apple syncs texts and details through your private iCloud;
-audio files and photos stay on the device you added them with and are
-not in the odAI backup. If “Keep Audio File” is off, odAI deletes the
-audio file once you have checked the transcript. Exported photos contain
-no location. Tenders: documents are read by the Apple model on your
-device, never by a node or the cloud. Apple syncs the list, status,
-dates and notes through your private iCloud; documents and passages stay
-on the device. If you share a tender with your team through a node, the
-whole list, the passages and the documents go to your organization’s
-node (see 5.7) and out of your iCloud. They are stored there and in the
-node’s backups, people on your team see them, and the node logs who
-gives whom access. When you stop sharing, the node deletes the tender
-together with its documents. Lesson Series: suggestions are made by the
-Apple model on your device, never by a node or the cloud; the module
-doesn’t store information about individual children. Apple syncs series
-through your private iCloud; curriculum and documents stay on the
-device. If you share a series on a node in school mode with teachers on
-your team, the series, its lessons and the passages you applied go to
-the node and out of your iCloud; student accounts never see them.
-Onboarding: an onboarding plan is stored on your company’s node (see
-5.7), and only the new person and their buddy can see it. odAI doesn’t
-rate anyone. The node and devices delete a plan after the set period
-following the last step, 30 days by default; it remains in the node’s
-backups until they expire. Questions to company knowledge are answered
-by the Apple model on the device; questions and answers are not stored.
-Orders: receipts are read by the Apple model on your device; odAI
-doesn’t query any parcel service and doesn’t open links. Apple syncs
-orders through your private iCloud; amounts and receipts stay on the
-device. Emergency Folder: it stays on this device only, locked with Face
-ID, Touch ID or the device passcode, and never goes to a node or the
-cloud. An exported PDF is only protected by a password you set.
-Appointments in the inbox: appointments are recognized by the Apple
-model on your device; odAI only adds them to Apple Calendar after you
-check them and never sends invitations or replies. Apple Mail (odAI Pro
-only, off by default): if you turn on suggestions from Mail, odAI only
-reads the mailboxes you choose, only on this Mac, without attachments,
-and doesn’t keep email addresses. For this, odAI Pro needs Full Disk
-Access, which macOS grants for all files on the Mac. Include Local
-Modules (off by default): if you turn it on, modules that live only on
-the device, such as letters and the emergency folder, go into your
-backup encrypted. If your organization has set a recovery certificate,
-they stay out.</p>
-<p>The module gallery is on by default. You can turn it off under
-Settings › General, organizations via MDM. When it is on, odAI loads the
-directory of modules and the list of blocked modules from GitHub
-(GitHub, Inc., USA). GitHub receives your IP address and technical
-access data. odAI does not transmit how you use a module. If an
-installed module is on the block list, odAI switches it off on your
-device; we do not learn about this. When the gallery is off, odAI loads
-neither the directory nor the block list. Modules that are already
-blocked stay blocked, but new blocks do not reach your device; odAI
-tells you this when you turn the gallery off. We load the directory and
-the block list based on our legitimate interest (point f) in showing you
-current modules and protecting you from dangerous ones. Transfers to the
-USA rely on GitHub’s certification under the <span class="nw">EU-US</span> Data Privacy
-Framework.</p>
+Chronicle”, “Tenders”, “Lesson Series”, “Onboarding”, “Orders”,
+“Emergency Folder”, “Receipts and Tax”, “Time Report”, “Jobs”,
+“Feedback”, “Publications” and “My People”; all are off by default. odAI
+stores their entries on your device. For each module you choose under
+“Storage Location” whether new entries stay on this device only or, with
+iCloud sync on, reach your other devices through your private iCloud
+(see 5.2); organizations can set this via MDM. In iCloud, odAI stores
+the title and content of entries with additional encryption: always for
+letters, receipts, times, jobs, publications and modules from the
+gallery, and for the others once you agree after updating your devices.
+Apple syncs your module layout the same way. Originals such as PDFs,
+photos and audio files and the passages read from them stay on the
+device where you added them, unless you turn on “Originals in iCloud
+Too” for a module; they then go to your iCloud encrypted. Where this
+section says that originals, documents, receipts, photos or audio files
+stay on the device, this applies as long as that choice is off. The
+emergency folder always stays on this device only. Files in the inbox
+always stay on the device; travel receipts, learning sources and device
+documents stay there as long as “Originals in iCloud Too” is off.
+Bookings, documents and learning sources are read by the Apple model on
+your device, never by a node or the cloud. Letters, their questions,
+drafts and reminders never go to a node or a cloud model. They only go
+to your iCloud if you choose “on all devices” for the module, and then
+always encrypted; if they are on the device only, they are only included
+in backups if you turn on “Include Local Modules”. If you add a deadline
+to your calendar, its title and day leave odAI. After a meeting, Apple’s
+model on your device reads the transcript and suggests commitments;
+suggestions stay on the device only, for 14 days. If you ask about your
+commitments, odAI uses a model on your device where possible, otherwise
+it asks before sending. Family Chronicle: a recording only starts once
+you enter the consent of the person telling the story; odAI records
+when. The transcript is made on your device. Apple syncs texts and
+details through your private iCloud; audio files and photos stay on the
+device you added them with and are not in the odAI backup. If “Keep
+Audio File” is off, odAI deletes the audio file once you have checked
+the transcript. Exported photos contain no location. Tenders: documents
+are read by the Apple model on your device, never by a node or the
+cloud. Apple syncs the list, status, dates and notes through your
+private iCloud; documents and passages stay on the device. If you share
+a tender with your team through a node, the whole list, the passages and
+the documents go to your organization’s node (see 5.7) and out of your
+iCloud. They are stored there and in the node’s backups, people on your
+team see them, and the node logs who gives whom access. When you stop
+sharing, the node deletes the tender together with its documents. Lesson
+Series: suggestions are made by the Apple model on your device, never by
+a node or the cloud; the module doesn’t store information about
+individual children. Apple syncs series through your private iCloud;
+curriculum and documents stay on the device. If you share a series on a
+node in school mode with teachers on your team, the series, its lessons
+and the passages you applied go to the node and out of your iCloud;
+student accounts never see them. Onboarding: an onboarding plan is
+stored on your company’s node (see 5.7), and only the new person and
+their buddy can see it. odAI doesn’t rate anyone. The node and devices
+delete a plan after the set period following the last step, 30 days by
+default; it remains in the node’s backups until they expire. Questions
+to company knowledge are answered by the Apple model on the device;
+questions and answers are not stored. Orders: receipts are read by the
+Apple model on your device; odAI doesn’t query any parcel service and
+doesn’t open links. Apple syncs orders through your private iCloud;
+amounts and receipts stay on the device. Emergency Folder: it stays on
+this device only, locked with Face ID, Touch ID or the device passcode,
+and never goes to a node or the cloud. An exported PDF is only protected
+by a password you set. Appointments in the inbox: appointments are
+recognized by the Apple model on your device; odAI only adds them to
+Apple Calendar after you check them and never sends invitations or
+replies. Apple Mail (odAI Pro only, off by default): if you turn on
+suggestions from Mail, odAI only reads the mailboxes you choose, only on
+this Mac, without attachments, and doesn’t keep email addresses. For
+this, odAI Pro needs Full Disk Access, which macOS grants for all files
+on the Mac. Include Local Modules (off by default): if you turn it on,
+modules that live only on the device, such as letters and the emergency
+folder, go into your backup encrypted. If your organization has set a
+recovery certificate, they stay out. Receipts and Tax: receipts are read
+by the Apple model on your device, never by a node or the cloud; odAI
+suggests the category from earlier receipts and you confirm it. odAI
+does not send the folder anywhere. Time Report: odAI only reads
+calendars you choose, and only the title and time of events, never
+location, notes or attendees. Only what you confirm is stored; your
+organization sees none of it. Jobs: odAI does not issue invoices and
+sees no account; documents stay on the device. Feedback: a model on your
+device suggests topics, and only what you confirm is stored. If you
+share a list through your organization’s node, its entries go to the
+node (see 5.7) and the people you share with see them. Publications:
+drafts and image descriptions are written by the model you use in chat,
+so depending on your settings also a node or a cloud model (see 5.3 to
+5.7); your organization can require an <span class="nw">on-device</span> model. odAI publishes
+nothing itself. My People: it contains only what you enter yourself;
+odAI does not analyze messages, emails or chats and does not pass the
+entries to any node, cloud model or team. Only what you select goes into
+a chat. Detect Routines (off by default): odAI looks on the device,
+without a language model, through your own questions from the last eight
+weeks for recurring ones and stores only references.</p>
+<p>The module gallery is on by default. You can turn it off in Settings,
+organizations via MDM. When it is on, odAI loads the directory of
+modules, the list of blocked modules and the modules you install from
+GitHub (GitHub, Inc., USA). GitHub receives your IP address and
+technical access data and can see which module you load. odAI does not
+transmit how you use a module. If an installed module is on the block
+list, odAI switches it off on your device; we do not learn about this.
+When the gallery is off, odAI loads neither the directory nor the block
+list. Modules that are already blocked stay blocked, but new blocks do
+not reach your device; odAI tells you this when you turn the gallery
+off. When you load a module, the legal basis is providing the feature
+you requested (Art. 6(1)(b) GDPR). Other modules cannot see a gallery
+module’s entries. The “Accounts and Banking” module reads bank
+statements you choose only on the Mac and does not keep the file; the
+transactions stay on your Mac, and the module has no connection to the
+internet or your bank. We load the directory and the block list based on
+our legitimate interest (point f) in showing you current modules and
+protecting you from dangerous ones. Transfers to the USA rely on
+GitHub’s certification under the <span class="nw">EU-US</span> Data Privacy Framework.</p>
 <p>5.16a Submitting modules. You submit a module through your GitHub
 account. We process your GitHub name, your account number, your
 contribution and our related correspondence to review the module,
