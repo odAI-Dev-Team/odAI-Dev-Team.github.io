@@ -93,7 +93,7 @@ section.alt .card { background: var(--bg); }
 footer { border-top: 1px solid var(--separator); padding: 28px 0 40px; color: var(--secondary); font-size: 12px; }
 footer .wrap { display: flex; gap: 24px; flex-wrap: wrap; justify-content: space-between; }
 footer a { color: var(--secondary); }
-footer nav { display: flex; gap: 18px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .placeholder { background: color-mix(in srgb, var(--orange) 22%, transparent); border-radius: 4px; padding: 0 4px; }
 
 /* Dokumentation */
