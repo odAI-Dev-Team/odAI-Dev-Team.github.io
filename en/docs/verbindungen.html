@@ -88,13 +88,15 @@
 <p>We haven't yet gone through the steps with a real Apple TV, with MDM and with the Xcode profile on devices. If something doesn't work, <a href="mailto:odAIDevTeam@icloud.com">write to us</a>.</p>
 
 <h2 id="address">Which address to use for the node</h2>
-<p>If the node creates its own certificate, use one of these addresses:</p>
+<p>With the node's own certificate, devices reach it using:</p>
 <ul>
-  <li>the IP address, also on the go over VPN,</li>
-  <li>the Mac's short name without a dot, for example <code>studio</code>,</li>
-  <li>a name ending in <code>.local</code>, for example <code>studio.local</code>.</li>
+  <li>a private IP address: <code>10.…</code>, <code>172.16.…</code> to <code>172.31.…</code>, <code>192.168.…</code> or private IPv6 addresses starting with <code>fd…</code>,</li>
+  <li>a name ending in <code>.local</code>, for example <code>studio.local</code>,</li>
+  <li>the Mac's short name without a dot, for example <code>studio</code>.</li>
 </ul>
-<p>A full name such as <code>node.company.com</code> doesn't connect, even if you confirmed the fingerprint. You only see a general TLS error. For a name like this, the node needs a <a href="#it">certificate from your company</a>.</p>
+<p>This also applies on the go if your VPN uses addresses like these.</p>
+<p>For other names and addresses, the node needs a <a href="#it">certificate that the devices trust</a> and that contains this address. This affects names such as <code>node.company.com</code> or those with <code>.lan</code>, <code>.internal</code> and <code>home.arpa</code>, public IP addresses, including port forwarding, and VPNs that assign addresses from <code>100.64.…</code> to <code>100.127.…</code>. Otherwise no connection is made, even if you confirmed the fingerprint, and you only see a general TLS error.</p>
+<p>We checked this on a Mac, not yet on an iPhone.</p>
 
 <h2 id="not-encrypted">What isn't encrypted</h2>
 <ul>
@@ -108,7 +110,7 @@
 <h2 id="it">For IT</h2>
 <ul>
   <li><b>Your own certificate:</b> deploy it with its private key via MDM to the node's Mac and set <code>NodeCertificateName</code> there. The steps are under <a href="node.html#xcode-direct">Company certificate</a>.</li>
-  <li><b>Full name:</b> if devices should reach the node under a name such as <code>node.company.com</code>, the certificate must contain this name and the devices must trust the certificate, for example through your company CA via MDM. We haven't tried this with a company CA yet.</li>
+  <li><b>Other names and addresses:</b> if devices should reach the node under <code>node.company.com</code>, for example, the certificate must contain this address and the devices must trust the certificate, for example through your company CA via MDM. We haven't tried this with a company CA yet.</li>
   <li><b>Fingerprint in the profile:</b> with <code>NodeCertificateFingerprint</code>, devices trust the node without asking and connect to no other node.</li>
   <li><b>Watch the expiry date:</b> the node reports 30, 14 and 3 days ahead that its certificate expires. You set where this message goes under <a href="node.html#alerts">Alerts</a>.</li>
   <li><b>Xcode:</b> <b>Reset Certificate…</b> in the Xcode section only affects Xcode access. After that, every developer Mac needs a new profile.</li>
@@ -125,7 +127,7 @@
 <div class="pager"><a href="it-datenschutz.html">← For IT and Data Protection</a><span></span></div>
 </article>
 </div>
-<dialog class="ds" aria-label="Search documentation" data-index="../../assets/suche-en.js?v=b4bc8d99" data-ui="{&quot;hint&quot;: &quot;Search for a topic, a setting or an MDM key.&quot;, &quot;none&quot;: &quot;No results for “{q}”&quot;, &quot;none2&quot;: &quot;Check the spelling or try a more general word.&quot;, &quot;some&quot;: &quot;Not every word was found. Closest matches:&quot;, &quot;count1&quot;: &quot;1 result&quot;, &quot;count&quot;: &quot;{n} results&quot;, &quot;error&quot;: &quot;Search could not be loaded. Reload the page.&quot;, &quot;loading&quot;: &quot;Loading search …&quot;}">
+<dialog class="ds" aria-label="Search documentation" data-index="../../assets/suche-en.js?v=b4a9a63f" data-ui="{&quot;hint&quot;: &quot;Search for a topic, a setting or an MDM key.&quot;, &quot;none&quot;: &quot;No results for “{q}”&quot;, &quot;none2&quot;: &quot;Check the spelling or try a more general word.&quot;, &quot;some&quot;: &quot;Not every word was found. Closest matches:&quot;, &quot;count1&quot;: &quot;1 result&quot;, &quot;count&quot;: &quot;{n} results&quot;, &quot;error&quot;: &quot;Search could not be loaded. Reload the page.&quot;, &quot;loading&quot;: &quot;Loading search …&quot;}">
 <div class="ds-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="text" role="combobox" aria-expanded="false" aria-controls="ds-list" aria-autocomplete="list" aria-label="Search documentation" placeholder="Search documentation" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" class="ds-clear" aria-label="Clear text" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg></button><button type="button" class="ds-close">Close</button></div>
 <p class="ds-msg" role="status"></p>
 <div class="ds-list" id="ds-list" role="listbox" aria-label="Search documentation"></div>
