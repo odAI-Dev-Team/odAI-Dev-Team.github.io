@@ -3,7 +3,7 @@
 <!--
   Beispielprofil für odAI Node auf dem Server-Mac.
   Werte in GROSSBUCHSTABEN ersetzen. Im MDM als „Custom Settings“ für die Domain de.odAI.Node hinterlegen.
-  Alle Schlüssel und ihre Bedeutung: https://odai-dev-team.github.io/docs/verteilung.html
+  Alle Schlüssel und ihre Bedeutung: mdm/README.md
 -->
 <plist version="1.0">
 <dict>

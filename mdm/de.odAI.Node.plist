@@ -146,6 +146,12 @@
 <string>/Users/Shared/odAI-Audit</string>
 <key>EnrollmentRequiresAppAttest</key>
 <true/>
+<key>SignInAttemptsPerSender</key>
+<integer>60</integer>
+<key>PendingConnectionsPerSender</key>
+<integer>300</integer>
+<key>RequestHeaderSeconds</key>
+<integer>15</integer>
 <key>NodeImageRedaction</key>
 <string>redact</string>
 <key>NodeRedactionKinds</key>
@@ -243,6 +249,8 @@
 <true/>
 <key>DeviceToolsRouting</key>
 <string>deviceData</string>
+<key>CloudDeviceTools</key>
+<string>unredacted</string>
 <key>SharedLists</key>
 <false/>
 <key>ActionToolThreshold</key>
@@ -283,8 +291,8 @@
 <string>https://firma.openai.azure.com/openai/v1/</string>
 <key>AzureOpenAIDeployments</key>
 <array>
-  <string>chat-eu</string>
-  <string>chat-klein-eu</string>
+  <string>gpt-5-eu</string>
+  <string>gpt-5-mini-eu</string>
 </array>
 <key>AzureOpenAIDataZone</key>
 <string>eu</string>
@@ -330,6 +338,74 @@
 <true/>
 <key>AutoModelSwapSuggestions</key>
 <true/>
+<key>RecommendationPacks</key>
+<array>
+  <dict>
+    <key>ID</key>
+    <string>kanzlei-nord</string>
+    <key>Name</key>
+    <string>Kanzlei Nord</string>
+    <key>Summary</key>
+    <string>Verträge gründlich, Mandantendaten nur ersetzt in die Cloud.</string>
+    <key>Privacy</key>
+    <string>redacted</string>
+    <key>Budget</key>
+    <string>quality</string>
+    <key>Speed</key>
+    <string>thorough</string>
+    <key>Tasks</key>
+    <array>
+      <string>reviewContract</string>
+      <string>summarize</string>
+    </array>
+  </dict>
+</array>
+<key>TaskCatalog</key>
+<array>
+  <dict>
+    <key>Task</key>
+    <string>shortMessage</string>
+    <key>Examples</key>
+    <array>
+      <string>Schreib eine kurze Absage für einen Termin am Montag.</string>
+    </array>
+  </dict>
+  <dict>
+    <key>Task</key>
+    <string>creative</string>
+    <key>Hidden</key>
+    <true/>
+  </dict>
+  <dict>
+    <key>ID</key>
+    <string>ausschreibung</string>
+    <key>Name</key>
+    <string>Ausschreibung prüfen</string>
+    <key>NameEN</key>
+    <string>Review tender</string>
+    <key>Summary</key>
+    <string>Ausschreibungen lesen und Fristen und Pflichten nennen</string>
+    <key>Keywords</key>
+    <array>
+      <string>ausschreibung</string>
+      <string>tender</string>
+    </array>
+    <key>Examples</key>
+    <array>
+      <string>Welche Nachweise verlangt die Ausschreibung?</string>
+    </array>
+    <key>Needs</key>
+    <array>
+      <string>longContext</string>
+    </array>
+    <key>Level</key>
+    <string>strong</string>
+    <key>Effort</key>
+    <string>high</string>
+    <key>BasedOn</key>
+    <string>reviewContract</string>
+  </dict>
+</array>
 <key>RouterDeviceTiers</key>
 <false/>
 <key>RouterInjectionThresholdPercent</key>
@@ -339,7 +415,7 @@
 <key>MacCarePolicy</key>
 <string>{"OnBattery": "PauseBackground", "ThermalSerious": "PauseBackgroundHalveAgents", "Workplace": "Auto", "WorkplaceIdleMinutes": 3, "Locked": ["OnBattery"]}</string>
 <key>CostPolicy</key>
-<string>{"Budgets": [{"Scope": "Team", "Value": "Vertrieb", "Window": "Month", "LimitEUR": 200, "Action": "LocalOnly"}, {"Scope": "User", "Value": "bea@example.com", "Window": "Day", "LimitEUR": 5, "Action": "CheaperCloud"}], "CloudRequestsPerMinutePerUser": 20, "ComparisonModel": "anbieter:modell"}</string>
+<string>{"Budgets": [{"Scope": "Team", "Value": "Vertrieb", "Window": "Month", "LimitEUR": 200, "Action": "LocalOnly"}, {"Scope": "User", "Value": "bea@example.com", "Window": "Day", "LimitEUR": 5, "Action": "CheaperCloud"}, {"Scope": "Project", "Value": "Messeauftritt", "LimitEUR": 60}, {"Scope": "Run", "LimitEUR": 0.5}], "CloudRequestsPerMinutePerUser": 20, "CloudTokensPerMinutePerUser": 50000, "ComparisonModel": "openai:gpt-5-mini"}</string>
 <key>CostReporting</key>
 <string>{"RetentionMonths": 25, "PerPersonReporting": "Pseudonym", "PerPersonInExports": "Off", "ExportFormats": ["csv", "xlsx", "pdf"], "ScheduledReports": {"Frequency": "Monthly", "Formats": ["pdf", "csv"], "MailTo": ["controlling@example.com"], "Folder": "/Volumes/Controlling/odAI"}, "CostCenters": {"Teams": {"Vertrieb": "4100"}, "SecondLevel": "Person", "SSOAttribute": "costCenter"}, "ReadAPIEnabled": true}</string>
 <key>ClusterMaxMemoryGB</key>
@@ -364,13 +440,11 @@
 <true/>
 <key>ClusterSpeaker</key>
 <true/>
-<key>ClusterManagedAssignments</key>
-<true/>
-<key>ClusterAcceptAssignments</key>
-<true/>
 <key>SplitFallback</key>
 <true/>
 <key>SplitStallSeconds</key>
+<integer>60</integer>
+<key>SplitUnloadMinutes</key>
 <integer>60</integer>
 <key>ClusterTestRun</key>
 <false/>
@@ -424,6 +498,10 @@
 <string>modelle</string>
 <key>ModelMirrorAzurePrefix</key>
 <string>mlx</string>
+<key>AllowAppleTV</key>
+<false/>
+<key>AllowAppleTVToday</key>
+<false/>
 <key>AllowCoreAI</key>
 <false/>
 <key>CoreAIEnabled</key>

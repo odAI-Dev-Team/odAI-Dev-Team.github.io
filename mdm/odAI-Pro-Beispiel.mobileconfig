@@ -5,7 +5,7 @@
   Werte in GROSSBUCHSTABEN ersetzen. Im MDM (z. B. Jamf, Kandji, Mosyle, Intune)
   als „Custom Settings“ für die Domain de.odAI.AppPro hinterlegen.
   UserEmail kommt meist als Variable des MDM, z. B. $EMAIL (Jamf) oder {{email}}.
-  Alle Schlüssel und ihre Bedeutung: https://odai-dev-team.github.io/docs/verteilung.html
+  Alle Schlüssel und ihre Bedeutung: mdm/README.md
 -->
 <plist version="1.0">
 <dict>

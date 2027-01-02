@@ -3,7 +3,7 @@
 <!--
   Profilvorlage „Schule“ für odAI Node auf dem Server-Mac der Schule.
   Werte in GROSSBUCHSTABEN ersetzen. Klassen sind Teams: Jugendschutz je Klasse, Anmeldung per Firmen-Token,
-  Lehrkräfte per E-Mail. Erklärung: https://odai-dev-team.github.io/docs/verteilung.html#schulmodus
+  Lehrkräfte per E-Mail. Erklärung: mdm/schule/README.md
 -->
 <plist version="1.0">
 <dict>

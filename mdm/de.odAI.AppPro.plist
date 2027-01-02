@@ -249,8 +249,8 @@
 <string>https://firma.openai.azure.com/openai/v1/</string>
 <key>AzureOpenAIDeployments</key>
 <array>
-  <string>chat-eu</string>
-  <string>chat-klein-eu</string>
+  <string>gpt-5-eu</string>
+  <string>gpt-5-mini-eu</string>
 </array>
 <key>AzureOpenAIDataZone</key>
 <string>eu</string>
@@ -294,6 +294,8 @@
 <string>thorough</string>
 <key>AgentReviewTools</key>
 <false/>
+<key>AgentReserveChanges</key>
+<true/>
 <key>ChatReviewAllowed</key>
 <false/>
 <key>ResearchDepthAllowed</key>
@@ -520,6 +522,12 @@
 <false/>
 <key>InboxMailAppointments</key>
 <false/>
+<key>InboxAppointmentNotices</key>
+<false/>
+<key>InboxMessageAppointments</key>
+<false/>
+<key>InboxMessagesOnNode</key>
+<false/>
 <key>TripsInToday</key>
 <false/>
 <key>TripsShowChecks</key>
@@ -562,6 +570,45 @@
 <integer>5</integer>
 <key>OrdersMailSuggestions</key>
 <false/>
+<key>MailAllowedAccounts</key>
+<array>
+  <string>firma.de</string>
+</array>
+<key>MailBlockedDomains</key>
+<array>
+  <string>kanzlei.example</string>
+  <string>betriebsrat.firma.de</string>
+</array>
+<key>MailReplyDrafts</key>
+<false/>
+<key>MailReplyWindow</key>
+<false/>
+<key>MailTriage</key>
+<false/>
+<key>MailTriageModel</key>
+<string>apple</string>
+<key>MailDraftModel</key>
+<string>qwen3-8b</string>
+<key>MailShowInICloud</key>
+<false/>
+<key>MailNodeAllowed</key>
+<false/>
+<key>MailComputeOn</key>
+<string>mac</string>
+<key>MailNodeDraftModel</key>
+<string>mlx-community/Qwen3-30B-A3B-4bit</string>
+<key>MailNodeTriage</key>
+<false/>
+<key>MailNodeFallback</key>
+<string>wait</string>
+<key>MailInvoicesSearch</key>
+<false/>
+<key>MailInvoicesFile</key>
+<false/>
+<key>MailInvoicesRemind</key>
+<false/>
+<key>MailInvoicesLogDays</key>
+<integer>30</integer>
 <key>ReceiptsInToday</key>
 <false/>
 <key>ReceiptsSuggestCategory</key>
@@ -592,6 +639,10 @@
 <false/>
 <key>BankAmountsHidden</key>
 <true/>
+<key>BankCategoriesAutomatic</key>
+<false/>
+<key>BankMoneyMoney</key>
+<false/>
 <key>EmergencyFolderInToday</key>
 <false/>
 <key>EmergencyFolderReviewMonths</key>

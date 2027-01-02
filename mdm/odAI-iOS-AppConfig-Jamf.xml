@@ -2,11 +2,16 @@
   Jamf Pro: Geräte › Mobilgeräte-Apps › odAI › App Configuration › Preferences.
   Inhalt ab <dict> einfügen (dieser Kommentar darf mit). Jamf ersetzt $EMAIL beim Verteilen.
   Gilt für iPhone, iPad und Apple Vision Pro (Bundle-ID de.odAI.App). Nicht gebrauchte Schlüssel löschen:
-  jeder gesetzte Schlüssel sperrt die Einstellung in der App. Alle Schlüssel: https://odai-dev-team.github.io/docs/mdm-einstellungen.html
+  jeder gesetzte Schlüssel sperrt die Einstellung in der App. Alle Schlüssel: mdm/SCHLUESSEL.md
+  Automatisch erzeugt aus mdm/managed-keys.json (python3 scripts/mdm-generate.py).
 -->
 <dict>
   <key>NodeAddress</key>
   <string>NODE-ADRESSE.firma.local</string>
+  <key>AllowAppleTV</key>
+  <false/>
+  <key>AllowAppleTVToday</key>
+  <false/>
   <key>NodeCertificateFingerprint</key>
   <string>FINGERABDRUCK-AUS-DEN-NODE-EINSTELLUNGEN</string>
   <key>NodeEnrollmentToken</key>
@@ -226,8 +231,8 @@
   <string>https://firma.openai.azure.com/openai/v1/</string>
   <key>AzureOpenAIDeployments</key>
   <array>
-    <string>chat-eu</string>
-    <string>chat-klein-eu</string>
+    <string>gpt-5-eu</string>
+    <string>gpt-5-mini-eu</string>
   </array>
   <key>AzureOpenAIDataZone</key>
   <string>eu</string>
@@ -271,6 +276,8 @@
   <string>thorough</string>
   <key>AgentReviewTools</key>
   <false/>
+  <key>AgentReserveChanges</key>
+  <true/>
   <key>ChatReviewAllowed</key>
   <false/>
   <key>ResearchDepthAllowed</key>

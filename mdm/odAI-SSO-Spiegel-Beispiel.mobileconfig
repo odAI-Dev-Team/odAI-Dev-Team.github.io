@@ -6,7 +6,7 @@
   de.odAI.AppPro (Mac) bzw. die App-Konfiguration von odAI (iOS) hinterlegen.
   Geheimnisse gehören nicht ins Profil (ab Build 56 entfällt ModelMirrorToken): Den Spiegel im Firmennetz ohne
   Zugangscode betreiben, über den Node laden lassen (AllowedModelSources node) oder per Entra/SharePoint anmelden.
-  Alle Schlüssel und ihre Bedeutung: https://odai-dev-team.github.io/docs/verteilung.html
+  Alle Schlüssel und ihre Bedeutung: mdm/README.md, Abschnitt „Firmen-Anmeldung, SharePoint und Modell-Spiegel“.
 -->
 <plist version="1.0">
 <dict>
