@@ -432,10 +432,11 @@
 </ul>
 
 <h2 id="data-access-deletion">Data access and deletion per person</h2>
-<p>For GDPR requests, the details of each person have a section <b>This Person’s Data</b>:</p>
+<div class="note"><p><b>Currently limited:</b> if the node is set to <b>Always in the Background</b>, to our current knowledge, data access and deletion don't cover that service's data, even if the window reports the deletion. The <b>Log</b>, usage, <b>Users and Teams</b>, feedback, team knowledge and tasks on the node also only show the window's data then, not the service's. We're working on a fix. Until then, don't rely on this feature for GDPR requests.</p></div>
+<p>The details of each person have a section <b>This Person’s Data</b>. If the node runs as an app:</p>
 <ul>
-  <li><b>Data Access › Export…</b> saves everything the node has stored about this person as a JSON file: log, costs, feedback and stored texts.</li>
-  <li><b>Delete Data › Delete…</b> removes this person's log, usage, feedback and stored texts from the node. Access stays, so the person can keep using odAI. Deleting can't be undone. Afterwards the node shows how many entries were deleted.</li>
+  <li><b>Data Access › Export…</b> saves this person's log, costs, feedback and stored texts as a JSON file. Tasks that run on the node for this person aren't included.</li>
+  <li><b>Delete Data › Delete…</b> removes this person's log, usage, feedback and stored texts from the node. Access stays, so the person can keep using odAI. Deleting can't be undone. Afterwards the node shows how many entries were deleted. The cost ledger and the instructions and results of tasks that run on the node for this person aren't deleted.</li>
 </ul>
 <p>What is on the person's devices, such as chats, isn't affected. The person deletes that in odAI themselves.</p>
 
@@ -522,7 +523,7 @@
 <div class="pager"><a href="mdm-einstellungen.html">← All MDM settings</a><a href="routing.html">Router and <span class="nw">auto-routing</span> →</a></div>
 </article>
 </div>
-<dialog class="ds" aria-label="Search documentation" data-index="../../assets/suche-en.js?v=a272b933" data-ui="{&quot;hint&quot;: &quot;Search for a topic, a setting or an MDM key.&quot;, &quot;none&quot;: &quot;No results for “{q}”&quot;, &quot;none2&quot;: &quot;Check the spelling or try a more general word.&quot;, &quot;some&quot;: &quot;Not every word was found. Closest matches:&quot;, &quot;count1&quot;: &quot;1 result&quot;, &quot;count&quot;: &quot;{n} results&quot;, &quot;error&quot;: &quot;Search could not be loaded. Reload the page.&quot;, &quot;loading&quot;: &quot;Loading search …&quot;}">
+<dialog class="ds" aria-label="Search documentation" data-index="../../assets/suche-en.js?v=f1ad9f3c" data-ui="{&quot;hint&quot;: &quot;Search for a topic, a setting or an MDM key.&quot;, &quot;none&quot;: &quot;No results for “{q}”&quot;, &quot;none2&quot;: &quot;Check the spelling or try a more general word.&quot;, &quot;some&quot;: &quot;Not every word was found. Closest matches:&quot;, &quot;count1&quot;: &quot;1 result&quot;, &quot;count&quot;: &quot;{n} results&quot;, &quot;error&quot;: &quot;Search could not be loaded. Reload the page.&quot;, &quot;loading&quot;: &quot;Loading search …&quot;}">
 <div class="ds-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="text" role="combobox" aria-expanded="false" aria-controls="ds-list" aria-autocomplete="list" aria-label="Search documentation" placeholder="Search documentation" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" class="ds-clear" aria-label="Clear text" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg></button><button type="button" class="ds-close">Close</button></div>
 <p class="ds-msg" role="status"></p>
 <div class="ds-list" id="ds-list" role="listbox" aria-label="Search documentation"></div>

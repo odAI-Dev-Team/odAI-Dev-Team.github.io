@@ -58,7 +58,7 @@
 <tr><td>Node: change log</td><td>who changed which setting when, before and after</td><td>secrets only as “changed”, 365 days by default (<code>ChangeLogRetentionDays</code>)</td></tr>
 <tr><td>Node: routing statistics and learning</td><td>ratings, vectors, question text on request</td><td>question text only if the admin explicitly turns it on (off by default), then 30 days</td></tr>
 <tr><td>Node: team knowledge</td><td>documents, sections, vectors</td><td>until the admin removes them</td></tr>
-<tr><td>Node: people and teams</td><td>name, email, team, limits</td><td>until removed. Data access and deletion per person on the node.</td></tr>
+<tr><td>Node: people and teams</td><td>name, email, team, limits</td><td>until removed. Data access and deletion per person are currently limited, see <a href="node.html#data-access-deletion">odAI Node</a>.</td></tr>
 <tr><td>Node: backups</td><td>settings and node data</td><td>always encrypted (<span class="nw">AES-GCM</span>), by default 14 daily, 8 weekly, 12 monthly</td></tr>
 <tr><td>Cloud provider, only if allowed</td><td>request after personal data is replaced</td><td>the company's contract with the provider</td></tr>
 </table></div>
@@ -149,7 +149,7 @@
 <div class="pager"><a href="cluster.html">← Cluster</a><span></span></div>
 </article>
 </div>
-<dialog class="ds" aria-label="Search documentation" data-index="../../assets/suche-en.js?v=a272b933" data-ui="{&quot;hint&quot;: &quot;Search for a topic, a setting or an MDM key.&quot;, &quot;none&quot;: &quot;No results for “{q}”&quot;, &quot;none2&quot;: &quot;Check the spelling or try a more general word.&quot;, &quot;some&quot;: &quot;Not every word was found. Closest matches:&quot;, &quot;count1&quot;: &quot;1 result&quot;, &quot;count&quot;: &quot;{n} results&quot;, &quot;error&quot;: &quot;Search could not be loaded. Reload the page.&quot;, &quot;loading&quot;: &quot;Loading search …&quot;}">
+<dialog class="ds" aria-label="Search documentation" data-index="../../assets/suche-en.js?v=f1ad9f3c" data-ui="{&quot;hint&quot;: &quot;Search for a topic, a setting or an MDM key.&quot;, &quot;none&quot;: &quot;No results for “{q}”&quot;, &quot;none2&quot;: &quot;Check the spelling or try a more general word.&quot;, &quot;some&quot;: &quot;Not every word was found. Closest matches:&quot;, &quot;count1&quot;: &quot;1 result&quot;, &quot;count&quot;: &quot;{n} results&quot;, &quot;error&quot;: &quot;Search could not be loaded. Reload the page.&quot;, &quot;loading&quot;: &quot;Loading search …&quot;}">
 <div class="ds-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="text" role="combobox" aria-expanded="false" aria-controls="ds-list" aria-autocomplete="list" aria-label="Search documentation" placeholder="Search documentation" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" class="ds-clear" aria-label="Clear text" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg></button><button type="button" class="ds-close">Close</button></div>
 <p class="ds-msg" role="status"></p>
 <div class="ds-list" id="ds-list" role="listbox" aria-label="Search documentation"></div>
