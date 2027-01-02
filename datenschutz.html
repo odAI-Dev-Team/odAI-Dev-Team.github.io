@@ -343,13 +343,17 @@ Ansichten, Anweisungen und feste Datenquellen. odAI bringt die Bereiche
 „Einarbeitung“, „Bestellungen“, „Notfallmappe“, „Belege und Steuer“,
 „Zeitnachweis“, „Aufträge“, „Rückmeldungen“, „Veröffentlichungen“,
 „Meine Leute“ und „Korrespondenz“ mit, auf iPhone und iPad auch „Konten
-und Bank“; alle sind ab Werk aus. Ihre Einträge speichert odAI auf
+und Bank“. Beim ersten Start sind „Briefe und Fristen“, „Belege und
+Steuer“, „Bestellungen“ und „Zusagen“ eingeschaltet, alle anderen
+Bereiche sind aus. Du kannst jeden Bereich ausschalten, außer deine
+Organisation gibt ihn per MDM vor. Ihre Einträge speichert odAI auf
 deinem Gerät. Je Bereich wählst du unter „Speicherort“, ob neue Einträge
 nur auf diesem Gerät bleiben oder bei eingeschalteter
 <span class="nw">iCloud-Synchronisation</span> über deine private iCloud auf deine anderen
 Geräte kommen (siehe 5.2); Organisationen können das per MDM vorgeben.
-Titel und Inhalt der Einträge legt odAI in iCloud zusätzlich
-verschlüsselt ab, bei Briefen, Belegen, Zeiten, Aufträgen,
+Änderst du den Speicherort, ziehen vorhandene Einträge mit um, wenn du
+es bestätigst. Titel und Inhalt der Einträge legt odAI in iCloud
+zusätzlich verschlüsselt ab, bei Briefen, Belegen, Zeiten, Aufträgen,
 Veröffentlichungen und Bereichen aus der Galerie immer, bei den übrigen,
 sobald du nach dem Aktualisieren deiner Geräte zustimmst. Auch die
 Anordnung der Bereiche gleicht Apple so ab. Originale wie PDF, Fotos und
@@ -358,24 +362,26 @@ auf dem du sie hinzugefügt hast, außer du schaltest für einen Bereich
 „Originale auch in iCloud“ ein; dann gehen sie verschlüsselt in deine
 iCloud. Wo dieser Abschnitt sagt, dass Originale, Unterlagen, Belege,
 Fotos oder Tondateien auf dem Gerät bleiben, gilt das, solange diese
-Wahl aus ist. Die Notfallmappe bleibt immer nur auf diesem Gerät.
-Dateien im Eingang bleiben immer auf dem Gerät; Reisebelege, Lernquellen
-und Unterlagen zu Geräten bleiben dort, solange „Originale auch in
-iCloud“ aus ist. Buchungen, Unterlagen und Lernquellen liest das
-<span class="nw">Apple-Modell</span> auf deinem Gerät, nie ein Node oder die Cloud. Briefe, ihre
-Fragen, Entwürfe und Erinnerungen gehen nie an einen Node oder ein
-<span class="nw">Cloud-Modell</span>. In deine iCloud kommen sie nur, wenn du für den Bereich
-„Auf allen Geräten“ wählst, dann immer verschlüsselt; liegen sie nur auf
-dem Gerät, kommen sie ins Backup nur, wenn du „Lokale Bereiche
-mitsichern“ einschaltest. Trägst du eine Frist in deinen Kalender ein,
-verlassen Titel und Tag der Frist odAI. Nach einem Meeting liest das
-<span class="nw">Apple-Modell</span> auf deinem Gerät die Mitschrift und schlägt Zusagen vor;
-Vorschläge bleiben 14 Tage nur auf dem Gerät. Fragst du zu deinen
-Zusagen, nutzt odAI möglichst ein Modell auf deinem Gerät, sonst fragt
-es vor dem Senden. Familienchronik: Eine Aufnahme startet erst, wenn du
-das Einverständnis der erzählenden Person einträgst; odAI hält fest,
-wann. Die Abschrift entsteht auf deinem Gerät. Texte und Angaben gleicht
-Apple über deine private iCloud ab; Tondateien und Fotos bleiben auf dem
+Wahl aus ist. Die Notfallmappe bleibt immer nur auf diesem Gerät. Für
+„Korrespondenz“ gibt es keine Wahl des Speicherorts. Was dort dein Gerät
+verlassen kann, steht weiter unten in diesem Abschnitt. Dateien im
+Eingang bleiben immer auf dem Gerät; Reisebelege, Lernquellen und
+Unterlagen zu Geräten bleiben dort, solange „Originale auch in iCloud“
+aus ist. Buchungen, Unterlagen und Lernquellen liest das <span class="nw">Apple-Modell</span>
+auf deinem Gerät, nie ein Node oder die Cloud. Briefe, ihre Fragen,
+Entwürfe und Erinnerungen gehen nie an einen Node oder ein <span class="nw">Cloud-Modell</span>.
+In deine iCloud kommen sie nur, wenn du für den Bereich „Auf allen
+Geräten“ wählst, dann immer verschlüsselt; liegen sie nur auf dem Gerät,
+kommen sie ins Backup nur, wenn du „Lokale Bereiche mitsichern“
+einschaltest. Trägst du eine Frist in deinen Kalender ein, verlassen
+Titel und Tag der Frist odAI. Nach einem Meeting liest das <span class="nw">Apple-Modell</span>
+auf deinem Gerät die Mitschrift und schlägt Zusagen vor; Vorschläge
+bleiben 14 Tage nur auf dem Gerät. Fragst du zu deinen Zusagen, nutzt
+odAI möglichst ein Modell auf deinem Gerät, sonst fragt es vor dem
+Senden. Familienchronik: Eine Aufnahme startet erst, wenn du das
+Einverständnis der erzählenden Person einträgst; odAI hält fest, wann.
+Die Abschrift entsteht auf deinem Gerät. Texte und Angaben gleicht Apple
+über deine private iCloud ab; Tondateien und Fotos bleiben auf dem
 Gerät, mit dem du sie hinzugefügt hast, außer du teilst die Chronik
 (siehe 5.2). Ins <span class="nw">odAI-Backup</span> kommen sie nur, wenn du „Lokale Bereiche
 mitsichern“ einschaltest, dann verschlüsselt. Kopien geteilter Chroniken
@@ -474,31 +480,34 @@ iPhone und iPad siehst. Der Text der Mail ist nicht dabei, ein Entwurf
 kann aber Inhalte daraus aufgreifen. Die Einträge bleiben höchstens 31
 Tage; schaltest du es aus, löscht odAI sie. Deine Organisation kann
 diese Einstellungen per MDM vorgeben; dann fragt odAI vor dem Node nicht
-noch einmal. Lokale Bereiche mitsichern (ab Werk aus): Schaltest du es
-ein, kommen Bereiche, die nur auf dem Gerät liegen, etwa Briefe und
-Notfallmappe, verschlüsselt in dein Backup. Hat deine Organisation ein
-<span class="nw">Wiederherstellungs-Zertifikat</span> hinterlegt, bleiben sie draußen. Belege
-und Steuer: Belege liest das <span class="nw">Apple-Modell</span> auf deinem Gerät, nie ein Node
-oder die Cloud; die Kategorie schlägt odAI aus früheren Belegen vor, du
-bestätigst sie. odAI verschickt die Mappe nicht. Zeitnachweis: odAI
-liest nur Kalender, die du auswählst, und nur Titel und Zeit der
-Termine, nie Ort, Notizen oder Teilnehmende. Gespeichert wird nur, was
-du bestätigst; deine Organisation sieht nichts davon. Aufträge: odAI
-stellt keine Rechnungen aus und sieht kein Konto; Unterlagen bleiben auf
-dem Gerät. Rückmeldungen: Themen schlägt ein Modell auf deinem Gerät
-vor, gespeichert wird erst, was du bestätigst. Teilst du eine Liste über
-den Node deiner Organisation, gehen ihre Einträge an den Node (siehe
-5.7), und die Personen, mit denen du teilst, sehen sie.
-Veröffentlichungen: Entwürfe und Bildbeschreibungen schreibt das Modell,
-das du wie im Chat nutzt, also je nach Einstellung auch ein Node oder
-ein <span class="nw">Cloud-Modell</span> (siehe 5.3 bis 5.7); deine Organisation kann ein Modell
-auf dem Gerät vorgeben. odAI veröffentlicht nichts selbst. Meine Leute:
-Hier steht nur, was du selbst einträgst; odAI wertet für diesen Bereich
-keine Nachrichten, Mails oder Chats aus und gibt die Einträge an keinen
-Node, kein <span class="nw">Cloud-Modell</span> und kein Team. In einen Chat kommt nur, was du
-dafür auswählst. Routinen erkennen (ab Werk aus): odAI sucht auf dem
-Gerät ohne Sprachmodell in deinen eigenen Fragen der letzten acht Wochen
-nach Wiederkehrendem und speichert nur Verweise.</p>
+noch einmal. Übernimmst du etwas aus einer Mail in einen anderen
+Bereich, speichert und sichert odAI es wie die übrigen Einträge dieses
+Bereichs, samt Titel, Absender und Dateiname im Verlauf. Lokale Bereiche
+mitsichern (ab Werk aus): Schaltest du es ein, kommen Bereiche, die nur
+auf dem Gerät liegen, etwa Briefe und Notfallmappe, verschlüsselt in
+dein Backup. Hat deine Organisation ein <span class="nw">Wiederherstellungs-Zertifikat</span>
+hinterlegt, bleiben sie draußen. Belege und Steuer: Belege liest das
+<span class="nw">Apple-Modell</span> auf deinem Gerät, nie ein Node oder die Cloud; die
+Kategorie schlägt odAI aus früheren Belegen vor, du bestätigst sie. odAI
+verschickt die Mappe nicht. Zeitnachweis: odAI liest nur Kalender, die
+du auswählst, und nur Titel und Zeit der Termine, nie Ort, Notizen oder
+Teilnehmende. Gespeichert wird nur, was du bestätigst; deine
+Organisation sieht nichts davon. Aufträge: odAI stellt keine Rechnungen
+aus und sieht kein Konto; Unterlagen bleiben auf dem Gerät.
+Rückmeldungen: Themen schlägt ein Modell auf deinem Gerät vor,
+gespeichert wird erst, was du bestätigst. Teilst du eine Liste über den
+Node deiner Organisation, gehen ihre Einträge an den Node (siehe 5.7),
+und die Personen, mit denen du teilst, sehen sie. Veröffentlichungen:
+Entwürfe und Bildbeschreibungen schreibt das Modell, das du wie im Chat
+nutzt, also je nach Einstellung auch ein Node oder ein <span class="nw">Cloud-Modell</span>
+(siehe 5.3 bis 5.7); deine Organisation kann ein Modell auf dem Gerät
+vorgeben. odAI veröffentlicht nichts selbst. Meine Leute: Hier steht
+nur, was du selbst einträgst; odAI wertet für diesen Bereich keine
+Nachrichten, Mails oder Chats aus und gibt die Einträge an keinen Node,
+kein <span class="nw">Cloud-Modell</span> und kein Team. In einen Chat kommt nur, was du dafür
+auswählst. Routinen erkennen (ab Werk aus): odAI sucht auf dem Gerät
+ohne Sprachmodell in deinen eigenen Fragen der letzten acht Wochen nach
+Wiederkehrendem und speichert nur Verweise.</p>
 <p>Die Galerie für Bereiche ist ab Werk an. Du kannst sie in den
 Einstellungen abschalten, Organisationen per MDM. Ist sie an, lädt odAI
 das Verzeichnis der Bereiche, die Liste gesperrter Bereiche und die

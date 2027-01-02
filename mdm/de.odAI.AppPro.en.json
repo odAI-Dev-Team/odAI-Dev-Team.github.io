@@ -3821,7 +3821,7 @@
     },
     "EnabledModuleIDs": {
       "title": "EnabledModuleIDs",
-      "description": "Built-in areas that are turned on (all are off by default): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause, de.odai.familienchronik, de.odai.ausschreibungen, de.odai.unterrichtsreihe, de.odai.einarbeitung, de.odai.bestellungen, de.odai.belege, de.odai.zeitnachweis, de.odai.auftraege, de.odai.rueckmeldungen, de.odai.veroeffentlichungen, de.odai.meineleute, de.odai.notfallmappe, de.odai.korrespondenz (odAI Pro only). Listed areas cannot be turned off; other IDs have no effect. BlockedModuleIDs takes precedence. Default: –.",
+      "description": "Built-in areas that are turned on (if not set, only Letters and Deadlines, Receipts and Tax, Orders and Commitments are on at first launch): de.odai.briefe-fristen, de.odai.zusagen, de.odai.eingang, de.odai.reisen, de.odai.lernen, de.odai.zuhause, de.odai.familienchronik, de.odai.ausschreibungen, de.odai.unterrichtsreihe, de.odai.einarbeitung, de.odai.bestellungen, de.odai.belege, de.odai.zeitnachweis, de.odai.auftraege, de.odai.rueckmeldungen, de.odai.veroeffentlichungen, de.odai.meineleute, de.odai.notfallmappe, de.odai.korrespondenz (odAI Pro only). Listed areas cannot be turned off; other IDs have no effect. BlockedModuleIDs takes precedence. Default: –.",
       "property_order": 910,
       "options": {
         "infoText": "Key: EnabledModuleIDs"

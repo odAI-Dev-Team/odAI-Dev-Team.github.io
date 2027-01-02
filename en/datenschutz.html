@@ -321,52 +321,58 @@ Deadlines”, “Commitments”, “Inbox”, “Trips”, “Learn”, “House
 “Family Chronicle”, “Tenders”, “Lesson Series”, “Onboarding”, “Orders”,
 “Emergency Folder”, “Receipts and Tax”, “Time Report”, “Jobs”,
 “Feedback”, “Publications”, “My People” and “Correspondence”, and on
-iPhone and iPad also “Accounts and Banking”; all are off by default.
-odAI stores their entries on your device. For each area you choose under
-“Storage Location” whether new entries stay on this device only or, with
-iCloud sync on, reach your other devices through your private iCloud
-(see 5.2); organizations can set this via MDM. In iCloud, odAI stores
-the title and content of entries with additional encryption: always for
-letters, receipts, times, jobs, publications and areas from the gallery,
-and for the others once you agree after updating your devices. Apple
-syncs your area layout the same way. Originals such as PDFs, photos and
-audio files and the passages read from them stay on the device where you
-added them, unless you turn on “Originals in iCloud Too” for an area;
-they then go to your iCloud encrypted. Where this section says that
-originals, documents, receipts, photos or audio files stay on the
-device, this applies as long as that choice is off. The emergency folder
-always stays on this device only. Files in the inbox always stay on the
-device; travel receipts, learning sources and device documents stay
-there as long as “Originals in iCloud Too” is off. Bookings, documents
-and learning sources are read by the Apple model on your device, never
-by a node or the cloud. Letters, their questions, drafts and reminders
-never go to a node or a cloud model. They only go to your iCloud if you
-choose “on all devices” for the area, and then always encrypted; if they
-are on the device only, they are only included in backups if you turn on
-“Include Local Areas”. If you add a deadline to your calendar, its title
-and day leave odAI. After a meeting, Apple’s model on your device reads
-the transcript and suggests commitments; suggestions stay on the device
-only, for 14 days. If you ask about your commitments, odAI uses a model
-on your device where possible, otherwise it asks before sending. Family
-Chronicle: a recording only starts once you enter the consent of the
-person telling the story; odAI records when. The transcript is made on
-your device. Apple syncs texts and details through your private iCloud;
-audio files and photos stay on the device you added them with, unless
-you share the chronicle (see 5.2). They only go into the odAI backup if
-you turn on “Include Local Areas”, and then encrypted. Copies of
-chronicles others share with you are never in the backup. If “Keep Audio
-File” is off, odAI deletes the audio file once you have checked the
-transcript. Exported photos contain no location. Tenders: documents are
-read by the Apple model on your device, never by a node or the cloud.
-Apple syncs the list, status, dates and notes through your private
-iCloud; documents and passages stay on the device. If you share a tender
-with your team through a node, the whole list, the passages and the
-documents go to your organization’s node (see 5.7) and out of your
-iCloud. They are stored there and in the node’s backups, people on your
-team see them, and the node logs who gives whom access. When you stop
-sharing, the node deletes the tender together with its documents. Lesson
-Series: suggestions are made by the Apple model on your device, never by
-a node or the cloud; the area doesn’t store information about individual
+iPhone and iPad also “Accounts and Banking”. At first launch, “Letters
+and Deadlines”, “Receipts and Tax”, “Orders” and “Commitments” are
+turned on, and all other areas are off. You can turn off any area,
+unless your organization sets it via MDM. odAI stores their entries on
+your device. For each area you choose under “Storage Location” whether
+new entries stay on this device only or, with iCloud sync on, reach your
+other devices through your private iCloud (see 5.2); organizations can
+set this via MDM. If you change the storage location, existing entries
+move too once you confirm. In iCloud, odAI stores the title and content
+of entries with additional encryption: always for letters, receipts,
+times, jobs, publications and areas from the gallery, and for the others
+once you agree after updating your devices. Apple syncs your area layout
+the same way. Originals such as PDFs, photos and audio files and the
+passages read from them stay on the device where you added them, unless
+you turn on “Originals in iCloud Too” for an area; they then go to your
+iCloud encrypted. Where this section says that originals, documents,
+receipts, photos or audio files stay on the device, this applies as long
+as that choice is off. The emergency folder always stays on this device
+only. “Correspondence” has no storage location setting. What can leave
+your device there is described further below in this section. Files in
+the inbox always stay on the device; travel receipts, learning sources
+and device documents stay there as long as “Originals in iCloud Too” is
+off. Bookings, documents and learning sources are read by the Apple
+model on your device, never by a node or the cloud. Letters, their
+questions, drafts and reminders never go to a node or a cloud model.
+They only go to your iCloud if you choose “on all devices” for the area,
+and then always encrypted; if they are on the device only, they are only
+included in backups if you turn on “Include Local Areas”. If you add a
+deadline to your calendar, its title and day leave odAI. After a
+meeting, Apple’s model on your device reads the transcript and suggests
+commitments; suggestions stay on the device only, for 14 days. If you
+ask about your commitments, odAI uses a model on your device where
+possible, otherwise it asks before sending. Family Chronicle: a
+recording only starts once you enter the consent of the person telling
+the story; odAI records when. The transcript is made on your device.
+Apple syncs texts and details through your private iCloud; audio files
+and photos stay on the device you added them with, unless you share the
+chronicle (see 5.2). They only go into the odAI backup if you turn on
+“Include Local Areas”, and then encrypted. Copies of chronicles others
+share with you are never in the backup. If “Keep Audio File” is off,
+odAI deletes the audio file once you have checked the transcript.
+Exported photos contain no location. Tenders: documents are read by the
+Apple model on your device, never by a node or the cloud. Apple syncs
+the list, status, dates and notes through your private iCloud; documents
+and passages stay on the device. If you share a tender with your team
+through a node, the whole list, the passages and the documents go to
+your organization’s node (see 5.7) and out of your iCloud. They are
+stored there and in the node’s backups, people on your team see them,
+and the node logs who gives whom access. When you stop sharing, the node
+deletes the tender together with its documents. Lesson Series:
+suggestions are made by the Apple model on your device, never by a node
+or the cloud; the area doesn’t store information about individual
 children. Apple syncs series through your private iCloud; curriculum and
 documents stay on the device. If you share a series on a node in school
 mode with teachers on your team, the series, its lessons and the
@@ -443,30 +449,32 @@ name of your Mac in your private iCloud, encrypted, so that you can see
 them on iPhone and iPad. The text of the email is not included, but a
 draft can pick up content from it. Entries stay for 31 days at most; if
 you turn it off, odAI deletes them. Your organization can set these
-options via MDM; odAI then does not ask before using the node. Include
-Local Areas (off by default): if you turn it on, areas that live only on
-the device, such as letters and the emergency folder, go into your
-backup encrypted. If your organization has set a recovery certificate,
-they stay out. Receipts and Tax: receipts are read by the Apple model on
-your device, never by a node or the cloud; odAI suggests the category
-from earlier receipts and you confirm it. odAI does not send the folder
-anywhere. Time Report: odAI only reads calendars you choose, and only
-the title and time of events, never location, notes or attendees. Only
-what you confirm is stored; your organization sees none of it. Jobs:
-odAI does not issue invoices and sees no account; documents stay on the
-device. Feedback: a model on your device suggests topics, and only what
-you confirm is stored. If you share a list through your organization’s
-node, its entries go to the node (see 5.7) and the people you share with
-see them. Publications: drafts and image descriptions are written by the
-model you use in chat, so depending on your settings also a node or a
-cloud model (see 5.3 to 5.7); your organization can require an <span class="nw">on-device</span>
-model. odAI publishes nothing itself. My People: it contains only what
-you enter yourself; odAI does not analyze messages, emails or chats for
-this area and does not pass the entries to any node, cloud model or
-team. Only what you select goes into a chat. Detect Routines (off by
-default): odAI looks on the device, without a language model, through
-your own questions from the last eight weeks for recurring ones and
-stores only references.</p>
+options via MDM; odAI then does not ask before using the node. If you
+add something from an email to another area, odAI stores and backs it up
+like the other entries in that area, including the title, sender and
+file name in its history. Include Local Areas (off by default): if you
+turn it on, areas that live only on the device, such as letters and the
+emergency folder, go into your backup encrypted. If your organization
+has set a recovery certificate, they stay out. Receipts and Tax:
+receipts are read by the Apple model on your device, never by a node or
+the cloud; odAI suggests the category from earlier receipts and you
+confirm it. odAI does not send the folder anywhere. Time Report: odAI
+only reads calendars you choose, and only the title and time of events,
+never location, notes or attendees. Only what you confirm is stored;
+your organization sees none of it. Jobs: odAI does not issue invoices
+and sees no account; documents stay on the device. Feedback: a model on
+your device suggests topics, and only what you confirm is stored. If you
+share a list through your organization’s node, its entries go to the
+node (see 5.7) and the people you share with see them. Publications:
+drafts and image descriptions are written by the model you use in chat,
+so depending on your settings also a node or a cloud model (see 5.3 to
+5.7); your organization can require an <span class="nw">on-device</span> model. odAI publishes
+nothing itself. My People: it contains only what you enter yourself;
+odAI does not analyze messages, emails or chats for this area and does
+not pass the entries to any node, cloud model or team. Only what you
+select goes into a chat. Detect Routines (off by default): odAI looks on
+the device, without a language model, through your own questions from
+the last eight weeks for recurring ones and stores only references.</p>
 <p>The gallery for areas is on by default. You can turn it off in
 Settings, organizations via MDM. When it is on, odAI loads the directory
 of areas, the list of blocked areas and the areas you install from
